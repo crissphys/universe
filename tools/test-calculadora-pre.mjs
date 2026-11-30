@@ -55,4 +55,19 @@ const pa = [120, 110, 100, null, null, null, null, null, null, null, 80, 70, nul
 near(run(pa, true).p, ((120 + 2 * 100) + 1.54 * 80) / (150 * 3 + 1.54 * 90) * 20); // cae la 2.ª práctica y la vocacional 2
 const xa = need(pa, [16], 15, true);
 near(run(pa.map((y, i) => i === 16 ? xa * 200 : y), true).p, 15, 1e-4);
+// Exact scores and absence markers from the four visually reviewed PDF pages.
+const vocational = { window: {} };
+vm.runInNewContext(fs.readFileSync('ranking/data/vocacional.js', 'utf8'), vocational);
+const exams = vocational.window.UNIVERSE_VOCACIONAL.exams;
+assert.deepEqual(Array.from(exams, e => e.key), ['voc1', 'voc2', 'voc3']);
+const reviewed = JSON.parse(fs.readFileSync('data/cepreuni/2027-1/vocational-1-and-3.json', 'utf8'));
+for (const source of reviewed.sources) {
+  const exam = exams.find(e => e.key === source.exam);
+  assert.equal(Object.keys(exam.rows).length, source.count);
+  for (const [, code, points, grade] of source.rows) {
+    assert.deepEqual(JSON.parse(JSON.stringify(exam.rows[code])), points === null ? null : [points, grade]);
+  }
+}
+assert.equal(exams[0].rows['2620725C'][0], 69.3);
+assert.equal(exams[0].rows['2620725E'], undefined);
 console.log('calculadora PRE: ok');

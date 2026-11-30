@@ -7,7 +7,7 @@
   const fmt = (n, d = 2) => n == null || !isFinite(n) ? '—' : n.toFixed(d);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const DATA_URL = '/universe-ui/data/cepre-2027-1-ranking.js?v=20261130-2ep';
-  const VOC_URL = '/ranking/data/vocacional.js?v=20261117';
+  const VOC_URL = '/ranking/data/vocacional.js?v=20261130-voc3';
   const KEY = 'universe-calc-pre';
 
   // Cronograma CEPRE UNI Pre 2027-1: todas las evaluaciones a las 9:00 a. m. de Lima.
@@ -314,9 +314,9 @@
 
   function flags() {
     const f = [];
-    const aus = S.tag.map((t, i) => t === 'aus' ? EX[i].l : null).filter(Boolean);
+    const aus = S.tag.map((t, i) => t === 'aus' ? ALL[i].l : null).filter(Boolean);
     if (aus.length) f.push(`Ausente en ${aus.join(', ')}: cuenta 0.`);
-    const sin = S.tag.map((t, i) => t === 'sin' ? EX[i].l : null).filter(Boolean);
+    const sin = S.tag.map((t, i) => t === 'sin' ? ALL[i].l : null).filter(Boolean);
     if (sin.length) f.push(`Sin nota publicada en ${sin.join(', ')}: cuenta 0.`);
     const g = S.v.slice(0, 10), k = g.filter(x => x != null);
     if (S.scale === 150 && k.length >= 2 && k.every(x => x <= 20) && !S.who) f.push('<button type="button" data-reinterpret>¿Son notas sobre 20? Convertir</button>');
