@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
+import crypto from 'node:crypto';
 
 const context = { window: {} };
 vm.runInNewContext(await fs.readFile('universe-ui/data/cepre-2027-1-ranking.js', 'utf8'), context);
@@ -17,6 +18,26 @@ for (const sede of ['Lima', 'Juliaca']) {
   console.log(`${sede}: ${official.length} official names and results verified`);
 }
 assert.equal(new Set(data.pre.map(row => row.code)).size, data.pre.length);
+const secondPartial = JSON.parse(await fs.readFile('data/cepreuni/2027-1/second-partial-manifest.json', 'utf8'));
+assert.deepEqual(secondPartial.sources.map(s => [s.sede, s.count, s.scored, s.absent]), [['Lima', 2026, 1882, 144], ['Juliaca', 90, 85, 5]]);
+for (const source of secondPartial.sources) {
+  const raw = await fs.readFile(`data/cepreuni/2027-1/segundo-parcial-${source.sede.toLowerCase()}.json`, 'utf8');
+  assert.equal(crypto.createHash('sha256').update(raw).digest('hex'), source.sha256);
+  const official = JSON.parse(raw), seen = new Set();
+  assert.equal(official.length, source.count);
+  for (const item of official) {
+    const code = '26' + item.codigo.trim();
+    assert.ok(!seen.has(code)); seen.add(code);
+    const row = data.pre.find(row => row.code === code);
+    assert.equal(row.sede, source.sede);
+    assert.equal(row.name, item.nombres.trim().normalize('NFC'));
+    assert.equal(row.ep2, item.puntaje === 'AUSENTE' ? null : Number(item.puntaje));
+    assert.equal(row.ep2Status, item.puntaje === 'AUSENTE' ? 'AUSENTE' : undefined);
+  }
+  assert.deepEqual(data.pre.filter(row => row.sede === source.sede && !seen.has(row.code)).map(row => row.code), source.unmatchedExistingCodes);
+  assert.equal(data.pre.filter(row => row.sede === source.sede && Object.hasOwn(row, 'ep2')).length, source.count);
+  console.log(`${source.sede}: ${source.count} second-partial records verified`);
+}
 const pc1Juliaca = JSON.parse(await fs.readFile('data/cepreuni/2027-1/first-practice-juliaca.json', 'utf8'));
 assert.equal(pc1Juliaca.rows.length, 99);
 for (const [, code, score] of pc1Juliaca.rows) {

@@ -1,0 +1,452 @@
+[
+  {
+    "codigo": "30001H",
+    "nombres": "ENCINAS AMANQUI ROGER ABDIEL LEE",
+    "puntaje": "127.750"
+  },
+  {
+    "codigo": "30035E",
+    "nombres": "PEREZ MAMANI ARIAN ZAIDTH",
+    "puntaje": "127.250"
+  },
+  {
+    "codigo": "30004C",
+    "nombres": "TICONA MERMA RUBEN JAVIER",
+    "puntaje": "126.000"
+  },
+  {
+    "codigo": "30034D",
+    "nombres": "GUTIERREZ QUISPE JOHAN JOSEP",
+    "puntaje": "119.250"
+  },
+  {
+    "codigo": "30011A",
+    "nombres": "CALDERON PERCA HECTOR FERNANDO",
+    "puntaje": "117.250"
+  },
+  {
+    "codigo": "30003B",
+    "nombres": "PAREDES MOLLEAPAZA LUIS FRANCO",
+    "puntaje": "112.500"
+  },
+  {
+    "codigo": "30002K",
+    "nombres": "PACCO COYLA BRAD BRANDON",
+    "puntaje": "105.000"
+  },
+  {
+    "codigo": "30017D",
+    "nombres": "HUAHUASONCCO BRAVO ABRAHAM BARTHON",
+    "puntaje": "101.250"
+  },
+  {
+    "codigo": "30007K",
+    "nombres": "HINOJOSA MAMANI HAROLD DAVID",
+    "puntaje": "100.500"
+  },
+  {
+    "codigo": "30039D",
+    "nombres": "ZEGARRA VALDERRAMA CARMEN AGRIPINA",
+    "puntaje": "98.750"
+  },
+  {
+    "codigo": "30012D",
+    "nombres": "CARITA CARCASI HORMAN GABRIEL",
+    "puntaje": "98.500"
+  },
+  {
+    "codigo": "30020B",
+    "nombres": "ARIAS PANCA ANDREE GUSTAVO",
+    "puntaje": "97.250"
+  },
+  {
+    "codigo": "30009C",
+    "nombres": "YUCRA VILCA CLEVER DANIEL",
+    "puntaje": "93.250"
+  },
+  {
+    "codigo": "30028H",
+    "nombres": "PINAZO CACERES CESAR IVAN",
+    "puntaje": "84.000"
+  },
+  {
+    "codigo": "30015J",
+    "nombres": "CALLATA HUAYAPA HOMERO NICOLÁS AARON",
+    "puntaje": "83.500"
+  },
+  {
+    "codigo": "30062H",
+    "nombres": "CRUZ YUCRA GABRIEL ALEXANDER",
+    "puntaje": "83.250"
+  },
+  {
+    "codigo": "30027F",
+    "nombres": "MERCADO MONTESINOS NADYA MARCELA MERCEDES",
+    "puntaje": "83.000"
+  },
+  {
+    "codigo": "30087C",
+    "nombres": "ORTIZ VILCA CRISTHIAN REMI",
+    "puntaje": "82.750"
+  },
+  {
+    "codigo": "30045H",
+    "nombres": "APAZA LARICO BRAYAN JIMMY",
+    "puntaje": "81.000"
+  },
+  {
+    "codigo": "30016A",
+    "nombres": "CCOYA HUAYAPA RUSHBEL LEONEL",
+    "puntaje": "79.500"
+  },
+  {
+    "codigo": "30013E",
+    "nombres": "PUMA ABADO KEVIN WILSON",
+    "puntaje": "77.250"
+  },
+  {
+    "codigo": "30077A",
+    "nombres": "CHOQUE MAMANI NILTON",
+    "puntaje": "76.750"
+  },
+  {
+    "codigo": "30026C",
+    "nombres": "PAUCARA TITO NICOLE ALLISON",
+    "puntaje": "75.000"
+  },
+  {
+    "codigo": "30033A",
+    "nombres": "RODRIGUEZ VILCA LUIS FERNANDO",
+    "puntaje": "74.250"
+  },
+  {
+    "codigo": "30010J",
+    "nombres": "PEREZ FLORES EMANUEL GIOVANI",
+    "puntaje": "73.750"
+  },
+  {
+    "codigo": "30031G",
+    "nombres": "HUALLPA MAMANI DEYVIS FRANCO",
+    "puntaje": "73.500"
+  },
+  {
+    "codigo": "30018E",
+    "nombres": "ESCALANTE MARCA ANTONY SEBASTIAN",
+    "puntaje": "73.000"
+  },
+  {
+    "codigo": "30006H",
+    "nombres": "MOLLEAPAZA VILCA MIGUEL FERNANDO",
+    "puntaje": "70.750"
+  },
+  {
+    "codigo": "30032J",
+    "nombres": "MAMANI AQUINO JOSEPH ANTONY",
+    "puntaje": "69.750"
+  },
+  {
+    "codigo": "30025B",
+    "nombres": "GONZALES OCHOA HAROLD JAMEEL JESSUA",
+    "puntaje": "69.000"
+  },
+  {
+    "codigo": "30022F",
+    "nombres": "GUERRA GOMEZ AQUILES DAVID",
+    "puntaje": "69.000"
+  },
+  {
+    "codigo": "30014G",
+    "nombres": "MAMANI CHAMBI LENIN YORDAN",
+    "puntaje": "67.500"
+  },
+  {
+    "codigo": "30029K",
+    "nombres": "CHARCA MERMA JHEREMY MAURICIO",
+    "puntaje": "66.500"
+  },
+  {
+    "codigo": "30030E",
+    "nombres": "CCASO CHURA MARCO ANTONIO",
+    "puntaje": "65.750"
+  },
+  {
+    "codigo": "30038A",
+    "nombres": "GONZALES CORTEZ RODRIGO ALESSANDRO",
+    "puntaje": "65.500"
+  },
+  {
+    "codigo": "30091E",
+    "nombres": "AMACHE CCASANI EUGUSH BISAEF PERCY",
+    "puntaje": "65.500"
+  },
+  {
+    "codigo": "30113J",
+    "nombres": "COAQUIRA APAZA CIRO IVAN",
+    "puntaje": "64.750"
+  },
+  {
+    "codigo": "30080K",
+    "nombres": "HUANCA SURCO JACK JHULIUS",
+    "puntaje": "64.000"
+  },
+  {
+    "codigo": "30081B",
+    "nombres": "VASQUEZ QUISPE JOEL FRANKLIN",
+    "puntaje": "61.500"
+  },
+  {
+    "codigo": "30024K",
+    "nombres": "SALINAS JORGE JASON STEVE",
+    "puntaje": "61.500"
+  },
+  {
+    "codigo": "30041K",
+    "nombres": "VILCA PEÑALOZA TONY ALEXIS",
+    "puntaje": "60.500"
+  },
+  {
+    "codigo": "30023H",
+    "nombres": "APAZA CALLISAYA CRISTHIAN MANUEL",
+    "puntaje": "60.250"
+  },
+  {
+    "codigo": "30060C",
+    "nombres": "CORNEJO CRUZ JOAN KHAREL",
+    "puntaje": "59.750"
+  },
+  {
+    "codigo": "30076J",
+    "nombres": "PORTO CONDORI IKER JHETRO",
+    "puntaje": "57.750"
+  },
+  {
+    "codigo": "30021C",
+    "nombres": "ESPEZUA PALLY ALFREDO",
+    "puntaje": "54.000"
+  },
+  {
+    "codigo": "30049F",
+    "nombres": "QUILLAHUAMAN FLORES EDUARDO FABRICIO",
+    "puntaje": "52.250"
+  },
+  {
+    "codigo": "30064B",
+    "nombres": "COANQUI QUISPE JOHAN DANIEL",
+    "puntaje": "51.750"
+  },
+  {
+    "codigo": "30036G",
+    "nombres": "PEREZ MAMANI MIJHAEL DAVID ALEXANDER",
+    "puntaje": "51.000"
+  },
+  {
+    "codigo": "30093J",
+    "nombres": "RAMOS TIZNADO YUBERT BRANDON",
+    "puntaje": "50.000"
+  },
+  {
+    "codigo": "30051D",
+    "nombres": "CALSIN HANCCO JUSEPH ARMANDO",
+    "puntaje": "48.750"
+  },
+  {
+    "codigo": "30074E",
+    "nombres": "VILCAPAZA QUISPE SHEYLA STEFFI",
+    "puntaje": "48.250"
+  },
+  {
+    "codigo": "30089H",
+    "nombres": "QUISPE SUCARI IVAN BROCH",
+    "puntaje": "48.250"
+  },
+  {
+    "codigo": "30050A",
+    "nombres": "HANCCO CHAVEZ LAWRENCE ALBIERY",
+    "puntaje": "46.500"
+  },
+  {
+    "codigo": "30054J",
+    "nombres": "NAVARRO MEGO MAURO MIKJAEL",
+    "puntaje": "46.500"
+  },
+  {
+    "codigo": "30047B",
+    "nombres": "UCHAMACO QUISPE DENILSON ANDER",
+    "puntaje": "46.250"
+  },
+  {
+    "codigo": "30075G",
+    "nombres": "SANCHO CHAMBI CESAR DAVID",
+    "puntaje": "45.750"
+  },
+  {
+    "codigo": "30042B",
+    "nombres": "CHUMBERIZA JIMENEZ DAYRA MARIANA",
+    "puntaje": "45.500"
+  },
+  {
+    "codigo": "30103F",
+    "nombres": "CONDORI RODRIGO JHON ALEXANDER",
+    "puntaje": "43.000"
+  },
+  {
+    "codigo": "30058G",
+    "nombres": "QUISPE ILLAPUMA NICOLE BRIDNEY",
+    "puntaje": "42.500"
+  },
+  {
+    "codigo": "30044F",
+    "nombres": "SONCCO CONDORI AXEL SONYU",
+    "puntaje": "39.000"
+  },
+  {
+    "codigo": "30078D",
+    "nombres": "MANTARI HUARCAYA KEVIN FRITZ",
+    "puntaje": "35.250"
+  },
+  {
+    "codigo": "30061F",
+    "nombres": "APAZA TITO JOSIAS JESUS",
+    "puntaje": "33.250"
+  },
+  {
+    "codigo": "30095D",
+    "nombres": "ADCO PUMA BECKHAM ALEX DANIEL",
+    "puntaje": "31.500"
+  },
+  {
+    "codigo": "30085K",
+    "nombres": "CHAMBI QUISPE JHEREMY FERNANDO",
+    "puntaje": "30.000"
+  },
+  {
+    "codigo": "30046K",
+    "nombres": "JARA LAURA WILDOR ALDAIR",
+    "puntaje": "26.750"
+  },
+  {
+    "codigo": "30097G",
+    "nombres": "HUARACHI MACHACA RUBEN MIGUEL",
+    "puntaje": "26.250"
+  },
+  {
+    "codigo": "30088F",
+    "nombres": "BALCONA BELIZARIO ANDRE JOSEPH JULIAN",
+    "puntaje": "25.500"
+  },
+  {
+    "codigo": "30068K",
+    "nombres": "MAMANI FLORES DIEGO WALTER",
+    "puntaje": "24.500"
+  },
+  {
+    "codigo": "30048C",
+    "nombres": "MIRAMIRA CONDORI LUIS ALBERTH",
+    "puntaje": "22.750"
+  },
+  {
+    "codigo": "30059J",
+    "nombres": "CRUZ RAMOS KEVIN OSWALDO",
+    "puntaje": "22.500"
+  },
+  {
+    "codigo": "30098J",
+    "nombres": "CONDORI CCAMA WILMAR SAMUEL",
+    "puntaje": "22.250"
+  },
+  {
+    "codigo": "30100K",
+    "nombres": "QUISPE YANA RODRIGO",
+    "puntaje": "21.250"
+  },
+  {
+    "codigo": "30083F",
+    "nombres": "CCALLO HUAYTA ALCIDEZ GERMAN",
+    "puntaje": "21.250"
+  },
+  {
+    "codigo": "30073D",
+    "nombres": "MAYTA MANCHA GUSTAVO AXEL",
+    "puntaje": "20.250"
+  },
+  {
+    "codigo": "30099A",
+    "nombres": "CRUZ TACCA NATALY CELINA",
+    "puntaje": "19.750"
+  },
+  {
+    "codigo": "30066F",
+    "nombres": "VILCA GORDILLO HEISTHER GABRIEL",
+    "puntaje": "18.000"
+  },
+  {
+    "codigo": "30092G",
+    "nombres": "BENITO MAMANI ANYELO JUNIOR",
+    "puntaje": "16.250"
+  },
+  {
+    "codigo": "30096E",
+    "nombres": "CUSIPAUCAR MARCA ANGEL DANIEL",
+    "puntaje": "14.750"
+  },
+  {
+    "codigo": "30063K",
+    "nombres": "CORNEJO ROJAS LUZ PATRICIA GABRIELA",
+    "puntaje": "13.750"
+  },
+  {
+    "codigo": "30067H",
+    "nombres": "RODRIGUEZ SACACA DIEGO FERNANDO",
+    "puntaje": "13.500"
+  },
+  {
+    "codigo": "30110D",
+    "nombres": "ARAPA LÓPEZ FERNANDO NICOLÁS",
+    "puntaje": "13.500"
+  },
+  {
+    "codigo": "30111E",
+    "nombres": "HUARILLOCLLA CHOQUE JEFFERSON ALEXIS",
+    "puntaje": "13.500"
+  },
+  {
+    "codigo": "30112G",
+    "nombres": "LLANQUE VILCA PABLO JOSUE",
+    "puntaje": "13.500"
+  },
+  {
+    "codigo": "30105K",
+    "nombres": "CALLA COAQUIRA CRHISTHIAN NOE",
+    "puntaje": "5.250"
+  },
+  {
+    "codigo": "30109H",
+    "nombres": "CALSIN MAMANI KENLLY LEMAO",
+    "puntaje": "3.750"
+  },
+  {
+    "codigo": "30084H",
+    "nombres": "COLQUEHUANCA MIRANDA VERIOSKA DAYANNE",
+    "puntaje": "AUSENTE"
+  },
+  {
+    "codigo": "30082C",
+    "nombres": "CONDORI RONDAN MAXIMO LEAL",
+    "puntaje": "AUSENTE"
+  },
+  {
+    "codigo": "30055A",
+    "nombres": "MOROCCO MAMANI OMAR JONATAN",
+    "puntaje": "AUSENTE"
+  },
+  {
+    "codigo": "30052E",
+    "nombres": "MAMANI QUISPE FABIOLA BERENICE",
+    "puntaje": "AUSENTE"
+  },
+  {
+    "codigo": "30053G",
+    "nombres": "ROJAS MAMANI MISHELL BEATRIZ",
+    "puntaje": "AUSENTE"
+  }
+]

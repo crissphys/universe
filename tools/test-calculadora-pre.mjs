@@ -31,12 +31,18 @@ assert.equal(need(v.map(() => 1), [], 10), undefined);
 const w = {}; vm.runInNewContext(fs.readFileSync('universe-ui/data/cepre-2027-1-ranking.js', 'utf8'), { window: w });
 const keys = ['pc1', 'pc2', 'ep1', 'pc3', 'pc4', 'ep2', 'pc5', 'pc6', 'pc7', 'ef'];
 const pub = keys.map(k => w.UNIVERSE_CEPRE_2027_1.pre.some(r => r[k] != null || r[k + 'Status']));
-for (const r of w.UNIVERSE_CEPRE_2027_1.pre.slice(0, 300)) {
+const ranking = { window: {}, document: { getElementById: () => null }, location: { search: '' }, URLSearchParams };
+vm.runInNewContext(fs.readFileSync('ranking/assets/ranking.js', 'utf8'), ranking);
+const { weighted, tracks } = ranking.window.UNIVERSE_RANKING_V5;
+for (const r of w.UNIVERSE_CEPRE_2027_1.pre) {
   const vals = keys.map((k, i) => !pub[i] ? null : r[k + 'Status'] === 'AUSENTE' || r[k] == null ? 0 : r[k]);
   const inc = vals.map((x, i) => ({ x, w: [1, 1, 2, 1, 1, 4, 1, 1, 1, 6][i], d: [1, 1, 0, 1, 1, 0, 1, 1, 0, 0][i] })).filter(o => o.x != null);
   const pcs = inc.filter(o => o.d); let use = inc;
   if (pcs.length >= 2) { const low = pcs.reduce((l, o) => o.x < l.x ? o : l); use = inc.filter(o => o !== low); }
   near(run(vals).p, use.reduce((s, o) => s + o.x * o.w, 0) / use.reduce((s, o) => s + o.w, 0) / 7.5);
+  const track = tracks[r.sede === 'Juliaca' ? 'juliaca' : 'pre'];
+  const published = track.exams.filter(e => w.UNIVERSE_CEPRE_2027_1.pre.some(row => row.sede === r.sede && (row[e.key] != null || row[e.key + 'Status'])));
+  near(run(vals).p, weighted(r, track, published).average / 7.5);
 }
 // Arquitectura: PAD = PID + 1.54·(SV + PVD), máximo 3701; SV = 5 mejores de 6 vocacionales.
 const voc = [80, 70, 85, 60, 90, 75], pvd = 150;
