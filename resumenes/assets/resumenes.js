@@ -664,12 +664,6 @@
     $('like').addEventListener('click', toggleLike);
     $('save').addEventListener('click', toggleSave);
     $('share').addEventListener('click', share);
-    $('theme').addEventListener('click', () => {
-      const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.theme = t;
-      try { localStorage.setItem('res_theme', t); } catch {}
-      document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#f7f7f5' : '#08080a';
-    });
     document.addEventListener('keydown', e => {
       if (document.querySelector('dialog[open]')) return;
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);

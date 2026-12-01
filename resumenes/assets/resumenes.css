@@ -74,8 +74,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round
 .icon-btn svg { width: 18px; height: 18px; }
 .icon-btn:active { transform: scale(.94); }
 @media (hover: hover) and (pointer: fine) { .icon-btn:hover { color: var(--fg); border-color: var(--fg-3); } }
-.theme-dark, .theme-light { display: none; }
-:root[data-theme="dark"] .theme-light, :root[data-theme="light"] .theme-dark { display: block; }
 .acct { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 14px; font-weight: 500; transition: border-color .16s ease, transform .14s var(--ease); max-width: 200px; }
 .acct:active { transform: scale(.97); }
 .acct-pic { position: relative; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--surface-3); display: grid; place-items: center; color: var(--fg-2); flex: none; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
@@ -422,3 +420,18 @@ body.doc-open .foot { display: none; }
 /* SEO: línea descriptiva dentro del H1 */
 h1 .h1-sub { display: block; margin-top: 14px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; line-height: 1.35; white-space: normal; color: var(--fg-2); }
 h1 .h1-sub[hidden] { display: none; }
+
+/* Canales: carrusel de logos (igual que catalogo.css) */
+.loop { --tw: 190px; --th: 84px; --gap: 14px; margin-top: 48px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.loop-track { display: flex; width: max-content; animation: loop-right 36s linear infinite; }
+.loop-group { display: flex; gap: var(--gap); padding-right: var(--gap); flex: none; }
+.loop-tile { flex: none; width: var(--tw); height: var(--th); display: grid; place-items: center; transition: transform .25s var(--ease-out, cubic-bezier(.23,1,.32,1)), opacity .25s; opacity: .78; }
+.loop-tile img { display: block; width: auto; max-width: 80%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.lg-youtube { height: 34px; } .lg-linktree { height: 30px; } .lg-whatsapp { height: 70px; } .lg-tiktok { height: 62px; }
+.loop:hover .loop-track, .loop:focus-within .loop-track { animation-play-state: paused; }
+.loop-tile:focus-visible { outline-offset: 3px; }
+@keyframes loop-right { from { transform: translateX(-33.3333%); } to { transform: translateX(0); } }
+@media (max-width: 639px) { .loop { --tw: 150px; --th: 68px; --gap: 8px; } .lg-youtube { height: 26px; } .lg-linktree { height: 24px; } .lg-whatsapp { height: 56px; } .lg-tiktok { height: 50px; } }
+@media (hover: hover) and (pointer: fine) { .loop-tile:hover { transform: translateY(-3px); opacity: 1; } }
+/* Los logos se mueven siempre, también con reducir movimiento activo. */
+.loop-track { animation-duration: 36s !important; animation-iteration-count: infinite !important; }
