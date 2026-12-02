@@ -146,7 +146,7 @@ export default {
       o: ['3,50', '3,75', '4,25', '4,75', '5,25']
     },
     {
-      q: R`En un triángulo ABC, se traza la ceviana BD, tal que AB&nbsp;=&nbsp;5&nbsp;u, BC&nbsp;=&nbsp;7&nbsp;u, AC&nbsp;=&nbsp;6&nbsp;u y AD&nbsp;=&nbsp;4&nbsp;u. Calcule la longitud (en u) de \(\overline{BD}\).`,
+      q: R`En un triángulo ABC, se traza la ceviana BD, tal que \(AB=5\)&nbsp;u, \(BC=7\)&nbsp;u, \(AC=6\)&nbsp;u y \(AD=4\)&nbsp;u. Calcule la longitud (en u) de \(\overline{BD}\).`,
       o: [R`\(\sqrt{11}\)`, R`\(\sqrt{22}\)`, R`\(\sqrt{33}\)`, R`\(\sqrt{34}\)`, '6']
     },
     {
@@ -159,7 +159,7 @@ export default {
     },
     {
       q: R`Si en un triángulo escaleno ACB, recto en C, se traza el segmento CD perpendicular a \(\overline{AB}\) (D pertenece a \(\overline{AB}\)), entonces ¿cuál o cuáles de las proposiciones siguientes son verdaderas?`,
-      items: [R`El \(\angle\)BAC es congruente al \(\angle\)BCD.`, 'AD = DB', '(AD)(DB) = (CD)<sup>2</sup>'],
+      items: [R`El \(\angle BAC\) es congruente al \(\angle BCD\).`, R`\(AD=DB\)`, R`\((AD)(DB)=(CD)^2\)`],
       o: ['Solo I', 'Solo II', 'Solo III', 'I y III', 'I, II y III']
     },
     {

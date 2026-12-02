@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261202-sx12';
+const VERSION = '20261202-sx13';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];

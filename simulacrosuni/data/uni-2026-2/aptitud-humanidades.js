@@ -110,7 +110,7 @@ export default {
       q: `Cuatro estudiantes: Armando (A), Braulio (B), Carmen (C) y Doris (D) presentan en este momento distintas edades y se decide comparar estas edades con la relación “menor que”, según la siguiente tabla de valores veritativos.
         <div class="sx-tablewrap"><table class="sx-truth"><thead><tr><th><span>→</span>menor que</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
         <tbody><tr><th>A</th><td>F</td><td>F</td><td>V</td><td>V</td></tr><tr><th>B</th><td>V</td><td>F</td><td>V</td><td>V</td></tr><tr><th>C</th><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th>D</th><td>F</td><td>F</td><td>V</td><td>F</td></tr></tbody></table></div>
-        Por ejemplo, A → B quiere decir que A&lt;B es falso (F). Determine el orden de las edades de menor a mayor.`,
+        Por ejemplo, \\(A\\to B\\) quiere decir que \\(A\\lt B\\) es falso (F). Determine el orden de las edades de menor a mayor.`,
       o: ['BADC', 'DABC', 'DCBA', 'DBCA', 'ADBC']
     },
     {
@@ -343,7 +343,7 @@ export default {
     },
     {
       q: 'Señale la oración que presenta error de acentuación ortográfica.',
-      o: ['El Sistema Nacional de Gestión del Riesgo de Desastres está dirigido por la Presidencia del Consejo de Ministros.', 'La depredación es la explotación indebida de recursos naturales por crecimiento demográfico.', 'El efecto invernadero es un fenómeno atmosférico natural que mantiene la temperatura del planeta.', 'Sobre el trópico de Capricornio, se encuentran los desiertos Atacama y Tarapacá, situados en la costa de Chile.', 'El desierto posee poco valor para desarrollar una economía sólida, por las escasas facilidades para la vida humana.']
+      o: ['El Sistema Nacional de Gestión del Riesgo de Desastres está dirigido por la Presidencia del Consejo de Ministros.', 'La depredación es la explotación indebida de recursos naturales por crecimiento demografico.', 'El efecto invernadero es un fenómeno atmosférico natural que mantiene la temperatura del planeta.', 'Sobre el trópico de Capricornio, se encuentran los desiertos Atacama y Tarapacá, situados en la costa de Chile.', 'El desierto posee poco valor para desarrollar una economía sólida, por las escasas facilidades para la vida humana.']
     },
 
     // ─── Conectores lógico-textuales ───

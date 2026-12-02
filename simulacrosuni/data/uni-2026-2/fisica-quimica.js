@@ -191,17 +191,17 @@ export default {
     },
     {
       q: R`Calcule la molaridad (en mol/L) de una solución acuosa que resulta al disolver 3,87&nbsp;g de \(\mathrm{K_2Cr_2O_7}\) en un volumen final de 35&nbsp;mL.
-        <span class="sx-data">Dato: masa molar \(\mathrm{K_2Cr_2O_7}=294\ g/mol\)</span>`,
+        <span class="sx-data">Dato: masa molar \(\mathrm{K_2Cr_2O_7}=294\ \text{g/mol}\)</span>`,
       o: ['0,13', '0,26', '0,37', '0,57', '0,98']
     },
     {
       q: 'Complete correctamente la siguiente afirmación:<br>“El número cuántico <span class="sx-blank"></span> determina las orientaciones espaciales de los orbitales atómicos y toma valores <span class="sx-blank"></span>”',
       o: [
-        'azimutal, enteros entre 0 y (n−1)',
+        R`azimutal, enteros entre \(0\) y \((n-1)\)`,
         'principal, enteros y positivos',
-        'spin, de +1/2 y −1/2',
+        R`spin, de \(+\tfrac{1}{2}\) y \(-\tfrac{1}{2}\)`,
         R`magnético, enteros entre \(-\ell\) y \(+\ell\)`,
-        'momento angular, enteros entre 0 y (n−1)'
+        R`momento angular, enteros entre \(0\) y \((n-1)\)`
       ],
       cols: 1
     },

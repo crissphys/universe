@@ -13,7 +13,7 @@ export default {
     ['Historia', 53, 54], ['Lenguaje', 55, 56], ['Economía', 57, 58], ['Literatura', 59, 60]
   ],
   svgs: FIGS,
-  key: 'Q0VCQ0VDQkNDQUJCQ0JEQ0FBQ0JFQkJEQ0RYQVhDRURCQlhCQkFBRENFRERCQ0NDREFFQ0RBQVhDQkRB',
+  key: 'Q0VCQ0VDQkNDQUJCQ0JEQ0FBQ0FFQkJEQ0RYQUVDRURCQkNCQkFBRENFRERCQ0NDREFFQ0RBQVhDQkRB',
   questions: [
     // ── Razonamiento matemático ──
     {q: R`En la siguiente distribución numérica, calcule la suma de cifras del valor de \(x\).
@@ -92,9 +92,8 @@ export default {
     {q: R`Una matriz \(A\) es de orden \(3\times3\). Si \(\det(A)=2\), entonces el valor de \(\det(2\operatorname{Adj}(A))\) es:`,
       o: ['16', '32', '64', '128', '256']},
     {q: R`Determine la suma de la serie
-        \[\sum_{n=0}^{\infty}(-1)^{n^4}\,4^{2-n}\]`,
-      o: [R`\(\frac{1}{6}\)`, R`\(\frac{1}{3}\)`, R`\(\frac{2}{3}\)`, '1', '2'],
-      void: R`Anulada en UNIverse: como \((-1)^{n^4}=(-1)^n\), la serie es geométrica y suma \(\frac{16}{1+1/4}=\frac{64}{5}\), valor que no figura entre las alternativas. No se califica.`},
+        \[\sum_{n=0}^{\infty}(-1)^{n^4}\,2^{-n}\]`,
+      o: [R`\(\frac{1}{6}\)`, R`\(\frac{1}{3}\)`, R`\(\frac{2}{3}\)`, '1', '2']},
     // ── Geometría ──
     {q: R`Se tiene el cuadrado \(ABCD\), se trazan los cuadrantes \(BAD\) y \(CDA\) intersectándose en \(F\). \(AB=2(\sqrt{3}+1)\). El área del círculo tangente a \(\overline{AF}\), \(\overline{CD}\) y \(\overline{AD}\) es`,
       o: [R`\(12\pi\)`, R`\(4\pi\)`, R`\(8\pi\)`, R`\(6\pi\)`, R`\(5\pi\)`]},
@@ -109,8 +108,7 @@ export default {
       o: ['18', R`\(10\sqrt{3}\)`, R`\(12\sqrt{3}\)`, '14', R`\(16\sqrt{3}\)`]},
     // ── Trigonometría ──
     {q: R`De un disco de cartulina de radio 6&nbsp;cm, se corta un sector circular de ángulo central \(\theta=120^\circ\). Con la parte restante, uniendo los bordes se forma un cono. Determine el coseno del ángulo en el vértice del cono construido.`,
-      o: ['0', R`\(\frac{\sqrt{2}}{2}\)`, R`\(\frac{1}{2}\)`, R`\(\frac{1}{5}\)`, R`\(\frac{1}{3}\)`],
-      void: R`Anulada en UNIverse: con el sector restante de 240° el cono tiene generatriz 6 y radio 4, así que el coseno del ángulo en el vértice es \(1-2\left(\frac{4}{6}\right)^2=\frac{1}{9}\), valor que no figura entre las alternativas. No se califica.`},
+      o: ['0', R`\(\frac{\sqrt{2}}{2}\)`, R`\(\frac{1}{2}\)`, R`\(\frac{1}{5}\)`, R`\(\frac{1}{9}\)`]},
     {q: R`Calcule el valor aproximado de
         \[E=\cot(4^\circ)-7.\]`,
       o: ['7,07', '8,07', '9,07', '10,1', '11,2']},
@@ -174,22 +172,22 @@ export default {
     // ── Humanidades ──
     {q: `El método socrático que consiste en interrogar al interlocutor es la ${B}.`,
       o: ['mayéutica', 'ironía', 'dialéctica', 'retórica', 'persuasión']},
-    {q: R`José Carlos es un adolescente peruano de 15 años, y como cualquier joven de su edad, siempre le gusta hablar con jergas. Él siempre utiliza de manera frecuente las palabras: “fatear”, “batería”, “causita”. De acuerdo a la perspectiva del segundo Wittgenstein, ¿cómo se denominan las palabras que utiliza José Carlos?`,
+    {q: R`José Carlos es un adolescente peruano de 15 años, y como cualquier joven de su edad, siempre le gusta hablar con jergas. Él siempre utiliza de manera frecuente las palabras: “jatear”, “batería”, “causita”. De acuerdo a la perspectiva del segundo Wittgenstein, ¿cómo se denominan las palabras que utiliza José Carlos?`,
       o: ['Juegos con sentido', 'Juegos sinsentido', 'Juegos del lenguaje', 'Juegos carentes de sentido', 'Juegos de expresiones']},
     {q: `Durante el gobierno del presidente ${B} se llevó a cabo el proyecto político de ${B} con el objetivo de industrializar el país con respaldo del capital ${B}, generando una larga dependencia hacia dicho país durante el siglo XX.`,
       o: ['José Pardo – la República Práctica – británico', 'Manuel Odría – la Primavera Democrática – norteamericano', 'Augusto B. Leguía – la Patria Nueva – norteamericano', 'Sánchez Cerro – la Buena Vecindad – británico', 'Juan Velasco – soberanía económica nacional – soviético'], cols: 1},
     {q: R`La trascendencia del Imperio napoleónico en la historia europea de inicios del siglo XIX radicó en que`,
       o: ['puso fin al sistema de gobierno monárquico en el continente europeo.', 'difundió una serie de derechos liberales a los pueblos de Europa.', 'estableció de inmediato la total industrialización de la sociedad europea.', 'eliminó todos los privilegios de la nobleza, generando la igualdad económica.', 'derrotó a todas las fuerzas militares regionales anulando el servicio militar.']},
     {q: R`Elija las oraciones con adecuada acentuación ortográfica y luego marque la alternativa correcta.`,
-      items: ['Sólo sé que el miércoles será la reunión de coordinación.', 'Explícale la huésped qué más debía haber hecho por ti.', 'La cultura chavín del Perú era monocroma y lítica.', 'Aún cuándo no haya frío, llevará su suéter muy cálido.'],
+      items: ['Sólo sé que el miércoles será la reunión dé coordinación.', 'Explícale al huésped qué más debía haber hecho por ti.', 'La cultura chavín del Perú era monocroma y lítica.', 'Aún cuándo no haya frío, llevará el sueter muy cálido.'],
       o: ['I y III', 'II y IV', 'II y III', 'III y IV', 'I y II']},
     {q: R`Indique la verdad (V) o falsedad (F) de las siguientes afirmaciones sobre la preposición y el adverbio.`,
-      items: ['Se evidencia dequeísmo en «A ellos les complace mucho de que seas ingeniero».', 'Los adverbios son adecuados en «Resolví el problema rápidamente y eficientemente».', 'En «La cocina a gas necesita mantenimiento», hay uso inadecuado de la preposición «a».'],
+      items: ['Se evidencia dequeísmo en «A ellos les complace mucho de que seas ingeniero».', 'Los adverbios son adecuados en «Resolvió el problema rápidamente y eficientemente».', 'En «La cocina a gas necesita mantenimiento», hay uso inadecuado de la preposición «a».'],
       o: ['FFF', 'VVF', 'FVF', 'VFF', 'VFV']},
     {q: R`Ante los reclamos de los productores de papa por los bajos precios de mercado, el Gobierno decide establecer un precio mínimo por encima del precio de equilibrio para favorecer sus ingresos. El efecto que generará esta medida en el mercado es el (la)`,
       o: ['escasez de papa.', 'exceso de demanda.', 'exceso de oferta.', 'fijación de un precio máximo.', 'disminución de la cantidad ofrecida.']},
     {q: `El Ministerio de Economía y Finanzas (MEF) analiza una ${B} para mejorar la recaudación tributaria del país. Entre las medidas evaluadas se encuentra el incremento de la ${B}, lo que implica aumentar el número de contribuyentes registrados.`,
-      o: ['norma tributaria – presión tributaria', 'política tributaria – base tributaria', 'política tributaria – exoneración tributaria', 'política tributaria – presión tributaria', 'política fiscal – elisión tributaria'], cols: 1},
+      o: ['norma tributaria – presión tributaria', 'política tributaria – base tributaria', 'política tributaria – exoneración tributaria', 'política tributaria – presión tributaria', 'política fiscal – elusión tributaria'], cols: 1},
     {q: R`Señale verdadero (V) o falso (F), según corresponda, respecto a los acontecimientos de la <i>Odisea</i> de Homero.`,
       items: ['Atenea aconseja a Telémaco a buscar noticias de su padre.', 'Penélope reconoce al protagonista disfrazado de mendigo.', 'La maga Circe retiene a Odiseo en su isla durante siete años.', 'Odiseo se reencuentra con Agamenón y Aquiles en el Hades.'],
       o: ['VVFV', 'FFVV', 'FFFV', 'VFVV', 'VFFV']},

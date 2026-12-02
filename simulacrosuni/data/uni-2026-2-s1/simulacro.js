@@ -40,7 +40,7 @@ export default {
     ['Álgebra', 44, 48], ['Aritmética y estadística', 49, 52], ['Geometría', 53, 56], ['Trigonometría', 57, 60]
   ],
   svgs: {...FIGS, f32: F32, f58: F58},
-  key: 'RUVEQkNBREVCQkVBREJEQUNDQ0FDQ0RERERCREJDQ0VFQUJFQkRDREJBREJFRUFCREJCQkRDRUVCQkVE',
+  key: 'RUVEQkNBREVCQkVBREJEQUNDQ0FDQ0RERERCREJDQ0VFQUJFQkRDREJBREJFRUJCREJCQkRDRUVCQkVE',
   questions: [
     // ── Razonamiento matemático ──
     {q: R`El siguiente gráfico muestra la temperatura en un día caluroso en una ciudad de los EE.&nbsp;UU.
@@ -132,7 +132,7 @@ export default {
         [[fig:a33]]`,
       o: ['4,00', '2,00', '1,00', '0,50', '0,25']},
     {q: R`Un circuito eléctrico está formado por tres alambres de igual longitud y del mismo material unidos en serie. Los tres alambres tienen distinta sección: 1&nbsp;mm<sup>2</sup>, 2&nbsp;mm<sup>2</sup>, 3&nbsp;mm<sup>2</sup>. La diferencia de potencial entre los extremos del circuito es de 12&nbsp;V. Determine la diferencia de potencial (en V) entre los extremos del alambre de 2&nbsp;mm<sup>2</sup>.`,
-      o: ['72/11', '36/11', '24/11', '12/11', '12']},
+      o: [R`\(\dfrac{72}{11}\)`, R`\(\dfrac{36}{11}\)`, R`\(\dfrac{24}{11}\)`, R`\(\dfrac{12}{11}\)`, '12']},
     {q: R`Al conectar un resistor de 99&nbsp;Ω en paralelo con una batería, se hace circular una corriente de 100&nbsp;mA. ¿Cuál es la resistencia interna (en Ω) de la batería, si al ser cortocircuitada entrega 10&nbsp;A?`,
       o: ['0,25', '0,50', '0,75', '1,00', '1,25']},
     // ── Química ──

@@ -11,10 +11,12 @@ export default {
     ['Historia', 22, 22], ['Geografía', 23, 23], ['Economía', 24, 24], ['Psicología', 25, 26], ['Actualidad', 27, 28],
     ['Física', 29, 36], ['Química', 37, 44], ['Aritmética', 45, 48], ['Álgebra', 49, 52], ['Geometría', 53, 56], ['Trigonometría', 57, 60]
   ],
-  key: 'QkNFREJDQ0NCQURDREVFQkVBQ0NDQkFERUJBQUFDRUJFREJEREJFQUJDRURFQkNDQURCQ0NEQkJBQkRD',
+  key: 'QkNFREJDQ0NCQURDREVFQkFDQ0NDQkFERUJBQUFDRUJFREJEQUNFQUNCRURFQkNDQURCQ0NEQkJBQkRD',
+  svgs: {i01: `<svg viewBox="0 0 200 120" style="--w:230px" role="img" aria-label="Retícula de tres filas y cinco columnas de cuadrados iguales."><path d="M0 0V120M40 0V120M80 0V120M120 0V120M160 0V120M200 0V120M0 0H200M0 40H200M0 80H200M0 120H200" fill="none" stroke="currentColor"/></svg>`},
   questions: [
     // ── Razonamiento lógico ──
-    {q: R`En una retícula de tres filas y cinco columnas se consideran todos los rectángulos de lados sobre la retícula. Se excluyen los cuadrados, es decir, se cuentan solo los rectángulos de lados desiguales. ¿Cuántos se obtienen?`,
+    {q: R`En una retícula de tres filas y cinco columnas se consideran todos los rectángulos de lados sobre la retícula. Se excluyen los cuadrados, es decir, se cuentan solo los rectángulos de lados desiguales. ¿Cuántos se obtienen?
+        [[fig:i01]]`,
       o: ['60', '62', '64', '66', '54']},
     {q: R`Se sabe que todas las siguientes proposiciones son verdaderas: «Si se aprueba el prototipo, entonces se inicia la producción» y «Si se inicia la producción, se requiere personal adicional». También se sabe que no se requirió personal adicional. ¿Qué conclusión es necesariamente válida?`,
       o: ['El personal adicional fue contratado después.', 'La producción se inició parcialmente.', 'El prototipo fue aprobado.', 'El prototipo no fue aprobado.', 'No puede deducirse nada sobre el prototipo.']},
