@@ -31,10 +31,6 @@ html.theming, html.theming * { transition: background-color .35s ease, color .35
 html[data-theme="light"] .theme-btn .moon { opacity: 1; transform: none; }
 @media (hover: hover) and (pointer: fine) { .theme-btn:hover { color: var(--fg); border-color: rgba(var(--ink),.28); } }
 
-/* nieve de entrada: una sola vez */
-.snow { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
-.snow canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.snow::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: var(--white, 0); }
 @media (min-width: 768px) { :root { --gutter: 40px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -306,40 +302,7 @@ html[data-pending] body { opacity: 0; animation: show 0s 2s forwards; }
 @starting-style { .plan-chip { opacity: 0; transform: translateY(6px); } }
 .plan-chip { transition: opacity .4s var(--ease), transform .4s var(--ease), border-color .16s ease, color .16s ease; }
 
-/* ---------- Navidad ---------- */
-/* gorro 3D en la esquina del buscador */
-.hat { position: absolute; z-index: 3; left: -16px; top: -30px; width: 52px; height: 46px; pointer-events: none; perspective: 160px; transform: rotate(-16deg); }
-.hat-body { position: absolute; inset: 0; transform-origin: 40% 85%; transform-style: preserve-3d; will-change: transform; }
-.hat-body svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
-.hat-pom { position: absolute; left: 42px; top: 2px; width: 13px; height: 13px; border-radius: 50%; transform-origin: -6px 6px; background: radial-gradient(circle at 35% 30%, #fff 0 35%, #e6eaf0 65%, #b9c3cf); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
-/* nieve sobre el buscador */
-.search::before { content: ""; position: absolute; z-index: 2; left: 14px; right: 18px; top: -13px; height: 24px; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 26' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.6' stop-color='%23f4f7fb'/%3E%3Cstop offset='1' stop-color='%23d5dde8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 16C14 6 34 3 58 7s38-5 66-4 48 9 80 6 44-9 78-7 46 7 72 8 40-7 70-6 42 6 66 5 46-7 70-4 30 7 40 9v8H0zM92 22c4 0 6 4 6 10H86c0-6 2-10 6-10zM300 22c4 0 6 5 6 12H294c0-7 2-12 6-12zM470 22c3 0 4 3 4 7h-8c0-4 1-7 4-7z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  filter: drop-shadow(0 2px 2px rgba(40,52,72,.28)); }
-/* guirnalda de luces y esferas colgantes */
-.xmas { position: absolute; inset: 64px 0 auto; z-index: 1; height: 0; pointer-events: none; }
-.xmas-wire { position: absolute; left: 0; top: 0; width: 100%; height: 26px; overflow: visible; }
-.xmas-wire path { fill: none; stroke: rgba(var(--ink),.35); stroke-width: 1.2; }
-.bulb { position: absolute; width: 7px; height: 11px; margin-left: -3.5px; border-radius: 50% 50% 45% 45%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: twinkle 2.4s ease-in-out var(--d) infinite alternate; }
-.bulb::before { content: ""; position: absolute; left: 1.5px; top: -3px; width: 4px; height: 4px; border-radius: 1px; background: #7a7f88; }
-@keyframes twinkle { from { opacity: 1; } to { opacity: .45; } }
-.orn { position: absolute; top: 0; width: 1px; height: 120px; background: rgba(var(--ink),.3); transform-origin: top center; animation: swing 4.5s ease-in-out infinite alternate; }
-.orn-l { left: 9%; } .orn-r { right: 11%; height: 84px; animation-delay: -2s; }
-.orn i { position: absolute; left: -15px; bottom: -30px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff 0 6%, #ff6b6b 14%, #c8102e 55%, #5e0612 100%); box-shadow: 0 6px 14px -4px rgba(0,0,0,.5); }
-.orn-r i { background: radial-gradient(circle at 34% 30%, #fff 0 6%, #ffe08a 14%, #d4a017 55%, #6b4c00 100%); width: 24px; height: 24px; left: -12px; bottom: -24px; }
-.orn i::before { content: ""; position: absolute; left: 50%; top: -4px; width: 8px; height: 6px; margin-left: -4px; border-radius: 2px; background: linear-gradient(#e7e9ec, #8d939b); }
-@keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
-@media (max-width: 759px) { .orn-l { left: 5%; height: 70px; } .orn-r { right: 6%; height: 52px; } .orn i { transform: scale(.75); } }
-
-/* mensaje al final de la nieve: "La Navidad llegó a / UNIverse" */
-.snow-msg { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; justify-items: center; gap: 6px; color: #111113; text-align: center; font-family: var(--sans); pointer-events: none; }
-.snow-msg small { font-size: 17px; font-weight: 500; letter-spacing: .02em; color: #52525b; opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .8s var(--ease); }
-.snow-msg b { display: flex; align-items: center; gap: 0; font-size: clamp(54px, 13vw, 128px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
-.snow-msg b span { display: inline-block; opacity: 0; transform: translateY(18px); filter: blur(10px); transition: opacity .55s ease, transform .9s var(--ease), filter .7s var(--ease); }
-.snow-msg.on small, .snow-msg.on b span { opacity: 1; transform: none; filter: none; }
-.snow-msg.out { opacity: 0; transform: translateX(60px); filter: blur(6px); transition: opacity .5s ease, transform .7s ease-in, filter .5s ease; }
 
 /* rendimiento: lo que está fuera de pantalla no se pinta hasta acercarse */
 .pillar, .foot { content-visibility: auto; contain-intrinsic-size: auto 760px; }
-html[data-theme="light"] .search::before { filter: drop-shadow(0 -1px 0 rgba(0,0,0,.1)) drop-shadow(0 1px 0 rgba(0,0,0,.08)) drop-shadow(0 3px 5px rgba(40,52,72,.25)); }
 html[data-theme="light"] .search-go:hover { background: #a8330f; }

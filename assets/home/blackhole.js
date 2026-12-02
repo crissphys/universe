@@ -157,10 +157,9 @@ void main(){
   if (q) { q.addEventListener('focus', function () { busy = true; }); q.addEventListener('blur', function () { busy = false; }); }
   function frame(now) {
     raf = 0;
-    // 30 cps; mientras se escribe en el buscador o nieva, 20 cps para que la búsqueda responda al instante
-    var gap = busy || root.dataset.snowing ? 49 : 31;
+    // 30 cps; mientras se escribe en el buscador, 20 cps para que la búsqueda responda al instante
+    var gap = busy ? 49 : 31;
     if (now - lastDraw < gap) { if (visible && !document.hidden) raf = requestAnimationFrame(frame); return; }
-    if (root.dataset.cover) { if (visible && !document.hidden) raf = requestAnimationFrame(frame); return; } // tapado por la nieve: no dibuja
     var dt = Math.min(64, now - last); last = now; lastDraw = now;
     var k = 1 - Math.exp(-dt / 260); // seguimiento amortiguado del puntero (sin rebote)
     look.x += (target.x - look.x) * k; look.y += (target.y - look.y) * k;
