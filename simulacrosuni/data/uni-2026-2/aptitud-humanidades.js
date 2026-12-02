@@ -2,7 +2,7 @@
 // Transcripción pregunta por pregunta del cuadernillo del examen. Las fórmulas van en TeX (KaTeX), las
 // figuras se dibujan en SVG (figs-aptitud.js y opFigure) y las tablas en HTML. La clave está codificada
 // para que no se lea a simple vista.
-import FIGS from './figs-aptitud.js?v=5';
+import FIGS from './figs-aptitud.js?v=6';
 const R = String.raw;
 const vf = 'Marque la alternativa que contenga la secuencia correcta.';
 const suf = ['la información I por sí sola es suficiente.', 'la información II por sí sola es suficiente.', 'son necesarias ambas informaciones.', 'cada información por separado es suficiente.', 'las informaciones dadas son insuficientes.'];

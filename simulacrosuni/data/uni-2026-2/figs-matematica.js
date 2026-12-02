@@ -37,14 +37,14 @@ export default {
 </svg>`,
   m34: `<svg viewBox="0 0 400 320" style="--w:380px" role="img" aria-label="Plano cartesiano con origen O. La circunferencia x² + y² − 10y + 16 = 0 (centro en el eje Y) tiene los puntos A (a la izquierda) y B (a la derecha, más abajo). Los segmentos OA y OB salen del origen; α es el ángulo desde el eje X positivo hasta OA, medido por debajo, y β el ángulo desde el eje X positivo hasta OB. Hay un ángulo recto entre los ejes y una recta L inclinada que corta al eje X a la derecha.">
   <g ${G}><path d="M20 270H310M302 265l9 5-9 5M140 312V20M135 28l5-9 5 9"/>
-  <circle cx="140" cy="110" r="72"/><path d="M140 270L76 56M140 270L205.3 140.4"/>
+  <circle cx="140" cy="110" r="72"/><path d="M140 270L78.1 73.2M140 270L205.3 140.4"/>
   <path d="M140 270H150V260H140" stroke-width="1.4"/>
   <path d="M190 270A50 50 0 0 0 162.5 225.3" stroke-width="1.5"/>
-  <path d="M172 270A32 32 0 1 1 130.9 239.3" stroke-width="1.5"/>
+  <path d="M172 270A32 32 0 1 1 130.4 239.5" stroke-width="1.5"/>
   <path d="M225 300L360 140" /><path d="M140 110L203.6 76.2" stroke-dasharray="4 4"/><path d="M213 104c20 2 34-6 40-26"/></g>
-  ${tip(203.6, 76.2, -0.49)}${tip(360, 140, -0.87)}${tip(225, 300, 2.27)}${tip(254, 78, -1.25)}${tip(162.5, 225.3, -2.68, 10)}${tip(130.9, 239.3, -0.28, 10)}
-  ${dot(76, 56)}${dot(205.3, 140.4)}${dot(140, 110)}
-  <g font-size="20" font-style="italic" ${T}><text x="146" y="22">Y</text><text x="300" y="292">X</text><text x="122" y="292">O</text><text x="54" y="54">A</text><text x="212" y="150">B</text>
+  ${tip(203.6, 76.2, -0.49)}${tip(360, 140, -0.87)}${tip(225, 300, 2.27)}${tip(254, 78, -1.25)}${tip(162.5, 225.3, -2.68, 10)}${tip(130.4, 239.5, -0.31, 10)}
+  ${dot(78.1, 73.2)}${dot(205.3, 140.4)}${dot(140, 110)}
+  <g font-size="20" font-style="italic" ${T}><text x="146" y="22">Y</text><text x="300" y="292">X</text><text x="122" y="292">O</text><text x="56" y="70">A</text><text x="212" y="150">B</text>
   <text x="366" y="138">L</text><text x="190" y="236">β</text><text x="92" y="300">α</text><text x="214" y="40" font-style="normal" font-size="18">x² + y² − 10y + 16 = 0</text></g>
 </svg>`,
   m37: `<svg viewBox="0 0 400 160" style="--w:380px" role="img" aria-label="Triángulo con un lado de 10 m entre el vértice superior y el vértice inferior izquierdo. El ángulo en el vértice inferior izquierdo mide 2x y el del vértice inferior derecho mide x.">
