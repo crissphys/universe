@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261202-sx6';
+const VERSION = '20261202-sx8';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -24,22 +24,22 @@ const EXAMS = [
     ]
   },
   {
-    id: 'uni-2026-2-s1', kind: 'Simulacro UNI', title: '1.er simulacro UNI 2026-2', short: '1.er simulacro 2026-2', date: '',
+    id: 'uni-2026-2-s1', kind: 'Simulacro UNI', tag: 'UNI · presencial', title: '1.er simulacro UNI 2026-2', short: '1.er simulacro 2026-2', date: '',
     data: '/simulacrosuni/data/uni-2026-2-s1/',
     tests: [{id: 'simulacro', name: '1.er simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   },
   {
-    id: 'uni-2026-2-s2', kind: 'Simulacro UNI', title: '2.º simulacro UNI 2026-2', short: '2.º simulacro 2026-2', date: '',
+    id: 'uni-2026-2-s2', kind: 'Simulacro UNI', tag: 'UNI · presencial', title: '2.º simulacro UNI 2026-2', short: '2.º simulacro 2026-2', date: '',
     data: '/simulacrosuni/data/uni-2026-2-s2/',
     tests: [{id: 'simulacro', name: '2.º simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   },
   {
-    id: 'ien-2027', kind: 'Simulacro', title: 'Simulacro IEN 2027', short: 'IEN 2027', date: '18 oct. 2026',
+    id: 'ien-2027', kind: 'Simulacro', tag: 'IEN · 18 oct. 2026', title: 'Simulacro IEN 2027', short: 'IEN 2027', date: '18 oct. 2026',
     data: '/simulacrosuni/data/ien-2027/',
     tests: [{id: 'simulacro', name: 'Simulacro IEN · Admisión 2027', order: 'Prueba única', count: 60, minutes: H3}]
   },
   {
-    id: 'cepreuni-2026-2', kind: 'Simulacro', title: 'Simulacro CEPRE-UNI 2026-2', short: 'CEPRE-UNI 2026-2', date: '2026',
+    id: 'cepreuni-2026-2', kind: 'Simulacro', tag: 'CEPRE-UNI', title: 'Simulacro CEPRE-UNI 2026-2', short: 'CEPRE-UNI 2026-2', date: '',
     data: '/simulacrosuni/data/cepreuni-2026-2/',
     tests: [{id: 'simulacro', name: 'Simulacro CEPRE-UNI 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   }
@@ -73,6 +73,7 @@ function span(ms) { const m = Math.max(0, Math.round(ms / 60000)), h = Math.floo
 const hours = t => t.minutes % 60 ? span(dur(t)) : `${t.minutes / 60} h`;
 const when = ts => new Date(ts).toLocaleString('es-PE', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
 const remaining = (t, r) => r.start + dur(t) - Date.now();
+const nameOf = (e, t) => e.tests.length > 1 ? `${t.name} · ${e.short}` : e.title;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 
 // ─── Recursos ───
@@ -158,7 +159,7 @@ const ICON = {
   flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17V3.5m0 0h9l-2 3.5 2 3.5H5"/></svg>',
   x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg>'
 };
-function testRow(e, t, i) {
+function testRow(e, t, i, single) {
   const r = record(e, t);
   const meta = `<span>${t.count} preguntas</span><span>${hours(t)}</span>`;
   let state = 'idle', side = `<button type="button" class="sx-go" data-act="start" data-exam="${e.id}" data-test="${t.id}">Empezar ${ICON.play}</button>`, status = '';
@@ -171,8 +172,10 @@ function testRow(e, t, i) {
     status = `<span class="sx-state is-done" data-score="${e.id}/${t.id}">Calificando…</span>`;
     side = `<a class="sx-go sx-go--ghost" href="#${e.id}/${t.id}">Resultados</a>`;
   }
-  return `<li class="sx-test" data-state="${state}" style="--i:${i}">
-    <div class="sx-test-main"><span class="sx-order">${t.order}</span><h3>${t.name}</h3><p class="sx-meta">${meta}${status}</p></div>${side}</li>`;
+  // Un simulacro es una sola prueba: la tarjeta lleva el nombre del simulacro, sin repetirlo.
+  const label = single ? e.tag : t.order, title = single ? e.title : t.name;
+  return `<li class="sx-test" data-state="${state}" style="--i:${i}"${single ? ` id="g-${e.id}"` : ''}>
+    <div class="sx-test-main"><span class="sx-order">${label}</span><h3>${title}</h3><p class="sx-meta">${meta}${status}</p></div>${side}</li>`;
 }
 function home() {
   document.title = 'Simulacros UNI con tiempo y clave · UNIverse to Study';
@@ -181,16 +184,19 @@ function home() {
   const live = EXAMS.flatMap(e => e.tests.map(t => ({e, t, r: record(e, t)}))).find(x => x.r && !x.r.end);
   const resume = live ? `<a class="sx-resume" href="#${live.e.id}/${live.t.id}">
       <span class="sx-resume-dot" aria-hidden="true"></span>
-      <span class="sx-resume-copy"><small>En curso · ${live.e.short}</small><b>${live.t.name}</b></span>
+      <span class="sx-resume-copy"><small>En curso${live.e.tests.length > 1 ? ' · ' + live.e.short : ''}</small><b>${live.e.tests.length > 1 ? live.t.name : live.e.title}</b></span>
       <span class="sx-resume-time"><b data-clockto="${live.r.start + dur(live.t)}">${clock(remaining(live.t, live.r))}</b><small>${Object.keys(live.r.answers).length}/${live.t.count} respondidas</small></span>
       <span class="sx-resume-go" aria-hidden="true">${ICON.arrow}</span></a>` : '';
-  const groups = EXAMS.map(e => {
+  const multi = EXAMS.filter(e => e.tests.length > 1), sims = EXAMS.filter(e => e.tests.length === 1);
+  const groups = multi.map(e => {
     const done = e.tests.filter(t => record(e, t)?.end).length;
-    const total = e.total && e.tests.length > 1 ? `<p class="sx-total" data-total="${e.id}">${done === e.tests.length ? 'Puntaje total: <b>…</b> / ' + num(e.total, 0) : `${done} de ${e.tests.length} pruebas entregadas`}</p>` : '';
+    const total = e.total ? `<p class="sx-total" data-total="${e.id}">${done === e.tests.length ? 'Puntaje total: <b>…</b> / ' + num(e.total, 0) : `${done} de ${e.tests.length} pruebas entregadas`}</p>` : '';
     return `<section class="sx-group" aria-labelledby="g-${e.id}">
-      <header class="sx-group-head"><span class="sx-kind">${e.kind}</span><h2 id="g-${e.id}">${e.title}</h2>${e.date ? `<span class="sx-date">${e.date}</span>` : ''}${total}</header>
+      <header class="sx-group-head"><span class="sx-kind">${e.kind}</span><h2 id="g-${e.id}">${e.title}</h2>${total}</header>
       <ol class="sx-tests">${e.tests.map(t => testRow(e, t, i++)).join('')}</ol></section>`;
-  }).join('');
+  }).join('') + (sims.length ? `<section class="sx-group sx-group--sims" aria-labelledby="g-sims">
+      <header class="sx-group-head"><span class="sx-kind">Práctica</span><h2 id="g-sims">Simulacros</h2></header>
+      <ol class="sx-tests">${sims.map(e => testRow(e, e.tests[0], i++, true)).join('')}</ol></section>` : '');
   root.innerHTML = `${resume}<div class="sx-groups">${groups}</div>`;
   // Puntajes: necesitan la clave, que se carga solo para las pruebas entregadas.
   for (const e of EXAMS) {
@@ -262,7 +268,7 @@ function confirmBox({title, body, ok, cancel = 'Cancelar', danger = false}) {
 let current = null; // {e, t, d}
 function exam(e, t, d) {
   const r = record(e, t), n = d.questions.length;
-  document.title = `${t.name} · ${e.short} · UNIverse`;
+  document.title = `${nameOf(e, t)} · UNIverse`;
   const groups = d.sections.map(([name, from, to]) => `<div class="sx-navgroup"><span>${name}</span><div class="sx-nums">${
     Array.from({length: to - from + 1}, (_, k) => from - 1 + k).map(j => `<button type="button" data-go="${j}" aria-label="Pregunta ${j + 1}">${j + 1}</button>`).join('')}</div></div>`).join('');
   root.innerHTML = `<div class="sx-bar">
@@ -341,21 +347,21 @@ function toggleNav(force) {
 // ─── Resultados ───
 async function results(e, t, d) {
   const r = record(e, t), g = grade(d, t, r), n = d.questions.length;
-  document.title = `Resultados · ${t.name} · UNIverse`;
+  document.title = `Resultados · ${nameOf(e, t)} · UNIverse`;
   const stateOf = i => d.questions[i].void ? 'void' : !r.answers[i] ? 'blank' : r.answers[i] === d.answers[i] ? 'right' : 'wrong';
   const label = {right: 'correcta', wrong: 'incorrecta', blank: 'en blanco', void: 'anulada'};
   const sc = t.scoring, max = outOf(t, g);
   const pct = Math.max(0, Math.min(100, g.score / max * 100));
   root.innerHTML = `<a class="sx-back" href="#">${ICON.back}Simulacros</a>
     <section class="sx-score">
-      <div class="sx-scoremain"><span class="sx-kind">${e.title} · ${t.order}</span><h2>${t.name}</h2>
+      <div class="sx-scoremain"><span class="sx-kind">${e.tests.length > 1 ? `${e.title} · ${t.order}` : `${e.kind} · ${e.tag}`}</span><h2>${e.tests.length > 1 ? t.name : e.title}</h2>
         <p class="sx-big"><b data-count-to="${g.score}">${num(g.score)}</b><span>/ ${num(max, 0)} ${sc ? 'puntos' : 'correctas'}</span></p>
         <div class="sx-meter" aria-hidden="true"><i style="--p:${pct}%"></i></div>
         <p class="sx-when">${r.auto ? '<b>Se acabó el tiempo.</b> ' : ''}${when(r.end)} · ${span(r.end - r.start)} de ${hours(t)}${g.voided ? ` · ${g.voided} anulada${g.voided > 1 ? 's' : ''}` : ''}</p>
         <p class="sx-compare" data-compare></p></div>
       <dl class="sx-tally"><div class="is-right"><dt>Correctas</dt><dd>${g.right}</dd></div><div class="is-wrong"><dt>Incorrectas</dt><dd>${g.wrong}</dd></div><div class="is-blank"><dt>En blanco</dt><dd>${g.blank}</dd></div></dl>
     </section>
-    <section class="sx-breakdown"><h3>Por curso</h3><ul>${g.rows.map(x => `<li><span class="sx-bname">${x.name}</span><span class="sx-bbar" aria-hidden="true"><i class="r" style="--w:${x.right / x.n * 100}%"></i><i class="w" style="--w:${x.wrong / x.n * 100}%"></i></span><span class="sx-bnum">${x.right}/${x.n}${sc ? ` · ${num(x.score)}` : ''}</span></li>`).join('')}</ul></section>
+    <section class="sx-breakdown"><h3>Por curso</h3><ul>${g.rows.map(x => `<li><span class="sx-bname">${x.name}</span><span class="sx-bnum">${x.right}/${x.n}${sc ? ` · ${num(x.score)}` : ''}</span><span class="sx-bbar" aria-hidden="true"><i class="r" style="--w:${x.right / x.n * 100}%"></i><i class="w" style="--w:${x.wrong / x.n * 100}%"></i></span></li>`).join('')}</ul></section>
     <section class="sx-review"><header><h3>Revisión</h3>
       <div class="sx-filters" role="group" aria-label="Filtrar preguntas"><button type="button" data-filter="all" aria-pressed="true">Todas</button><button type="button" data-filter="wrong" aria-pressed="false">Incorrectas ${g.wrong}</button><button type="button" data-filter="blank" aria-pressed="false">En blanco ${g.blank}</button><button type="button" data-filter="right" aria-pressed="false">Correctas ${g.right}</button></div></header>
       <div class="sx-map">${d.questions.map((_, i) => `<button type="button" class="is-${stateOf(i)}" data-jump="${i}" aria-label="Pregunta ${i + 1}: ${label[stateOf(i)]}">${i + 1}</button>`).join('')}</div>
@@ -390,7 +396,9 @@ async function route() {
   document.body.classList.toggle('sx-focus', !!r);
   if (!r) {
     home();
-    if (e && !t) document.getElementById('g-' + e.id)?.scrollIntoView({block: 'start'});
+    // Desde los botones del inicio (#id del examen): lleva a su tarjeta y la resalta un momento.
+    const target = e && !t && document.getElementById('g-' + e.id);
+    if (target) { const card = target.closest('.sx-test, .sx-group') || target; card.scrollIntoView({block: 'center', behavior: reduced.matches ? 'auto' : 'smooth'}); card.classList.add('is-target'); setTimeout(() => card.classList.remove('is-target'), 1800); }
     return;
   }
   root.innerHTML = `<p class="sx-loading" role="status">Cargando ${esc(t.name)}…</p>`;
@@ -439,7 +447,7 @@ root.addEventListener('click', async ev => {
   const e = EXAMS.find(x => x.id === el.dataset.exam) || current?.e;
   const t = e?.tests.find(x => x.id === el.dataset.test) || current?.t;
   if (act === 'start') {
-    const ok = await confirmBox({title: t.name, body: `<b>${t.count} preguntas · ${hours(t)}</b><br>El tiempo empieza ahora y no se pausa, aunque cierres la página. Al llegar a cero la prueba se entrega sola.`, ok: 'Empezar'});
+    const ok = await confirmBox({title: e.tests.length > 1 ? t.name : e.title, body: `<b>${t.count} preguntas · ${hours(t)}</b><br>El tiempo empieza ahora y no se pausa, aunque cierres la página. Al llegar a cero la prueba se entrega sola.`, ok: 'Empezar'});
     if (!ok) return;
     setRecord(e, t, {start: Date.now(), answers: {}, flags: [], cur: 0});
     location.hash = `${e.id}/${t.id}`;

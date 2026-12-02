@@ -1,7 +1,7 @@
 // Segundo simulacro presencial de admisión UNI 2026-2 (60 preguntas).
 // Transcripción del cuadernillo. Todas las figuras están dibujadas en SVG (figs.js y F41) con los datos del cuadernillo. El cuadernillo no trae clave: cada
 // pregunta se resolvió aquí. La 38 no tiene una respuesta justificable y lleva `void`.
-import FIGS from './figs.js?v=1';
+import FIGS from './figs.js?v=3';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 
@@ -43,7 +43,7 @@ export default {
       o: ['61', '71', '81', '91', '104']},
     {q: R`Si la permitividad eléctrica en el vacío \(\varepsilon_0\) es \(8{,}85\times10^{-12}\ \mathrm{C^2/N\cdot m^2}\), calcule aproximadamente la permeabilidad magnética \(\mu_0\) en el vacío en \(\mathrm{N\cdot s^2/C^2}\). \((c=3\times10^{8}\ \mathrm{m/s})\)`,
       o: [R`\(6{,}52\times10^{-9}\)`, R`\(12{,}56\times10^{-7}\)`, R`\(24{,}82\times10^{-6}\)`, R`\(6{,}43\times10^{-5}\)`, R`\(11{,}32\times10^{-4}\)`]},
-    {q: R`Una bombilla incandescente de 75 <i>watts</i> se puede considerar como una esfera de 3&nbsp;cm de radio. Se sabe que solo el 5&nbsp;% de la potencia se convierte en luz visible, el resto corresponde al infrarojo. Determine aproximadamente la intensidad de la luz visible (en W/m<sup>2</sup>), sobre la superficie de la bombilla.`,
+    {q: R`Una bombilla incandescente de 75 <i>watts</i> se puede considerar como una esfera de 3&nbsp;cm de radio. Se sabe que solo el 5&nbsp;% de la potencia se convierte en luz visible, el resto corresponde al infrarrojo. Determine aproximadamente la intensidad de la luz visible (en W/m<sup>2</sup>), sobre la superficie de la bombilla.`,
       o: ['250', '282', '332', '437', '482']},
     {q: R`Un bloque de madera de peso igual a 50&nbsp;N, está suspendido de un hilo aislante ideal. Una carga puntual \(q_1=20\ \mu\mathrm{C}\) se incrusta en la base del bloque de madera. Una carga negativa \(q_2=-20\ \mu\mathrm{C}\) se aproxima al bloque tal como se muestra. Determine el máximo acercamiento (en cm) entre las cargas, sin que se rompa el hilo, si se sabe que la tensión máxima que puede soportar el hilo es de 90&nbsp;N.
         [[fig:b06]]`,

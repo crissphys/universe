@@ -1,5 +1,5 @@
 // Figuras de la prueba de Física y Química (Admisión UNI 2026-2), dibujadas en SVG con los datos del cuadernillo.
-const G = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const G = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 const T = 'font-family="\'Times New Roman\', serif"';
 const tip = (x, y, ang, h = 10) => {
   const a = ang + Math.PI, p1 = [x + h * Math.cos(a - .36), y + h * Math.sin(a - .36)], p2 = [x + h * Math.cos(a + .36), y + h * Math.sin(a + .36)];
@@ -24,7 +24,7 @@ export default {
   <rect x="262" y="18" width="34" height="34"/><rect x="44" y="246" width="46" height="36"/>
   <path d="M344 22V292M336 22h16M336 292h16" stroke-width="1.3"/><path d="M90 226H40"/></g>
   ${hatch(10, 370, 296)}${tip(36, 226, Math.PI)}
-  <g font-size="20" ${T}><text x="272" y="42" font-style="italic">m</text><text x="58" y="272" font-style="italic">m</text><text x="350" y="156" font-style="italic">h</text><text x="34" y="214" font-family="Arial, sans-serif" font-size="17">4,6 m/s</text></g>
+  <g font-size="24" ${T}><text x="272" y="42" font-style="italic">m</text><text x="58" y="272" font-style="italic">m</text><text x="350" y="156" font-style="italic">h</text><text x="34" y="214" font-family="Arial, sans-serif" font-size="20">4,6 m/s</text></g>
 </svg>`,
   c07: `<svg viewBox="0 0 380 290" style="--w:340px" role="img" aria-label="Bloque B sobre una mesa horizontal, tirado hacia la izquierda por una fuerza F. Una cuerda une B, pasa por una polea en el borde derecho de la mesa y sostiene al bloque A, que cuelga.">
   <g ${G}><path d="M60 100H330V280"/><rect x="100" y="66" width="62" height="34"/>
@@ -33,17 +33,17 @@ export default {
   ${hatch(60, 330, 100)}${hatchV(330, 110, 280)}${tip(16, 82, Math.PI)}
   <g font-size="22" font-style="italic" ${T}><text x="120" y="92">B</text><text x="347" y="236">A</text><text x="20" y="64">F</text><path d="M20 46h14M30 42l5 4-5 4" stroke="currentColor" stroke-width="1.2" fill="none"/></g>
 </svg>`,
-  c12: `<svg viewBox="0 0 470 240" style="--w:460px" role="img" aria-label="Izquierda: circuito con una batería, un resistor variable R y un voltímetro V conectado en paralelo con R. Derecha: gráfica del voltaje V en voltios contra R en ohmios, creciente y cada vez más plana: 6 V para 1 Ω, 10 V para 5 Ω y valores mayores que se acercan a un tope para 10, 500 y 1000 Ω.">
+  c12: `<svg viewBox="0 0 480 245" style="--w:460px" role="img" aria-label="Izquierda: circuito con una batería, un resistor variable R y un voltímetro V conectado en paralelo con R. Derecha: gráfica del voltaje V en voltios contra R en ohmios, creciente y cada vez más plana: 6 V para 1 Ω, 10 V para 5 Ω y valores mayores que se acercan a un tope para 10, 500 y 1000 Ω.">
   <g ${G} stroke-width="1.4"><path d="M22 192V104H160V182H82M122 104V128M122 160V182M50 192H70V170"/>
   <path d="M122 128l-6 4 12 5-12 5 12 5-12 5 12 5-6 4M108 158L136 128M130 128h6v6"/><circle cx="160" cy="144" r="12"/><path d="M160 104V132M160 156V182"/>
   <rect x="10" y="192" width="66" height="34"/><rect x="18" y="176" width="8" height="16" fill="currentColor"/><rect x="48" y="176" width="8" height="16" fill="currentColor"/></g>
-  <g font-size="14" ${T}><text x="100" y="150" font-style="italic">R</text><text x="154" y="149" font-style="italic">V</text><text x="4" y="186">+</text><text x="58" y="186">−</text></g>
+  <g font-size="18" ${T}><text x="100" y="150" font-style="italic">R</text><text x="154" y="149" font-style="italic">V</text><text x="4" y="186">+</text><text x="58" y="186">−</text></g>
   <g ${G} stroke-width="1.4"><path d="M220 218V12M215 20l5-9 5 9M220 218H462M454 213l9 5-9 5"/>
   <path d="M243 132C252 100 268 86 286 82C306 74 330 72 360 66C400 60 420 59 432 58" stroke-width="1.8"/></g>
   <g ${G} stroke-width="1" stroke-dasharray="4 4"><path d="M220 132H243V218M220 82H286V218M220 72H306V218M220 63H370V218M220 58H432V218"/></g>
   <g fill="currentColor"><circle cx="243" cy="132" r="3"/><circle cx="286" cy="82" r="3"/><circle cx="306" cy="72" r="3"/><circle cx="370" cy="63" r="3"/><circle cx="432" cy="58" r="3"/></g>
-  <g font-size="13" ${T}><text x="206" y="136">6</text><text x="200" y="86">10</text><text x="226" y="12" font-style="italic">V</text><text x="236" y="12">(volt)</text>
-  <text x="240" y="234">1</text><text x="282" y="234">5</text><text x="298" y="234">10</text><text x="358" y="234">500</text><text x="418" y="234">1000</text><text x="440" y="206" font-style="italic">R</text><text x="450" y="206">(Ω)</text></g>
+  <g font-size="16" ${T}><text x="206" y="136">6</text><text x="200" y="86">10</text><text x="226" y="12" font-style="italic">V</text><text x="236" y="12">(volt)</text>
+  <text x="240" y="234">1</text><text x="282" y="234">5</text><text x="298" y="234">10</text><text x="358" y="234">500</text><text x="418" y="234">1000</text><text x="424" y="200" font-style="italic">R</text><text x="436" y="200">(Ω)</text></g>
 </svg>`,
   c15: `<svg viewBox="0 0 470 380" style="--w:380px" role="img" aria-label="Un cuerpo esférico explota en tres fragmentos. El fragmento de arriba a la izquierda, de masa m2 = m, sale con V2 = 40 ĵ m/s (hacia arriba). El de arriba a la derecha, de masa m3 = m, sale con V3 = 60 î m/s (hacia la derecha). El de abajo, de masa m1 = 2m, sale con V1 = −20 ĵ m/s (hacia abajo).">
   <g fill="currentColor" opacity=".55">
@@ -52,9 +52,9 @@ export default {
   <path d="${jag([[86, 200], [110, 196], [130, 204], [150, 194], [172, 202], [196, 192], [218, 204], [240, 196], [262, 204], [286, 196], [314, 200], [306, 250], [276, 292], [236, 318], [200, 324], [160, 318], [120, 292], [94, 252]])}Z"/></g>
   <g ${G}><path d="M118 150V20"/><path d="M270 130H368"/><path d="M200 300V366"/></g>
   ${tip(118, 16, -Math.PI / 2)}${tip(372, 130, 0)}${tip(200, 370, Math.PI / 2)}
-  <g font-size="17" font-style="italic" ${T}><text x="6" y="40">V<tspan font-size="12" dy="4">2</tspan><tspan dy="-4" font-style="normal"> = 40 ĵ m/s</tspan></text><text x="6" y="88">m<tspan font-size="12" dy="4">2</tspan><tspan dy="-4" font-style="normal"> = </tspan>m</text>
-  <text x="320" y="114">V<tspan font-size="12" dy="4">3</tspan><tspan dy="-4" font-style="normal"> = 60 î m/s</tspan></text><text x="336" y="160">m<tspan font-size="12" dy="4">3</tspan><tspan dy="-4" font-style="normal"> = </tspan>m</text>
-  <text x="240" y="346">m<tspan font-size="12" dy="4">1</tspan><tspan dy="-4" font-style="normal"> = 2</tspan>m</text><text x="212" y="376">V<tspan font-size="12" dy="4">1</tspan><tspan dy="-4" font-style="normal"> = −20 ĵ m/s</tspan></text></g>
+  <g font-size="20" font-style="italic" ${T}><text x="6" y="40">V<tspan font-size="14" dy="4">2</tspan><tspan dy="-4" font-style="normal"> = 40 ĵ m/s</tspan></text><text x="6" y="88">m<tspan font-size="14" dy="4">2</tspan><tspan dy="-4" font-style="normal"> = </tspan>m</text>
+  <text x="320" y="114">V<tspan font-size="14" dy="4">3</tspan><tspan dy="-4" font-style="normal"> = 60 î m/s</tspan></text><text x="336" y="160">m<tspan font-size="14" dy="4">3</tspan><tspan dy="-4" font-style="normal"> = </tspan>m</text>
+  <text x="240" y="346">m<tspan font-size="14" dy="4">1</tspan><tspan dy="-4" font-style="normal"> = 2</tspan>m</text><text x="212" y="376">V<tspan font-size="14" dy="4">1</tspan><tspan dy="-4" font-style="normal"> = −20 ĵ m/s</tspan></text></g>
   <g stroke="currentColor" stroke-width="1" fill="none"><path d="M8 26h12M17 23l4 3-4 3M322 100h12M331 97l4 3-4 3M214 362h12M223 359l4 3-4 3"/></g>
 </svg>`,
   c24: `<svg viewBox="0 0 220 240" style="--w:180px" role="img" aria-label="Fórmula del ácido benzoico: un anillo bencénico (hexágono con un círculo inscrito) con un grupo COOH unido al vértice superior.">

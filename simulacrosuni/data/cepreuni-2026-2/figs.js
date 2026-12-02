@@ -1,5 +1,5 @@
 // Figuras del simulacro CEPRE-UNI 2026-2, dibujadas en SVG con los datos del cuadernillo.
-const G = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const G = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 const T = 'font-family="\'Times New Roman\', serif"';
 
 // 1: «árboles» de un círculo arriba, un triángulo y dos círculos abajo
@@ -61,14 +61,14 @@ export default {
   <g font-family="Arial, sans-serif" font-size="14" font-weight="600"><text x="8" y="44">A)</text><text x="158" y="44">B)</text><text x="8" y="134">C)</text><text x="158" y="134">D)</text><text x="8" y="219">E)</text></g>
 </svg>`,
   c39: `<svg viewBox="0 0 320 200" style="--w:320px" role="img" aria-label="La partícula parte del reposo en A, a 1,4 m de altura, y baja por una superficie curva hasta B, en el suelo. En A actúan F1 (hacia abajo a la izquierda), F2 (hacia abajo a la derecha), F3 (hacia la derecha) y F4 (hacia arriba a la derecha).">
-  <g ${G}><path d="M30 180H300M30 40V180M24 40h12M24 180h12"/>
+  <g ${G}><path d="M30 180H300M30 40V180M24 40h12M24 180h12"/><path d="M30 40l-4 9h8zM30 180l-4-9h8z" fill="currentColor"/>
   <path d="M110 40C150 44 190 50 205 90S225 172 270 180" stroke-dasharray="3 4" stroke-width="2"/><circle cx="110" cy="40" r="6" fill="#fff"/></g>
   ${arrow(104, 44, 80, 58)}${arrow(113, 46, 122, 66)}${arrow(116, 41, 158, 46)}${arrow(115, 36, 145, 20)}
-  <g font-size="14" ${T}><text x="102" y="30">A</text><text x="268" y="196">B</text><text x="36" y="114">1,4 m</text>
-  <text x="66" y="72">F<tspan font-size="10" dy="3">1</tspan></text><text x="118" y="82">F<tspan font-size="10" dy="3">2</tspan></text><text x="162" y="52">F<tspan font-size="10" dy="3">3</tspan></text><text x="148" y="18">F<tspan font-size="10" dy="3">4</tspan></text></g>
+  <g font-size="17" ${T}><text x="102" y="30">A</text><text x="268" y="196">B</text><text x="36" y="114">1,4 m</text>
+  <text x="66" y="72">F<tspan font-size="12" dy="3">1</tspan></text><text x="118" y="82">F<tspan font-size="12" dy="3">2</tspan></text><text x="162" y="40">F<tspan font-size="12" dy="3">3</tspan></text><text x="148" y="18">F<tspan font-size="12" dy="3">4</tspan></text></g>
 </svg>`,
   c40: `<svg viewBox="0 0 300 180" style="--w:300px" role="img" aria-label="Recipiente grande con agua. Un cubo de 10 cm de arista está completamente sumergido, con su cara superior al nivel de la superficie del agua.">
-  <g ${G} stroke-width="1.2"><path d="M20 30H280M20 172H280"/>
+  <g ${G} stroke-width="1.2"><path d="M20 30H280M20 168H280M20 175H280"/>
   ${Array.from({length: 11}, (_, i) => `<path d="M24 ${42 + i * 12}${Array.from({length: 16}, () => 'q4 -4 8 0t8 0').join('')}" stroke-width=".9"/>`).join('')}
   <rect x="100" y="30" width="70" height="70" fill="#fff" stroke-width="1.6"/>
   <clipPath id="c40clip"><rect x="100" y="30" width="70" height="70"/></clipPath><path clip-path="url(#c40clip)" d="${Array.from({length: 15}, (_, i) => `M${60 + i * 10} 100l70 -70`).join('')}" stroke-width=".9"/></g>
@@ -78,9 +78,9 @@ export default {
   <g ${G} stroke-width="1.4"><path d="M40 70V30M36 36l4-7 4 7M40 70H72M66 66l7 4-7 4M40 70L22 86M24 80l-3 7 7-2"/>
   <path d="M90 130L130 90H230L190 130Z"/><path d="M140 110V20" stroke-dasharray="5 4"/><path d="M140 110L200 50M193 52l8-3-3 8"/><path d="M140 110h12" stroke-dasharray="3 3"/>
   <path d="M160 110A20 20 0 0 0 154 96" stroke-width="1"/></g>
-  <g font-size="13" ${T}><text x="34" y="24">z</text><text x="76" y="68">y</text><text x="10" y="96">x</text><text x="202" y="46" font-weight="700">B</text><path d="M202 34h9" stroke="currentColor" stroke-width=".9"/><text x="158" y="104">30°</text></g>
+  <g font-size="15" ${T}><text x="34" y="24">z</text><text x="76" y="68">y</text><text x="10" y="96">x</text><text x="202" y="46" font-weight="700">B</text><path d="M202 34h9" stroke="currentColor" stroke-width=".9"/><text x="158" y="104">30°</text></g>
   <g ${G} stroke-width="1.4"><path d="M50 310V170M46 176l4-7 4 7M50 310H232M226 306l7 4-7 4"/><path d="M50 245L104 195L212 310" stroke-width="2"/><path d="M50 195H104V310" stroke-dasharray="5 4" stroke-width="1"/></g>
-  <g font-size="13" ${T}><text x="24" y="162">B<tspan font-size="9" dy="3">z</tspan><tspan dy="-3">(T)</tspan></text><text x="38" y="199">1</text><text x="24" y="249">0,5</text><text x="38" y="314">0</text>
+  <g font-size="15" ${T}><text x="24" y="162">B<tspan font-size="10" dy="3">z</tspan><tspan dy="-3">(T)</tspan></text><text x="38" y="199">1</text><text x="24" y="249">0,5</text><text x="38" y="314">0</text>
   <text x="46" y="326">0</text><text x="100" y="326">2</text><text x="208" y="326">6</text><text x="238" y="314">t</text></g>
 </svg>`,
   c42: `<svg viewBox="0 0 320 170" style="--w:320px" role="img" aria-label="Circuito entre X e Y. Rama inferior: tres resistencias R en serie de X a Y. Rama superior: tres resistencias R en serie; un cable une el extremo izquierdo de la rama superior con el nodo entre la segunda y la tercera resistencia, y otro cable une el nodo entre la primera y la segunda con el extremo derecho.">

@@ -1,5 +1,5 @@
 // Figuras de la prueba de Matemática (Admisión UNI 2026-2), dibujadas en SVG con los datos del cuadernillo.
-const G = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const G = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 const T = 'font-family="\'Times New Roman\', serif"';
 const dot = (x, y, r = 3.5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/>`;
 const tip = (x, y, ang, h = 9) => { // punta de flecha en (x, y) apuntando al ángulo ang (rad, eje y hacia abajo)
@@ -27,13 +27,13 @@ export default {
   m29: `<svg viewBox="0 0 410 175" style="--w:400px" role="img" aria-label="Triángulo ABC recto en B, con el ángulo en A de 53°. M está en la prolongación de AC, después de C. La región triangular BCM está sombreada.">
   <path d="M112 32.6L275 155L392 155Z" fill="currentColor" opacity=".55"/>
   <g ${G}><path d="M20 155H392M20 155L112 32.6L275 155M112 32.6L392 155"/><path d="M112 32.6l7.2 5.4-5.4 7.2-7.2-5.4" stroke-width="1.2"/><path d="M44 155A24 24 0 0 0 34.4 135.8" stroke-width="1.2"/></g>
-  <g font-size="16" font-style="italic" ${T}><text x="106" y="24">B</text><text x="8" y="172">A</text><text x="268" y="172">C</text><text x="384" y="172">M</text><text x="40" y="146" font-style="normal">53°</text></g>
+  <g font-size="18" font-style="italic" ${T}><text x="106" y="24">B</text><text x="8" y="172">A</text><text x="268" y="172">C</text><text x="384" y="172">M</text><text x="40" y="146" font-style="normal">53°</text></g>
 </svg>`,
   m30: `<svg viewBox="0 0 400 140" style="--w:400px" role="img" aria-label="Un punto P unido por un segmento de longitud r a un vértice de un polígono regular, del que se dibujan varios lados; una flecha curva sale de P.">
-  <g ${G}><path d="M40 90.0H285.0"/><path d="M285.0 90.0L312.8 99.8L337.8 84.1L341.1 54.8M320.2 33.9L290.9 37.2L275.2 62.2L285.0 90.0"/><path d="M341.1 54.8L320.2 33.9" stroke-dasharray="2 5" stroke-width="2"/>
-  <path d="M40 120H285.0M40 114v12M285.0 114v12" stroke-width="1.2"/><path d="M42 82c-2-20 6-36 20-46"/></g>
-  ${tip(66, 33, -0.8)}${dot(40, 90.0)}${dot(285.0, 90.0)}${dot(312.8, 99.8)}${dot(337.8, 84.1)}${dot(341.1, 54.8)}${dot(320.2, 33.9)}${dot(290.9, 37.2)}${dot(275.2, 62.2)}
-  <g font-size="17" ${T}><text x="18" y="96.0" font-style="italic">P</text><text x="160" y="136" font-style="italic">r</text><text x="282" y="70" font-size="13">Polígono</text></g>
+  <g ${G}><path d="M40 90H285"/><path d="M285.0 90.0L323.5 103.5L358.0 81.8L362.6 41.3M333.7 12.4L293.2 17.0L271.5 51.5L285.0 90.0"/><path d="M362.6 41.3L333.7 12.4" stroke-dasharray="2 5" stroke-width="2.2"/>
+  <path d="M40 120H285M40 114v12M285 114v12" stroke-width="1.2"/><path d="M42 82c-2-20 6-36 20-46"/></g>
+  ${tip(66, 33, -0.8)}${dot(40, 90)}${dot(285.0, 90.0)}${dot(323.5, 103.5)}${dot(358.0, 81.8)}${dot(362.6, 41.3)}${dot(333.7, 12.4)}${dot(293.2, 17.0)}${dot(271.5, 51.5)}
+  <g font-size="18" ${T}><text x="18" y="96" font-style="italic">P</text><text x="160" y="137" font-style="italic">r</text><text x="318" y="62" font-size="14" text-anchor="middle">Polígono</text></g>
 </svg>`,
   m34: `<svg viewBox="0 0 400 320" style="--w:380px" role="img" aria-label="Plano cartesiano con origen O. La circunferencia x² + y² − 10y + 16 = 0 (centro en el eje Y) tiene los puntos A (a la izquierda) y B (a la derecha, más abajo). Los segmentos OA y OB salen del origen; α es el ángulo desde el eje X positivo hasta OA, medido por debajo, y β el ángulo desde el eje X positivo hasta OB. Hay un ángulo recto entre los ejes y una recta L inclinada que corta al eje X a la derecha.">
   <g ${G}><path d="M20 270H310M302 265l9 5-9 5M140 312V20M135 28l5-9 5 9"/>
@@ -44,20 +44,20 @@ export default {
   <path d="M225 300L360 140" /><path d="M140 110L190 84" stroke-dasharray="4 4"/><path d="M212 120c22 2 34-8 40-30"/></g>
   ${tip(190, 84, -0.48)}${tip(360, 140, -0.87)}${tip(225, 300, 2.27)}${tip(254, 84, -1.3)}${tip(156, 252, -2.2, 7)}${tip(134, 246.8, -1.33, 7)}
   ${dot(82, 58)}${dot(211, 125)}${dot(140, 110)}
-  <g font-size="17" font-style="italic" ${T}><text x="146" y="22">Y</text><text x="300" y="292">X</text><text x="126" y="290">O</text><text x="62" y="58">A</text><text x="218" y="132">B</text>
-  <text x="366" y="138">L</text><text x="168" y="250">β</text><text x="100" y="304">α</text><text x="214" y="40" font-style="normal" font-size="15">x² + y² − 10y + 16 = 0</text></g>
+  <g font-size="20" font-style="italic" ${T}><text x="146" y="22">Y</text><text x="300" y="292">X</text><text x="126" y="290">O</text><text x="62" y="58">A</text><text x="218" y="132">B</text>
+  <text x="366" y="138">L</text><text x="168" y="250">β</text><text x="100" y="304">α</text><text x="214" y="40" font-style="normal" font-size="18">x² + y² − 10y + 16 = 0</text></g>
 </svg>`,
   m37: `<svg viewBox="0 0 400 160" style="--w:380px" role="img" aria-label="Triángulo con un lado de 10 m entre el vértice superior y el vértice inferior izquierdo. El ángulo en el vértice inferior izquierdo mide 2x y el del vértice inferior derecho mide x.">
   <g ${G}><path d="M18 140H388L130 12Z"/><path d="M52 140A34 34 0 0 0 38.7 113.7M350 140A38 38 0 0 1 354.2 123.2" stroke-width="1.2"/></g>
   <g font-size="22" ${T}><text x="10" y="56">10m</text><text x="58" y="132" font-style="italic">2x</text><text x="318" y="132" font-style="italic">x</text></g>
 </svg>`,
-  m39: `<svg viewBox="0 0 330 250" style="--w:330px" role="img" aria-label="Gráfica de f entre 0 y π/2: parte de (0, 2), pasa por (π/4, 1/2 + √2/2), corta al eje X y llega a (π/2, −1).">
+  m39: `<svg viewBox="0 0 330 255" style="--w:330px" role="img" aria-label="Gráfica de f entre 0 y π/2: parte de (0, 2), pasa por (π/4, 1/2 + √2/2), corta al eje X y llega a (π/2, −1).">
   <g ${G}><path d="M20 160H318M310 155l9 5-9 5M60 245V14M55 22l5-9 5 9"/>
   <path d="M60.0 50.0L65.8 50.1L71.7 50.4L77.5 50.9L83.3 51.6L89.2 52.6L95.0 53.8L100.8 55.3L106.6 57.0L112.5 59.0L118.3 61.3L124.1 63.8L130.0 66.7L135.8 69.8L141.6 73.2L147.4 76.8L153.3 80.8L159.1 85.0L164.9 89.5L170.8 94.3L176.6 99.3L182.4 104.5L188.3 110.0L194.1 115.8L199.9 121.7L205.8 127.8L211.6 134.1L217.4 140.6L223.2 147.2L229.1 154.0L234.9 160.8L240.7 167.8L246.6 174.8L252.4 181.8L258.2 188.9L264.0 195.9L269.9 203.0L275.7 209.9L280 215" stroke-width="2.2"/>
   <path d="M60 93.6H170V160M60 215H280V160" stroke-dasharray="5 4" stroke-width="1.1"/><path d="M60 160h8v-8h-8" stroke-width="1"/></g>
   ${dot(60, 50)}${dot(170, 93.6)}${dot(280, 215)}
   <g font-size="16" ${T}><text x="66" y="18" font-style="italic">Y</text><text x="310" y="182" font-style="italic">X</text><text x="40" y="56">2</text><text x="40" y="178">0</text><text x="26" y="220">−1</text>
-  <text x="2" y="98">½ + √2⁄2</text><text x="162" y="182">π⁄4</text><text x="274" y="148">π⁄2</text></g>
+  <text x="12" y="87" text-anchor="middle" font-size="15">1</text><path d="M3 93h18" stroke="currentColor" stroke-width="1.2"/><text x="12" y="108" text-anchor="middle" font-size="15">2</text><text x="24" y="99" font-size="16">+</text><text x="46" y="87" text-anchor="middle" font-size="15">√2</text><path d="M37 93h18" stroke="currentColor" stroke-width="1.2"/><text x="46" y="108" text-anchor="middle" font-size="15">2</text><text x="170" y="180" text-anchor="middle" font-size="15">π</text><path d="M161 186h18" stroke="currentColor" stroke-width="1.2"/><text x="170" y="201" text-anchor="middle" font-size="15">4</text><text x="280" y="130" text-anchor="middle" font-size="15">π</text><path d="M271 136h18" stroke="currentColor" stroke-width="1.2"/><text x="280" y="151" text-anchor="middle" font-size="15">2</text></g>
 </svg>`,
   m40: `<svg viewBox="0 0 400 190" style="--w:400px" role="img" aria-label="Recta horizontal que contiene a los puntos A y B. Desde un punto de la recta salen dos rayos perpendiculares entre sí: uno hacia D, arriba a la izquierda, y otro hacia C, arriba a la derecha. El ángulo entre la recta, a la izquierda, y el rayo hacia D mide 10ᵍx + 10ᵍx⁻¹; el ángulo entre el rayo hacia C y la recta, a la derecha, mide θ.">
   <g ${G}><path d="M30 150H388M215 150L95 18M215 150L340 22"/><path d="M203 136.8l12.6-11.4 12.6 11.4" stroke-width="1.2"/>

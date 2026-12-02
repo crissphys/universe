@@ -2,7 +2,7 @@
 // Transcripción pregunta por pregunta del cuadernillo del examen. Las fórmulas van en TeX (KaTeX), las
 // figuras se dibujan en SVG (figs-aptitud.js y opFigure) y las tablas en HTML. La clave está codificada
 // para que no se lea a simple vista.
-import FIGS from './figs-aptitud.js?v=1';
+import FIGS from './figs-aptitud.js?v=3';
 const R = String.raw;
 const vf = 'Marque la alternativa que contenga la secuencia correcta.';
 const suf = ['la información I por sí sola es suficiente.', 'la información II por sí sola es suficiente.', 'son necesarias ambas informaciones.', 'cada información por separado es suficiente.', 'las informaciones dadas son insuficientes.'];
@@ -352,7 +352,7 @@ export default {
     },
     {
       q: 'Señale la oración que presenta error de acentuación ortográfica.',
-      o: ['El Sistema Nacional de Gestión del Riesgo de Desastres está dirigido por la Presidencia del Consejo de Ministros.', 'La depredación es la explotación indebida de recursos naturales por crecimiento demografico.', 'El efecto invernadero es un fenómeno atmosférico natural que mantiene la temperatura del planeta.', 'Sobre el trópico de Capricornio, se encuentran los desiertos Atacama y Tarapacá, situados en la costa de Chile.', 'El desierto posee poco valor para desarrollar una economía sólida, por las escasas facilidades para la vida humana.']
+      o: ['El Sistema Nacional de Gestión del Riesgo de Desastres está dirigido por la Presidencia del Consejo de Ministros.', 'La depredación es la explotación indebida de recursos naturales por crecimiento demográfico.', 'El efecto invernadero es un fenómeno atmosférico natural que mantiene la temperatura del planeta.', 'Sobre el trópico de Capricornio, se encuentran los desiertos Atacama y Tarapacá, situados en la costa de Chile.', 'El desierto posee poco valor para desarrollar una economía sólida, por las escasas facilidades para la vida humana.']
     },
 
     // ─── Conectores lógico-textuales ───

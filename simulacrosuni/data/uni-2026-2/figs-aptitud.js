@@ -1,6 +1,6 @@
 // Figuras de la prueba de Aptitud Académica y Humanidades (Admisión UNI 2026-2), dibujadas en SVG con los datos
 // del cuadernillo.
-const G = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const G = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 const T = 'font-family="\'Times New Roman\', serif"';
 const A = 'font-family="Arial, sans-serif" font-weight="600"';
 

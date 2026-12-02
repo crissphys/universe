@@ -1,7 +1,7 @@
 // Primer simulacro presencial de admisión UNI 2026-2 (60 preguntas).
 // Transcripción del cuadernillo. Todas las figuras están dibujadas en SVG (figs.js, F32 y F58) con los datos del cuadernillo.
 // El cuadernillo no trae clave: cada pregunta se resolvió aquí; las de actualidad se verificaron en la prensa.
-import FIGS from './figs.js?v=1';
+import FIGS from './figs.js?v=3';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 
@@ -136,7 +136,7 @@ export default {
     {q: R`Al conectar un resistor de 99&nbsp;Ω en paralelo con una batería, se hace circular una corriente de 100&nbsp;mA. ¿Cuál es la resistencia interna (en Ω) de la batería, si al ser cortocircuitada entrega 10&nbsp;A?`,
       o: ['0,25', '0,50', '0,75', '1,00', '1,25']},
     // ── Química ──
-    {q: R`El ácido sulfuroso es un compuesto muy usado en la fabricación del papel, mientras que el ácido peryódico se usa en la tinción de tejidos y células con fines hispatológicos. Al respecto, seleccione la alternativa que contiene las fórmulas químicas de dichos ácidos, respectivamente.`,
+    {q: R`El ácido sulfuroso es un compuesto muy usado en la fabricación del papel, mientras que el ácido peryódico se usa en la tinción de tejidos y células con fines histopatológicos. Al respecto, seleccione la alternativa que contiene las fórmulas químicas de dichos ácidos, respectivamente.`,
       o: [R`\(\mathrm{H_2SO_2}-\mathrm{HIO_3}\)`, R`\(\mathrm{H_2SO_3}-\mathrm{HIO}\)`, R`\(\mathrm{H_2SO_4}-\mathrm{HIO_2}\)`, R`\(\mathrm{H_2SO_3}-\mathrm{HIO_4}\)`, R`\(\mathrm{H_2SO_4}-\mathrm{HIO_4}\)`]},
     {q: R`Del siguiente grupo de compuestos: \(\mathrm{K_2O}\), \(\mathrm{CaO}\), \(\mathrm{SO_2}\), \(\mathrm{H_2O_2}\), señale la alternativa correcta.`,
       o: ['Son funciones triatómicas.', 'Todas son funciones ternarias.', 'Son óxidos básicos neutros.', 'Todas son funciones binarias.', 'En todas, el estado de oxidación del oxígeno es −2.']},

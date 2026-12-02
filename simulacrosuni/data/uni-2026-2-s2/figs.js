@@ -1,5 +1,5 @@
 // Figuras del 2.º simulacro UNI 2026-2, dibujadas en SVG con las medidas y rótulos del cuadernillo.
-const G = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const G = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 const hatch = (x1, x2, y) => Array.from({length: Math.floor((x2 - x1) / 9)}, (_, i) => `M${x1 + i * 9} ${y}l7 -8`).join('');
 
 export default {
@@ -14,12 +14,11 @@ export default {
 </svg>`,
 
   // 27: F, E y D colineales; A, B, C, D colineales
-  b27: `<svg viewBox="0 0 400 220" style="--w:400px" role="img" aria-label="Triángulo con base AD que contiene a B y C en ese orden. Desde E salen los segmentos EA, EB y EC; F, E y D están alineados, con F a la izquierda y arriba de E.">
-  <g ${G}><path d="M25 178L380 172M70 30L380 172M25 178L160 78L148 176M160 78L222 174"/></g>
-  <g fill="currentColor"><circle cx="70" cy="30" r="3.5"/><circle cx="160" cy="78" r="3.5"/><circle cx="148" cy="176" r="3.5"/><circle cx="222" cy="174" r="3.5"/><circle cx="380" cy="172" r="3.5"/></g>
-  <g font-size="18"><text x="58" y="22">F</text><text x="155" y="66">E</text><text x="12" y="200">A</text><text x="141" y="200">B</text><text x="214" y="198">C</text><text x="372" y="196">D</text></g>
+  b27: `<svg viewBox="0 0 400 225" style="--w:400px" role="img" aria-label="Triángulo con base AD que contiene a B y C en ese orden. Desde E salen los segmentos EA, EB y EC; F, E y D están alineados, con F a la izquierda y arriba de E.">
+  <g ${G}><path d="M25 200L380 189M80 13L380 189M25 200L165 65L153 197M165 65L224 194"/></g>
+  <g fill="currentColor"><circle cx="80" cy="13" r="3.5"/><circle cx="165" cy="65" r="3.5"/><circle cx="153" cy="197" r="3.5"/><circle cx="224" cy="194" r="3.5"/><circle cx="380" cy="189" r="3.5"/></g>
+  <g font-size="18"><text x="62" y="12">F</text><text x="158" y="54">E</text><text x="10" y="220">A</text><text x="146" y="220">B</text><text x="217" y="217">C</text><text x="372" y="212">D</text></g>
 </svg>`,
-
   // 31: circunferencia trigonométrica, OB ⟂ OP, θ medido desde (1, 0) en sentido horario
   b31: `<svg viewBox="0 0 400 360" style="--w:360px" role="img" aria-label="Circunferencia trigonométrica de centro O. El arco θ parte de (1, 0) y gira en sentido horario hasta un punto del cuarto cuadrante. B es un punto del tercer cuadrante tal que OB es perpendicular al radio que termina el arco θ. A es el pie de la perpendicular trazada desde B al eje X.">
   <g ${G}><path d="M20 180H372M364 175l9 5-9 5M200 345V22M195 30l5-9 5 9"/>
@@ -29,10 +28,10 @@ export default {
   <path d="M92.8 180h8v8h-8M200 180l7.7 9.2-9.2 7.7-7.7-9.2" stroke-width="1.2"/>
   <path d="M86 74c0 14 6 22 18 30M98 98l6 6 2-8"/></g>
   <path d="M290 287.2l-12 2 6-10z" fill="currentColor"/>
-  <g font-size="17"><text x="60" y="68" font-family="Arial, sans-serif" font-size="14" font-weight="600">C.T.</text>
-  <text x="86" y="172" font-family="Arial, sans-serif" font-size="14" font-weight="600">A</text><text x="78" y="290" font-family="Arial, sans-serif" font-size="14" font-weight="600">B</text>
-  <text x="186" y="172" font-family="Arial, sans-serif" font-size="14" font-weight="600">O</text><text x="296" y="308" font-size="20">θ</text>
-  <text x="206" y="26" font-family="Arial, sans-serif" font-size="16" font-weight="600">Y</text><text x="374" y="196" font-family="Arial, sans-serif" font-size="16" font-weight="600">X</text></g>
+  <g font-size="21"><text x="60" y="68" font-family="Arial, sans-serif" font-size="18" font-weight="600">C.T.</text>
+  <text x="86" y="172" font-family="Arial, sans-serif" font-size="18" font-weight="600">A</text><text x="78" y="290" font-family="Arial, sans-serif" font-size="18" font-weight="600">B</text>
+  <text x="186" y="172" font-family="Arial, sans-serif" font-size="18" font-weight="600">O</text><text x="296" y="308" font-size="25">θ</text>
+  <text x="206" y="26" font-family="Arial, sans-serif" font-size="20" font-weight="600">Y</text><text x="374" y="196" font-family="Arial, sans-serif" font-size="20" font-weight="600">X</text></g>
 </svg>`,
 
   // 34: circunferencia trigonométrica con tangentes en C y en A
