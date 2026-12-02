@@ -1,7 +1,7 @@
 // Admisión UNI 2026-2 · Segunda prueba: Matemática.
 // Transcripción pregunta por pregunta del cuadernillo del examen. Las fórmulas van en TeX (KaTeX) y las
 // figuras se dibujan en SVG (figs-matematica.js). La clave está codificada para que no se lea a simple vista.
-import FIGS from './figs-matematica.js?v=3';
+import FIGS from './figs-matematica.js?v=4';
 const R = String.raw;
 
 export default {

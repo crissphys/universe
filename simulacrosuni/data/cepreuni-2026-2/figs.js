@@ -20,10 +20,10 @@ function cross(cx, cy, n, s) {
 }
 
 // 37: diagrama de cada alternativa: CD punteada a 45° y el campo E
-const opt = (x, y, e) => `<g transform="translate(${x} ${y})"><path d="M0 40L40 0" ${G} stroke-width="1.2" stroke-dasharray="4 3"/><path d="M40 0l-8 2 6 6z" fill="currentColor"/>${e}
+const opt = (x, y, e) => `<g transform="translate(${x} ${y})"><path d="M0 40L40 0" ${G} stroke-width="1.4" stroke-dasharray="4 3"/><path d="M40 0l-8 2 6 6z" fill="currentColor"/>${e}
   <g font-size="12" font-style="italic" ${T}><text x="-8" y="52">C</text><text x="42" y="-2">D</text></g></g>`;
 const arrow = (x1, y1, x2, y2) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7; return `<path d="M${x1} ${y1}L${x2} ${y2}" ${G} stroke-width="1.4"/><path d="M${x2} ${y2}l${(-h * Math.cos(a - .4)).toFixed(1)} ${(-h * Math.sin(a - .4)).toFixed(1)}l${(h * Math.cos(a - .4) - h * Math.cos(a + .4)).toFixed(1)} ${(h * Math.sin(a - .4) - h * Math.sin(a + .4)).toFixed(1)}z" fill="currentColor"/>`; };
-const Elab = (x, y) => `<text x="${x}" y="${y}" font-size="12" ${T}>E</text><path d="M${x} ${y - 11}h8" stroke="currentColor" stroke-width=".9"/><path d="M${x + 8} ${y - 11}l-3-2v4z" fill="currentColor"/>`;
+const Elab = (x, y) => `<text x="${x}" y="${y}" font-size="12" ${T}>E</text><path d="M${x} ${y - 11}h8" stroke="currentColor" stroke-width="1.3"/><path d="M${x + 8} ${y - 11}l-3-2v4z" fill="currentColor"/>`;
 
 export default {
   c01: `<svg viewBox="0 0 250 300" style="--w:250px" role="img" aria-label="Cuatro esquemas, cada uno con un círculo arriba, un triángulo en el medio y dos círculos abajo. Primero: 11 arriba, 21 en el triángulo, 2 y 5 abajo. Segundo: 8, 19, 3 y 3. Tercero: 18, 31, 7 y 2. Cuarto: 25, x, 8 y 2.">
@@ -33,20 +33,20 @@ export default {
   ${box(30, 22, 3, 3, 3, 9, 0)}${box(150, 22, '−6', 2, 4, 7, 8)}${box(78, 106, 2, 5, '−3', '−9', 5)}${box(176, 106, 3, 4, '<tspan font-style="italic">n</tspan>', 8, '<tspan font-style="italic">n</tspan>')}
 </svg>`,
   c06: `<svg viewBox="0 0 330 150" style="--w:330px" role="img" aria-label="Sucesión de figuras en forma de cruz. Figura 1: cinco cuadraditos en cruz. Figura 2: un bloque de 3 por 3 con un cuadradito más en cada lado. Figura 3: un bloque de 5 por 5 con un cuadradito más en cada lado.">
-  <g ${G} stroke-width="1.2">${cross(32, 62, 1, 13)}${cross(104, 62, 2, 13)}${cross(222, 62, 3, 13)}</g>
+  <g ${G} stroke-width="1.4">${cross(32, 62, 1, 13)}${cross(104, 62, 2, 13)}${cross(222, 62, 3, 13)}</g>
   <g fill="currentColor"><circle cx="300" cy="62" r="2"/><circle cx="308" cy="62" r="2"/><circle cx="316" cy="62" r="2"/></g>
   <g font-size="14" text-anchor="middle" ${T}><text x="32" y="138">Figura 1</text><text x="104" y="138">Figura 2</text><text x="222" y="138">Figura 3</text></g>
 </svg>`,
   c31: `<svg viewBox="0 0 240 232" style="--w:250px" role="img" aria-label="Prisma hexagonal regular. En la cara superior se rotulan los vértices consecutivos B y C; bajo C está la arista lateral CD, con N en su punto medio. En la base inferior, después de D vienen P y E.">
   <path d="M18 40L92 12H194L224 40L148 68H46Z" fill="currentColor" opacity=".35"/>
-  <path d="M18 40H46V188H18ZM46 68H148V218H46ZM148 68L224 40V188L148 218Z" fill="currentColor" opacity=".12"/>
+  <path d="M18 40L46 68V218L18 188ZM46 68H148V218H46ZM148 68L224 40V188L148 218Z" fill="currentColor" opacity=".12"/>
   <g ${G}><path d="M18 40L92 12H194L224 40L148 68H46Z"/><path d="M18 40V188M46 68V218M148 68V218M224 40V188"/><path d="M18 188L46 218H148L224 188"/></g>
-  <g ${G} stroke-dasharray="5 4" stroke-width="1.2"><path d="M92 12V160M194 12V160M18 188L92 160H194L224 188"/></g>
-  <g font-size="14" ${T}><text x="86" y="9">B</text><text x="192" y="9">C</text><text x="198" y="90">N</text><text x="182" y="156">D</text><text x="226" y="198">P</text><text x="142" y="210">E</text></g>
+  <g ${G} stroke-dasharray="5 4" stroke-width="1.4"><path d="M92 12V160M194 12V160M18 188L92 160H194L224 188"/></g>
+  <g font-size="14" ${T}><text x="86" y="9">B</text><text x="192" y="9">C</text><text x="198" y="90">N</text><text x="178" y="152">D</text><text x="226" y="198">P</text><text x="141" y="236">E</text></g>
 </svg>`,
   c37: `<svg viewBox="0 0 220 210" style="--w:220px" role="img" aria-label="Región cuadrada ABCD (A arriba a la izquierda, D arriba a la derecha, B abajo a la derecha y C abajo a la izquierda) con un campo magnético uniforme B que entra al plano (aspas). La partícula entra por C con velocidad v en la dirección de la diagonal CD.">
-  <rect x="25" y="20" width="170" height="170" ${G} stroke-width="1.2" stroke-dasharray="5 4"/>
-  <path d="M25 190L195 20" ${G} stroke-width="1.2" stroke-dasharray="5 4"/>
+  <rect x="25" y="20" width="170" height="170" ${G} stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M25 190L195 20" ${G} stroke-width="1.4" stroke-dasharray="5 4"/>
   <g fill="currentColor"><path d="M110 105l-9 3 6 6z"/><path d="M70 145l-9 3 6 6z"/><path d="M150 65l-9 3 6 6z"/><path d="M192 23l-9 3 6 6z"/></g>
   ${arrow(28, 187, 50, 165)}
   <g font-size="13" text-anchor="middle" ${T}>${[[80, 45], [125, 45], [40, 85], [80, 85], [175, 85], [40, 125], [125, 125], [175, 125], [80, 165], [125, 165], [175, 165]].map(([x, y]) => `<text x="${x}" y="${y}">×</text>`).join('')}</g>
@@ -55,7 +55,7 @@ export default {
   c37o: `<svg viewBox="0 0 300 250" style="--w:300px" role="img" aria-label="Alternativas. A: E horizontal hacia la derecha, formando 45° con CD. B: E horizontal hacia la izquierda, formando 45° con CD. C: E vertical hacia arriba, formando 45° con CD. D: E perpendicular a CD, hacia abajo y a la derecha. E: E perpendicular a CD, hacia arriba y a la izquierda.">
   ${opt(40, 15, `${arrow(20, 20, 50, 20)}${Elab(48, 36)}<text x="2" y="16" font-size="11" ${T}>45°</text>`)}
   ${opt(190, 15, `${arrow(30, 12, 0, 12)}${Elab(10, 8)}<text x="40" y="22" font-size="11" ${T}>45°</text>`)}
-  ${opt(40, 105, `${arrow(10, 40, 10, 5)}<text x="14" y="18" font-size="11" ${T}>45°</text>`)}
+  ${opt(40, 105, `${arrow(10, 40, 10, 5)}${Elab(15, 12)}<text x="-16" y="12" font-size="11" ${T}>45°</text>`)}
   ${opt(190, 105, `${arrow(8, 8, 40, 42)}${Elab(36, 56)}`)}
   ${opt(40, 190, `${arrow(32, 34, 2, 4)}${Elab(-4, 2)}`)}
   <g font-family="Arial, sans-serif" font-size="14" font-weight="600"><text x="8" y="44">A)</text><text x="158" y="44">B)</text><text x="8" y="134">C)</text><text x="158" y="134">D)</text><text x="8" y="219">E)</text></g>
@@ -63,23 +63,23 @@ export default {
   c39: `<svg viewBox="0 0 320 200" style="--w:320px" role="img" aria-label="La partícula parte del reposo en A, a 1,4 m de altura, y baja por una superficie curva hasta B, en el suelo. En A actúan F1 (hacia abajo a la izquierda), F2 (hacia abajo a la derecha), F3 (hacia la derecha) y F4 (hacia arriba a la derecha).">
   <g ${G}><path d="M30 180H300M30 40V180M24 40h12M24 180h12"/><path d="M30 40l-4 9h8zM30 180l-4-9h8z" fill="currentColor"/>
   <path d="M110 40C150 44 190 50 205 90S225 172 270 180" stroke-dasharray="3 4" stroke-width="2"/><circle cx="110" cy="40" r="6" fill="#fff"/></g>
-  ${arrow(104, 44, 80, 58)}${arrow(113, 46, 122, 66)}${arrow(116, 41, 158, 46)}${arrow(115, 36, 145, 20)}
+  ${arrow(104, 44, 80, 58)}${arrow(113, 46, 122, 66)}${arrow(116, 39, 156, 30)}${arrow(115, 36, 145, 20)}
   <g font-size="17" ${T}><text x="102" y="30">A</text><text x="268" y="196">B</text><text x="36" y="114">1,4 m</text>
-  <text x="66" y="72">F<tspan font-size="12" dy="3">1</tspan></text><text x="118" y="82">F<tspan font-size="12" dy="3">2</tspan></text><text x="162" y="40">F<tspan font-size="12" dy="3">3</tspan></text><text x="148" y="18">F<tspan font-size="12" dy="3">4</tspan></text></g>
+  <text x="66" y="72">F<tspan font-size="12" dy="3">1</tspan></text><text x="118" y="82">F<tspan font-size="12" dy="3">2</tspan></text><text x="160" y="35">F<tspan font-size="12" dy="3">3</tspan></text><text x="128" y="14">F<tspan font-size="12" dy="3">4</tspan></text></g>
 </svg>`,
   c40: `<svg viewBox="0 0 300 180" style="--w:300px" role="img" aria-label="Recipiente grande con agua. Un cubo de 10 cm de arista está completamente sumergido, con su cara superior al nivel de la superficie del agua.">
-  <g ${G} stroke-width="1.2"><path d="M20 30H280M20 168H280M20 175H280"/>
-  ${Array.from({length: 11}, (_, i) => `<path d="M24 ${42 + i * 12}${Array.from({length: 16}, () => 'q4 -4 8 0t8 0').join('')}" stroke-width=".9"/>`).join('')}
+  <g ${G} stroke-width="1.4"><path d="M20 30H280M20 168H280M20 175H280"/>
+  ${Array.from({length: 11}, (_, i) => `<path d="M24 ${42 + i * 12}${Array.from({length: 16}, () => 'q4 -4 8 0t8 0').join('')}" stroke-width="1.3"/>`).join('')}
   <rect x="100" y="30" width="70" height="70" fill="#fff" stroke-width="1.6"/>
-  <clipPath id="c40clip"><rect x="100" y="30" width="70" height="70"/></clipPath><path clip-path="url(#c40clip)" d="${Array.from({length: 15}, (_, i) => `M${60 + i * 10} 100l70 -70`).join('')}" stroke-width=".9"/></g>
+  <clipPath id="c40clip"><rect x="100" y="30" width="70" height="70"/></clipPath><path clip-path="url(#c40clip)" d="${Array.from({length: 15}, (_, i) => `M${60 + i * 10} 100l70 -70`).join('')}" stroke-width="1.3"/></g>
   <path d="M240 18v40M236 52l4 8 4-8" ${G}/><text x="222" y="14" font-size="14" ${T}>Agua</text>
 </svg>`,
   c41: `<svg viewBox="0 0 260 330" style="--w:240px" role="img" aria-label="Arriba: ejes x, y, z y una espira cuadrada horizontal; el campo B forma 30° con el plano de la espira. Abajo: gráfica de Bz en teslas contra t: vale 0,5 T en t = 0, sube linealmente a 1 T en t = 2 s y baja linealmente a 0 en t = 6 s.">
   <g ${G} stroke-width="1.4"><path d="M40 70V30M36 36l4-7 4 7M40 70H72M66 66l7 4-7 4M40 70L22 86M24 80l-3 7 7-2"/>
   <path d="M90 130L130 90H230L190 130Z"/><path d="M140 110V20" stroke-dasharray="5 4"/><path d="M140 110L200 50M193 52l8-3-3 8"/><path d="M140 110h12" stroke-dasharray="3 3"/>
-  <path d="M160 110A20 20 0 0 0 154 96" stroke-width="1"/></g>
-  <g font-size="15" ${T}><text x="34" y="24">z</text><text x="76" y="68">y</text><text x="10" y="96">x</text><text x="202" y="46" font-weight="700">B</text><path d="M202 34h9" stroke="currentColor" stroke-width=".9"/><text x="158" y="104">30°</text></g>
-  <g ${G} stroke-width="1.4"><path d="M50 310V170M46 176l4-7 4 7M50 310H232M226 306l7 4-7 4"/><path d="M50 245L104 195L212 310" stroke-width="2"/><path d="M50 195H104V310" stroke-dasharray="5 4" stroke-width="1"/></g>
+  <path d="M160 110A20 20 0 0 0 154 96" stroke-width="1.3"/></g>
+  <g font-size="15" ${T}><text x="34" y="24">z</text><text x="76" y="68">y</text><text x="10" y="96">x</text><text x="202" y="46" font-weight="700">B</text><path d="M201 33h10M208 30l4 3-4 3" stroke="currentColor" stroke-width="1.3" fill="none"/><text x="164" y="116">30°</text></g>
+  <g ${G} stroke-width="1.4"><path d="M50 310V170M46 176l4-7 4 7M50 310H232M226 306l7 4-7 4"/><path d="M50 245L104 195L212 310" stroke-width="2"/><path d="M50 195H104V310" stroke-dasharray="5 4" stroke-width="1.3"/></g>
   <g font-size="15" ${T}><text x="24" y="162">B<tspan font-size="10" dy="3">z</tspan><tspan dy="-3">(T)</tspan></text><text x="38" y="199">1</text><text x="24" y="249">0,5</text><text x="38" y="314">0</text>
   <text x="46" y="326">0</text><text x="100" y="326">2</text><text x="208" y="326">6</text><text x="238" y="314">t</text></g>
 </svg>`,
@@ -93,6 +93,6 @@ export default {
   <text x="18" y="160">X</text><text x="302" y="160">Y</text></g>
 </svg>`,
   c49: `<svg viewBox="0 0 240 90" style="--w:220px" role="img" aria-label="Fórmula de esqueleto: una cadena en zigzag con un doble enlace entre el tercer y el cuarto carbono y una ramificación metilo en el segundo carbono; es (CH3)2CH–CH=CH–CH3 en disposición trans.">
-  <g ${G} stroke-width="2"><path d="M62 6V40L14 70M62 40L116 70L172 40L226 70"/><path d="M124 77L167 53" stroke-width="2"/></g>
+  <g ${G} stroke-width="2"><path d="M62 6V40L14 70M62 40L116 70L172 40L226 70"/><path d="M127 71L166 50" stroke-width="2"/></g>
 </svg>`
 };

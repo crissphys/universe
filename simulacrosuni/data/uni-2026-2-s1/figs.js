@@ -48,7 +48,7 @@ const a03 = `<svg viewBox="0 0 470 250" style="--w:470px" role="img" aria-label=
 // ── Pregunta 5: tres figuras de cuadrado central con cuatro triángulos ──
 function star(cx, cy, t, l, c, r, b) {
   const s = 22, h = 34, w = 50; // medio lado del cuadrado, altura de los triángulos de arriba y abajo, ancho de los laterales
-  return `<g ${G} stroke-width="1.2"><rect x="${cx - s}" y="${cy - s}" width="${2 * s}" height="${2 * s}"/>
+  return `<g ${G} stroke-width="1.4"><rect x="${cx - s}" y="${cy - s}" width="${2 * s}" height="${2 * s}"/>
     <path d="M${cx - s} ${cy - s}L${cx} ${cy - s - h}L${cx + s} ${cy - s}M${cx - s} ${cy + s}L${cx} ${cy + s + h}L${cx + s} ${cy + s}M${cx - s} ${cy - s}L${cx - s - w} ${cy}L${cx - s} ${cy + s}M${cx + s} ${cy - s}L${cx + s + w} ${cy}L${cx + s} ${cy + s}"/></g>
     <g font-size="14" text-anchor="middle"><text x="${cx}" y="${cy - s - 9}">${t}</text><text x="${cx}" y="${cy + 5}">${c}</text><text x="${cx}" y="${cy + s + 19}">${b}</text>
     <text x="${cx - s - 14}" y="${cy + 5}">${l}</text><text x="${cx + s + 14}" y="${cy + 5}">${r}</text></g>`;
@@ -82,9 +82,9 @@ export default {
   // 1: temperatura de 25 °C a las 9 h a 40 °C a las 14 h
   a01: `<svg viewBox="0 0 330 230" style="--w:330px" role="img" aria-label="Gráfica de la temperatura en grados Celsius contra la hora: una recta que va de 25 °C a las 9 h hasta 40 °C a las 14 h. Hay líneas punteadas desde 40 en el eje vertical hasta las 14 h y desde ahí hasta el eje horizontal.">
   <g ${G}><path d="M90 210V30M85 38l5-9 5 9M74 190H300M292 185l9 5-9 5"/><path d="M90 150L250 70" stroke-width="2"/>
-  <path d="M90 70H250V190" stroke-dasharray="6 5" stroke-width="1.2"/><path d="M85 70h10M85 150h10M250 186v8"/></g>
-  <g font-size="15"><text x="40" y="18">Temperatura</text><text x="64" y="34">(°C)</text><text x="58" y="75">40</text><text x="58" y="155">25</text>
-  <text x="93" y="208">9h</text><text x="238" y="210">14h</text><text x="276" y="180">hora</text></g>
+  <path d="M90 70H250V190" stroke-dasharray="6 5" stroke-width="1.4"/><path d="M85 70h10M85 150h10M250 186v8"/></g>
+  <g font-size="15"><text x="40" y="18">Temperatura</text><text x="50" y="34">(°C)</text><text x="58" y="75">40</text><text x="58" y="155">25</text>
+  <text x="96" y="210">9h</text><text x="238" y="210">14h</text><text x="276" y="180">hora</text></g>
 </svg>`,
   a03,
   a05,
@@ -92,9 +92,9 @@ export default {
   // 28: tres partículas y sus velocidades
   a28: `<svg viewBox="0 0 330 120" style="--w:360px" role="img" aria-label="Ejes X e Y. Una partícula de 2 kg se mueve hacia la derecha a 3 m/s. La partícula C, de 1 kg, se mueve con velocidad vC hacia abajo y a la izquierda. Otra partícula de 1 kg se mueve hacia arriba a 2 m/s.">
   <g ${G}><path d="M22 98H62M56 94l7 4-7 4M28 104V60M24 66l4-7 4 7"/>
-  <circle cx="110" cy="34" r="7"/><path d="M117 34h30M141 30l7 4-7 4"/><path d="M84 30h14M80 34h18M84 38h14" stroke-width="1"/>
-  <circle cx="190" cy="74" r="7"/><path d="M185 79L162 96M164 89l-3 8 8-1"/><path d="M196 64l10-8M199 69l11-7M201 75l10-7" stroke-width="1"/>
-  <circle cx="282" cy="78" r="7"/><path d="M282 66V34M278 40l4-7 4 7"/><path d="M278 87v12M282 87v14M286 87v12" stroke-width="1"/></g>
+  <circle cx="110" cy="34" r="7"/><path d="M117 34h30M141 30l7 4-7 4"/><path d="M84 30h14M80 34h18M84 38h14" stroke-width="1.3"/>
+  <circle cx="190" cy="74" r="7"/><path d="M185 79L162 96M164 89l-3 8 8-1"/><path d="M196 64l10-8M199 69l11-7M201 75l10-7" stroke-width="1.3"/>
+  <circle cx="282" cy="78" r="7"/><path d="M282 66V34M278 40l4-7 4 7"/><path d="M278 87v12M282 87v14M286 87v12" stroke-width="1.3"/></g>
   <g font-size="16"><text x="34" y="62" font-style="italic">Y</text><text x="54" y="114" font-style="italic">X</text>
   <text x="122" y="22">3 m/s</text><text x="98" y="58" font-weight="700">2 kg</text>
   <text x="184" y="50" font-style="italic">C</text><text x="148" y="80" font-style="italic">v<tspan font-size="12" dy="3">C</tspan></text><text x="176" y="104" font-weight="700">1 kg</text>
@@ -106,11 +106,13 @@ export default {
   <g transform="rotate(26.6 10 70)">
     <path d="M18 52H178V12H198V70H18Z" fill="currentColor" opacity=".22"/><path d="M18 52H178V12H198V70H18Z" ${G}/>
     <rect x="40" y="24" width="28" height="28" fill="currentColor" opacity=".35"/><rect x="40" y="24" width="28" height="28" ${G}/>
-    <path d="M68 38h10l4-8 4 16 4-16 4 16 4-16 4 16 4-16 4 8h56" ${G} stroke-width="1.3"/>
+    <path d="M68 38h6l4.25-8 8.5 16 8.5 -16 8.5 16 8.5 -16 8.5 16 8.5 -16 8.5 16 8.5 -16 8.5 16 8.5 -16 8.5 16 4.25 8h2" ${G} stroke-width="1.4"/>
     <path d="M250 70l14-8v8" fill="currentColor"/>
+    <path d="M4 55h12M2 60h14M4 65h12" ${G} stroke-width="1.4"/>
+    <text x="47" y="44" font-size="15" font-style="italic">m</text>
   </g>
   <g ${G}><path d="M210 30V62M205 54l5 9 5-9"/></g>
-  <g font-size="14" font-style="italic"><text x="72" y="72">m</text><text x="168" y="148">M</text><text x="220" y="48" font-size="18">g</text><text x="236" y="158" transform="rotate(26.6 236 158)">clavo</text></g>
+  <g font-size="14" font-style="italic"><text x="168" y="148">M</text><text x="220" y="48" font-size="18">g</text><text x="236" y="158" transform="rotate(26.6 236 158)">clavo</text></g>
 </svg>`,
   // 33: bloque unido a un resorte sin deformar; P a 0,2 m de su posición
   a33: `<svg viewBox="0 0 360 170" style="--w:360px" role="img" aria-label="Pared a la izquierda y piso horizontal. Un resorte sin deformar une la pared con el bloque m. El punto P está sobre el piso, 0,2 m a la izquierda de la cara del bloque.">

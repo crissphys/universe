@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261202-sx8';
+const VERSION = '20261202-sx10';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -216,6 +216,19 @@ function home() {
 function figure(d, e, id, extra = '') {
   return d.svgs?.[id] ? `<figure class="sx-fig sx-fig--svg ${extra}">${d.svgs[id]}</figure>` : '';
 }
+// Encuadre: el viewBox de cada figura se ajusta a lo que realmente está dibujado (trazos y rótulos) con un
+// margen fijo, sin cambiar la escala; así ningún trazo queda cortado ni sobra espacio en blanco.
+function fitFigures(scope) {
+  const PAD = 7;
+  for (const svg of scope.querySelectorAll('.sx-fig--svg svg:not([data-fit])')) {
+    const vb = svg.viewBox.baseVal, b = svg.getBBox();
+    if (!vb || !vb.width || !b.width) continue;
+    const w = parseFloat(getComputedStyle(svg).getPropertyValue('--w')) || 420, nw = b.width + 2 * PAD, nh = b.height + 2 * PAD;
+    svg.setAttribute('viewBox', `${(b.x - PAD).toFixed(1)} ${(b.y - PAD).toFixed(1)} ${nw.toFixed(1)} ${nh.toFixed(1)}`);
+    svg.style.setProperty('--w', `${Math.max(150, Math.round(w * nw / vb.width))}px`);
+    svg.dataset.fit = '';
+  }
+}
 const visible = html => html.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/\\[a-zA-Z]+/g, '').replace(/[{}\\()^_]/g, '').trim().length;
 const layoutOf = q => q.ofig ? 'letters' : q.cols === 1 ? 'list' : Math.max(...q.o.map(visible)) <= 16 ? 'cols' : 'list';
 function questionHTML(d, e, t, i, answer, review) {
@@ -303,7 +316,7 @@ function showQuestion(i, focus = true) {
   const card = $('[data-card]');
   card.innerHTML = questionHTML(d, e, t, i, r.answers[i], false) +
     `<footer class="sx-qfoot"><button type="button" class="sx-link" data-act="clear"${r.answers[i] ? '' : ' hidden'}>Borrar respuesta</button></footer>`;
-  typeset(card); fitOptions(card);
+  typeset(card); fitOptions(card); fitFigures(card);
   if (!reduced.matches && focus) card.animate([{opacity: 0, transform: `translateX(${dir * 10}px)`}, {opacity: 1, transform: 'none'}], {duration: 200, easing: 'cubic-bezier(.23,1,.32,1)'});
   paintNav();
   if (focus) { card.focus({preventScroll: true}); if (card.getBoundingClientRect().top < 0) scrollTo({top: scrollY + card.getBoundingClientRect().top - 84, behavior: reduced.matches ? 'auto' : 'smooth'}); }
@@ -368,7 +381,7 @@ async function results(e, t, d) {
       <div class="sx-list">${d.questions.map((_, i) => `<article class="sx-card sx-card--review is-${stateOf(i)}" id="sx-q${i + 1}" data-state="${stateOf(i)}">${questionHTML(d, e, t, i, r.answers[i], true)}</article>`).join('')}</div>
     </section>
     <div class="sx-again"><a class="sx-btn sx-btn--primary" href="#">Volver a los simulacros</a><button type="button" class="sx-btn" data-act="retake" data-exam="${e.id}" data-test="${t.id}">Volver a rendir</button></div>`;
-  typeset(root); fitOptions(root);
+  typeset(root); fitOptions(root); fitFigures(root);
   countUp($('[data-count-to]'), g.score);
   const s = await loadStats(t), box = $('[data-compare]');
   if (s && box) {

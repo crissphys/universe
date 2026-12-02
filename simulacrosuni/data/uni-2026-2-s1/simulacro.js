@@ -1,7 +1,7 @@
 // Primer simulacro presencial de admisión UNI 2026-2 (60 preguntas).
 // Transcripción del cuadernillo. Todas las figuras están dibujadas en SVG (figs.js, F32 y F58) con los datos del cuadernillo.
 // El cuadernillo no trae clave: cada pregunta se resolvió aquí; las de actualidad se verificaron en la prensa.
-import FIGS from './figs.js?v=3';
+import FIGS from './figs.js?v=4';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 
@@ -9,7 +9,7 @@ const F32 = `<svg viewBox="0 0 380 215" style="--w:380px" role="img" aria-label=
   <g fill="none" stroke="currentColor" stroke-width="1.6">
     <path d="M40 190V22M34 30l6-10 6 10M40 180H322M314 174l10 6-10 6"/>
     <path d="M40 115L100 50L160 115H220L280 180" stroke-width="2.2"/>
-    <path d="M40 50H100V180M40 115H160M160 115V180M220 115V180" stroke-dasharray="5 4" stroke-width="1.2"/>
+    <path d="M40 50H100V180M40 115H160M160 115V180M220 115V180" stroke-dasharray="5 4" stroke-width="1.4"/>
     <path d="M36 50h8M36 115h8M100 176v8M160 176v8M220 176v8M280 176v8"/>
     <rect x="232" y="30" width="44" height="26"/><path d="M276 43h28M298 38l8 5-8 5M216 56h120M328 51l9 5-9 5"/>
   </g>
@@ -20,11 +20,11 @@ const F32 = `<svg viewBox="0 0 380 215" style="--w:380px" role="img" aria-label=
 
 const F58 = `<svg viewBox="0 0 300 290" style="--w:300px" role="img" aria-label="Circunferencia trigonométrica de centro O. Q es el punto más alto, T el punto de tangencia sobre el eje X, con una recta tangente vertical. El arco α va de T a M, en el segundo cuadrante, pasando por Q. La recta MO corta a la tangente en P. N es la intersección de la vertical por M con la horizontal por P.">
   <g fill="none" stroke="currentColor" stroke-width="1.5">
-    <path d="M20 150H282M274 145l9 5-9 5M150 278V20M145 28l5-9 5 9M250 278V20M245 28l5-9 5 9M250 262l-5-9h10z"/>
+    <path d="M20 150H282M274 145l9 5-9 5M150 278V20M145 28l5-9 5 9M250 280V20M245 28l5-9 5 9M245 272l5 9 5-9"/>
     <circle cx="150" cy="150" r="100"/>
     <path d="M250 150A100 100 0 0 0 73.4 85.7" stroke-width="3.2"/>
     <path d="M73.4 85.7L250 233.9M73.4 85.7V233.9H250"/>
-    <path d="M240 150v-10h10M73.4 223.9h10v10M140 233.9v-10h10" stroke-width="1.2"/>
+    <path d="M240 150v-10h10M73.4 223.9h10v10M140 233.9v-10h10" stroke-width="1.4"/>
   </g>
   <path d="M73.4 85.7l13-1.5-6.5 9.5z" fill="currentColor"/>
   <g fill="currentColor"><circle cx="73.4" cy="85.7" r="3"/><circle cx="150" cy="50" r="3"/><circle cx="250" cy="150" r="3"/><circle cx="250" cy="233.9" r="3"/><circle cx="73.4" cy="233.9" r="3"/><circle cx="150" cy="150" r="2.5"/></g>

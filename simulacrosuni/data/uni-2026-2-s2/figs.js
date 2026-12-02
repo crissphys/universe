@@ -5,10 +5,10 @@ const hatch = (x1, x2, y) => Array.from({length: Math.floor((x2 - x1) / 9)}, (_,
 export default {
   // 6: bloque colgado con q1 en su base y q2 debajo
   b06: `<svg viewBox="0 0 150 230" style="--w:170px" role="img" aria-label="Bloque de madera suspendido de un hilo desde el techo. En la base del bloque está incrustada la carga positiva q1; debajo, en la misma vertical, se acerca la carga negativa q2.">
-  <g ${G}><path d="M20 22H130"/><path d="${hatch(22, 130, 20)}" stroke-width="1.2"/>
+  <g ${G}><path d="M20 22H130"/><path d="${hatch(22, 130, 20)}" stroke-width="1.4"/>
   <path d="M75 22V100"/><rect x="48" y="100" width="54" height="50"/>
   <clipPath id="b06clip"><rect x="48" y="100" width="54" height="50"/></clipPath>
-  <path clip-path="url(#b06clip)" d="${Array.from({length: 16}, (_, i) => `M${4 + i * 7} 154l44 -58`).join('')}" stroke-width=".8" opacity=".6"/>
+  <path clip-path="url(#b06clip)" d="${Array.from({length: 16}, (_, i) => `M${4 + i * 7} 154l44 -58`).join('')}" stroke-width="1.4"/>
   <circle cx="75" cy="138" r="9" fill="#fff"/><path d="M70 138h10M75 133v10"/>
   <path d="M75 150V192" stroke-dasharray="5 4"/><circle cx="75" cy="202" r="9"/><path d="M70 202h10"/></g>
 </svg>`,
@@ -25,8 +25,8 @@ export default {
   <circle cx="200" cy="180" r="140"/>
   <path d="M340 180A140 140 0 0 1 290 287.2" stroke-width="3"/>
   <path d="M200 180L290 287.2M200 180L92.8 270M92.8 180V270"/>
-  <path d="M92.8 180h8v8h-8M200 180l7.7 9.2-9.2 7.7-7.7-9.2" stroke-width="1.2"/>
-  <path d="M86 74c0 14 6 22 18 30M98 98l6 6 2-8"/></g>
+  <path d="M92.8 180h8v8h-8M200 180l7.7 9.2-9.2 7.7-7.7-9.2" stroke-width="1.4"/>
+  <path d="M84 72c0 14 5 22 16 28"/></g><path d="M106 104l-11-1 5-7z" fill="currentColor"/>
   <path d="M290 287.2l-12 2 6-10z" fill="currentColor"/>
   <g font-size="21"><text x="60" y="68" font-family="Arial, sans-serif" font-size="18" font-weight="600">C.T.</text>
   <text x="86" y="172" font-family="Arial, sans-serif" font-size="18" font-weight="600">A</text><text x="78" y="290" font-family="Arial, sans-serif" font-size="18" font-weight="600">B</text>
@@ -38,8 +38,8 @@ export default {
   b34: `<svg viewBox="0 0 360 330" style="--w:320px" role="img" aria-label="Circunferencia trigonométrica de centro O. C es el punto más alto y por él pasa la recta tangente horizontal. El radio OA forma el ángulo θ con el eje X y su prolongación corta a la tangente por C en B. La tangente por A corta al eje vertical en D.">
   <g ${G}><path d="M20 220H350M120 20V320"/><circle cx="120" cy="220" r="95"/>
   <path d="M120 125H350M120 220L268 116M120 54.4L236 220"/>
-  <path d="M152 220A32 32 0 0 0 146.2 201.6" stroke-width="1.2"/></g>
-  <g font-size="18" font-style="italic"><text x="100" y="58">D</text><text x="100" y="118">C</text><text x="252" y="150">B</text><text x="200" y="196">A</text><text x="102" y="246">O</text><text x="156" y="212">θ</text></g>
+  <path d="M152 220A32 32 0 0 0 146.2 201.6" stroke-width="1.4"/></g>
+  <g font-size="18" font-style="italic"><text x="100" y="58">D</text><text x="100" y="118">C</text><text x="252" y="150">B</text><text x="184" y="190">A</text><text x="102" y="246">O</text><text x="156" y="212">θ</text></g>
 </svg>`,
 
   // 44: rueda de 8 sectores

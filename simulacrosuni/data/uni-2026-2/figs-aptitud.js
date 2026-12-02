@@ -45,15 +45,15 @@ export default {
   <g font-size="15" ${A}><text x="2" y="24">A)</text><text x="146" y="24">B)</text><text x="290" y="24">C)</text><text x="2" y="156">D)</text><text x="146" y="156">E)</text></g>
 </svg>`,
   h07: `<svg viewBox="0 0 300 230" style="--w:300px" role="img" aria-label="Triángulo ABC recto en B, con A arriba y C a la derecha. BH es la altura relativa a la hipotenusa AC; el ángulo en A mide α.">
-  <g ${G}><path d="M28 20L30 205L280 205Z"/><path d="M30 205L140 102"/>
-  <path d="M28 46A26 26 0 0 0 49 38" stroke-width="1.3"/></g>
+  <g ${G}><path d="M30 20V205H280Z"/><path d="M30 205L140 102"/>
+  <path d="M30 46A26 26 0 0 0 50.8 35.6" stroke-width="1.3"/></g>
   <rect x="30" y="191" width="14" height="14" fill="currentColor"/><path d="M140 102l-10.2 9.6 9.6 10.2 10.2-9.6z" fill="currentColor"/>
   <g font-size="22" font-style="italic" ${T}><text x="8" y="22">A</text><text x="10" y="224">B</text><text x="282" y="224">C</text><text x="144" y="94">H</text><text x="34" y="66">α</text></g>
 </svg>`,
   h13: `<svg viewBox="0 0 330 290" style="--w:330px" role="img" aria-label="Histograma del número de alumnos según preguntas contestadas, en intervalos de 5: de 0 a 5, 2 alumnos; de 5 a 10, 4; de 10 a 15, 5; de 15 a 20, 8; de 20 a 25, 6; de 25 a 30, 9; de 30 a 35, 5; de 35 a 40, 1.">
-  <g ${G} stroke-width="1.4"><path d="M50 250V12M45 20l5-9 5 9M50 250H316M308 245l9 5-9 5"/>
+  <g ${G} stroke-width="1.4"><path d="M50 250V2M45 10l5-9 5 9M50 250H316M308 245l9 5-9 5"/>
   ${H13.map((v, i) => `<rect x="${50 + i * 30}" y="${250 - v * 23}" width="30" height="${v * 23}"/>`).join('')}</g>
-  <g ${G} stroke-width="1" stroke-dasharray="5 4">${[9, 8, 6, 5, 4, 2, 1].map(v => { const i = H13.lastIndexOf(v); const end = i >= 0 ? 50 + i * 30 : 50; return `<path d="M50 ${250 - v * 23}H${Math.max(end, 50)}"/>`; }).join('')}</g>
+  <g ${G} stroke-width="1.3" stroke-dasharray="5 4">${[9, 8, 6, 5, 4, 2, 1].map(v => { const i = H13.lastIndexOf(v); const end = i >= 0 ? 50 + i * 30 : 50; return `<path d="M50 ${250 - v * 23}H${Math.max(end, 50)}"/>`; }).join('')}</g>
   <g font-size="13" text-anchor="end" ${T}>${[1, 2, 4, 5, 6, 8, 9, 10].map(v => `<text x="44" y="${254 - v * 23}">${v}</text>`).join('')}</g>
   <g font-size="13" text-anchor="middle" ${T}>${[5, 10, 15, 20, 25, 30, 35, 40].map((v, i) => `<text x="${80 + i * 30}" y="268">${v}</text>`).join('')}<text x="190" y="286">Preguntas contestadas</text>
   <text transform="translate(16 140) rotate(-90)">Número de alumnos</text></g>
@@ -74,7 +74,7 @@ export default {
   h19: `<svg viewBox="0 0 380 270" style="--w:380px" role="img" aria-label="Diagrama de barras del número de alumnos según la cantidad de frutas que consumen a la semana: 0 frutas, 11 alumnos; 1, 10; 2, 11; 3, 9; 4, 9; 5, 8; 6, 8; 7, 4; 8, 2.">
   <g ${G} stroke-width="1.4"><path d="M44 236V22M44 236H372"/>
   ${H19.map((v, i) => `<rect x="${58 + i * 35}" y="${236 - v * 18}" width="24" height="${v * 18}"/>`).join('')}</g>
-  <g ${G} stroke-width="1" stroke-dasharray="5 4">${[11, 10, 9, 8, 7, 6, 5, 4, 3, 2].map(v => `<path d="M40 ${236 - v * 18}H370"/>`).join('')}</g>
+  <g ${G} stroke-width="1.3" stroke-dasharray="5 4">${[11, 10, 9, 8, 7, 6, 5, 4, 3, 2].map(v => `<path d="M40 ${236 - v * 18}H370"/>`).join('')}</g>
   <g font-size="13" text-anchor="end" ${T}>${[2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(v => `<text x="36" y="${240 - v * 18}">${v}</text>`).join('')}</g>
   <g font-size="13" text-anchor="middle" ${T}>${H19.map((_, i) => `<text x="${70 + i * 35}" y="252">${i}</text>`).join('')}<text x="208" y="268">Cantidad de frutas</text><text x="46" y="14" text-anchor="start">N.° alumnos</text></g>
 </svg>`,
@@ -94,7 +94,7 @@ export default {
   <rect x="8" y="8" width="194" height="194" ${G} stroke-width="4"/><path d="M56.5 8V202M105 8V202M153.5 8V202M8 56.5H202M8 105H202M8 153.5H202" ${G} stroke-width="3"/>
 </svg>`,
   h30: `<svg viewBox="0 0 380 240" style="--w:400px" role="img" aria-label="Diagrama de barras de las edades de los ingresantes: 17 años, 10; 18 años, 32; 19 años, 12; 20 años, 10; 21 años, 9; 22 años, 5; 23 años, 2.">
-  <g ${G} stroke-width="1"><path d="M44 210V20"/>${[0, 5, 10, 15, 20, 25, 30, 35].map(v => `<path d="M44 ${210 - v * 5.2}H372" opacity="${v ? .45 : 1}"/>`).join('')}</g>
+  <g ${G} stroke-width="1"><path d="M44 210V20"/>${[0, 5, 10, 15, 20, 25, 30, 35].map(v => `<path d="M44 ${210 - v * 5.2}H372" />`).join('')}</g>
   ${H30.map(([a, v], i) => `<rect x="${62 + i * 44}" y="${210 - v * 5.2}" width="28" height="${v * 5.2}" fill="currentColor"/>`).join('')}
   <g font-size="13" text-anchor="end" ${T}>${[0, 5, 10, 15, 20, 25, 30, 35].map(v => `<text x="38" y="${214 - v * 5.2}">${v}</text>`).join('')}</g>
   <g font-size="13" text-anchor="middle" ${T}>${H30.map(([a, v], i) => `<text x="${76 + i * 44}" y="228">${a}</text><text x="${76 + i * 44}" y="${204 - v * 5.2}">${v}</text>`).join('')}</g>
