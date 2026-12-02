@@ -85,7 +85,7 @@ export default {
     },
     {
       q: R`La radiación electromagnética que proviene del Sol viaja fuera de la atmósfera con longitudes de onda que varían entre 280&nbsp;nm a 3000&nbsp;nm. ¿Cuáles son las energías de los fotones, en eV, que corresponden a las longitudes de onda indicadas?
-        <span class="uexam__data">Datos:<br>Constante de Planck: \(4{,}1\times10^{-15}\ \text{eV}\cdot\text{s}\).<br>Velocidad de la luz: \(3\times10^{8}\ \text{m/s}\)</span>`,
+        <span class="sx-data">Datos:<br>Constante de Planck: \(4{,}1\times10^{-15}\ \text{eV}\cdot\text{s}\).<br>Velocidad de la luz: \(3\times10^{8}\ \text{m/s}\)</span>`,
       o: ['3,39 y 0,41', '4,39 y 0,41', '4,39 y 1,41', '5,39 y 1,41', '5,39 y 2,41']
     },
     {
@@ -94,7 +94,7 @@ export default {
     },
     {
       q: R`El campo magnético máximo de una onda electromagnética que se propaga en el vacío es \(40\ \mu\text{T}\). Calcule, aproximadamente, la densidad promedio de energía de la onda electromagnética en \(\text{mJ/m}^3\).
-        <span class="uexam__data">Dato: Permitividad magnética del vacío \(4\pi\times10^{-7}\ \text{T}\cdot\text{m/A}\)</span>`,
+        <span class="sx-data">Dato: Permitividad magnética del vacío \(4\pi\times10^{-7}\ \text{T}\cdot\text{m/A}\)</span>`,
       o: ['0,24', '0,34', '0,44', '0,54', '0,64']
     },
     {
@@ -109,19 +109,19 @@ export default {
     },
     {
       q: R`En un experimento electrostático, se observa que un electrón acelera a razón de \(5\times10^{14}\ \text{m/s}^2\) entre dos placas planas, paralelas, cargadas y separadas por 2&nbsp;cm. Calcule, en voltios, la diferencia de potencial entre las placas.
-        <span class="uexam__data">Datos:<br>Masa del electrón: \(9{,}1\times10^{-31}\ \text{kg}\)<br>Carga del electrón: \(1{,}6\times10^{-19}\ \text{C}\)</span>`,
+        <span class="sx-data">Datos:<br>Masa del electrón: \(9{,}1\times10^{-31}\ \text{kg}\)<br>Carga del electrón: \(1{,}6\times10^{-19}\ \text{C}\)</span>`,
       o: ['42,34', '56,88', '67,86', '75,24', '87,88']
     },
     {
       q: R`Para el siguiente sistema en equilibrio, a 298&nbsp;K:
         \[\mathrm{NH_4HS_{(s)}}\rightleftarrows\mathrm{NH_{3(g)}}+\mathrm{H_2S_{(g)}}\]
         Calcule el valor de \(K_p\), si \(K_c=1{,}81\times10^{-4}\)
-        <span class="uexam__data">Dato: \(R=0{,}082\ \dfrac{\text{atm}\cdot\text{L}}{\text{mol}\cdot\text{K}}\)</span>`,
+        <span class="sx-data">Dato: \(R=0{,}082\ \dfrac{\text{atm}\cdot\text{L}}{\text{mol}\cdot\text{K}}\)</span>`,
       o: ['0,108', '0,820', '1,081', '1,810', '2,161']
     },
     {
       q: R`Calcule la cantidad de moles (en mol) de nitrógeno molecular, que se fuga de un recipiente de acero de 10&nbsp;L de capacidad, si su presión descendió de 4 a 2 atmósferas y se mantiene la temperatura constante a 25&nbsp;°C.
-        <span class="uexam__data">Dato: \(R=0{,}082\ \dfrac{\text{atm}\cdot\text{L}}{\text{mol}\cdot\text{K}}\)</span>`,
+        <span class="sx-data">Dato: \(R=0{,}082\ \dfrac{\text{atm}\cdot\text{L}}{\text{mol}\cdot\text{K}}\)</span>`,
       o: ['0,41', '0,62', '0,81', '0,89', '1,22']
     },
     {
@@ -164,7 +164,7 @@ export default {
     },
     {
       q: R`¿Cuál de los siguientes elementos químicos es un metal alcalino-térreo del periodo 3 y que es usado en la elaboración de luces de bengala?
-        <span class="uexam__data">Dato: números atómicos: Na = 11; Mg = 12; Aℓ = 13; Si = 14; Cℓ = 17</span>`,
+        <span class="sx-data">Dato: números atómicos: Na = 11; Mg = 12; Aℓ = 13; Si = 14; Cℓ = 17</span>`,
       o: ['Cℓ', 'Na', 'Si', 'Aℓ', 'Mg']
     },
     {
@@ -190,11 +190,11 @@ export default {
     },
     {
       q: R`Calcule la molaridad (en mol/L) de una solución acuosa que resulta al disolver 3,87&nbsp;g de \(\mathrm{K_2Cr_2O_7}\) en un volumen final de 35&nbsp;mL.
-        <span class="uexam__data">Dato: masa molar \(\mathrm{K_2Cr_2O_7}=294\ g/mol\)</span>`,
+        <span class="sx-data">Dato: masa molar \(\mathrm{K_2Cr_2O_7}=294\ g/mol\)</span>`,
       o: ['0,13', '0,26', '0,37', '0,57', '0,98']
     },
     {
-      q: 'Complete correctamente la siguiente afirmación:<br>“El número cuántico <span class="uexam__blank"></span> determina las orientaciones espaciales de los orbitales atómicos y toma valores <span class="uexam__blank"></span>”',
+      q: 'Complete correctamente la siguiente afirmación:<br>“El número cuántico <span class="sx-blank"></span> determina las orientaciones espaciales de los orbitales atómicos y toma valores <span class="sx-blank"></span>”',
       o: [
         'azimutal, enteros entre 0 y (n−1)',
         'principal, enteros y positivos',
@@ -226,7 +226,7 @@ export default {
     },
     {
       q: R`Calcule cuántos miliequivalentes (meq) de \(\mathrm{A\ell C\ell_3}\) hay en 60&nbsp;mL de una solución que contiene 50&nbsp;g/L de \(\mathrm{A\ell C\ell_3}\).
-        <span class="uexam__data">Dato: masas atómicas: Cℓ = 35,5; Aℓ = 27</span>`,
+        <span class="sx-data">Dato: masas atómicas: Cℓ = 35,5; Aℓ = 27</span>`,
       o: ['67,31', '67,41', '67,48', '67,53', '67,56']
     },
     {

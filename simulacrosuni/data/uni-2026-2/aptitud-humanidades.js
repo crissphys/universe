@@ -12,7 +12,7 @@ const connector = 'Elija la alternativa que, al insertarse en los espacios en bl
 const definition = 'Elija la palabra que se defina con la premisa planteada.';
 const inclusion = 'Elija la oración que, al insertarse en el espacio en blanco, complete de manera lógica la información global del texto.';
 const lexical = 'Elija el término que, al sustituir la palabra subrayada, resulte el más adecuado para el contexto planteado.';
-const blank = '<span class="uexam__blank"></span>';
+const blank = '<span class="sx-blank"></span>';
 
 // Pregunta 1: los operadores anidados. Los valores son los del cuadernillo (la cifra tapada por el lápiz
 // es 2, la única que hace coincidir la figura con alguna alternativa).
@@ -36,8 +36,8 @@ const opFigure = `<svg viewBox="0 0 460 312" role="img" aria-label="E igual a un
 <text x="390" y="276">1</text><text x="408" y="276">2</text><text x="390" y="292">4</text><text x="408" y="292">3</text>
 </g></svg>`;
 
-const sq = inner => `<span class="uexam__sq">${inner}</span>`;
-const ci = inner => `<span class="uexam__ci">${inner}</span>`;
+const sq = inner => `<span class="sx-sq">${inner}</span>`;
+const ci = inner => `<span class="sx-ci">${inner}</span>`;
 
 export default {
   id: 'aptitud-humanidades',
@@ -118,18 +118,18 @@ export default {
     },
     {
       q: `Cuatro estudiantes: Armando (A), Braulio (B), Carmen (C) y Doris (D) presentan en este momento distintas edades y se decide comparar estas edades con la relación “menor que”, según la siguiente tabla de valores veritativos.
-        <div class="uexam__tablewrap"><table class="uexam__truth"><thead><tr><th><span>→</span>menor que</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+        <div class="sx-tablewrap"><table class="sx-truth"><thead><tr><th><span>→</span>menor que</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
         <tbody><tr><th>A</th><td>F</td><td>F</td><td>V</td><td>V</td></tr><tr><th>B</th><td>V</td><td>F</td><td>V</td><td>V</td></tr><tr><th>C</th><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><th>D</th><td>F</td><td>F</td><td>V</td><td>F</td></tr></tbody></table></div>
         Por ejemplo, A → B quiere decir que A&lt;B es falso (F). Determine el orden de las edades de menor a mayor.`,
       o: ['BADC', 'DABC', 'DCBA', 'DBCA', 'ADBC']
     },
     {
-      q: `Si los operadores matemáticos <span class="uexam__sq uexam__sq--mini"></span> y <span class="uexam__ci uexam__ci--mini"></span> satisfacen
-        <span class="uexam__opline">${sq(ci('<i>x</i> − 2'))} = 4<i>x</i> + 5</span>
+      q: `Si los operadores matemáticos <span class="sx-sq sx-sq--mini"></span> y <span class="sx-ci sx-ci--mini"></span> satisfacen
+        <span class="sx-opline">${sq(ci('<i>x</i> − 2'))} = 4<i>x</i> + 5</span>
         donde
-        <span class="uexam__opline">${sq('<i>x</i> + 1')} = 2<i>x</i> + 3</span>
+        <span class="sx-opline">${sq('<i>x</i> + 1')} = 2<i>x</i> + 3</span>
         calcule el valor de
-        <span class="uexam__opline">${sq(ci(sq('8')))}</span>`,
+        <span class="sx-opline">${sq(ci(sq('8')))}</span>`,
       o: ['81', '82', '83', '84', '85']
     },
     {
@@ -192,7 +192,7 @@ export default {
       o: ['1', '2', '3', '4', '5']
     },
     {
-      q: 'Considerando el alfabeto español, determine la letra que continúa en la siguiente sucesión:<span class="uexam__seq">B, C, D, R, Q, P, L, M, N, T, S, ?</span>',
+      q: 'Considerando el alfabeto español, determine la letra que continúa en la siguiente sucesión:<span class="sx-seq">B, C, D, R, Q, P, L, M, N, T, S, ?</span>',
       o: ['U', 'R', 'O', 'W', 'V']
     },
     {
@@ -201,7 +201,7 @@ export default {
     },
     {
       q: R`En un cuadrado mágico, la suma de elementos de cada fila, cada columna y cada diagonal son iguales. En el siguiente cuadrado mágico mostrado.
-        <div class="uexam__tablewrap"><table class="uexam__magic"><tbody>
+        <div class="sx-tablewrap"><table class="sx-magic"><tbody>
         <tr><td>0</td><td>20</td><td><i>a</i></td></tr><tr><td><i>c</i></td><td>4</td><td></td></tr><tr><td></td><td>−12</td><td><i>b</i></td></tr>
         </tbody></table></div>
         Calcule el valor de \(a\cdot b\cdot c\)`,
@@ -209,7 +209,7 @@ export default {
     },
     {
       q: R`En la siguiente secuencia de números naturales, calcule el valor de \(x+y\)
-        <span class="uexam__seq">3, 8, 10, 15, 17, 22, 24, <i>x</i>, <i>y</i></span>`,
+        <span class="sx-seq">3, 8, 10, 15, 17, 22, 24, <i>x</i>, <i>y</i></span>`,
       o: ['35', '40', '50', '60', '70']
     },
     {
@@ -219,7 +219,7 @@ export default {
       o: ['35', '38', '40', '41', '43']
     },
     {
-      q: 'Determine el elemento que complete la sucesión de letras del alfabeto español:<span class="uexam__seq">YX1, UTS1, OÑNM2, …</span>',
+      q: 'Determine el elemento que complete la sucesión de letras del alfabeto español:<span class="sx-seq">YX1, UTS1, OÑNM2, …</span>',
       o: ['FEDCB3', 'FEDCB2', 'EDCBA3', 'HGFED3', 'FECBA2']
     },
     {
@@ -277,39 +277,39 @@ export default {
 
     // ─── Razonamiento verbal: analogías ───
     {
-      q: 'Elija el par análogo al par base escrito en mayúsculas.<span class="uexam__pair">COMPÁS : CIRCUNFERENCIA ::</span>',
+      q: 'Elija el par análogo al par base escrito en mayúsculas.<span class="sx-pair">COMPÁS : CIRCUNFERENCIA ::</span>',
       o: ['regla : cuantificación', 'reloj : tiempo', 'termómetro : calor', 'brújula : orientación', 'transportador : ángulo']
     },
     {
-      q: 'Elija el par análogo al par base escrito en mayúsculas.<span class="uexam__pair">AFLIGIR : TRISTEZA ::</span>',
+      q: 'Elija el par análogo al par base escrito en mayúsculas.<span class="sx-pair">AFLIGIR : TRISTEZA ::</span>',
       o: ['dañar : melancolía', 'confundir : angustia', 'aturdir : perturbación', 'molestar : fatiga', 'estresar : sosiego']
     },
 
     // ─── Antonimia contextual ───
     {
-      q: `${antonym}<span class="uexam__quote">La respuesta que dio el conferencista a la pregunta del asistente fue <u>desatinada</u>.</span>`,
+      q: `${antonym}<span class="sx-quote">La respuesta que dio el conferencista a la pregunta del asistente fue <u>desatinada</u>.</span>`,
       o: ['prudente', 'temeraria', 'acertada', 'mesurada', 'aplaudida']
     },
     {
-      q: `${antonym}<span class="uexam__quote">Después de haber estado ausente varias semanas, abrazó <u>fríamente</u> a sus familiares.</span>`,
+      q: `${antonym}<span class="sx-quote">Después de haber estado ausente varias semanas, abrazó <u>fríamente</u> a sus familiares.</span>`,
       o: ['efusivamente', 'calurosamente', 'fuertemente', 'jovialmente', 'vigorosamente']
     },
     {
-      q: 'Elija la alternativa que, al sustituir la palabra subrayada, exprese el significado opuesto de la oración.<span class="uexam__quote">Fue de conocimiento público que el agente policial <u>expuso</u> al autor del homicidio.</span>',
+      q: 'Elija la alternativa que, al sustituir la palabra subrayada, exprese el significado opuesto de la oración.<span class="sx-quote">Fue de conocimiento público que el agente policial <u>expuso</u> al autor del homicidio.</span>',
       o: ['encubrió', 'ocultó', 'protegió', 'silenció', 'tapó']
     },
 
     // ─── Coherencia y cohesión textual ───
     {
-      q: 'Elija el orden correcto que deben seguir los enunciados para que el texto sea coherente y cohesivo<div class="uexam__passage">I. Posteriormente a ellos, Luis Dejean construyó el circo Napoleón, en 1852. II. Actualmente, la mayor parte de los circos son sociedades o razones sociales. III. El veneciano Antonio Franconi y sus hijos se hicieron cargo de este circo tras la Revolución Francesa. IV. El creador del circo fue el inglés Philip Astley quien abrió uno en París en 1783. V. Además, los circos actuales emplean colectivos de artistas y compañías de teatro acrobático.</div>',
+      q: 'Elija el orden correcto que deben seguir los enunciados para que el texto sea coherente y cohesivo<div class="sx-passage">I. Posteriormente a ellos, Luis Dejean construyó el circo Napoleón, en 1852. II. Actualmente, la mayor parte de los circos son sociedades o razones sociales. III. El veneciano Antonio Franconi y sus hijos se hicieron cargo de este circo tras la Revolución Francesa. IV. El creador del circo fue el inglés Philip Astley quien abrió uno en París en 1783. V. Además, los circos actuales emplean colectivos de artistas y compañías de teatro acrobático.</div>',
       o: ['II - V - IV - I - III', 'IV - I - III - II - V', 'IV - III - I - II - V', 'II - III - IV - I - V', 'IV - I - III - V - II']
     },
     {
-      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta a la pregunta planteada.<div class="uexam__passage">Las experiencias del pasado demuestran que los programas de educación de personas adultas para comunidades indígenas han tenido éxito debido a que han estado bajo el control de las propias comunidades locales. Entonces, es importante crear un espacio para las comunidades en las universidades. Los pueblos indígenas poseen una herencia de sabiduría enormemente rica y compleja, basada en paradigmas muy diferentes a aquellos que se sostienen en las universidades occidentales. La sabiduría indígena, por ejemplo, está basada en una estrecha simbiosis con la naturaleza. Se debe tener cuidado de no destruir la sabiduría indígena al tratar de imponer enfoques científicos occidentales aunados a la tendencia de explotar el medio ambiente y la naturaleza.</div>Respecto a las comunidades indígenas, podemos afirmar que',
+      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta a la pregunta planteada.<div class="sx-passage">Las experiencias del pasado demuestran que los programas de educación de personas adultas para comunidades indígenas han tenido éxito debido a que han estado bajo el control de las propias comunidades locales. Entonces, es importante crear un espacio para las comunidades en las universidades. Los pueblos indígenas poseen una herencia de sabiduría enormemente rica y compleja, basada en paradigmas muy diferentes a aquellos que se sostienen en las universidades occidentales. La sabiduría indígena, por ejemplo, está basada en una estrecha simbiosis con la naturaleza. Se debe tener cuidado de no destruir la sabiduría indígena al tratar de imponer enfoques científicos occidentales aunados a la tendencia de explotar el medio ambiente y la naturaleza.</div>Respecto a las comunidades indígenas, podemos afirmar que',
       o: ['cada una de ellas debería contar con una universidad estatal.', 'deben tener control de los contenidos de los programas educativos.', 'deberían construir con sus propios recursos una universidad intercultural.', 'su heterogeneidad hace imposible que creen conocimientos nuevos.', 'asimilarán distintas tradiciones y costumbres occidentales.']
     },
     {
-      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta a la pregunta planteada.<div class="uexam__passage">La atmósfera responde a los cambios en el océano rápidamente, mientras que el océano, debido a sus propiedades físicas, posee una mayor inercia y toma más tiempo llegar a un nuevo estado de equilibrio. Esto crea desequilibrios entre ellos, ya que el estado del océano no estaría determinado solamente por el estado actual atmosférico, sino que integra los estados atmosféricos precedentes a los cuales todavía se está ajustando. Este desequilibrio es la fuente fundamental de variabilidad en los dos sistemas. En general, los seres humanos se adaptan a las condiciones medias del clima en la región donde viven y lidian con sus variaciones. Esto incluye la existencia de eventos climáticos extremos, por lo general asociados a los desastres climáticos, ya que el clima no siempre se mantiene dentro de los límites que la sociedad espera y las condiciones caen fuera del rango de lo esperado. Un evento climático extremo de baja probabilidad puede ocurrir con inusitada frecuencia e incluso repetirse en pocos años. Un desastre asociado al clima puede aparecer a través de muchas formas, desde la rápida aparición de eventos de corta vida como los huracanes hasta la lenta fluctuación que, en ocasiones, lleva a una condición de sequía. Por ello, los recursos climáticos son mejor explotados a medida que se conocen los diferentes tipos de variaciones que los afectan. La interacción entre los sistemas atmósfera y océano está presente en prácticamente todas las escalas temporales y espaciales.</div>Según el texto, el estudio de las variaciones del clima permite',
+      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta a la pregunta planteada.<div class="sx-passage">La atmósfera responde a los cambios en el océano rápidamente, mientras que el océano, debido a sus propiedades físicas, posee una mayor inercia y toma más tiempo llegar a un nuevo estado de equilibrio. Esto crea desequilibrios entre ellos, ya que el estado del océano no estaría determinado solamente por el estado actual atmosférico, sino que integra los estados atmosféricos precedentes a los cuales todavía se está ajustando. Este desequilibrio es la fuente fundamental de variabilidad en los dos sistemas. En general, los seres humanos se adaptan a las condiciones medias del clima en la región donde viven y lidian con sus variaciones. Esto incluye la existencia de eventos climáticos extremos, por lo general asociados a los desastres climáticos, ya que el clima no siempre se mantiene dentro de los límites que la sociedad espera y las condiciones caen fuera del rango de lo esperado. Un evento climático extremo de baja probabilidad puede ocurrir con inusitada frecuencia e incluso repetirse en pocos años. Un desastre asociado al clima puede aparecer a través de muchas formas, desde la rápida aparición de eventos de corta vida como los huracanes hasta la lenta fluctuación que, en ocasiones, lleva a una condición de sequía. Por ello, los recursos climáticos son mejor explotados a medida que se conocen los diferentes tipos de variaciones que los afectan. La interacción entre los sistemas atmósfera y océano está presente en prácticamente todas las escalas temporales y espaciales.</div>Según el texto, el estudio de las variaciones del clima permite',
       o: ['la reducción de riesgo de los desastres.', 'aprovechar mejor los recursos climáticos.', 'predecir la ocurrencia de climas extremos.', 'adaptarse a las condiciones climatológicas.', 'desarrollar teorías sobre el cambio climático.']
     },
     {
@@ -326,15 +326,15 @@ export default {
 
     // ─── Comprensión de lectura ───
     {
-      q: '<div class="uexam__passage">La nanotecnología o tecnología nanométrica en la sociedad conlleva a la caracterización, fabricación o manipulación de estructuras, aparatos o materiales que tienen tamaños entre 1 y 100 nm. A esta escala, el material presenta mejores propiedades físicas y químicas que contribuyen al mejoramiento de nuestra calidad de vida. La nanotecnología se aplica en diversas áreas; por ejemplo, el procesamiento y envasado de alimentos, la fabricación de productos cosméticos, el tratamiento de aguas contaminadas, la elaboración de materiales para la construcción, automóviles y aparatos telefónicos modernos. Desde los semilleros de investigación, también se hace un trabajo de divulgación y formación en nanotecnología, que impactan grandemente en diversos sectores de la sociedad.</div>¿Cuál es el tema central del texto?',
+      q: '<div class="sx-passage">La nanotecnología o tecnología nanométrica en la sociedad conlleva a la caracterización, fabricación o manipulación de estructuras, aparatos o materiales que tienen tamaños entre 1 y 100 nm. A esta escala, el material presenta mejores propiedades físicas y químicas que contribuyen al mejoramiento de nuestra calidad de vida. La nanotecnología se aplica en diversas áreas; por ejemplo, el procesamiento y envasado de alimentos, la fabricación de productos cosméticos, el tratamiento de aguas contaminadas, la elaboración de materiales para la construcción, automóviles y aparatos telefónicos modernos. Desde los semilleros de investigación, también se hace un trabajo de divulgación y formación en nanotecnología, que impactan grandemente en diversos sectores de la sociedad.</div>¿Cuál es el tema central del texto?',
       o: ['Las propiedades físicas y químicas de los materiales nanométricos', 'El mejoramiento de los productos cosméticos, gracias a la nanotecnología', 'El impacto de la tecnología nanométrica en la sociedad', 'La nanotecnología como un tópico de crítica contemporánea', 'La elaboración de materiales para construir aparatos con nanotecnología']
     },
     {
-      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta de la siguiente pregunta.<div class="uexam__passage"><strong>TEXTO</strong><br>El incremento de incendios en España en los años 70 y 80 se explica, especialmente, por el aumento en continuidad de la vegetación, debido al abandono rural. El cambio climático no tuvo un papel protagonista. A medida que dejamos que avance el cambio climático, el papel relativo del clima en los incendios aumenta. Hay que recordar que, en España, y en muchos países europeos, la masa forestal está en aumento, a pesar de los incendios.<br><br>En efecto, el incremento de las temperaturas, olas de calor y sequías facilita en gran manera los incendios, pero se requieren también igniciones y vegetación discontinua. Esto es una buena noticia, pues las igniciones controladas y las discontinuidades en la vegetación son más sencillas que reducir el cambio climático de golpe.</div>Es compatible con el texto afirmar que',
+      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta de la siguiente pregunta.<div class="sx-passage"><strong>TEXTO</strong><br>El incremento de incendios en España en los años 70 y 80 se explica, especialmente, por el aumento en continuidad de la vegetación, debido al abandono rural. El cambio climático no tuvo un papel protagonista. A medida que dejamos que avance el cambio climático, el papel relativo del clima en los incendios aumenta. Hay que recordar que, en España, y en muchos países europeos, la masa forestal está en aumento, a pesar de los incendios.<br><br>En efecto, el incremento de las temperaturas, olas de calor y sequías facilita en gran manera los incendios, pero se requieren también igniciones y vegetación discontinua. Esto es una buena noticia, pues las igniciones controladas y las discontinuidades en la vegetación son más sencillas que reducir el cambio climático de golpe.</div>Es compatible con el texto afirmar que',
       o: ['el aumento de incendios en España, en el siglo XIX, se debió al incremento en la continuidad de la vegetación.', 'el surgimiento de incendios no solamente se debe a olas de calor.', 'el cambio climático no influye en la aparición de incendios.', 'son imprescindibles las igniciones para facilitar el incremento de las temperaturas.', 'en todo Europa y Asia, la masa forestal disminuye condicionada por los incendios.']
     },
     {
-      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta a la pregunta planteada.<div class="uexam__passage">No hay posibilidad de un desarrollo sostenible si la sociedad moderna, en su conjunto, no disminuye drásticamente sus emisiones de gases de efecto invernadero. En este contexto, es necesario que surja la ciudad resiliente como un modelo de sociedad organizada que tenga la capacidad institucional financiera para superar los cambios físicos, económicos y ecológicos generados por el cambio climático y otros desafíos del futuro. Las ciudades deben reducir sus emisiones de carbono, invertir en la conservación del medio ambiente, evitar la deforestación, restaurar los ecosistemas degradados, y fomentar el acceso a energía limpia que sea accesible y eficiente. El sector energético es uno de los más contaminantes y, por lo tanto, una prioridad en la acción contra el cambio climático. La sociedad moderna ha presentado un crecimiento económico con la utilización de combustibles fósiles; no obstante, estos producen altas emisiones de gases de efecto invernadero en comparación con otros recursos energéticos.</div>Marque la alternativa cuya información es incompatible con el contenido del texto.',
+      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta a la pregunta planteada.<div class="sx-passage">No hay posibilidad de un desarrollo sostenible si la sociedad moderna, en su conjunto, no disminuye drásticamente sus emisiones de gases de efecto invernadero. En este contexto, es necesario que surja la ciudad resiliente como un modelo de sociedad organizada que tenga la capacidad institucional financiera para superar los cambios físicos, económicos y ecológicos generados por el cambio climático y otros desafíos del futuro. Las ciudades deben reducir sus emisiones de carbono, invertir en la conservación del medio ambiente, evitar la deforestación, restaurar los ecosistemas degradados, y fomentar el acceso a energía limpia que sea accesible y eficiente. El sector energético es uno de los más contaminantes y, por lo tanto, una prioridad en la acción contra el cambio climático. La sociedad moderna ha presentado un crecimiento económico con la utilización de combustibles fósiles; no obstante, estos producen altas emisiones de gases de efecto invernadero en comparación con otros recursos energéticos.</div>Marque la alternativa cuya información es incompatible con el contenido del texto.',
       o: ['El uso de combustibles fósiles permite a la sociedad moderna un desarrollo sostenible.', 'Las ciudades resilientes permitirían un desarrollo sostenible.', 'El sector energético contribuye al problema de la contaminación.', 'El crecimiento económico de la sociedad moderna conlleva altas emisiones de gases de efecto invernadero.', 'El acceso a energía limpia sería posible de lograr con las ciudades resilientes.']
     },
 
@@ -358,33 +358,33 @@ export default {
 
     // ─── Conectores lógico-textuales ───
     {
-      q: `${connector}<div class="uexam__passage">Los estereotipos son modelos fijos de cualidades o de conductas sociales. ${blank}, son creencias generalizadas sobre una persona o un grupo; ${blank}, se heredan de la cultura o de la familia, ${blank} pueden generar un trato desigual e injusto.</div>`,
+      q: `${connector}<div class="sx-passage">Los estereotipos son modelos fijos de cualidades o de conductas sociales. ${blank}, son creencias generalizadas sobre una persona o un grupo; ${blank}, se heredan de la cultura o de la familia, ${blank} pueden generar un trato desigual e injusto.</div>`,
       o: ['Sin embargo – solo si – porque', 'Es decir – además – empero', 'También – por ende – a pesar de que', 'Incluso – por ello – asimismo', 'Aunque – no obstante – también']
     },
     {
-      q: `${connector}<div class="uexam__passage">${blank} el precio del algodón ha bajado, los ingresos de los productores han disminuido; ${blank}, no han podido pagar sus deudas. ${blank}, demandan apoyo del Estado.</div>`,
+      q: `${connector}<div class="sx-passage">${blank} el precio del algodón ha bajado, los ingresos de los productores han disminuido; ${blank}, no han podido pagar sus deudas. ${blank}, demandan apoyo del Estado.</div>`,
       o: ['Debido a que - además - Por consiguiente', 'Aunque - empero - Por lo tanto', 'Dado que - por ello - En consecuencia', 'Aun cuando - ergo - Así', 'Puesto que - verbigracia - Por ende']
     },
     {
-      q: `${connector}<div class="uexam__passage">${blank} el deporte es vital para la salud, el IPD crea programas deportivos gratuitos; ${blank}, invierte recursos en infraestructura. ${blank}, solo pocos acceden a estos beneficios.</div>`,
+      q: `${connector}<div class="sx-passage">${blank} el deporte es vital para la salud, el IPD crea programas deportivos gratuitos; ${blank}, invierte recursos en infraestructura. ${blank}, solo pocos acceden a estos beneficios.</div>`,
       o: ['Debido a que - por eso - Es decir', 'Puesto que - por ello - No obstante', 'Aunque - además - Desde luego', 'No obstante - esto es - Verbigracia', 'Pese a que - incluso - En resumen']
     },
 
     // ─── Definiciones ───
     {
-      q: `${definition}<span class="uexam__quote">${blank}: Dicho de una persona: llegar a un país extranjero.</span>`,
+      q: `${definition}<span class="sx-quote">${blank}: Dicho de una persona: llegar a un país extranjero.</span>`,
       o: ['Peregrinar', 'Emigrar', 'Acudir', 'Inmigrar', 'Arribar']
     },
     {
-      q: `${definition}<span class="uexam__quote">${blank}: Sano, sin lesión ni deterioro.</span>`,
+      q: `${definition}<span class="sx-quote">${blank}: Sano, sin lesión ni deterioro.</span>`,
       o: ['Incólume', 'Vivo', 'Íntegro', 'Fuerte', 'Salubre']
     },
     {
-      q: `${definition}<span class="uexam__quote">${blank}: No conceder lo que se pide o solicita.</span>`,
+      q: `${definition}<span class="sx-quote">${blank}: No conceder lo que se pide o solicita.</span>`,
       o: ['Denegar', 'Denigrar', 'Reprimir', 'Impugnar', 'Impedir']
     },
     {
-      q: `${definition}<span class="uexam__quote">${blank}: Pesar ocasionado por no haber hecho algo o por haber dejado de hacer algo.</span>`,
+      q: `${definition}<span class="sx-quote">${blank}: Pesar ocasionado por no haber hecho algo o por haber dejado de hacer algo.</span>`,
       o: ['Inquietud', 'Remordimiento', 'Pesadumbre', 'Culpa', 'Arrepentimiento']
     },
 
@@ -404,7 +404,7 @@ export default {
       ]
     },
     {
-      q: 'De acuerdo con la siguiente información, ¿qué función cumple el Estado?<div class="uexam__passage">Este sector público corrige la desigualdad de la distribución de la riqueza con la aplicación de un conjunto de medidas destinadas a trasladar recursos a los sectores menos favorecidos.</div>',
+      q: 'De acuerdo con la siguiente información, ¿qué función cumple el Estado?<div class="sx-passage">Este sector público corrige la desigualdad de la distribución de la riqueza con la aplicación de un conjunto de medidas destinadas a trasladar recursos a los sectores menos favorecidos.</div>',
       o: ['Reguladora', 'Proveedora', 'Redistributiva', 'Correctiva', 'Estabilizadora']
     },
     {
@@ -465,43 +465,43 @@ export default {
 
     // ─── Inclusión de enunciado ───
     {
-      q: `${inclusion}<div class="uexam__passage">I. Aristóteles dedicó muchos años al estudio y descripción de los animales. II. No obstante, impulsado por su inclinación hacia la claridad y el orden, fue más allá y desarrolló una clasificación de estos. III. Para ello, agrupó cuidadosamente a los animales en clases, según sus semejanzas biológicas. IV. ${blank}. V. Un ejemplo fue el delfín, que, aunque se consideraba un pez por habitar en el agua, respira, pare y amamanta a sus crías, razones por las que lo clasificó como mamífero.</div>`,
+      q: `${inclusion}<div class="sx-passage">I. Aristóteles dedicó muchos años al estudio y descripción de los animales. II. No obstante, impulsado por su inclinación hacia la claridad y el orden, fue más allá y desarrolló una clasificación de estos. III. Para ello, agrupó cuidadosamente a los animales en clases, según sus semejanzas biológicas. IV. ${blank}. V. Un ejemplo fue el delfín, que, aunque se consideraba un pez por habitar en el agua, respira, pare y amamanta a sus crías, razones por las que lo clasificó como mamífero.</div>`,
       o: ['Durante esta clasificación, Aristóteles observó que algunos animales presentaban características de más de dos clases.', 'Esta labor la realizó a partir de observaciones minuciosas, tanto de la anatomía como del comportamiento de los animales.', 'Al realizar este trabajo, se encontró con animales que no podían ser clasificados, debido a que presentaban características variadas.', 'En este proceso, notó que algunos animales no encajaban en la clase con la que aparentemente guardaban mayor similitud.', 'Existían animales que representaron una mayor dificultad, debido a que era casi imposible observarlo en su hábitat natural.']
     },
     {
-      q: `${inclusion}<div class="uexam__passage">I. El programa espacial soviético Vostok tuvo seis misiones importantes entre 1961 y 1963. II. La primera de ellas, Vostok 1, tuvo gran relevancia mediática, debido a que permitió llevar, por primera vez, a un solo hombre al espacio. III. ${blank} IV. Durante este tiempo completó una órbita alrededor de la Tierra. V. Esta misión permitió estudiar los efectos de la ingravidez en los seres humanos, por lo que aportó valiosa información para futuras exploraciones espaciales.</div>`,
+      q: `${inclusion}<div class="sx-passage">I. El programa espacial soviético Vostok tuvo seis misiones importantes entre 1961 y 1963. II. La primera de ellas, Vostok 1, tuvo gran relevancia mediática, debido a que permitió llevar, por primera vez, a un solo hombre al espacio. III. ${blank} IV. Durante este tiempo completó una órbita alrededor de la Tierra. V. Esta misión permitió estudiar los efectos de la ingravidez en los seres humanos, por lo que aportó valiosa información para futuras exploraciones espaciales.</div>`,
       o: ['Gracias a ello, la Unión Soviética fue la pionera en la carrera espacial por muchos años.', 'La travesía fue realizada por Yuri Gagarin a bordo del Vostok-k, el 12 de abril de 1961.', 'La misión permitió que Yuri Gagarin entre en órbita, luego de 9 minutos del despegue.', 'De acuerdo con la versión oficial, los tripulantes permanecieron en el espacio 108 minutos.', 'Esta misión fue realizada por Yuri Gagarin, quien oficialmente estuvo 108 minutos en el espacio.']
     },
     {
-      q: `${inclusion}<div class="uexam__passage">I. La pólvora fue inventada en China en el siglo IX de nuestra era. II. Según fuentes taoístas, los alquimistas estaban buscando un tratamiento para conseguir la inmortalidad cuando dieron con su fórmula. III. ${blank} IV. Fue recién en el siglo XI que le encontraron otra utilidad: la fabricación de armas de guerra. V. Es con esta aplicación que la fórmula fue llevada a la India y luego a Medio Oriente.</div>`,
+      q: `${inclusion}<div class="sx-passage">I. La pólvora fue inventada en China en el siglo IX de nuestra era. II. Según fuentes taoístas, los alquimistas estaban buscando un tratamiento para conseguir la inmortalidad cuando dieron con su fórmula. III. ${blank} IV. Fue recién en el siglo XI que le encontraron otra utilidad: la fabricación de armas de guerra. V. Es con esta aplicación que la fórmula fue llevada a la India y luego a Medio Oriente.</div>`,
       o: ['El poder de la pólvora permitió que fuera usada para elaborar, exclusivamente, cañones.', 'Durante mucho tiempo, fue utilizada solo para la elaboración de fuegos artificiales.', 'Pasaron muchos años para que sus descubridores le encuentren alguna aplicación.', 'Mientras permaneció en China, únicamente la usaron para fabricar fuegos artificiales.', 'Al no conseguir su principal cometido, buscaron algún uso práctico para la pólvora.']
     },
 
     // ─── Información eliminada ───
     {
-      q: 'Elija la oración que es impertinente o es redundante con el contenido global del texto.<div class="uexam__passage">I. La cleptomanía es un trastorno de salud mental que presenta una sintomatología variada. II. Uno de los síntomas de la cleptomanía es la incapacidad para resistir fuertes impulsos de apropiarse de objetos que no son necesarios. III. La persona cleptómana suele sentir tensión, ansiedad o excitación. IV. Debido a la cleptomanía, quien la padece siente placer, alivio o satisfacción al hurtar. V. El cleptómano, generalmente, siente culpa, remordimiento y odio hacia sí mismo.</div>',
+      q: 'Elija la oración que es impertinente o es redundante con el contenido global del texto.<div class="sx-passage">I. La cleptomanía es un trastorno de salud mental que presenta una sintomatología variada. II. Uno de los síntomas de la cleptomanía es la incapacidad para resistir fuertes impulsos de apropiarse de objetos que no son necesarios. III. La persona cleptómana suele sentir tensión, ansiedad o excitación. IV. Debido a la cleptomanía, quien la padece siente placer, alivio o satisfacción al hurtar. V. El cleptómano, generalmente, siente culpa, remordimiento y odio hacia sí mismo.</div>',
       o: romans
     },
     {
-      q: 'Señale la alternativa que es impertinente o es redundante con el contenido global del texto.<div class="uexam__passage">I. La tragedia griega se originó con los ditirambos, cantos en honor al dios Dionisio. II. Destacan entre las tragedias la <i>Orestíada</i>, de Esquilo, y <i>Edipo rey</i>, de Sófocles. III. Los temas de la tragedia giraban en torno de la inexorabilidad del destino signado por los dioses. IV. La noción misma de tragedia alude a dos ideas: la incapacidad humana de escapar de un sino y el discernimiento entre lo malo y lo bueno. V. Las tragedias solían versar sobre eventos universales y dolorosos.</div>',
+      q: 'Señale la alternativa que es impertinente o es redundante con el contenido global del texto.<div class="sx-passage">I. La tragedia griega se originó con los ditirambos, cantos en honor al dios Dionisio. II. Destacan entre las tragedias la <i>Orestíada</i>, de Esquilo, y <i>Edipo rey</i>, de Sófocles. III. Los temas de la tragedia giraban en torno de la inexorabilidad del destino signado por los dioses. IV. La noción misma de tragedia alude a dos ideas: la incapacidad humana de escapar de un sino y el discernimiento entre lo malo y lo bueno. V. Las tragedias solían versar sobre eventos universales y dolorosos.</div>',
       o: romans
     },
     {
-      q: 'Señale la alternativa que es impertinente o es redundante con el contenido global del texto.<div class="uexam__passage">I. Los manifestantes que derriban monumentos dedicados a esclavistas y genocidas son, a menudo, acusados de “borrar el pasado”. II. Los movimientos antirracistas han impulsado una mirada crítica en torno a la esclavitud y al colonialismo al destruir sus monumentos. III. Sus acciones están obligando a escrutar más de cerca a los personajes que son honrados en estos monumentos. IV. Gracias a estos movimientos, se ha generado un debate público que cuestiona las acciones “heroicas” de estos personajes. V. Esto permite que la historia se vuelva a contar, pero desde el punto de vista de las víctimas de los personajes que son honrados en los monumentos.</div>',
+      q: 'Señale la alternativa que es impertinente o es redundante con el contenido global del texto.<div class="sx-passage">I. Los manifestantes que derriban monumentos dedicados a esclavistas y genocidas son, a menudo, acusados de “borrar el pasado”. II. Los movimientos antirracistas han impulsado una mirada crítica en torno a la esclavitud y al colonialismo al destruir sus monumentos. III. Sus acciones están obligando a escrutar más de cerca a los personajes que son honrados en estos monumentos. IV. Gracias a estos movimientos, se ha generado un debate público que cuestiona las acciones “heroicas” de estos personajes. V. Esto permite que la historia se vuelva a contar, pero desde el punto de vista de las víctimas de los personajes que son honrados en los monumentos.</div>',
       o: romans
     },
 
     // ─── Inglés ───
     {
-      q: `Marque la alternativa que debe insertarse en el espacio en blanco para que la oración presente sentido completo.<span class="uexam__quote"><i>The woman sitting next to me on the plane was very nervous because she ${blank} before.</i></span>`,
+      q: `Marque la alternativa que debe insertarse en el espacio en blanco para que la oración presente sentido completo.<span class="sx-quote"><i>The woman sitting next to me on the plane was very nervous because she ${blank} before.</i></span>`,
       o: ['<i>didn’t fly</i>', '<i>has flown</i>', '<i>hasn’t fly</i>', '<i>wasn’t flying</i>', '<i>hadn’t flown</i>']
     },
     {
-      q: `Señale la alternativa que debe insertarse en el espacio en blanco para que la oración presente sentido completo.<span class="uexam__quote"><i>According to last researches, dolphins, whales and ${blank} other sea creatures use highly sophisticated navigation systems.</i></span>`,
+      q: `Señale la alternativa que debe insertarse en el espacio en blanco para que la oración presente sentido completo.<span class="sx-quote"><i>According to last researches, dolphins, whales and ${blank} other sea creatures use highly sophisticated navigation systems.</i></span>`,
       o: ['<i>any</i>', '<i>many</i>', '<i>each one</i>', '<i>a little</i>', '<i>much</i>']
     },
     {
-      q: `¿Qué alternativa completa correctamente el espacio en blanco para que la oración presente sentido completo?<span class="uexam__quote"><i>What time ${blank} the professor arrive at the university yesterday?</i></span>`,
+      q: `¿Qué alternativa completa correctamente el espacio en blanco para que la oración presente sentido completo?<span class="sx-quote"><i>What time ${blank} the professor arrive at the university yesterday?</i></span>`,
       o: ['<i>did</i>', '<i>do</i>', '<i>will</i>', '<i>was</i>', '<i>does</i>']
     },
 
@@ -513,7 +513,7 @@ export default {
       o: ['Ia, IIc, IIIb', 'Ib, IIc, IIIa', 'Ib, IIa, IIIc', 'Ic, IIa, IIIb', 'Ic, IIb, IIIa']
     },
     {
-      q: 'Identifique la figura literaria que predomina en los siguientes versos de José Santos Chocano.<div class="uexam__verse">¡Los caballos eran fuertes!<br>¡Los caballos eran ágiles!<br>Sus pescuezos eran finos<br>y sus ancas relucientes<br>y sus cascos musicales...<br>¡Los caballos eran fuertes!<br>¡Los caballos eran ágiles!</div>',
+      q: 'Identifique la figura literaria que predomina en los siguientes versos de José Santos Chocano.<div class="sx-verse">¡Los caballos eran fuertes!<br>¡Los caballos eran ágiles!<br>Sus pescuezos eran finos<br>y sus ancas relucientes<br>y sus cascos musicales...<br>¡Los caballos eran fuertes!<br>¡Los caballos eran ágiles!</div>',
       o: ['Hipérbaton', 'Hipérbole', 'Símil', 'Metáfora', 'Anáfora']
     },
     {
@@ -537,7 +537,7 @@ export default {
 
     // ─── Plan de redacción ───
     {
-      q: 'Elija la alternativa que contenga la secuencia correcta que deben seguir los enunciados para que la estructura del texto sea adecuada.<span class="uexam__title">ARGUMENTOS DE ZENÓN DE ELEA</span>',
+      q: 'Elija la alternativa que contenga la secuencia correcta que deben seguir los enunciados para que la estructura del texto sea adecuada.<span class="sx-title">ARGUMENTOS DE ZENÓN DE ELEA</span>',
       items: [
         'Se sabe por Platón, que Zenón escribió una obra que consistía en una colección de argumentos.',
         'Llevaba a cabo este cometido a través de la reducción al absurdo de las hipótesis contrarias.',
@@ -548,7 +548,7 @@ export default {
       o: ['V – I – II – IV – III', 'I – III – V – II – IV', 'I – III – V – IV – II', 'V – I – III – IV – II', 'V – I – III – II – IV']
     },
     {
-      q: 'Elija la alternativa que contenga la secuencia correcta que deben seguir los enunciados para que la estructura del texto sea adecuada.<span class="uexam__title">OBJETIVOS DE LA NEUROEDUCACIÓN EN EL APRENDIZAJE</span>',
+      q: 'Elija la alternativa que contenga la secuencia correcta que deben seguir los enunciados para que la estructura del texto sea adecuada.<span class="sx-title">OBJETIVOS DE LA NEUROEDUCACIÓN EN EL APRENDIZAJE</span>',
       items: [
         'La adecuación de sus estrategias sirve para promover mayor retención de la información.',
         'La neuroeducación nos brinda valiosas herramientas para comprender cómo se desarrolla.',
@@ -559,11 +559,11 @@ export default {
       o: ['II – I – IV – III – V', 'II – V – III – I – IV', 'II – IV – I – III – V', 'V – II – I – IV – III', 'V – II – IV – I – III']
     },
     {
-      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta a la pregunta planteada.<div class="uexam__passage">El mercado libre no existe. Todos los mercados tienen reglas y límites que acotan la libertad de elección. Si un mercado parece libre, solo es porque aceptamos tan incondicionalmente sus restricciones de base que ya no las vemos. No se puede definir con objetividad lo “libre” que es un mercado. Es una definición política. No es cierto lo que dicen siempre los economistas de libre mercado, eternos defensores del mercado contra la intromisión del Gobierno por motivos políticos: el Estado siempre está presente, y a esos economistas la política les impulsa tanto como a los demás.</div>Resulta compatible con el texto sostener que el mercado',
+      q: 'Luego de analizar el texto, elija la alternativa que contenga la respuesta a la pregunta planteada.<div class="sx-passage">El mercado libre no existe. Todos los mercados tienen reglas y límites que acotan la libertad de elección. Si un mercado parece libre, solo es porque aceptamos tan incondicionalmente sus restricciones de base que ya no las vemos. No se puede definir con objetividad lo “libre” que es un mercado. Es una definición política. No es cierto lo que dicen siempre los economistas de libre mercado, eternos defensores del mercado contra la intromisión del Gobierno por motivos políticos: el Estado siempre está presente, y a esos economistas la política les impulsa tanto como a los demás.</div>Resulta compatible con el texto sostener que el mercado',
       o: ['carece de toda intervención estatal.', 'llamado “libre” puede definirse objetivamente.', 'se caracteriza por siempre gozar de libre albedrío.', 'es un espacio que está regulado por economistas.', 'está siempre dirigido por reglas: presenta restricciones.']
     },
     {
-      q: 'Elija la alternativa que contenga la secuencia correcta que deben seguir los enunciados para que la estructura del texto sea la adecuada.<span class="uexam__title">EL CARBONO</span>',
+      q: 'Elija la alternativa que contenga la secuencia correcta que deben seguir los enunciados para que la estructura del texto sea la adecuada.<span class="sx-title">EL CARBONO</span>',
       items: [
         'Las combinaciones del carbono son numerosas.',
         'El carbono es un no metal que se halla en estado cristalizado molecular o amorfo.',
@@ -576,15 +576,15 @@ export default {
 
     // ─── Precisión léxica en contexto ───
     {
-      q: `${lexical}<span class="uexam__quote">Luego de analizar las pruebas y alegatos presentados, el juez decidió <u>culpar</u> al acusado.</span>`,
+      q: `${lexical}<span class="sx-quote">Luego de analizar las pruebas y alegatos presentados, el juez decidió <u>culpar</u> al acusado.</span>`,
       o: ['responsabilizar', 'castigar', 'denunciar', 'condenar', 'procesar']
     },
     {
-      q: `${lexical}<span class="uexam__quote">El grupo de escaladores decidió <u>establecerse</u> cerca del río para descansar debido a la hora y a las bajas temperaturas.</span>`,
+      q: `${lexical}<span class="sx-quote">El grupo de escaladores decidió <u>establecerse</u> cerca del río para descansar debido a la hora y a las bajas temperaturas.</span>`,
       o: ['dormir', 'yacer', 'detenerse', 'parar', 'acampar']
     },
     {
-      q: `${lexical}<span class="uexam__quote">El chef <u>puso</u> los ingredientes en la mesa para facilitar la preparación del estofado.</span>`,
+      q: `${lexical}<span class="sx-quote">El chef <u>puso</u> los ingredientes en la mesa para facilitar la preparación del estofado.</span>`,
       o: ['arrimó', 'dispuso', 'organizó', 'situó', 'presentó']
     },
 

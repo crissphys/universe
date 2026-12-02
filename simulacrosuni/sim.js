@@ -2,17 +2,18 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261202-sx4';
+const VERSION = '20261202-sx5';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const ALPHA = ['a', 'b', 'c', 'd', 'e', 'f'];
 const H3 = 180;
 
 const EXAMS = [
   {
     id: 'uni-2026-2', kind: 'Examen de admisión', title: 'Admisión UNI 2026-2', short: 'UNI 2026-2', date: '',
-    data: '/universe-ui/data/examenes/uni-2026-2/', figs: '/universe-ui/assets/examenes/uni-2026-2/', total: 1800,
+    data: '/simulacrosuni/data/uni-2026-2/', figs: '/simulacrosuni/assets/uni-2026-2/', total: 1800,
     tests: [
       {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {correct: 6, wrong: -1.2, max: 600},
         stats: {src: '/admission-2026-2-exam1-summary.js', global: 'UNIVERSE_ADMISSION_2026_2'}},
@@ -215,6 +216,7 @@ const layoutOf = q => q.ofig ? 'letters' : q.cols === 1 ? 'list' : Math.max(...q
 function questionHTML(d, e, t, i, answer, review) {
   const q = d.questions[i], s = d.sectionOf(i), key = d.answers[i], n = d.questions.length;
   const items = q.items ? `<ol class="sx-items">${q.items.map((x, k) => `<li><span>${ROMAN[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
+  const list2 = q.list2 ? `<ol class="sx-items sx-items--alpha">${q.list2.map((x, k) => `<li><span>${ALPHA[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
   const layout = layoutOf(q);
   const opts = LETTERS.map((L, k) => {
     const cls = ['sx-opt'];
@@ -233,7 +235,7 @@ function questionHTML(d, e, t, i, answer, review) {
       : `<p class="sx-verdict is-wrong">Marcaste <b>${answer}</b> · Correcta: <b>${key}</b>${sc ? ` · ${num(sc.wrong)}` : ''}</p>`;
   }
   return `<header class="sx-qhead"><span class="sx-qnum">${i + 1}<small>/${n}</small></span><span class="sx-subject">${s[0]}</span></header>
-    <div class="sx-stem">${q.q.replace(/\[\[fig:(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${q.after ? `<p class="sx-after">${q.after}</p>` : ''}
+    <div class="sx-stem">${q.q.replace(/\[\[(?:fig|svg):(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${list2}${q.after ? `<p class="sx-after">${q.after}</p>` : ''}
     ${q.ofig ? figure(d, e, q.ofig, 'sx-fig--options') : ''}
     <div class="sx-opts sx-opts--${layout}" role="radiogroup" aria-label="Alternativas de la pregunta ${i + 1}">${opts}</div>${review || q.void ? verdict : ''}`;
 }
