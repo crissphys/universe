@@ -148,10 +148,8 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 .sx-table th, .sx-table td { border: 1px solid var(--line-2); padding: 6px 18px; text-align: center; }
 .sx-table th { font-weight: 600; background: rgba(var(--ink), .04); }
 
-/* figuras: el papel blanco del cuadernillo en ambos temas */
+/* figuras SVG sobre el papel blanco del cuadernillo, en ambos temas */
 .sx-fig { margin: 16px auto; width: fit-content; max-width: 100%; padding: 12px; border-radius: 14px; background: var(--paper); }
-.sx-fig img { width: auto; max-width: 100%; height: auto; max-height: min(340px, 42svh); }
-.sx-fig--options img { max-height: 420px; }
 .sx-fig--svg svg { display: block; width: min(100%, var(--w, 420px)); height: auto; color: #111; }
 .sx-fig--svg text { font-family: "Times New Roman", Georgia, serif; fill: #111; }
 

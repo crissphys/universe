@@ -1,8 +1,8 @@
 // Admisión UNI 2026-2 · Primera prueba: Aptitud Académica y Humanidades.
 // Transcripción pregunta por pregunta del cuadernillo del examen. Las fórmulas van en TeX (KaTeX), las
-// figuras son recortes del cuadernillo y las tablas se reescriben en HTML. La figura de la pregunta 1 se
-// redibuja en SVG porque el escaneo tenía un trazo de lápiz sobre una cifra. La clave está codificada
+// figuras se dibujan en SVG (figs-aptitud.js y opFigure) y las tablas en HTML. La clave está codificada
 // para que no se lea a simple vista.
+import FIGS from './figs-aptitud.js?v=1';
 const R = String.raw;
 const vf = 'Marque la alternativa que contenga la secuencia correcta.';
 const suf = ['la información I por sí sola es suficiente.', 'la información II por sí sola es suficiente.', 'son necesarias ambas informaciones.', 'cada información por separado es suficiente.', 'las informaciones dadas son insuficientes.'];
@@ -53,8 +53,7 @@ export default {
     ['Plan de redacción', 91, 94, 'Razonamiento verbal'], ['Precisión léxica en contexto', 95, 97, 'Razonamiento verbal'],
     ['Psicología', 98, 100]
   ],
-  figures: {h01a: [822, 217], h03q: [994, 251], h03o: [971, 480], h07: [586, 439], h13: [634, 717], h14: [935, 426], h18: [977, 434], h19: [977, 641], h24: [924, 283], h27: [893, 493], h29: [399, 399], h30: [945, 546]},
-  svgs: {h01b: opFigure},
+  svgs: {...FIGS, h01b: opFigure},
   key: 'QUREQkVEQ0VFRUFFQ0RFQkFCRUFCQUJFREVFREJBQkRCRUJBQ0NDRUFBREJDQkJFQUVBQkNEQkJDQUFDQ0VDQUNBQkRCQ0RFREJEQ0FCREJDQkNDQ0FEREFBQ0JFQ0NDREVERQ==',
   questions: [
     // ─── Razonamiento matemático ───

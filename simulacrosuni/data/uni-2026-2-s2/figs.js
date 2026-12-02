@@ -1,0 +1,53 @@
+// Figuras del 2.º simulacro UNI 2026-2, dibujadas en SVG con las medidas y rótulos del cuadernillo.
+const G = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+const hatch = (x1, x2, y) => Array.from({length: Math.floor((x2 - x1) / 9)}, (_, i) => `M${x1 + i * 9} ${y}l7 -8`).join('');
+
+export default {
+  // 6: bloque colgado con q1 en su base y q2 debajo
+  b06: `<svg viewBox="0 0 150 230" style="--w:170px" role="img" aria-label="Bloque de madera suspendido de un hilo desde el techo. En la base del bloque está incrustada la carga positiva q1; debajo, en la misma vertical, se acerca la carga negativa q2.">
+  <g ${G}><path d="M20 22H130"/><path d="${hatch(22, 130, 20)}" stroke-width="1.2"/>
+  <path d="M75 22V100"/><rect x="48" y="100" width="54" height="50"/>
+  <clipPath id="b06clip"><rect x="48" y="100" width="54" height="50"/></clipPath>
+  <path clip-path="url(#b06clip)" d="${Array.from({length: 16}, (_, i) => `M${4 + i * 7} 154l44 -58`).join('')}" stroke-width=".8" opacity=".6"/>
+  <circle cx="75" cy="138" r="9" fill="#fff"/><path d="M70 138h10M75 133v10"/>
+  <path d="M75 150V192" stroke-dasharray="5 4"/><circle cx="75" cy="202" r="9"/><path d="M70 202h10"/></g>
+</svg>`,
+
+  // 27: F, E y D colineales; A, B, C, D colineales
+  b27: `<svg viewBox="0 0 400 220" style="--w:400px" role="img" aria-label="Triángulo con base AD que contiene a B y C en ese orden. Desde E salen los segmentos EA, EB y EC; F, E y D están alineados, con F a la izquierda y arriba de E.">
+  <g ${G}><path d="M25 178L380 172M70 30L380 172M25 178L160 78L148 176M160 78L222 174"/></g>
+  <g fill="currentColor"><circle cx="70" cy="30" r="3.5"/><circle cx="160" cy="78" r="3.5"/><circle cx="148" cy="176" r="3.5"/><circle cx="222" cy="174" r="3.5"/><circle cx="380" cy="172" r="3.5"/></g>
+  <g font-size="18"><text x="58" y="22">F</text><text x="155" y="66">E</text><text x="12" y="200">A</text><text x="141" y="200">B</text><text x="214" y="198">C</text><text x="372" y="196">D</text></g>
+</svg>`,
+
+  // 31: circunferencia trigonométrica, OB ⟂ OP, θ medido desde (1, 0) en sentido horario
+  b31: `<svg viewBox="0 0 400 360" style="--w:360px" role="img" aria-label="Circunferencia trigonométrica de centro O. El arco θ parte de (1, 0) y gira en sentido horario hasta un punto del cuarto cuadrante. B es un punto del tercer cuadrante tal que OB es perpendicular al radio que termina el arco θ. A es el pie de la perpendicular trazada desde B al eje X.">
+  <g ${G}><path d="M20 180H372M364 175l9 5-9 5M200 345V22M195 30l5-9 5 9"/>
+  <circle cx="200" cy="180" r="140"/>
+  <path d="M340 180A140 140 0 0 1 290 287.2" stroke-width="3"/>
+  <path d="M200 180L290 287.2M200 180L92.8 270M92.8 180V270"/>
+  <path d="M92.8 180h8v8h-8M200 180l7.7 9.2-9.2 7.7-7.7-9.2" stroke-width="1.2"/>
+  <path d="M86 74c0 14 6 22 18 30M98 98l6 6 2-8"/></g>
+  <path d="M290 287.2l-12 2 6-10z" fill="currentColor"/>
+  <g font-size="17"><text x="60" y="68" font-family="Arial, sans-serif" font-size="14" font-weight="600">C.T.</text>
+  <text x="86" y="172" font-family="Arial, sans-serif" font-size="14" font-weight="600">A</text><text x="78" y="290" font-family="Arial, sans-serif" font-size="14" font-weight="600">B</text>
+  <text x="186" y="172" font-family="Arial, sans-serif" font-size="14" font-weight="600">O</text><text x="296" y="308" font-size="20">θ</text>
+  <text x="206" y="26" font-family="Arial, sans-serif" font-size="16" font-weight="600">Y</text><text x="374" y="196" font-family="Arial, sans-serif" font-size="16" font-weight="600">X</text></g>
+</svg>`,
+
+  // 34: circunferencia trigonométrica con tangentes en C y en A
+  b34: `<svg viewBox="0 0 360 330" style="--w:320px" role="img" aria-label="Circunferencia trigonométrica de centro O. C es el punto más alto y por él pasa la recta tangente horizontal. El radio OA forma el ángulo θ con el eje X y su prolongación corta a la tangente por C en B. La tangente por A corta al eje vertical en D.">
+  <g ${G}><path d="M20 220H350M120 20V320"/><circle cx="120" cy="220" r="95"/>
+  <path d="M120 125H350M120 220L268 116M120 54.4L236 220"/>
+  <path d="M152 220A32 32 0 0 0 146.2 201.6" stroke-width="1.2"/></g>
+  <g font-size="18" font-style="italic"><text x="100" y="58">D</text><text x="100" y="118">C</text><text x="252" y="150">B</text><text x="200" y="196">A</text><text x="102" y="246">O</text><text x="156" y="212">θ</text></g>
+</svg>`,
+
+  // 44: rueda de 8 sectores
+  b44: `<svg viewBox="0 0 200 200" style="--w:200px" role="img" aria-label="Círculo dividido en ocho sectores iguales. Empezando arriba a la derecha y en sentido horario: 3, 8, 18, X, 53, 78, 108 y 143.">
+  <g ${G} stroke-width="2.4"><circle cx="100" cy="100" r="88"/><path d="M100 12V188M12 100H188M37.8 37.8L162.2 162.2M162.2 37.8L37.8 162.2"/></g>
+  <g font-size="15" font-weight="700" text-anchor="middle" font-family="'Times New Roman', serif">
+  <text x="78" y="52">143</text><text x="122" y="52">3</text><text x="150" y="85">8</text><text x="150" y="126">18</text>
+  <text x="122" y="160">X</text><text x="78" y="160">53</text><text x="50" y="126">78</text><text x="48" y="85">108</text></g>
+</svg>`
+};

@@ -1,7 +1,7 @@
 // Segundo simulacro presencial de admisión UNI 2026-2 (60 preguntas).
-// Transcripción del cuadernillo. Las figuras son recortes limpios; la de la pregunta 41 se redibujó en SVG con
-// los mismos elementos porque el escaneo tenía una marca de agua encima. El cuadernillo no trae clave: cada
+// Transcripción del cuadernillo. Todas las figuras están dibujadas en SVG (figs.js y F41) con los datos del cuadernillo. El cuadernillo no trae clave: cada
 // pregunta se resolvió aquí. La 38 no tiene una respuesta justificable y lleva `void`.
+import FIGS from './figs.js?v=1';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 
@@ -29,8 +29,7 @@ export default {
     ['Física', 1, 6], ['Química', 7, 12], ['Aritmética', 13, 18], ['Álgebra', 19, 24], ['Geometría', 25, 30], ['Trigonometría', 31, 36],
     ['Razonamiento matemático', 37, 44], ['Razonamiento verbal', 45, 52], ['Economía', 53, 54], ['Filosofía', 55, 56], ['Historia', 57, 58], ['Lenguaje', 59, 60]
   ],
-  figures: {b06: [232, 344], b27: [544, 360], b31: [480, 400], b34: [432, 424], b44: [224, 216]},
-  svgs: {f41: F41},
+  svgs: {...FIGS, f41: F41},
   key: 'RERBQ0VFRUJBQkRFQkNBQkNDQ0JBQlhDREJCQkRCQkRFREJBREREQ0REREFEQ0JERUJERUNEQ0NCRUJB',
   questions: [
     // ── Física ──

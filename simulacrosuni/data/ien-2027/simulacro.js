@@ -11,7 +11,6 @@ export default {
     ['Historia', 22, 22], ['Geografía', 23, 23], ['Economía', 24, 24], ['Psicología', 25, 26], ['Actualidad', 27, 28],
     ['Física', 29, 36], ['Química', 37, 44], ['Aritmética', 45, 48], ['Álgebra', 49, 52], ['Geometría', 53, 56], ['Trigonometría', 57, 60]
   ],
-  figures: {},
   key: 'QkNFREJDQ0NCQURDREVFQkVBQ0NDQkFERUJBQUFDRUJFREJEREJFQUJDRURFQkNDQURCQ0NEQkJBQkRD',
   questions: [
     // ── Razonamiento lógico ──

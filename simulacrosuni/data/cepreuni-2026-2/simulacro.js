@@ -1,6 +1,7 @@
 // Simulacro CEPRE-UNI 2026-2 (60 preguntas).
-// Transcripción del cuadernillo; las figuras son recortes del cuadernillo. El cuadernillo no trae clave: cada
+// Transcripción del cuadernillo; las figuras están dibujadas en SVG (figs.js) con los datos del cuadernillo. El cuadernillo no trae clave: cada
 // pregunta se resolvió aquí. Las preguntas sin alternativa correcta llevan `void` y no se califican.
+import FIGS from './figs.js?v=1';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 
@@ -11,7 +12,7 @@ export default {
     ['Geometría', 27, 31], ['Trigonometría', 32, 36], ['Física', 37, 43], ['Química', 44, 50], ['Filosofía', 51, 52],
     ['Historia', 53, 54], ['Lenguaje', 55, 56], ['Economía', 57, 58], ['Literatura', 59, 60]
   ],
-  figures: {c01: [672, 778], c05: [527, 352], c06: [636, 296], c31: [431, 418], c37: [440, 410], c37o: [649, 592], c39: [600, 407], c40: [582, 388], c41: [509, 676], c42: [614, 301], c49: [356, 181]},
+  svgs: FIGS,
   key: 'Q0VCQ0VDQkNDQUJCQ0JEQ0FBQ0JFQkJEQ0RYQVhDRURCQlhCQkFBRENFRERCQ0NDREFFQ0RBQVhDQkRB',
   questions: [
     // ── Razonamiento matemático ──

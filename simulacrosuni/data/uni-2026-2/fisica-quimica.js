@@ -1,13 +1,14 @@
 // Admisión UNI 2026-2 · Tercera prueba: Física y Química.
 // Transcripción pregunta por pregunta del cuadernillo del examen. Las fórmulas van en TeX (KaTeX) y las
-// figuras son recortes del cuadernillo. La clave está codificada para que no se lea a simple vista.
+// figuras se dibujan en SVG (figs-fisica-quimica.js). La clave está codificada para que no se lea a simple vista.
+import FIGS from './figs-fisica-quimica.js?v=1';
 const R = String.raw;
 const vf = 'Marque la alternativa que contenga la secuencia correcta.';
 
 export default {
   id: 'fisica-quimica',
   sections: [['Física', 1, 20], ['Química', 21, 40]],
-  figures: {c04: [885, 724], c07: [670, 485], c12: [897, 480], c15: [907, 710], c24: [381, 425], c36: [639, 562]},
+  svgs: FIGS,
   key: 'RERERERCREJEQ0RERURDREREQ0FCREVFQkNFQ0VDQkVDQ0VCQUJDQg==',
   questions: [
     {

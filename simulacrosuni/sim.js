@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261202-sx5';
+const VERSION = '20261202-sx6';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -13,7 +13,7 @@ const H3 = 180;
 const EXAMS = [
   {
     id: 'uni-2026-2', kind: 'Examen de admisión', title: 'Admisión UNI 2026-2', short: 'UNI 2026-2', date: '',
-    data: '/simulacrosuni/data/uni-2026-2/', figs: '/simulacrosuni/assets/uni-2026-2/', total: 1800,
+    data: '/simulacrosuni/data/uni-2026-2/', total: 1800,
     tests: [
       {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {correct: 6, wrong: -1.2, max: 600},
         stats: {src: '/admission-2026-2-exam1-summary.js', global: 'UNIVERSE_ADMISSION_2026_2'}},
@@ -25,22 +25,22 @@ const EXAMS = [
   },
   {
     id: 'uni-2026-2-s1', kind: 'Simulacro UNI', title: '1.er simulacro UNI 2026-2', short: '1.er simulacro 2026-2', date: '',
-    data: '/simulacrosuni/data/uni-2026-2-s1/', figs: '/simulacrosuni/assets/uni-2026-2-s1/',
+    data: '/simulacrosuni/data/uni-2026-2-s1/',
     tests: [{id: 'simulacro', name: '1.er simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   },
   {
     id: 'uni-2026-2-s2', kind: 'Simulacro UNI', title: '2.º simulacro UNI 2026-2', short: '2.º simulacro 2026-2', date: '',
-    data: '/simulacrosuni/data/uni-2026-2-s2/', figs: '/simulacrosuni/assets/uni-2026-2-s2/',
+    data: '/simulacrosuni/data/uni-2026-2-s2/',
     tests: [{id: 'simulacro', name: '2.º simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   },
   {
     id: 'ien-2027', kind: 'Simulacro', title: 'Simulacro IEN 2027', short: 'IEN 2027', date: '18 oct. 2026',
-    data: '/simulacrosuni/data/ien-2027/', figs: '/simulacrosuni/assets/ien-2027/',
+    data: '/simulacrosuni/data/ien-2027/',
     tests: [{id: 'simulacro', name: 'Simulacro IEN · Admisión 2027', order: 'Prueba única', count: 60, minutes: H3}]
   },
   {
     id: 'cepreuni-2026-2', kind: 'Simulacro', title: 'Simulacro CEPRE-UNI 2026-2', short: 'CEPRE-UNI 2026-2', date: '2026',
-    data: '/simulacrosuni/data/cepreuni-2026-2/', figs: '/simulacrosuni/assets/cepreuni-2026-2/',
+    data: '/simulacrosuni/data/cepreuni-2026-2/',
     tests: [{id: 'simulacro', name: 'Simulacro CEPRE-UNI 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   }
 ];
@@ -206,10 +206,9 @@ function home() {
 }
 
 // ─── Pregunta ───
+// Todas las figuras son SVG dibujados en los datos de cada prueba (svgs).
 function figure(d, e, id, extra = '') {
-  if (d.svgs?.[id]) return `<figure class="sx-fig sx-fig--svg ${extra}">${d.svgs[id]}</figure>`;
-  const [w, h] = d.figures[id];
-  return `<figure class="sx-fig ${extra}"><img src="${e.figs}${id}.png?v=${VERSION}" width="${Math.round(w / 2)}" height="${Math.round(h / 2)}" alt="Figura de la pregunta" loading="lazy" decoding="async"></figure>`;
+  return d.svgs?.[id] ? `<figure class="sx-fig sx-fig--svg ${extra}">${d.svgs[id]}</figure>` : '';
 }
 const visible = html => html.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/\\[a-zA-Z]+/g, '').replace(/[{}\\()^_]/g, '').trim().length;
 const layoutOf = q => q.ofig ? 'letters' : q.cols === 1 ? 'list' : Math.max(...q.o.map(visible)) <= 16 ? 'cols' : 'list';

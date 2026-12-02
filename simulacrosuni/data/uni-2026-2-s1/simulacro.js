@@ -1,7 +1,7 @@
 // Primer simulacro presencial de admisión UNI 2026-2 (60 preguntas).
-// Transcripción del cuadernillo. Las figuras son recortes limpios del cuadernillo; la de la pregunta 32 y la de
-// la 58 se redibujaron en SVG con los mismos datos porque el escaneo traía anotaciones a mano.
+// Transcripción del cuadernillo. Todas las figuras están dibujadas en SVG (figs.js, F32 y F58) con los datos del cuadernillo.
 // El cuadernillo no trae clave: cada pregunta se resolvió aquí; las de actualidad se verificaron en la prensa.
+import FIGS from './figs.js?v=1';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 
@@ -39,8 +39,7 @@ export default {
     ['Geografía', 23, 23], ['Historia', 24, 24], ['Literatura', 25, 25], ['Psicología', 26, 26], ['Física', 27, 35], ['Química', 36, 43],
     ['Álgebra', 44, 48], ['Aritmética y estadística', 49, 52], ['Geometría', 53, 56], ['Trigonometría', 57, 60]
   ],
-  figures: {a01: [560, 400], a03: [672, 338], a05: [552, 218], a08: [496, 368], a28: [464, 168], a31: [520, 352], a33: [552, 280]},
-  svgs: {f32: F32, f58: F58},
+  svgs: {...FIGS, f32: F32, f58: F58},
   key: 'RUVEQkNBREVCQkVBREJEQUNDQ0FDQ0RERERCREJDQ0VFQUJFQkRDREJBREJFRUFCREJCQkRDRUVCQkVE',
   questions: [
     // ── Razonamiento matemático ──
