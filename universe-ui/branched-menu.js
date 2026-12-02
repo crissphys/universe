@@ -15,7 +15,7 @@ const defaults = [
   ] },
   { label: 'Practica', children: [
     { value: '/simulacros', label: 'Simulacros', icon: 'target' },
-    { value: '/examenes', label: 'Exámenes', icon: 'layers' }
+    { value: '/simulacrosuni', label: 'Simulacros UNI', icon: 'layers' }
   ] },
   { label: 'Avanza', children: [
     { value: '/planificador', label: 'Planificador', icon: 'calendar' },

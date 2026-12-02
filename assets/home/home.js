@@ -252,7 +252,7 @@
     ['/cepreuni/examenes', 'cepre.exams', 'cepre.exams.s', 'exam', 'examenes cepreuni practica calificada pc parcial final solucionario'],
     ['/cepreuni/calculadorapre', 'cepre.calc', 'cepre.calc.s', 'calc', 'calculadora puntaje ponderado nota carrera vacante'],
     ['/admision', 'cepre.adm', 'cepre.adm.s', 'info', 'admision uni resultados ingresantes postulantes puntaje minimo maximo'],
-    ['/examenes', 'lib.exams', 'lib.exams.s', 'exam', 'examen admision uni simulacro prueba cronometro 2026 2025 2024 matematica fisica quimica'],
+    ['/simulacrosuni', 'lib.exams', 'lib.exams.s', 'exam', 'examen admision uni simulacro prueba cronometro 2026 2025 2024 matematica fisica quimica'],
     ['/biblioteca', 'lib.all', 'lib.all.s', 'book', 'biblioteca libros editoriales lumbreras pamer cuzcano rodo san marcos trilce'],
     ['/resumenes', 'lib.sum', 'lib.sum.s', 'book', 'resumenes resumen apuntes formulario formularios mapas chuletas fisica quimica biologia economia'],
     ['/biblioteca/universe', 'lib.uni', 'lib.uni.s', 'book', 'universe primeros resumenes solucionarios editorial'],

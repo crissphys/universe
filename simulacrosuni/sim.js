@@ -1,0 +1,490 @@
+// Simulacros UNI: exámenes de admisión y simulacros, pregunta por pregunta, con su tiempo y calificados al final.
+// El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
+// se cierre la página. La clave de cada prueba se carga solo al calificar.
+
+const VERSION = '20261202-sx4';
+const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
+const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+const H3 = 180;
+
+const EXAMS = [
+  {
+    id: 'uni-2026-2', kind: 'Examen de admisión', title: 'Admisión UNI 2026-2', short: 'UNI 2026-2', date: '',
+    data: '/universe-ui/data/examenes/uni-2026-2/', figs: '/universe-ui/assets/examenes/uni-2026-2/', total: 1800,
+    tests: [
+      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {correct: 6, wrong: -1.2, max: 600},
+        stats: {src: '/admission-2026-2-exam1-summary.js', global: 'UNIVERSE_ADMISSION_2026_2'}},
+      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3, scoring: {correct: 15, wrong: -3, max: 600},
+        stats: {src: '/admission-2026-2-exam2-summary.js', global: 'UNIVERSE_ADMISSION_2026_2_EXAM2'}},
+      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {correct: 15, wrong: -3, max: 600},
+        stats: {src: '/admission-2026-2-exam3-summary.js', global: 'UNIVERSE_ADMISSION_2026_2_EXAM3'}}
+    ]
+  },
+  {
+    id: 'uni-2026-2-s1', kind: 'Simulacro UNI', title: '1.er simulacro UNI 2026-2', short: '1.er simulacro 2026-2', date: '',
+    data: '/simulacrosuni/data/uni-2026-2-s1/', figs: '/simulacrosuni/assets/uni-2026-2-s1/',
+    tests: [{id: 'simulacro', name: '1.er simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
+  },
+  {
+    id: 'uni-2026-2-s2', kind: 'Simulacro UNI', title: '2.º simulacro UNI 2026-2', short: '2.º simulacro 2026-2', date: '',
+    data: '/simulacrosuni/data/uni-2026-2-s2/', figs: '/simulacrosuni/assets/uni-2026-2-s2/',
+    tests: [{id: 'simulacro', name: '2.º simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
+  },
+  {
+    id: 'ien-2027', kind: 'Simulacro', title: 'Simulacro IEN 2027', short: 'IEN 2027', date: '18 oct. 2026',
+    data: '/simulacrosuni/data/ien-2027/', figs: '/simulacrosuni/assets/ien-2027/',
+    tests: [{id: 'simulacro', name: 'Simulacro IEN · Admisión 2027', order: 'Prueba única', count: 60, minutes: H3}]
+  },
+  {
+    id: 'cepreuni-2026-2', kind: 'Simulacro', title: 'Simulacro CEPRE-UNI 2026-2', short: 'CEPRE-UNI 2026-2', date: '2026',
+    data: '/simulacrosuni/data/cepreuni-2026-2/', figs: '/simulacrosuni/assets/cepreuni-2026-2/',
+    tests: [{id: 'simulacro', name: 'Simulacro CEPRE-UNI 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
+  }
+];
+
+const root = document.getElementById('sx');
+const $ = (s, el = root) => el.querySelector(s);
+const $$ = (s, el = root) => [...el.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ─── Guardado ───
+function readStore() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } }
+let db = readStore();
+function save() { try { localStorage.setItem(STORE, JSON.stringify(db)); } catch {} }
+const record = (e, t) => db[e.id]?.[t.id];
+function setRecord(e, t, r) { (db[e.id] ||= {})[t.id] = r; save(); }
+function dropRecord(e, t) { if (db[e.id]) delete db[e.id][t.id]; save(); }
+// Otra pestaña cambió el avance: durante la prueba solo se repinta (re-dibujar aquí reescribiría lo guardado).
+addEventListener('storage', ev => { if (ev.key !== STORE) return; db = readStore(); if (current && record(current.e, current.t) && !record(current.e, current.t).end) paintNav(); else route(); });
+
+// ─── Formato ───
+const num = (v, d = 1) => {
+  const r = Math.round(v * 10 ** d) / 10 ** d;
+  const [i, f] = Math.abs(r).toFixed(d).split('.');
+  return (r < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f && +f ? ',' + f.replace(/0+$/, '') : '');
+};
+const pad = n => String(n).padStart(2, '0');
+const dur = t => t.minutes * 60000;
+function clock(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`; }
+function span(ms) { const m = Math.max(0, Math.round(ms / 60000)), h = Math.floor(m / 60); return h ? `${h} h ${pad(m % 60)} min` : `${m} min`; }
+const hours = t => t.minutes % 60 ? span(dur(t)) : `${t.minutes / 60} h`;
+const when = ts => new Date(ts).toLocaleString('es-PE', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const remaining = (t, r) => r.start + dur(t) - Date.now();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+
+// ─── Recursos ───
+const cache = new Map();
+function loadTest(e, t) {
+  const k = e.id + '/' + t.id;
+  if (!cache.has(k)) cache.set(k, import(`${e.data}${t.id}.js?v=${VERSION}`).then(m => {
+    const d = m.default;
+    d.answers = [...atob(d.key)].reverse();
+    d.sectionOf = i => d.sections.find(s => i + 1 >= s[1] && i + 1 <= s[2]);
+    return d;
+  }));
+  return cache.get(k);
+}
+function addScript(src) { return new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.append(s); }); }
+let katexReady;
+function ensureKatex() {
+  if (!katexReady) {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = KATEX + 'katex.min.css'; document.head.append(css);
+    katexReady = addScript(KATEX + 'katex.min.js').then(() => addScript(KATEX + 'contrib/auto-render.min.js')).catch(() => null);
+  }
+  return katexReady;
+}
+function typeset(el) {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(el, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], macros: {'\\sen': '\\operatorname{sen}'}, throwOnError: false});
+  // La coma o el punto tras una fórmula no deben quedar solos al inicio de la línea siguiente.
+  for (const k of el.querySelectorAll('.katex')) {
+    if (k.closest('.katex-display')) continue;
+    const host = k.parentElement.tagName === 'SPAN' && !k.parentElement.className && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
+    const next = host.nextSibling, punct = next?.nodeType === 3 && next.data.match(/^[,.;:)?!]+/)?.[0];
+    if (!punct) continue;
+    host.classList.add('sx-nobr'); host.append(punct); next.data = next.data.slice(punct.length);
+  }
+}
+// Si una alternativa no cabe en su columna, el grupo pasa a lista; si ni así cabe, solo esa se desplaza.
+function fitOptions(scope) {
+  const over = b => b.scrollWidth > b.clientWidth + 2;
+  for (const box of $$('.sx-opts--cols', scope)) if ($$('.sx-opt', box).some(over)) box.classList.replace('sx-opts--cols', 'sx-opts--list');
+  for (const b of $$('.sx-opt', scope)) b.classList.toggle('is-wide', over(b));
+}
+const statsCache = new Map();
+function loadStats(t) {
+  if (!t.stats) return Promise.resolve(null);
+  if (!statsCache.has(t.id)) statsCache.set(t.id, (window[t.stats.global] ? Promise.resolve() : addScript(t.stats.src)).then(() => window[t.stats.global]).catch(() => null));
+  return statsCache.get(t.id);
+}
+
+// ─── Calificación ───
+// Las preguntas anuladas (`void`) no suman ni restan y no cuentan en el total.
+function grade(d, t, r) {
+  const rows = new Map();
+  let right = 0, wrong = 0, blank = 0, voided = 0;
+  d.questions.forEach((q, i) => {
+    const s = d.sectionOf(i);
+    if (!rows.has(s[0])) rows.set(s[0], {name: s[0], right: 0, wrong: 0, blank: 0, n: 0});
+    if (q.void) { voided++; return; }
+    const row = rows.get(s[0]), a = r.answers[i];
+    row.n++;
+    if (!a) { blank++; row.blank++; } else if (a === d.answers[i]) { right++; row.right++; } else { wrong++; row.wrong++; }
+  });
+  const sc = t.scoring, pts = x => sc ? x.right * sc.correct + x.wrong * sc.wrong : x.right;
+  return {right, wrong, blank, voided, valid: d.questions.length - voided, score: pts({right, wrong}),
+    rows: [...rows.values()].filter(x => x.n).map(x => ({...x, score: pts(x)}))};
+}
+const outOf = (t, g) => t.scoring ? t.scoring.max : g.valid;
+function finish(e, t, auto) {
+  const r = record(e, t);
+  if (!r || r.end) return;
+  r.end = Math.min(Date.now(), r.start + dur(t)); r.auto = !!auto;
+  setRecord(e, t, r);
+}
+function settleExpired() {
+  for (const e of EXAMS) for (const t of e.tests) { const r = record(e, t); if (r && !r.end && remaining(t, r) <= 0) finish(e, t, true); }
+}
+
+// ─── Portada ───
+const ICON = {
+  play: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5v9l7-4.5z"/></svg>',
+  arrow: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>',
+  back: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5"/></svg>',
+  grid: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3.5" width="5" height="5" rx="1"/><rect x="11.5" y="3.5" width="5" height="5" rx="1"/><rect x="3.5" y="11.5" width="5" height="5" rx="1"/><rect x="11.5" y="11.5" width="5" height="5" rx="1"/></svg>',
+  flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17V3.5m0 0h9l-2 3.5 2 3.5H5"/></svg>',
+  x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg>'
+};
+function testRow(e, t, i) {
+  const r = record(e, t);
+  const meta = `<span>${t.count} preguntas</span><span>${hours(t)}</span>`;
+  let state = 'idle', side = `<button type="button" class="sx-go" data-act="start" data-exam="${e.id}" data-test="${t.id}">Empezar ${ICON.play}</button>`, status = '';
+  if (r && !r.end) {
+    state = 'live';
+    status = `<span class="sx-state is-live"><i></i>Quedan <b data-left="${r.start + dur(t)}">${span(remaining(t, r))}</b></span>`;
+    side = `<a class="sx-go sx-go--live" href="#${e.id}/${t.id}">Continuar ${ICON.arrow}</a>`;
+  } else if (r?.end) {
+    state = 'done';
+    status = `<span class="sx-state is-done" data-score="${e.id}/${t.id}">Calificando…</span>`;
+    side = `<a class="sx-go sx-go--ghost" href="#${e.id}/${t.id}">Resultados</a>`;
+  }
+  return `<li class="sx-test" data-state="${state}" style="--i:${i}">
+    <div class="sx-test-main"><span class="sx-order">${t.order}</span><h3>${t.name}</h3><p class="sx-meta">${meta}${status}</p></div>${side}</li>`;
+}
+function home() {
+  document.title = 'Simulacros UNI con tiempo y clave · UNIverse to Study';
+  let i = 0;
+  // Lo primero que importa: una prueba que ya está corriendo.
+  const live = EXAMS.flatMap(e => e.tests.map(t => ({e, t, r: record(e, t)}))).find(x => x.r && !x.r.end);
+  const resume = live ? `<a class="sx-resume" href="#${live.e.id}/${live.t.id}">
+      <span class="sx-resume-dot" aria-hidden="true"></span>
+      <span class="sx-resume-copy"><small>En curso · ${live.e.short}</small><b>${live.t.name}</b></span>
+      <span class="sx-resume-time"><b data-clockto="${live.r.start + dur(live.t)}">${clock(remaining(live.t, live.r))}</b><small>${Object.keys(live.r.answers).length}/${live.t.count} respondidas</small></span>
+      <span class="sx-resume-go" aria-hidden="true">${ICON.arrow}</span></a>` : '';
+  const groups = EXAMS.map(e => {
+    const done = e.tests.filter(t => record(e, t)?.end).length;
+    const total = e.total && e.tests.length > 1 ? `<p class="sx-total" data-total="${e.id}">${done === e.tests.length ? 'Puntaje total: <b>…</b> / ' + num(e.total, 0) : `${done} de ${e.tests.length} pruebas entregadas`}</p>` : '';
+    return `<section class="sx-group" aria-labelledby="g-${e.id}">
+      <header class="sx-group-head"><span class="sx-kind">${e.kind}</span><h2 id="g-${e.id}">${e.title}</h2>${e.date ? `<span class="sx-date">${e.date}</span>` : ''}${total}</header>
+      <ol class="sx-tests">${e.tests.map(t => testRow(e, t, i++)).join('')}</ol></section>`;
+  }).join('');
+  root.innerHTML = `${resume}<div class="sx-groups">${groups}</div>`;
+  // Puntajes: necesitan la clave, que se carga solo para las pruebas entregadas.
+  for (const e of EXAMS) {
+    const done = e.tests.filter(t => record(e, t)?.end);
+    let sum = 0, pending = done.length;
+    for (const t of done) loadTest(e, t).then(d => {
+      const g = grade(d, t, record(e, t)), el = $(`[data-score="${e.id}/${t.id}"]`);
+      if (el) el.innerHTML = t.scoring ? `<b>${num(g.score)}</b>&nbsp;/ ${t.scoring.max} pts` : `<b>${g.right}</b>&nbsp;/ ${g.valid} correctas`;
+      sum += g.score;
+      if (!--pending && done.length === e.tests.length) { const tot = $(`[data-total="${e.id}"] b`); if (tot) tot.textContent = num(sum); }
+    }).catch(() => {});
+  }
+}
+
+// ─── Pregunta ───
+function figure(d, e, id, extra = '') {
+  if (d.svgs?.[id]) return `<figure class="sx-fig sx-fig--svg ${extra}">${d.svgs[id]}</figure>`;
+  const [w, h] = d.figures[id];
+  return `<figure class="sx-fig ${extra}"><img src="${e.figs}${id}.png?v=${VERSION}" width="${Math.round(w / 2)}" height="${Math.round(h / 2)}" alt="Figura de la pregunta" loading="lazy" decoding="async"></figure>`;
+}
+const visible = html => html.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/\\[a-zA-Z]+/g, '').replace(/[{}\\()^_]/g, '').trim().length;
+const layoutOf = q => q.ofig ? 'letters' : q.cols === 1 ? 'list' : Math.max(...q.o.map(visible)) <= 16 ? 'cols' : 'list';
+function questionHTML(d, e, t, i, answer, review) {
+  const q = d.questions[i], s = d.sectionOf(i), key = d.answers[i], n = d.questions.length;
+  const items = q.items ? `<ol class="sx-items">${q.items.map((x, k) => `<li><span>${ROMAN[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
+  const layout = layoutOf(q);
+  const opts = LETTERS.map((L, k) => {
+    const cls = ['sx-opt'];
+    if (answer === L) cls.push('is-picked');
+    if (review && !q.void && L === key) cls.push('is-key');
+    if (review && !q.void && answer === L && L !== key) cls.push('is-miss');
+    const body = layout === 'letters' ? '' : `<span class="sx-otext">${q.o[k]}</span>`;
+    return `<button type="button" class="${cls.join(' ')}" role="radio" aria-checked="${answer === L}" data-letter="${L}"${review ? ' disabled' : ''}><span class="sx-letter">${L}</span>${body}</button>`;
+  }).join('');
+  let verdict = '';
+  if (q.void) verdict = `<p class="sx-verdict is-void">${q.void}</p>`;
+  else if (review) {
+    const sc = t.scoring;
+    verdict = !answer ? `<p class="sx-verdict is-blank">Sin responder · Correcta: <b>${key}</b></p>`
+      : answer === key ? `<p class="sx-verdict is-right">Correcta${sc ? ` · +${num(sc.correct)}` : ''}</p>`
+      : `<p class="sx-verdict is-wrong">Marcaste <b>${answer}</b> · Correcta: <b>${key}</b>${sc ? ` · ${num(sc.wrong)}` : ''}</p>`;
+  }
+  return `<header class="sx-qhead"><span class="sx-qnum">${i + 1}<small>/${n}</small></span><span class="sx-subject">${s[0]}</span></header>
+    <div class="sx-stem">${q.q.replace(/\[\[fig:(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${q.after ? `<p class="sx-after">${q.after}</p>` : ''}
+    ${q.ofig ? figure(d, e, q.ofig, 'sx-fig--options') : ''}
+    <div class="sx-opts sx-opts--${layout}" role="radiogroup" aria-label="Alternativas de la pregunta ${i + 1}">${opts}</div>${review || q.void ? verdict : ''}`;
+}
+
+// ─── Confirmación ───
+function confirmBox({title, body, ok, cancel = 'Cancelar', danger = false}) {
+  return new Promise(resolve => {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'sx-dialog';
+    dlg.innerHTML = `<h2>${title}</h2><p>${body}</p><div class="sx-dialog-actions"><button type="button" class="sx-btn" value="no">${cancel}</button><button type="button" class="sx-btn ${danger ? 'sx-btn--danger' : 'sx-btn--primary'}" value="yes">${ok}</button></div>`;
+    document.body.append(dlg);
+    const close = v => { dlg.classList.add('is-closing'); setTimeout(() => { dlg.close(); dlg.remove(); }, reduced.matches ? 0 : 140); resolve(v); };
+    dlg.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (b) return close(b.value === 'yes');
+      const box = dlg.getBoundingClientRect();
+      if (ev.clientX < box.left || ev.clientX > box.right || ev.clientY < box.top || ev.clientY > box.bottom) close(false);
+    });
+    dlg.addEventListener('cancel', ev => { ev.preventDefault(); close(false); });
+    dlg.showModal();
+    dlg.querySelector('[value=yes]').focus();
+  });
+}
+
+// ─── Rendir ───
+let current = null; // {e, t, d}
+function exam(e, t, d) {
+  const r = record(e, t), n = d.questions.length;
+  document.title = `${t.name} · ${e.short} · UNIverse`;
+  const groups = d.sections.map(([name, from, to]) => `<div class="sx-navgroup"><span>${name}</span><div class="sx-nums">${
+    Array.from({length: to - from + 1}, (_, k) => from - 1 + k).map(j => `<button type="button" data-go="${j}" aria-label="Pregunta ${j + 1}">${j + 1}</button>`).join('')}</div></div>`).join('');
+  root.innerHTML = `<div class="sx-bar">
+      <a class="sx-icon" href="#" data-act="leave" aria-label="Salir a la lista (el tiempo sigue)">${ICON.back}</a>
+      <div class="sx-bartitle"><small>${e.tests.length > 1 ? e.short : e.kind}</small><b>${e.tests.length > 1 ? t.name : e.short}</b></div>
+      <div class="sx-clock" role="timer" aria-label="Tiempo restante"><span data-clock>${clock(remaining(t, r))}</span></div>
+      <button type="button" class="sx-btn sx-btn--primary sx-btn--sm" data-act="finish">Entregar</button>
+      <div class="sx-line" aria-hidden="true"><i data-timeline></i></div>
+    </div>
+    <div class="sx-work">
+      <article class="sx-card" data-card tabindex="-1" aria-live="polite"></article>
+      <aside class="sx-nav" data-nav aria-label="Todas las preguntas">
+        <header class="sx-navhead"><b>Preguntas</b><span data-count></span><button type="button" class="sx-icon sx-navclose" data-act="navclose" aria-label="Cerrar">${ICON.x}</button></header>
+        <div class="sx-navbody">${groups}</div>
+        <p class="sx-legend"><span class="is-answered">Respondida</span><span class="is-flagged">Por revisar</span></p>
+      </aside>
+      <div class="sx-scrim" data-act="navclose" hidden></div>
+    </div>
+    <nav class="sx-dock" aria-label="Moverse entre preguntas">
+      <button type="button" class="sx-dockbtn" data-act="prev" aria-label="Anterior">${ICON.back}</button>
+      <button type="button" class="sx-dockbtn sx-dockmid" data-act="navopen" aria-expanded="false">${ICON.grid}<span data-dockcount></span></button>
+      <button type="button" class="sx-dockbtn" data-act="flag" aria-pressed="false" aria-label="Marcar para revisar">${ICON.flag}</button>
+      <button type="button" class="sx-dockbtn sx-docknext" data-act="next">Siguiente ${ICON.arrow}</button>
+    </nav>`;
+  current = {e, t, d};
+  showQuestion(Math.min(Math.max(r.cur || 0, 0), n - 1), false);
+  tick();
+}
+function showQuestion(i, focus = true) {
+  const {e, t, d} = current, r = record(e, t), dir = i >= (r.cur ?? 0) ? 1 : -1;
+  if (r.cur !== i) { r.cur = i; setRecord(e, t, r); }
+  const card = $('[data-card]');
+  card.innerHTML = questionHTML(d, e, t, i, r.answers[i], false) +
+    `<footer class="sx-qfoot"><button type="button" class="sx-link" data-act="clear"${r.answers[i] ? '' : ' hidden'}>Borrar respuesta</button></footer>`;
+  typeset(card); fitOptions(card);
+  if (!reduced.matches && focus) card.animate([{opacity: 0, transform: `translateX(${dir * 10}px)`}, {opacity: 1, transform: 'none'}], {duration: 200, easing: 'cubic-bezier(.23,1,.32,1)'});
+  paintNav();
+  if (focus) { card.focus({preventScroll: true}); if (card.getBoundingClientRect().top < 0) scrollTo({top: scrollY + card.getBoundingClientRect().top - 84, behavior: reduced.matches ? 'auto' : 'smooth'}); }
+}
+function paintNav() {
+  const {e, t, d} = current, r = record(e, t), flags = r.flags || [], n = d.questions.length;
+  $$('[data-go]').forEach(b => {
+    const j = +b.dataset.go;
+    b.classList.toggle('is-answered', !!r.answers[j]);
+    b.classList.toggle('is-flagged', flags.includes(j));
+    b.classList.toggle('is-current', j === r.cur);
+    j === r.cur ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+  });
+  const answered = Object.keys(r.answers).length;
+  $('[data-count]').textContent = `${answered}/${n}`;
+  $('[data-dockcount]').textContent = `${r.cur + 1}/${n}`;
+  $('[data-act=prev]').disabled = r.cur === 0;
+  const next = $('.sx-docknext'), last = r.cur === n - 1;
+  next.innerHTML = last ? 'Entregar' : `Siguiente ${ICON.arrow}`;
+  next.dataset.act = last ? 'finish' : 'next';
+  const flag = $('.sx-dock [data-act=flag]'), on = flags.includes(r.cur);
+  flag.setAttribute('aria-pressed', on); flag.classList.toggle('is-on', on);
+}
+function answer(letter) {
+  const {e, t} = current, r = record(e, t), i = r.cur;
+  if (r.answers[i] === letter) delete r.answers[i]; else r.answers[i] = letter;
+  setRecord(e, t, r);
+  $$('.sx-opt').forEach(b => { const on = b.dataset.letter === r.answers[i]; b.classList.toggle('is-picked', on); b.setAttribute('aria-checked', on); });
+  const clear = $('[data-act=clear]'); if (clear) clear.hidden = !r.answers[i];
+  paintNav();
+}
+function toggleNav(force) {
+  const b = $('[data-act=navopen]'); if (!b) return;
+  const open = force ?? b.getAttribute('aria-expanded') !== 'true';
+  b.setAttribute('aria-expanded', open);
+  $('[data-nav]').classList.toggle('is-open', open);
+  $('.sx-scrim').hidden = !open;
+  document.documentElement.classList.toggle('sx-lock', open && matchMedia('(max-width: 979px)').matches);
+}
+
+// ─── Resultados ───
+async function results(e, t, d) {
+  const r = record(e, t), g = grade(d, t, r), n = d.questions.length;
+  document.title = `Resultados · ${t.name} · UNIverse`;
+  const stateOf = i => d.questions[i].void ? 'void' : !r.answers[i] ? 'blank' : r.answers[i] === d.answers[i] ? 'right' : 'wrong';
+  const label = {right: 'correcta', wrong: 'incorrecta', blank: 'en blanco', void: 'anulada'};
+  const sc = t.scoring, max = outOf(t, g);
+  const pct = Math.max(0, Math.min(100, g.score / max * 100));
+  root.innerHTML = `<a class="sx-back" href="#">${ICON.back}Simulacros</a>
+    <section class="sx-score">
+      <div class="sx-scoremain"><span class="sx-kind">${e.title} · ${t.order}</span><h2>${t.name}</h2>
+        <p class="sx-big"><b data-count-to="${g.score}">${num(g.score)}</b><span>/ ${num(max, 0)} ${sc ? 'puntos' : 'correctas'}</span></p>
+        <div class="sx-meter" aria-hidden="true"><i style="--p:${pct}%"></i></div>
+        <p class="sx-when">${r.auto ? '<b>Se acabó el tiempo.</b> ' : ''}${when(r.end)} · ${span(r.end - r.start)} de ${hours(t)}${g.voided ? ` · ${g.voided} anulada${g.voided > 1 ? 's' : ''}` : ''}</p>
+        <p class="sx-compare" data-compare></p></div>
+      <dl class="sx-tally"><div class="is-right"><dt>Correctas</dt><dd>${g.right}</dd></div><div class="is-wrong"><dt>Incorrectas</dt><dd>${g.wrong}</dd></div><div class="is-blank"><dt>En blanco</dt><dd>${g.blank}</dd></div></dl>
+    </section>
+    <section class="sx-breakdown"><h3>Por curso</h3><ul>${g.rows.map(x => `<li><span class="sx-bname">${x.name}</span><span class="sx-bbar" aria-hidden="true"><i class="r" style="--w:${x.right / x.n * 100}%"></i><i class="w" style="--w:${x.wrong / x.n * 100}%"></i></span><span class="sx-bnum">${x.right}/${x.n}${sc ? ` · ${num(x.score)}` : ''}</span></li>`).join('')}</ul></section>
+    <section class="sx-review"><header><h3>Revisión</h3>
+      <div class="sx-filters" role="group" aria-label="Filtrar preguntas"><button type="button" data-filter="all" aria-pressed="true">Todas</button><button type="button" data-filter="wrong" aria-pressed="false">Incorrectas ${g.wrong}</button><button type="button" data-filter="blank" aria-pressed="false">En blanco ${g.blank}</button><button type="button" data-filter="right" aria-pressed="false">Correctas ${g.right}</button></div></header>
+      <div class="sx-map">${d.questions.map((_, i) => `<button type="button" class="is-${stateOf(i)}" data-jump="${i}" aria-label="Pregunta ${i + 1}: ${label[stateOf(i)]}">${i + 1}</button>`).join('')}</div>
+      <div class="sx-list">${d.questions.map((_, i) => `<article class="sx-card sx-card--review is-${stateOf(i)}" id="sx-q${i + 1}" data-state="${stateOf(i)}">${questionHTML(d, e, t, i, r.answers[i], true)}</article>`).join('')}</div>
+    </section>
+    <div class="sx-again"><a class="sx-btn sx-btn--primary" href="#">Volver a los simulacros</a><button type="button" class="sx-btn" data-act="retake" data-exam="${e.id}" data-test="${t.id}">Volver a rendir</button></div>`;
+  typeset(root); fitOptions(root);
+  countUp($('[data-count-to]'), g.score);
+  const s = await loadStats(t), box = $('[data-compare]');
+  if (s && box) {
+    const rows = s.scoreFrequencies || [], total = rows.reduce((a, x) => a + x.count, 0);
+    const below = rows.filter(x => x.score < g.score).reduce((a, x) => a + x.count, 0);
+    box.innerHTML = `En el examen real: promedio <b>${num(s.stats.mean)}</b>, máximo <b>${num(s.stats.maximum)}</b>${total ? `. Superas al <b>${num(below / total * 100, 0)}&nbsp;%</b> de ${num(s.stats.present, 0)} postulantes.` : '.'}`;
+  }
+}
+function countUp(el, to) {
+  if (!el || reduced.matches || !to) return;
+  const t0 = performance.now(), D = 700;
+  const step = now => { const k = Math.min(1, (now - t0) / D), v = to * (1 - (1 - k) ** 3); el.textContent = num(v); if (k < 1) requestAnimationFrame(step); else el.textContent = num(to); };
+  requestAnimationFrame(step);
+}
+
+// ─── Enrutado ───
+let token = 0;
+async function route() {
+  const run = ++token;
+  settleExpired();
+  const [eid, tid] = location.hash.slice(1).split('/');
+  const e = EXAMS.find(x => x.id === eid), t = e?.tests.find(x => x.id === tid), r = t && record(e, t);
+  current = null;
+  document.documentElement.classList.remove('sx-lock');
+  document.body.classList.toggle('sx-focus', !!r);
+  if (!r) {
+    home();
+    if (e && !t) document.getElementById('g-' + e.id)?.scrollIntoView({block: 'start'});
+    return;
+  }
+  root.innerHTML = `<p class="sx-loading" role="status">Cargando ${esc(t.name)}…</p>`;
+  let d;
+  try { [d] = await Promise.all([loadTest(e, t), ensureKatex()]); } catch {
+    cache.delete(e.id + '/' + t.id);
+    if (run === token) root.innerHTML = `<p class="sx-loading" role="alert">No se pudo cargar la prueba. Tus respuestas y tu tiempo siguen guardados.<br><button type="button" class="sx-btn" data-act="reload">Reintentar</button></p>`;
+    return;
+  }
+  if (run !== token) return;
+  if (r.end) await results(e, t, d); else exam(e, t, d);
+}
+
+// ─── Cronómetro ───
+function tick() {
+  $$('[data-left]').forEach(el => { el.textContent = span(+el.dataset.left - Date.now()); });
+  $$('[data-clockto]').forEach(el => { el.textContent = clock(+el.dataset.clockto - Date.now()); });
+  if (!current) { if ($$('[data-left]').some(el => +el.dataset.left <= Date.now())) route(); return; }
+  const {e, t} = current, r = record(e, t);
+  if (!r || r.end) return;
+  const left = remaining(t, r), c = $('[data-clock]');
+  if (c) { c.textContent = clock(left); c.parentElement.classList.toggle('is-low', left <= 10 * 60000); c.parentElement.classList.toggle('is-critical', left <= 60000); }
+  const line = $('[data-timeline]'); if (line) line.style.transform = `scaleX(${Math.min(1, 1 - left / dur(t))})`;
+  if (left <= 0) { finish(e, t, true); route(); }
+}
+setInterval(tick, 1000);
+
+// ─── Interacción ───
+root.addEventListener('click', async ev => {
+  const el = ev.target.closest('[data-act],[data-letter],[data-go],[data-filter],[data-jump]');
+  if (!el || el.disabled) return;
+  if (el.dataset.letter && current) return answer(el.dataset.letter);
+  if (el.dataset.go && current) { showQuestion(+el.dataset.go); if (matchMedia('(max-width: 979px)').matches) toggleNav(false); return; }
+  if (el.dataset.filter) {
+    $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === el));
+    $$('.sx-card--review').forEach(a => { a.hidden = el.dataset.filter !== 'all' && a.dataset.state !== el.dataset.filter; });
+    return;
+  }
+  if (el.dataset.jump) {
+    const a = $('#sx-q' + (+el.dataset.jump + 1));
+    if (a.hidden) { $$('.sx-card--review').forEach(x => { x.hidden = false; }); $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === 'all')); }
+    a.scrollIntoView({behavior: reduced.matches ? 'auto' : 'smooth', block: 'start'});
+    return;
+  }
+  const act = el.dataset.act;
+  const e = EXAMS.find(x => x.id === el.dataset.exam) || current?.e;
+  const t = e?.tests.find(x => x.id === el.dataset.test) || current?.t;
+  if (act === 'start') {
+    const ok = await confirmBox({title: t.name, body: `<b>${t.count} preguntas · ${hours(t)}</b><br>El tiempo empieza ahora y no se pausa, aunque cierres la página. Al llegar a cero la prueba se entrega sola.`, ok: 'Empezar'});
+    if (!ok) return;
+    setRecord(e, t, {start: Date.now(), answers: {}, flags: [], cur: 0});
+    location.hash = `${e.id}/${t.id}`;
+  } else if (act === 'retake') {
+    const ok = await confirmBox({title: '¿Volver a rendir?', body: 'Se borran tus respuestas y tu resultado de esta prueba.', ok: 'Borrar y volver', danger: true});
+    if (!ok) return;
+    dropRecord(e, t);
+    location.hash = '';
+    route();
+  } else if (act === 'leave') {
+    ev.preventDefault(); location.hash = '';
+  } else if (act === 'finish' && current) {
+    const r = record(current.e, current.t), answered = Object.keys(r.answers).length, n = current.d.questions.length;
+    const ok = await confirmBox({title: '¿Entregar la prueba?', body: `Respondiste <b>${answered} de ${n}</b>.${answered < n ? ` Las ${n - answered} restantes valen 0.` : ''} Te quedan ${span(remaining(current.t, r))}.`, ok: 'Entregar', cancel: 'Seguir'});
+    if (!ok || !current) return;
+    finish(current.e, current.t, false);
+    route(); scrollTo({top: 0});
+  } else if (act === 'prev' && current) showQuestion(record(current.e, current.t).cur - 1);
+  else if (act === 'next' && current) showQuestion(record(current.e, current.t).cur + 1);
+  else if (act === 'clear' && current) { const r = record(current.e, current.t); answer(r.answers[r.cur]); }
+  else if (act === 'flag' && current) {
+    const r = record(current.e, current.t), f = new Set(r.flags || []);
+    f.has(r.cur) ? f.delete(r.cur) : f.add(r.cur);
+    r.flags = [...f]; setRecord(current.e, current.t, r); paintNav();
+  } else if (act === 'navopen') toggleNav();
+  else if (act === 'navclose') toggleNav(false);
+  else if (act === 'reload') location.reload();
+});
+// Teclado: A–E (o 1–5) marcan, ← → cambian de pregunta, Esc cierra la lista.
+document.addEventListener('keydown', ev => {
+  if (!current || ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector('dialog[open]')) return;
+  if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
+  const r = record(current.e, current.t); if (!r || r.end) return;
+  const k = ev.key.toUpperCase(), idx = LETTERS.indexOf(k) >= 0 ? LETTERS.indexOf(k) : '12345'.indexOf(ev.key);
+  if (ev.key === 'Escape') toggleNav(false);
+  else if (idx >= 0) { ev.preventDefault(); answer(LETTERS[idx]); }
+  else if (ev.key === 'ArrowRight' && r.cur < current.d.questions.length - 1) { ev.preventDefault(); showQuestion(r.cur + 1); }
+  else if (ev.key === 'ArrowLeft' && r.cur > 0) { ev.preventDefault(); showQuestion(r.cur - 1); }
+});
+addEventListener('hashchange', () => { route(); scrollTo({top: 0}); });
+route();
+
+// Volver arriba (igual que el resto de páginas v4)
+const totop = document.querySelector('.totop');
+if (totop) {
+  const onScroll = () => { const y = scrollY, max = document.documentElement.scrollHeight - innerHeight; const on = y > 700 && !document.body.classList.contains('sx-focus'); totop.classList.toggle('is-on', on); totop.tabIndex = on ? 0 : -1; totop.style.setProperty('--p', max > 0 ? Math.min(1, y / max).toFixed(3) : 0); };
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  totop.addEventListener('click', () => scrollTo({top: 0, behavior: reduced.matches ? 'auto' : 'smooth'}));
+}
