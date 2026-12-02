@@ -1,7 +1,7 @@
 // Primer simulacro presencial de admisión UNI 2026-2 (60 preguntas).
 // Transcripción del cuadernillo. Todas las figuras están dibujadas en SVG (figs.js, F32 y F58) con los datos del cuadernillo.
 // El cuadernillo no trae clave: cada pregunta se resolvió aquí; las de actualidad se verificaron en la prensa.
-import FIGS from './figs.js?v=4';
+import FIGS from './figs.js?v=5';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 
@@ -22,11 +22,11 @@ const F58 = `<svg viewBox="0 0 300 290" style="--w:300px" role="img" aria-label=
   <g fill="none" stroke="currentColor" stroke-width="1.5">
     <path d="M20 150H282M274 145l9 5-9 5M150 278V20M145 28l5-9 5 9M250 280V20M245 28l5-9 5 9M245 272l5 9 5-9"/>
     <circle cx="150" cy="150" r="100"/>
-    <path d="M250 150A100 100 0 0 0 73.4 85.7" stroke-width="3.2"/>
+    <path d="M250 150A100 100 0 0 0 80.5 78.1" stroke-width="3.2"/>
     <path d="M73.4 85.7L250 233.9M73.4 85.7V233.9H250"/>
     <path d="M240 150v-10h10M73.4 223.9h10v10M140 233.9v-10h10" stroke-width="1.4"/>
   </g>
-  <path d="M73.4 85.7l13-1.5-6.5 9.5z" fill="currentColor"/>
+  <path d="M73.4 85.7L87.6 78.1L78.4 70.3Z" fill="currentColor"/>
   <g fill="currentColor"><circle cx="73.4" cy="85.7" r="3"/><circle cx="150" cy="50" r="3"/><circle cx="250" cy="150" r="3"/><circle cx="250" cy="233.9" r="3"/><circle cx="73.4" cy="233.9" r="3"/><circle cx="150" cy="150" r="2.5"/></g>
   <g font-size="17"><text x="158" y="22" font-style="italic">Y</text><text x="282" y="140" font-style="italic">X</text><text x="156" y="44">Q</text><text x="256" y="142">T</text>
   <text x="50" y="84">M</text><text x="80" y="66" font-size="20">α</text><text x="54" y="254">N</text><text x="256" y="254">P</text></g>

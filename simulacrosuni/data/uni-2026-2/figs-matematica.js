@@ -37,15 +37,15 @@ export default {
 </svg>`,
   m34: `<svg viewBox="0 0 400 320" style="--w:380px" role="img" aria-label="Plano cartesiano con origen O. La circunferencia x² + y² − 10y + 16 = 0 (centro en el eje Y) tiene los puntos A (a la izquierda) y B (a la derecha, más abajo). Los segmentos OA y OB salen del origen; α es el ángulo desde el eje X positivo hasta OA, medido por debajo, y β el ángulo desde el eje X positivo hasta OB. Hay un ángulo recto entre los ejes y una recta L inclinada que corta al eje X a la derecha.">
   <g ${G}><path d="M20 270H310M302 265l9 5-9 5M140 312V20M135 28l5-9 5 9"/>
-  <circle cx="140" cy="110" r="72"/><path d="M140 270L82 58M140 270L211 125"/>
+  <circle cx="140" cy="110" r="72"/><path d="M140 270L76 56M140 270L205.3 140.4"/>
   <path d="M140 270H150V260H140" stroke-width="1.4"/>
-  <path d="M164 270A24 24 0 0 0 156 252" stroke-width="1.4"/>
-  <path d="M164 270A24 24 0 1 1 134 246.8" stroke-width="1.4"/>
-  <path d="M225 300L360 140" /><path d="M140 110L190 84" stroke-dasharray="4 4"/><path d="M213 100c20 2 34-6 40-26"/></g>
-  ${tip(190, 84, -0.48)}${tip(360, 140, -0.87)}${tip(225, 300, 2.27)}${tip(254, 74, -1.25)}${tip(156, 252, -2.2, 7)}${tip(134, 246.8, -1.33, 7)}
-  ${dot(82, 58)}${dot(211, 125)}${dot(140, 110)}
-  <g font-size="20" font-style="italic" ${T}><text x="146" y="22">Y</text><text x="300" y="292">X</text><text x="126" y="290">O</text><text x="62" y="58">A</text><text x="214" y="148">B</text>
-  <text x="366" y="138">L</text><text x="168" y="250">β</text><text x="100" y="304">α</text><text x="214" y="40" font-style="normal" font-size="18">x² + y² − 10y + 16 = 0</text></g>
+  <path d="M190 270A50 50 0 0 0 162.5 225.3" stroke-width="1.5"/>
+  <path d="M172 270A32 32 0 1 1 130.9 239.3" stroke-width="1.5"/>
+  <path d="M225 300L360 140" /><path d="M140 110L203.6 76.2" stroke-dasharray="4 4"/><path d="M213 104c20 2 34-6 40-26"/></g>
+  ${tip(203.6, 76.2, -0.49)}${tip(360, 140, -0.87)}${tip(225, 300, 2.27)}${tip(254, 78, -1.25)}${tip(162.5, 225.3, -2.68, 10)}${tip(130.9, 239.3, -0.28, 10)}
+  ${dot(76, 56)}${dot(205.3, 140.4)}${dot(140, 110)}
+  <g font-size="20" font-style="italic" ${T}><text x="146" y="22">Y</text><text x="300" y="292">X</text><text x="122" y="292">O</text><text x="54" y="54">A</text><text x="212" y="150">B</text>
+  <text x="366" y="138">L</text><text x="190" y="236">β</text><text x="92" y="300">α</text><text x="214" y="40" font-style="normal" font-size="18">x² + y² − 10y + 16 = 0</text></g>
 </svg>`,
   m37: `<svg viewBox="0 0 400 160" style="--w:380px" role="img" aria-label="Triángulo con un lado de 10 m entre el vértice superior y el vértice inferior izquierdo. El ángulo en el vértice inferior izquierdo mide 2x y el del vértice inferior derecho mide x.">
   <g ${G}><path d="M18 140H388L130 12Z"/><path d="M52 140A34 34 0 0 0 38.7 113.7M350 140A38 38 0 0 1 354.2 123.2" stroke-width="1.4"/></g>
@@ -59,11 +59,11 @@ export default {
   <g font-size="16" ${T}><text x="66" y="18" font-style="italic">Y</text><text x="310" y="182" font-style="italic">X</text><text x="40" y="56">2</text><text x="40" y="178">0</text><text x="26" y="220">−1</text>
   <text x="12" y="87" text-anchor="middle" font-size="15">1</text><path d="M3 93h18" stroke="currentColor" stroke-width="1.4"/><text x="12" y="108" text-anchor="middle" font-size="15">2</text><text x="24" y="99" font-size="16">+</text><text x="46" y="87" text-anchor="middle" font-size="15">√2</text><path d="M37 93h18" stroke="currentColor" stroke-width="1.4"/><text x="46" y="108" text-anchor="middle" font-size="15">2</text><text x="170" y="180" text-anchor="middle" font-size="15">π</text><path d="M161 186h18" stroke="currentColor" stroke-width="1.4"/><text x="170" y="201" text-anchor="middle" font-size="15">4</text><text x="280" y="130" text-anchor="middle" font-size="15">π</text><path d="M271 136h18" stroke="currentColor" stroke-width="1.4"/><text x="280" y="151" text-anchor="middle" font-size="15">2</text></g>
 </svg>`,
-  m40: `<svg viewBox="0 0 400 190" style="--w:400px" role="img" aria-label="Recta horizontal que contiene a los puntos A y B. Desde un punto de la recta salen dos rayos perpendiculares entre sí: uno hacia D, arriba a la izquierda, y otro hacia C, arriba a la derecha. El ángulo entre la recta, a la izquierda, y el rayo hacia D mide 10ᵍx + 10ᵍx⁻¹; el ángulo entre el rayo hacia C y la recta, a la derecha, mide θ.">
+  m40: `<svg viewBox="0 0 400 190" style="--w:400px" role="img" aria-label="Recta horizontal que contiene a los puntos A y B. Desde un punto de la recta salen dos rayos perpendiculares entre sí: uno hacia D, arriba a la izquierda, y otro hacia C, arriba a la derecha. El ángulo entre la recta, a la izquierda, y el rayo hacia D mide 10ᵍx + 10ᵍx⁻¹; el ángulo entre la recta, a la derecha, y el rayo hacia C mide θ.">
   <g ${G}><path d="M30 150H388M215 150L95 18M215 150L340 22"/><path d="M203 136.8l12.6-11.4 12.6 11.4" stroke-width="1.4"/>
-  <path d="M175 150A40 40 0 0 1 188 120.6" stroke-width="1.4"/><path d="M265 150A50 50 0 0 0 252 116" stroke-width="1.4"/></g>
-  ${tip(30, 150, Math.PI)}${tip(388, 150, 0)}${tip(95, 18, -2.31)}${tip(340, 22, -0.8)}${tip(188, 120.6, -0.95, 7)}${dot(110, 150)}${dot(300, 150)}
+  <path d="M188.1 120.4A40 40 0 0 0 175 150" stroke-width="1.5"/><path d="M265 150A50 50 0 0 0 249.9 114.2" stroke-width="1.5"/></g>
+  ${tip(30, 150, Math.PI)}${tip(388, 150, 0)}${tip(95, 18, -2.31)}${tip(340, 22, -0.8)}${tip(175, 150, Math.PI / 2, 9)}${tip(249.9, 114.2, -2.37, 9)}${dot(110, 150)}${dot(300, 150)}
   <g font-size="17" ${T}><text x="80" y="18" font-style="italic">D</text><text x="346" y="24" font-style="italic">C</text><text x="104" y="174" font-style="italic">A</text><text x="294" y="174" font-style="italic">B</text>
-  <text x="268" y="132" font-style="italic">θ</text><text x="20" y="128">10<tspan font-size="11" dy="-7">g</tspan><tspan dy="7" font-style="italic">x</tspan> + 10<tspan font-size="11" dy="-7">g</tspan><tspan dy="7" font-style="italic">x</tspan><tspan font-size="11" dy="-7">−1</tspan></text></g>
+  <text x="268" y="134" font-style="italic" font-size="22">θ</text><text x="170" y="136" text-anchor="end" font-size="21">10<tspan font-size="13" dy="-8">g</tspan><tspan dy="8" font-style="italic">x</tspan> + 10<tspan font-size="13" dy="-8">g</tspan><tspan dy="8" font-style="italic">x</tspan><tspan font-size="13" dy="-8">−1</tspan></text></g>
 </svg>`
 };

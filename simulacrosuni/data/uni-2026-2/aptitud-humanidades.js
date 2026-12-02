@@ -2,7 +2,7 @@
 // Transcripción pregunta por pregunta del cuadernillo del examen. Las fórmulas van en TeX (KaTeX), las
 // figuras se dibujan en SVG (figs-aptitud.js y opFigure) y las tablas en HTML. La clave está codificada
 // para que no se lea a simple vista.
-import FIGS from './figs-aptitud.js?v=4';
+import FIGS from './figs-aptitud.js?v=5';
 const R = String.raw;
 const vf = 'Marque la alternativa que contenga la secuencia correcta.';
 const suf = ['la información I por sí sola es suficiente.', 'la información II por sí sola es suficiente.', 'son necesarias ambas informaciones.', 'cada información por separado es suficiente.', 'las informaciones dadas son insuficientes.'];
@@ -16,25 +16,16 @@ const blank = '<span class="sx-blank"></span>';
 
 // Pregunta 1: los operadores anidados. Los valores son los del cuadernillo (la cifra tapada por el lápiz
 // es 2, la única que hace coincidir la figura con alguna alternativa).
-const opFigure = `<svg viewBox="0 0 460 312" role="img" aria-label="E igual a un cuadrado grande que contiene cuatro operadores: arriba a la izquierda un triángulo con 2, 1 y un triángulo interior con 3, 1 y 5; arriba a la derecha un cuadrado con 1, 4, 2 y un cuadrado interior con 7, 6, 3 y 5; abajo a la izquierda un cuadrado con un triángulo interior de 2, 1 y 3, y los números 2, 6 y 4; abajo a la derecha un triángulo con 2, 3 y un cuadrado interior con 1, 2, 4 y 3." font-family="'Times New Roman',Times,serif" fill="none" stroke="#111" stroke-width="2">
-<text x="8" y="166" font-size="24" fill="#111" stroke="none">E =</text>
-<rect x="60" y="8" width="392" height="298"/>
-<polygon points="72,150 165,22 258,150"/><polygon points="190,148 214,108 238,148" stroke-width="1.5"/>
-<rect x="272" y="22" width="166" height="128"/><rect x="386" y="104" width="46" height="42" stroke-width="1.5"/>
-<rect x="72" y="165" width="178" height="133"/><polygon points="80,214 104,172 128,214" stroke-width="1.5"/>
-<polygon points="265,298 355,168 445,298"/><rect x="379" y="260" width="40" height="36" stroke-width="1.5"/>
-<g fill="#111" stroke="none" font-size="18" text-anchor="middle">
-<text x="165" y="60">2</text><text x="92" y="142">1</text>
-<text x="284" y="44">1</text><text x="424" y="44">4</text><text x="284" y="142">2</text>
-<text x="238" y="190">2</text><text x="86" y="290">6</text><text x="236" y="290">4</text>
-<text x="355" y="204">2</text><text x="287" y="290">3</text>
-</g>
-<g fill="#111" stroke="none" font-size="13" text-anchor="middle">
-<text x="214" y="129">3</text><text x="201" y="145">1</text><text x="228" y="145">5</text>
-<text x="398" y="121">7</text><text x="420" y="121">6</text><text x="398" y="141">3</text><text x="420" y="141">5</text>
-<text x="104" y="195">2</text><text x="92" y="210">1</text><text x="116" y="210">3</text>
-<text x="390" y="276">1</text><text x="408" y="276">2</text><text x="390" y="292">4</text><text x="408" y="292">3</text>
-</g></svg>`;
+const opFigure = `<svg viewBox="0 0 560 480" style="--w:330px;stroke-width:3" role="img" aria-label="E igual a un cuadrado grande que contiene cuatro operadores: arriba a la izquierda un triángulo con 2, 1 y un triángulo interior con 3, 1 y 5; arriba a la derecha un cuadrado con 1, 4, 2 y un cuadrado interior con 7, 6, 3 y 5; abajo a la izquierda un cuadrado con un triángulo interior de 2, 1 y 3, y los números 2, 6 y 4; abajo a la derecha un triángulo con 2, 3 y un cuadrado interior con 1, 2, 4 y 3." font-family="'Times New Roman',Times,serif" fill="none" stroke="currentColor" stroke-linejoin="round">
+<text x="12" y="262" font-size="44" fill="currentColor" stroke="none">E=</text>
+<rect x="98" y="14" width="448" height="452"/>
+<polygon points="118,231 215,58 320,231"/><polygon points="211,225 256,148 300,225" style="stroke-width:2.4"/>
+<rect x="337" y="52" width="178" height="182"/><rect x="438" y="158" width="65" height="65" style="stroke-width:2.4"/>
+<rect x="128" y="256" width="182" height="178"/><polygon points="133,338 177,261 223,338" style="stroke-width:2.4"/>
+<polygon points="328,430 422,260 527,430"/><rect x="414" y="356" width="68" height="68" style="stroke-width:2.4"/>
+<g fill="currentColor" stroke="none" font-size="34" text-anchor="middle"><text x="215" y="118">2</text><text x="155" y="228">1</text><text x="355" y="108">1</text><text x="483" y="105">4</text><text x="357" y="222">2</text><text x="283" y="308">2</text><text x="151" y="426">6</text><text x="285" y="426">4</text><text x="424" y="320">2</text><text x="364" y="424">3</text></g>
+<g fill="currentColor" stroke="none" font-size="25" text-anchor="middle"><text x="257" y="190">3</text><text x="231" y="220">1</text><text x="281" y="220">5</text><text x="451" y="185">7</text><text x="491" y="185">6</text><text x="452" y="216">3</text><text x="492" y="216">5</text><text x="178" y="303">2</text><text x="158" y="333">1</text><text x="202" y="333">3</text><text x="428" y="384">1</text><text x="470" y="384">2</text><text x="428" y="418">4</text><text x="470" y="418">3</text></g>
+</svg>`;
 
 const sq = inner => `<span class="sx-sq">${inner}</span>`;
 const ci = inner => `<span class="sx-ci">${inner}</span>`;

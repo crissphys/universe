@@ -1,7 +1,7 @@
 // Segundo simulacro presencial de admisión UNI 2026-2 (60 preguntas).
 // Transcripción del cuadernillo. Todas las figuras están dibujadas en SVG (figs.js y F41) con los datos del cuadernillo. El cuadernillo no trae clave: cada
 // pregunta se resolvió aquí. La 38 no tiene una respuesta justificable y lleva `void`.
-import FIGS from './figs.js?v=4';
+import FIGS from './figs.js?v=5';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 

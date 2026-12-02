@@ -1,7 +1,7 @@
 // Simulacro CEPRE-UNI 2026-2 (60 preguntas).
 // Transcripción del cuadernillo; las figuras están dibujadas en SVG (figs.js) con los datos del cuadernillo. El cuadernillo no trae clave: cada
 // pregunta se resolvió aquí. Las preguntas sin alternativa correcta llevan `void` y no se califican.
-import FIGS from './figs.js?v=4';
+import FIGS from './figs.js?v=5';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 

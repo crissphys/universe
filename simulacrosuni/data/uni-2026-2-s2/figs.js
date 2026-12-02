@@ -15,19 +15,19 @@ export default {
 
   // 27: F, E y D colineales; A, B, C, D colineales
   b27: `<svg viewBox="0 0 400 225" style="--w:400px" role="img" aria-label="Triángulo con base AD que contiene a B y C en ese orden. Desde E salen los segmentos EA, EB y EC; F, E y D están alineados, con F a la izquierda y arriba de E.">
-  <g ${G}><path d="M25 200L380 189M80 13L380 189M25 200L165 65L153 197M165 65L224 194"/></g>
-  <g fill="currentColor"><circle cx="80" cy="13" r="3.5"/><circle cx="165" cy="65" r="3.5"/><circle cx="153" cy="197" r="3.5"/><circle cx="224" cy="194" r="3.5"/><circle cx="380" cy="189" r="3.5"/></g>
+  <g ${G}><path d="M25 200L380 189M80 13L380 189M25 200L165 62.9L153 197M165 62.9L224 194"/></g>
+  <g fill="currentColor"><circle cx="80" cy="13" r="3.5"/><circle cx="165" cy="62.9" r="3.5"/><circle cx="153" cy="197" r="3.5"/><circle cx="224" cy="194" r="3.5"/><circle cx="380" cy="189" r="3.5"/></g>
   <g font-size="18"><text x="62" y="12">F</text><text x="158" y="54">E</text><text x="10" y="220">A</text><text x="146" y="220">B</text><text x="217" y="217">C</text><text x="372" y="212">D</text></g>
 </svg>`,
   // 31: circunferencia trigonométrica, OB ⟂ OP, θ medido desde (1, 0) en sentido horario
   b31: `<svg viewBox="0 0 400 360" style="--w:360px" role="img" aria-label="Circunferencia trigonométrica de centro O. El arco θ parte de (1, 0) y gira en sentido horario hasta un punto del cuarto cuadrante. B es un punto del tercer cuadrante tal que OB es perpendicular al radio que termina el arco θ. A es el pie de la perpendicular trazada desde B al eje X.">
   <g ${G}><path d="M20 180H372M364 175l9 5-9 5M200 345V22M195 30l5-9 5 9"/>
   <circle cx="200" cy="180" r="140"/>
-  <path d="M340 180A140 140 0 0 1 290 287.2" stroke-width="3"/>
+  <path d="M340 180A140 140 0 0 1 299 279" stroke-width="4.2"/>
   <path d="M200 180L290 287.2M200 180L92.8 270M92.8 180V270"/>
   <path d="M92.8 180h8v8h-8M200 180l7.7 9.2-9.2 7.7-7.7-9.2" stroke-width="1.4"/>
   <path d="M84 72c0 14 5 22 16 28"/></g><path d="M106 104l-11-1 5-7z" fill="currentColor"/>
-  <path d="M290 287.2l-12 2 6-10z" fill="currentColor"/>
+  <path d="M290 287.2L306.8 282.3L297.8 271.5Z" fill="currentColor"/>
   <g font-size="21"><text x="60" y="68" font-family="Arial, sans-serif" font-size="18" font-weight="600">C.T.</text>
   <text x="86" y="172" font-family="Arial, sans-serif" font-size="18" font-weight="600">A</text><text x="78" y="290" font-family="Arial, sans-serif" font-size="18" font-weight="600">B</text>
   <text x="186" y="172" font-family="Arial, sans-serif" font-size="18" font-weight="600">O</text><text x="296" y="308" font-size="25">θ</text>

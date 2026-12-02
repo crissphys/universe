@@ -4,14 +4,14 @@ const f1 = n => Math.round(n * 10) / 10;
 
 // ── Pregunta 3: heptágonos con siete símbolos que giran con la figura ──
 // Cada símbolo se dibuja en coordenadas locales con «arriba» hacia el borde del heptágono.
-const SYM = {
-  luna: '<path d="M-5 2a5.5 5.5 0 0 1 10 0a4 4 0 0 0-10 0z" fill="currentColor"/>',
-  escudo: '<path d="M-7-9h14q-1 9-5 18h-4q-4-9-5-18z"/>',
+const SYM = { // cada símbolo tal como aparece en la alternativa A
+  luna: '<path d="M-5.5 3.5Q-1-6.5 5.5-.5Q-1-3-3.5 4Z" fill="currentColor"/>',
+  escudo: '<path d="M-6-9.6L8.5-6Q1 0-4.5 9.5Q-10 1-6-9.6Z"/>',
   estrella: '<path d="M0-8l2.3 4.8 5.3.6-3.9 3.6 1 5.2L0 3.7l-4.7 2.5 1-5.2-3.9-3.6 5.3-.6z"/>',
-  rombo: '<rect x="-4" y="-5" width="8" height="10" transform="rotate(28)"/>',
-  balde: '<path d="M-6-7h12l-2.5 7 3.5 7h-14l3.5-7z"/>',
+  rombo: '<rect x="-4.5" y="-4.5" width="9" height="9" transform="rotate(35)"/>',
+  balde: '<path d="M-4-6.5H4.2V.5L7.5 7.3H-7.5L-4 .5Z"/>',
   circulo: '<circle r="6.5"/>',
-  triangulo: '<path d="M0-9l8 15h-16z"/>'
+  triangulo: '<path d="M-3.1-9.6L9.8 2.8L-6.8 7Z"/>'
 };
 function heptagon(cx, cy, r, sectors) {
   const step = 360 / 7, pts = [], out = [];
@@ -20,8 +20,9 @@ function heptagon(cx, cy, r, sectors) {
   out.push(`<path d="M${pts.map(p => p.join(' ')).join('L')}Z"/>`);
   out.push(`<path d="${pts.map(p => `M${cx} ${cy}L${p[0]} ${p[1]}`).join('')}"/>`);
   sectors.forEach((s, k) => {
-    const ang = -step / 2 + k * step, a = (ang - 90) * Math.PI / 180, d = r * .58;
-    out.push(`<g transform="translate(${f1(cx + d * Math.cos(a))} ${f1(cy + d * Math.sin(a))}) rotate(${f1(ang)})">${SYM[s]}</g>`);
+    // el símbolo gira con su sector, contando desde la posición que tiene en A
+    const ang = -step / 2 + k * step, a = (ang - 90) * Math.PI / 180, d = r * .58, turn = (k - BASE.indexOf(s)) * step;
+    out.push(`<g transform="translate(${f1(cx + d * Math.cos(a))} ${f1(cy + d * Math.sin(a))}) rotate(${f1(turn)}) scale(1.25)" stroke-width="1.2">${SYM[s]}</g>`);
   });
   return out.join('');
 }
@@ -101,18 +102,17 @@ export default {
   <text x="290" y="40" font-weight="700">2 m/s</text><text x="294" y="84" font-weight="700">1 kg</text></g>
 </svg>`,
   // 31: bloque M con m y resorte sobre un plano inclinado liso; clavo cerca de la pared
-  a31: `<svg viewBox="0 0 385 240" style="--w:370px" role="img" aria-label="Plano inclinado que baja hacia la derecha hasta una pared vertical. Sobre el plano hay un bloque M en forma de L; sobre M descansa el bloque m, unido por un resorte a la parte vertical de M. Más abajo, en el plano, hay un clavo. La gravedad apunta hacia abajo.">
+  a31: `<svg viewBox="0 0 385 240" style="--w:370px" role="img" aria-label="Plano inclinado que baja hacia la derecha hasta una pared vertical. Sobre el plano hay un bloque M en forma de L; sobre M descansa el bloque m, unido por un resorte a la parte vertical de M. En la pared, cerca de la esquina, sobresale un clavo. La gravedad apunta hacia abajo.">
   <path d="M10 70L282 206L362 45L376 52L289 228L3 84Z" fill="currentColor" opacity=".55"/>
   <g transform="rotate(26.6 10 70)">
     <path d="M18 52H178V12H198V70H18Z" fill="currentColor" opacity=".22"/><path d="M18 52H178V12H198V70H18Z" ${G}/>
     <rect x="40" y="24" width="28" height="28" fill="currentColor" opacity=".35"/><rect x="40" y="24" width="28" height="28" ${G}/>
-    <path d="M68 38h6l4.25-8 8.5 16 8.5 -16 8.5 16 8.5 -16 8.5 16 8.5 -16 8.5 16 8.5 -16 8.5 16 8.5 -16 8.5 16 4.25 8h2" ${G} stroke-width="1.4"/>
-    <path d="M250 70l14-8v8" fill="currentColor"/>
+    <path d="M68 38h10c2 -13 11 -13 12 0c.5 7 -4.5 7 -3 0c2 -13 11 -13 12 0c.5 7 -4.5 7 -3 0c2 -13 11 -13 12 0c.5 7 -4.5 7 -3 0c2 -13 11 -13 12 0c.5 7 -4.5 7 -3 0c2 -13 11 -13 12 0c.5 7 -4.5 7 -3 0c2 -13 11 -13 12 0c.5 7 -4.5 7 -3 0c2 -13 11 -13 12 0c.5 7 -4.5 7 -3 0c2 -13 11 -13 12 0c.5 7 -4.5 7 -3 0H178" ${G} stroke-width="1.4"/>
     <path d="M4 55h12M2 60h14M4 65h12" ${G} stroke-width="1.4"/>
     <text x="47" y="44" font-size="15" font-style="italic">m</text>
   </g>
-  <g ${G}><path d="M210 30V62M205 54l5 9 5-9"/></g>
-  <g font-size="14" font-style="italic"><text x="168" y="148">M</text><text x="220" y="48" font-size="18">g</text><text x="236" y="158" transform="rotate(26.6 236 158)">clavo</text></g>
+  <g ${G}><path d="M210 30V62M205 54l5 9 5-9"/><path d="M219 27h12M228 24l4 3-4 3" stroke-width="1.3"/></g><path d="M283.7 166.7L299.8 170.2L296.2 177.4Z" fill="currentColor"/>
+  <g font-size="14" font-style="italic"><text x="168" y="148">M</text><text x="220" y="48" font-size="18">g</text><text x="222" y="146" transform="rotate(26.6 222 146)">clavo</text></g>
 </svg>`,
   // 33: bloque unido a un resorte sin deformar; P a 0,2 m de su posición
   a33: `<svg viewBox="0 0 360 170" style="--w:360px" role="img" aria-label="Pared a la izquierda y piso horizontal. Un resorte sin deformar une la pared con el bloque m. El punto P está sobre el piso, 0,2 m a la izquierda de la cara del bloque.">

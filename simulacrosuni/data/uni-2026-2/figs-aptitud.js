@@ -13,7 +13,7 @@ function cell(x, y, o) {
   if (o.right) p.push(head(x + 86, y + 78, 'right'));
   if (o.left) p.push(head(x + 15, y + 78, 'left'));
   if (o.tailL) p.push(`M${x + 15} ${y + 78}l9 7`);
-  if (o.tailC) p.push(`M${x + o.c + 5} ${y + 72}l12 6`);
+  if (o.tailC) p.push(`M${x + o.c + 10} ${y + 66}L${x + 86} ${y + 78}`);
   const bar = {l: 14, m: 42, r: 66}[o.bar];
   return `<rect x="${x}" y="${y}" width="100" height="100"/><path d="${p.join('')}${`M${x + bar} ${y + 91}h18`}"/><circle cx="${x + o.c}" cy="${y + 68}" r="5"/>`;
 }
@@ -45,10 +45,10 @@ export default {
   <g font-size="15" ${A}><text x="2" y="24">A)</text><text x="146" y="24">B)</text><text x="290" y="24">C)</text><text x="2" y="156">D)</text><text x="146" y="156">E)</text></g>
 </svg>`,
   h07: `<svg viewBox="0 0 300 230" style="--w:300px" role="img" aria-label="Triángulo ABC recto en B, con A arriba y C a la derecha. BH es la altura relativa a la hipotenusa AC; el ángulo en A mide α.">
-  <g ${G}><path d="M30 20V205H280Z"/><path d="M30 205L140 102"/>
+  <g ${G}><path d="M30 20V205H280Z"/><path d="M30 205L118.5 85.5"/>
   <path d="M30 46A26 26 0 0 0 50.8 35.6" stroke-width="1.3"/></g>
-  <rect x="30" y="191" width="14" height="14" fill="currentColor"/><path d="M140 102l-10.2 9.6 9.6 10.2 10.2-9.6z" fill="currentColor"/>
-  <g font-size="22" font-style="italic" ${T}><text x="8" y="22">A</text><text x="10" y="224">B</text><text x="282" y="224">C</text><text x="144" y="94">H</text><text x="34" y="66">α</text></g>
+  <rect x="30" y="187" width="18" height="18" fill="currentColor"/><path d="M118.5 85.5L131.4 95L121.9 107.9L109 98.4z" fill="currentColor"/>
+  <g font-size="22" font-style="italic" ${T}><text x="8" y="22">A</text><text x="10" y="224">B</text><text x="282" y="224">C</text><text x="120" y="78">H</text><text x="34" y="66">α</text></g>
 </svg>`,
   h13: `<svg viewBox="0 0 330 290" style="--w:330px" role="img" aria-label="Histograma del número de alumnos según preguntas contestadas, en intervalos de 5: de 0 a 5, 2 alumnos; de 5 a 10, 4; de 10 a 15, 5; de 15 a 20, 8; de 20 a 25, 6; de 25 a 30, 9; de 30 a 35, 5; de 35 a 40, 1.">
   <g ${G} stroke-width="1.4"><path d="M50 250V2M45 10l5-9 5 9M50 250H316M308 245l9 5-9 5"/>
@@ -63,12 +63,12 @@ export default {
   <circle cx="72" cy="172" r="44"/><path d="M196 128H252L278 172L252 216H196L170 172Z"/></g>
   <g font-size="15" ${A}><text x="4" y="22">A)</text><text x="150" y="22">B)</text><text x="276" y="22">C)</text><text x="4" y="140">D)</text><text x="140" y="140">E)</text></g>
 </svg>`,
-  h18: `<svg viewBox="0 0 400 230" style="--w:380px" role="img" aria-label="Alternativas dentro de cuadrados: A una cruz +, B un aspa ×, C dos segmentos verticales paralelos, D una T y E dos segmentos que se unen formando un ángulo.">
+  h18: `<svg viewBox="0 0 400 230" style="--w:380px" role="img" aria-label="Alternativas dentro de cuadrados: A una cruz +, B un aspa ×, C dos segmentos verticales paralelos, D una T y E una T inclinada 45°.">
   <g ${G}><rect x="30" y="8" width="88" height="88"/><path d="M50 52H98M74 28V76"/>
   <rect x="166" y="8" width="88" height="88"/><path d="M188 30L232 74M232 30L188 74"/>
   <rect x="302" y="8" width="88" height="88"/><path d="M338 28V78M352 26V76"/>
   <rect x="30" y="128" width="88" height="88"/><path d="M50 150H98M74 150V198"/>
-  <rect x="166" y="128" width="88" height="88"/><path d="M186 176L210 152L238 184"/></g>
+  <rect x="166" y="128" width="88" height="88"/><path d="M186.2 177.4L218.1 147.8M202.4 163.5L231.6 191.6"/></g>
   <g font-size="15" ${A}><text x="2" y="22">A)</text><text x="138" y="22">B)</text><text x="274" y="22">C)</text><text x="2" y="142">D)</text><text x="138" y="142">E)</text></g>
 </svg>`,
   h19: `<svg viewBox="0 0 380 270" style="--w:380px" role="img" aria-label="Diagrama de barras del número de alumnos según la cantidad de frutas que consumen a la semana: 0 frutas, 11 alumnos; 1, 10; 2, 11; 3, 9; 4, 9; 5, 8; 6, 8; 7, 4; 8, 2.">
@@ -78,10 +78,10 @@ export default {
   <g font-size="13" text-anchor="end" ${T}>${[2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(v => `<text x="36" y="${240 - v * 18}">${v}</text>`).join('')}</g>
   <g font-size="13" text-anchor="middle" ${T}>${H19.map((_, i) => `<text x="${70 + i * 35}" y="252">${i}</text>`).join('')}<text x="208" y="268">Cantidad de frutas</text><text x="46" y="14" text-anchor="start">N.° alumnos</text></g>
 </svg>`,
-  h24: `<svg viewBox="0 0 420 130" style="--w:420px" role="img" aria-label="Alternativas. A: una línea vertical con un triángulo arriba a la izquierda y un cuadrado abajo a la derecha. B: una línea inclinada con un círculo negro arriba a la izquierda y un triángulo abajo a la derecha. C: una línea vertical con un círculo negro arriba a la izquierda y un triángulo abajo a la derecha. D: una línea inclinada hacia el otro lado con un círculo negro arriba a la izquierda y un triángulo abajo a la derecha. E: una línea horizontal con un triángulo arriba a la derecha y un círculo negro abajo a la izquierda, subrayado.">
+  h24: `<svg viewBox="0 0 420 130" style="--w:420px" role="img" aria-label="Alternativas. A: una línea vertical con un triángulo arriba a la izquierda y un cuadrado abajo a la derecha. B: una línea inclinada con un círculo negro arriba a la izquierda y un triángulo abajo a la derecha. C: una línea vertical con un círculo negro arriba a la izquierda y un triángulo abajo a la derecha. D: una línea inclinada hacia el otro lado con un círculo negro arriba a la izquierda y un triángulo abajo a la derecha. E: una línea horizontal con un triángulo arriba a la derecha y un círculo negro abajo a la izquierda.">
   <g ${G}><path d="M30 8V98M6 18l6-10 6 10z"/><rect x="38" y="84" width="14" height="14"/>
   <path d="M140 6L102 98M110 98l6-10 6 10z"/><path d="M200 8V98M206 98l6-10 6 10z"/>
-  <path d="M264 6L304 98M306 96l6-10 6 10z"/><path d="M336 46H418M398 38l6-10 6 10z M340 78h18"/></g>
+  <path d="M264 6L304 98M306 96l6-10 6 10z"/><path d="M336 46H418M398 38l6-10 6 10z"/></g>
   <g fill="currentColor"><circle cx="124" cy="16" r="8"/><circle cx="190" cy="16" r="8"/><circle cx="256" cy="14" r="8"/><circle cx="349" cy="64" r="8"/></g>
   <g font-size="15" ${A}><text x="22" y="124">A)</text><text x="106" y="124">B)</text><text x="196" y="124">C)</text><text x="282" y="124">D)</text><text x="370" y="124">E)</text></g>
 </svg>`,
