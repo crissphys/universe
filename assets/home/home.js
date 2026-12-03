@@ -61,6 +61,8 @@
     'lib.y.s2': ['2.º simulacro', '2nd mock', '2. Probeprüfung', '2.º simulado'],
     'lib.all': ['Todas las editoriales', 'All publishers', 'Alle Verlage', 'Todas as editoras'],
     'lib.all.s': ['Lumbreras, Pamer, Cuzcano, Rodo y más', 'Lumbreras, Pamer, Cuzcano, Rodo and more', 'Lumbreras, Pamer, Cuzcano, Rodo und mehr', 'Lumbreras, Pamer, Cuzcano, Rodo e mais'],
+    'lib.fis5': ['Física · 5tas PCs', 'Physics · 5th tests', 'Physik · 5. Prüfungen', 'Física · 5as provas'],
+    'lib.fis5.s': ['Por temas, del 2006-1 al 2026-2', 'By topic, 2006-1 to 2026-2', 'Nach Themen, 2006-1 bis 2026-2', 'Por temas, de 2006-1 a 2026-2'],
     'lib.sum': ['Resúmenes', 'Summaries', 'Zusammenfassungen', 'Resumos'],
     'lib.sum.s': ['Apuntes, formularios y mapas por tema', 'Notes, formula sheets and maps by topic', 'Notizen, Formelsammlungen und Mindmaps', 'Apontamentos, formulários e mapas por tema'],
     'lib.exams': ['Simulacros UNI', 'UNI mock exams', 'UNI-Probeprüfungen', 'Simulados UNI'],
