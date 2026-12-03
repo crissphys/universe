@@ -1,0 +1,69 @@
+/* Exámenes UNI e IEN. Extiende catalogo.css, materiales.css y cepreuni/examenes/examenes.css (tarjetas, rieles y visor). */
+
+/* ---------- Título: las palabras entran escalonadas, una sola vez ---------- */
+.u-hero h1 { white-space: normal; }
+.u-hero h1 .w { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .u-hero h1 .w { animation: uWord 820ms var(--ease-out) both; }
+  .u-hero h1 .w + .w { animation-delay: 90ms; }
+  .u-hero h1 .h1-sub, .u-hero .stats { animation: uFade 600ms var(--ease-out) 260ms both; }
+}
+@keyframes uWord { from { opacity: 0; transform: translateY(.28em); filter: blur(10px); } }
+@keyframes uFade { from { opacity: 0; transform: translateY(6px); } }
+.u-hero .stats span { min-width: 1ch; }
+@media (max-width: 559px) {
+  .u-hero { padding-top: 84px; }
+  .u-hero .stats { font-size: 14px; }
+  .u-hero .stats i { margin: 0 9px; }
+}
+
+/* ---------- Consola: UNI | IEN + búsqueda ---------- */
+.u-top { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: center; gap: 8px; }
+@media (min-width: 720px) { .u-top { grid-template-columns: 220px minmax(0, 1fr); gap: 12px; } }
+@media (max-width: 719px) { .u-seg button span { display: none; } }
+
+.u-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 46px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); isolation: isolate; }
+.u-seg button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 999px; background: none; color: var(--fg-3); font: 600 15px/1 var(--sans); letter-spacing: -.01em; transition: color 200ms ease, transform 140ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.u-seg button span { font: 500 11px/1 var(--mono); opacity: .7; font-variant-numeric: tabular-nums; }
+.u-seg button[aria-selected="true"] { color: var(--bg); }
+.u-seg button:active { transform: scale(.96); }
+.u-seg button:focus-visible { outline-offset: -2px; }
+.u-seg-ind { position: absolute; z-index: 0; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--fg); transition: transform 340ms var(--ease-out); }
+.u-seg[data-s="ien"] .u-seg-ind { transform: translateX(100%); }
+@media (hover: hover) and (pointer: fine) { .u-seg button[aria-selected="false"]:hover { color: var(--fg-2); } }
+
+/* ---------- Encabezados ---------- */
+.u-res .x-sec h2 { align-items: center; }
+.u-res .x-sec h2 > span { align-self: baseline; }
+.u-online { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px 0 13px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); font: 500 13px/1 var(--sans); letter-spacing: 0; text-decoration: none; white-space: nowrap; transition: background-color 160ms ease, transform 140ms var(--ease-out); }
+.u-online svg { width: 14px; height: 14px; transition: transform 200ms var(--ease-out); }
+.u-online:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .u-online:hover { background: color-mix(in oklab, var(--accent) 22%, transparent); } .u-online:hover svg { transform: translateX(2px); } }
+.x-sec h2 .u-online { margin-left: 4px; }
+
+.u-areas-wrap[hidden] { display: none; }
+
+/* ---------- Pestañas del visor: examen / claves / solucionario del mismo grupo ---------- */
+.x-viewer[open] { grid-template-rows: auto auto minmax(0, 1fr); }
+.u-vtabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.u-vtabs[hidden] { display: none; }
+.u-vtabs::-webkit-scrollbar { display: none; }
+.u-vtabs button { flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--fg-3); font-size: 13.5px; white-space: nowrap; transition: color 160ms ease, background-color 160ms ease, transform 140ms var(--ease-out); }
+.u-vtabs button[aria-selected="true"] { color: var(--fg); background: rgba(var(--ink), .08); }
+.u-vtabs button:active { transform: scale(.96); }
+@media (hover: hover) and (pointer: fine) { .u-vtabs button[aria-selected="false"]:hover { color: var(--fg-2); } }
+
+/* ---------- Movimiento ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* cambio UNI ↔ IEN: el contenido llega desde el lado de la pestaña elegida */
+  .x-res.is-right { animation: uFromR 280ms var(--ease-out); }
+  .x-res.is-left { animation: uFromL 280ms var(--ease-out); }
+}
+@keyframes uOpacity { from { opacity: 0; } }
+@keyframes uFromR { from { opacity: 0; transform: translateX(18px); } }
+@keyframes uFromL { from { opacity: 0; transform: translateX(-18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .x-res.is-right, .x-res.is-left { animation: uOpacity 160ms ease; }
+  .u-seg-ind, .u-seg button, .u-online, .u-vtabs button { transition: none; }
+}
