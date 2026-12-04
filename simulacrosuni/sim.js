@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261202-sx13';
+const VERSION = '20261204-sx14';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -42,6 +42,18 @@ const EXAMS = [
     id: 'cepreuni-2026-2', kind: 'Simulacro', tag: 'CEPRE-UNI', title: 'Simulacro CEPRE-UNI 2026-2', short: 'CEPRE-UNI 2026-2', date: '',
     data: '/simulacrosuni/data/cepreuni-2026-2/',
     tests: [{id: 'simulacro', name: 'Simulacro CEPRE-UNI 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
+  },
+  // 5.ª práctica calificada: una prueba por ciclo, con las preguntas de ese ciclo en el orden del cuadernillo.
+  {
+    id: 'pc5', kind: 'CEPRE-UNI', title: '5.ª práctica calificada', short: 'CEPRE-UNI', byYear: true,
+    data: '/simulacrosuni/data/pc5/',
+    tests: [
+      ['2026-2', 52], ['2026-1', 52], ['2025-2', 52], ['2025-1', 52], ['2024-2', 52], ['2024-1', 52], ['2023-2', 52], ['2023-1', 52],
+      ['2022-2', 35], ['2022-1', 35], ['2020-2', 52], ['2020-1', 52], ['2019-2', 52], ['2019-1', 52], ['2018-2', 45], ['2018-1', 45],
+      ['2017-2', 52], ['2017-1', 52], ['2016-2', 52], ['2016-1', 45], ['2015-2', 45], ['2015-1', 52], ['2014-2', 52], ['2014-1', 44],
+      ['2013-2', 52], ['2012-2', 52], ['2012-1', 52], ['2011-2', 52], ['2011-1', 52], ['2010-2', 51], ['2010-1', 35], ['2009-2', 35],
+      ['2009-1', 36], ['2008-2', 42], ['2008-1', 42], ['2007-2', 42], ['2007-1', 42], ['2006-2', 42], ['2006-1', 42]
+    ].map(([id, count]) => ({id, name: `5.ª PC ${id}`, order: id, count, minutes: H3}))
   }
 ];
 
@@ -96,6 +108,12 @@ function ensureKatex() {
     katexReady = addScript(KATEX + 'katex.min.js').then(() => addScript(KATEX + 'contrib/auto-render.min.js')).catch(() => null);
   }
   return katexReady;
+}
+// Química: las fórmulas \ce{…} necesitan la extensión mhchem; solo se carga en las pruebas que la usan.
+let chemReady;
+function ensureChem(d) {
+  if (!d.questions.some(q => (q.q + q.o.join('')).includes('\\ce{'))) return null;
+  return chemReady ||= ensureKatex().then(() => window.katex && addScript(KATEX + 'contrib/mhchem.min.js')).catch(() => null);
 }
 function typeset(el) {
   if (!window.renderMathInElement) return;
@@ -177,6 +195,14 @@ function testRow(e, t, i, single) {
   return `<li class="sx-test" data-state="${state}" style="--i:${i}"${single ? ` id="g-${e.id}"` : ''}>
     <div class="sx-test-main"><span class="sx-order">${label}</span><h3>${title}</h3><p class="sx-meta">${meta}${status}</p></div>${side}</li>`;
 }
+// Celda de un ciclo en la cuadrícula por años: toda la celda abre la prueba (empezar, continuar o ver resultados).
+function cycleCell(e, t) {
+  const r = record(e, t), col = `grid-column:${t.id.slice(-1)}`;
+  const head = `<b>${t.order}</b><span class="sx-cmeta">`;
+  if (r && !r.end) return `<a class="sx-cycle" data-state="live" style="${col}" href="#${e.id}/${t.id}">${head}<span class="sx-state is-live"><i></i><b data-left="${r.start + dur(t)}">${span(remaining(t, r))}</b></span></span></a>`;
+  if (r?.end) return `<a class="sx-cycle" data-state="done" style="${col}" href="#${e.id}/${t.id}">${head}<span data-score="${e.id}/${t.id}">Calificando…</span></span></a>`;
+  return `<button type="button" class="sx-cycle" style="${col}" data-act="start" data-exam="${e.id}" data-test="${t.id}">${head}${t.count} preguntas</span></button>`;
+}
 function home() {
   document.title = 'Simulacros UNI con tiempo y clave · UNIverse to Study';
   let i = 0;
@@ -187,7 +213,14 @@ function home() {
       <span class="sx-resume-copy"><small>En curso${live.e.tests.length > 1 ? ' · ' + live.e.short : ''}</small><b>${live.e.tests.length > 1 ? live.t.name : live.e.title}</b></span>
       <span class="sx-resume-time"><b data-clockto="${live.r.start + dur(live.t)}">${clock(remaining(live.t, live.r))}</b><small>${Object.keys(live.r.answers).length}/${live.t.count} respondidas</small></span>
       <span class="sx-resume-go" aria-hidden="true">${ICON.arrow}</span></a>` : '';
-  const multi = EXAMS.filter(e => e.tests.length > 1), sims = EXAMS.filter(e => e.tests.length === 1);
+  const multi = EXAMS.filter(e => e.tests.length > 1 && !e.byYear), sims = EXAMS.filter(e => e.tests.length === 1);
+  const years = EXAMS.filter(e => e.byYear).map(e => {
+    const rows = new Map();
+    for (const t of e.tests) { const y = t.id.slice(0, 4); if (!rows.has(y)) rows.set(y, []); rows.get(y).push(t); }
+    return `<section class="sx-group sx-group--years" aria-labelledby="g-${e.id}">
+      <header class="sx-group-head"><span class="sx-kind">${e.kind}</span><h2 id="g-${e.id}">${e.title}</h2></header>
+      <ol class="sx-years">${[...rows].map(([y, ts]) => `<li class="sx-year" style="--i:${i++}"><span class="sx-yearlabel">${y}</span><div class="sx-cycles">${ts.map(t => cycleCell(e, t)).join('')}</div></li>`).join('')}</ol></section>`;
+  }).join('');
   const groups = multi.map(e => {
     const done = e.tests.filter(t => record(e, t)?.end).length;
     const total = e.total ? `<p class="sx-total" data-total="${e.id}">${done === e.tests.length ? 'Puntaje total: <b>…</b> / ' + num(e.total, 0) : `${done} de ${e.tests.length} pruebas entregadas`}</p>` : '';
@@ -196,7 +229,7 @@ function home() {
       <ol class="sx-tests">${e.tests.map(t => testRow(e, t, i++)).join('')}</ol></section>`;
   }).join('') + (sims.length ? `<section class="sx-group sx-group--sims" aria-labelledby="g-sims">
       <header class="sx-group-head"><span class="sx-kind">Práctica</span><h2 id="g-sims">Simulacros</h2></header>
-      <ol class="sx-tests">${sims.map(e => testRow(e, e.tests[0], i++, true)).join('')}</ol></section>` : '');
+      <ol class="sx-tests">${sims.map(e => testRow(e, e.tests[0], i++, true)).join('')}</ol></section>` : '') + years;
   root.innerHTML = `${resume}<div class="sx-groups">${groups}</div>`;
   // Puntajes: necesitan la clave, que se carga solo para las pruebas entregadas.
   for (const e of EXAMS) {
@@ -416,7 +449,7 @@ async function route() {
   }
   root.innerHTML = `<p class="sx-loading" role="status">Cargando ${esc(t.name)}…</p>`;
   let d;
-  try { [d] = await Promise.all([loadTest(e, t), ensureKatex()]); } catch {
+  try { [d] = await Promise.all([loadTest(e, t), ensureKatex()]); await ensureChem(d); } catch {
     cache.delete(e.id + '/' + t.id);
     if (run === token) root.innerHTML = `<p class="sx-loading" role="alert">No se pudo cargar la prueba. Tus respuestas y tu tiempo siguen guardados.<br><button type="button" class="sx-btn" data-act="reload">Reintentar</button></p>`;
     return;

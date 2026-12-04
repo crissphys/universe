@@ -64,6 +64,23 @@ body.sx-focus .sx-hero, body.sx-focus .foot, body.sx-focus .top { display: none;
 .sx-state.is-live { color: var(--accent); }
 .sx-state.is-live i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 @keyframes sxUp { from { opacity: 0; transform: translateY(8px); } }
+/* 5.ª PC: un renglón por año, una celda por ciclo (columna 1 = ciclo -1, columna 2 = ciclo -2) */
+.sx-years { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 760px) { .sx-years { grid-template-columns: repeat(2, 1fr); gap: 8px 24px; } }
+.sx-year { display: grid; grid-template-columns: 3.2em 1fr; align-items: center; gap: 10px; animation: sxUp 420ms var(--ease-out) backwards; animation-delay: calc(min(var(--i), 12) * 35ms + 120ms); }
+.sx-yearlabel { font-size: 15px; font-weight: 600; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.sx-cycles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-auto-flow: dense; }
+.sx-cycle {
+  display: grid; gap: 2px; min-height: 60px; padding: 10px 14px; border-radius: 14px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); color: var(--fg); font: inherit; text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+}
+.sx-cycle > b { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.sx-cmeta { font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.sx-cmeta b { color: var(--fg); font-weight: 600; }
+.sx-cycle[data-state="live"] { border-color: color-mix(in oklab, var(--accent) 45%, transparent); }
+.sx-cycle:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .sx-cycle:hover { border-color: rgba(var(--ink), .3); } }
 .sx-test.is-target, .sx-group.is-target .sx-test { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); transition: box-shadow 400ms ease, border-color 400ms ease; }
 
 /* ---------- Botones ---------- */
@@ -154,6 +171,7 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 .sx-fig { margin: 16px auto; width: fit-content; max-width: 100%; padding: 12px; border-radius: 14px; background: var(--paper); }
 .sx-fig--svg svg { display: block; width: min(100%, var(--w, 420px)); height: auto; color: #111; stroke-width: 2; font-family: "Times New Roman", Georgia, serif; }
 .sx-fig--svg text { fill: #111; stroke: none; }
+.sx-fig--svg svg.sx-pdf { fill: #000; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
 
 /* alternativas */
 .sx-opts { display: grid; gap: 8px; margin-top: 20px; }
@@ -307,7 +325,7 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .js .sx-hero h1 .w { animation: sxShow 300ms ease forwards; transform: none; filter: none; }
   @keyframes sxShow { to { opacity: 1; } }
-  .sx-test, .sx-resume, .sx-meter i, .sx-bbar i, .sx-dialog, .sx-dialog::backdrop { animation: none; }
+  .sx-test, .sx-year, .sx-resume, .sx-meter i, .sx-bbar i, .sx-dialog, .sx-dialog::backdrop { animation: none; }
   .sx-resume-dot { animation: none; }
   .sx-nav, .sx-nav.is-open { transition: none; }
 }
