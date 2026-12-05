@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261205-sx26';
+const VERSION = '20261205-sx30';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -277,9 +277,16 @@ function fitFigures(scope) {
   for (const svg of scope.querySelectorAll('.sx-fig--svg svg:not([data-fit])')) {
     const vb = svg.viewBox.baseVal, b = svg.getBBox();
     if (!vb || !vb.width || !b.width) continue;
-    const w = parseFloat(getComputedStyle(svg).getPropertyValue('--w')) || 420, nw = b.width + 2 * PAD, nh = b.height + 2 * PAD;
-    svg.setAttribute('viewBox', `${(b.x - PAD).toFixed(1)} ${(b.y - PAD).toFixed(1)} ${nw.toFixed(1)} ${nh.toFixed(1)}`);
-    svg.style.setProperty('--w', `${Math.max(150, Math.round(w * nw / vb.width))}px`);
+    // getBBox también cuenta trazos recortados fuera del encuadre: solo se recorta, nunca se agranda el viewBox.
+    const x0 = Math.max(b.x, vb.x), y0 = Math.max(b.y, vb.y);
+    const x1 = Math.min(b.x + b.width, vb.x + vb.width), y1 = Math.min(b.y + b.height, vb.y + vb.height);
+    if (x1 <= x0 || y1 <= y0) continue;
+    const w = parseFloat(getComputedStyle(svg).getPropertyValue('--w')) || 420, k = w / vb.width;
+    const nw = x1 - x0 + 2 * PAD, nh = y1 - y0 + 2 * PAD;
+    // Figura pequeña: se amplía hasta 480 px de ancho o 220 px de alto, lo que llegue primero (en el celular la limita el 100 %).
+    const grow = Math.max(1, Math.min(480 / (nw * k), 220 / (nh * k)));
+    svg.setAttribute('viewBox', `${(x0 - PAD).toFixed(1)} ${(y0 - PAD).toFixed(1)} ${nw.toFixed(1)} ${nh.toFixed(1)}`);
+    svg.style.setProperty('--w', `${Math.round(nw * k * grow)}px`);
     svg.dataset.fit = '';
   }
 }

@@ -169,7 +169,7 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 
 /* figuras SVG sobre el papel blanco del cuadernillo, en ambos temas */
 .sx-fig { margin: 16px auto; width: fit-content; max-width: 100%; padding: 12px; border-radius: 14px; background: var(--paper); }
-.sx-fig--svg svg { display: block; width: min(100%, var(--w, 420px)); height: auto; color: #111; stroke-width: 2; font-family: "Times New Roman", Georgia, serif; }
+.sx-fig--svg svg { display: block; width: var(--w, 420px); max-width: 100%; height: auto; color: #111; stroke-width: 2; font-family: "Times New Roman", Georgia, serif; }
 .sx-fig--svg text { fill: #111; stroke: none; }
 .sx-fig--svg svg.sx-pdf { fill: #000; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
 
