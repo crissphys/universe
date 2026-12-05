@@ -124,7 +124,7 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 .sx-line { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
 .sx-line i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 1s linear; }
 
-.sx-work { display: grid; gap: 24px; padding-top: 20px; padding-bottom: 96px; }
+.sx-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 20px; padding-bottom: 96px; }
 @media (min-width: 980px) { .sx-work { grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; padding-bottom: 16px; align-items: start; } }
 .sx-card { outline: none; max-width: 760px; width: 100%; }
 .sx-qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -174,10 +174,10 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 .sx-fig--svg svg.sx-pdf { fill: #000; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
 
 /* alternativas */
-.sx-opts { display: grid; gap: 8px; margin-top: 20px; }
-.sx-opts--cols { grid-template-columns: 1fr 1fr; }
-@media (min-width: 560px) { .sx-opts--cols { grid-template-columns: repeat(3, 1fr); } }
-.sx-opts--letters { grid-template-columns: repeat(5, 1fr); }
+.sx-opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 20px; }
+.sx-opts--cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 560px) { .sx-opts--cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sx-opts--letters { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .sx-opt {
   position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px 10px 10px;
   border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface); text-align: left; font-size: 16px; line-height: 1.4;
@@ -191,6 +191,8 @@ body.sx-focus .sx-wrap { padding-top: 0; }
   transition: background-color 160ms ease, color 160ms ease, transform 200ms var(--ease-out);
 }
 .sx-otext { min-width: 0; }
+.sx-otext .katex { white-space: nowrap; }
+.sx-otext--wrap .katex { white-space: normal; }
 .sx-opt:not(:disabled):active { transform: scale(.98); }
 .sx-opt.is-picked { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
 .sx-opt.is-picked .sx-letter { background: var(--accent); color: var(--accent-ink); transform: scale(1.06); }

@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261205-sx15';
+const VERSION = '20261205-sx26';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -133,11 +133,26 @@ function typeset(el) {
     host.classList.add('sx-nobr'); host.append(punct); next.data = next.data.slice(punct.length);
   }
 }
-// Si una alternativa no cabe en su columna, el grupo pasa a lista; si ni así cabe, solo esa se desplaza.
+// Una fórmula en bloque más ancha que la pantalla se reduce hasta 80 %; si aún no cabe, se desplaza (CSS).
+function fitMath(scope) {
+  for (const k of $$('.katex-display', scope)) if (k.scrollWidth > k.clientWidth + 2) k.style.fontSize = Math.max(.8, k.clientWidth / k.scrollWidth) + 'em';
+}
+// Las fórmulas de las alternativas no se parten (CSS). Si una no cabe en su columna, el grupo pasa a lista;
+// si ni así cabe, todo el grupo se reduce por igual (hasta 80 %); si aún falta, esa fórmula se parte donde KaTeX lo permite y, en último caso, se desplaza.
 function fitOptions(scope) {
   const over = b => b.scrollWidth > b.clientWidth + 2;
   for (const box of $$('.sx-opts--cols', scope)) if ($$('.sx-opt', box).some(over)) box.classList.replace('sx-opts--cols', 'sx-opts--list');
-  for (const b of $$('.sx-opt', scope)) b.classList.toggle('is-wide', over(b));
+  for (const box of $$('.sx-opts', scope)) {
+    const opts = $$('.sx-opt', box).filter(b => $('.sx-otext', b));
+    const fit = b => { const t = $('.sx-otext', b); return (b.clientWidth - (b.scrollWidth - t.scrollWidth)) / t.scrollWidth; };
+    const k = Math.min(1, ...opts.filter(over).map(fit));
+    if (k < 1) for (const b of opts) {
+      const t = $('.sx-otext', b);
+      if (fit(b) < .8) t.classList.add('sx-otext--wrap');
+      t.style.fontSize = Math.max(.8, k) + 'em';
+    }
+    for (const b of $$('.sx-opt', box)) b.classList.toggle('is-wide', over(b));
+  }
 }
 const statsCache = new Map();
 function loadStats(t) {
@@ -355,7 +370,7 @@ function showQuestion(i, focus = true) {
   const card = $('[data-card]');
   card.innerHTML = questionHTML(d, e, t, i, r.answers[i], false) +
     `<footer class="sx-qfoot"><button type="button" class="sx-link" data-act="clear"${r.answers[i] ? '' : ' hidden'}>Borrar respuesta</button></footer>`;
-  typeset(card); fitOptions(card); fitFigures(card);
+  typeset(card); fitMath(card); fitOptions(card); fitFigures(card);
   if (!reduced.matches && focus) card.animate([{opacity: 0, transform: `translateX(${dir * 10}px)`}, {opacity: 1, transform: 'none'}], {duration: 200, easing: 'cubic-bezier(.23,1,.32,1)'});
   paintNav();
   if (focus) { card.focus({preventScroll: true}); if (card.getBoundingClientRect().top < 0) scrollTo({top: scrollY + card.getBoundingClientRect().top - 84, behavior: reduced.matches ? 'auto' : 'smooth'}); }
@@ -420,7 +435,7 @@ async function results(e, t, d) {
       <div class="sx-list">${d.questions.map((_, i) => `<article class="sx-card sx-card--review is-${stateOf(i)}" id="sx-q${i + 1}" data-state="${stateOf(i)}">${questionHTML(d, e, t, i, r.answers[i], true)}</article>`).join('')}</div>
     </section>
     <div class="sx-again"><a class="sx-btn sx-btn--primary" href="#">Volver a los simulacros</a><button type="button" class="sx-btn" data-act="retake" data-exam="${e.id}" data-test="${t.id}">Volver a rendir</button></div>`;
-  typeset(root); fitOptions(root); fitFigures(root);
+  typeset(root); fitMath(root); fitOptions(root); fitFigures(root);
   countUp($('[data-count-to]'), g.score);
   const s = await loadStats(t), box = $('[data-compare]');
   if (s && box) {
