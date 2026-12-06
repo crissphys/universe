@@ -6,7 +6,7 @@ const PAGES = {
   lumbreras: ['Lumbreras'], cuzcano: ['Cuzcano'], universe: ['Editorial Universe'], amautas: ['Amautas'],
   manhattan: ['Manhattan'], rubinos: ['Rubiños'], rodo: ['Rodo'], librosuniversitarios: ['Libros universitarios', 'college'],
   literatura: ['Literatura'], pamer: ['Pamer'], sanmarcos: ['San Marcos'], trilce: ['Trilce'], megabyte: ['Megabyte'],
-  delta: ['Delta'], moshera: ['Moshera'], editoriales: ['Otras editoriales'], cursos: ['Libros por curso']
+  delta: ['Delta'], mir: ['MIR Moscú'], moshera: ['Moshera'], editoriales: ['Otras editoriales'], cursos: ['Libros por curso']
 };
 
 const bookId = (b, i, seen) => {

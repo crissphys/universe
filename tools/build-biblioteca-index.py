@@ -19,7 +19,7 @@ PUBS = [
     ('cuzcano', 'cuzcano', 'Cuzcano'), ('rodo', 'rodo', 'Rodo'), ('sanmarcos', 'sanmarcos', 'San Marcos'),
     ('megabyte', 'megabyte', 'Megabyte'), ('amautas', 'amautas', 'Amautas'), ('manhattan', 'manhattan', 'Manhattan'),
     ('moshera', 'moshera', 'Moshera'), ('trilce', 'trilce', 'Trilce'), ('delta', 'delta', 'Delta'),
-    ('rubinos', 'rubinos', 'Rubiños'), ('editoriales', 'editoriales', 'Otras editoriales'),
+    ('rubinos', 'rubinos', 'Rubiños'), ('mir', 'mir', 'MIR Moscú'), ('editoriales', 'editoriales', 'Otras editoriales'),
 ]
 SETS = [
     ('cursos', 'cursos', 'Libros por curso'), ('literatura', 'literatura', 'Literatura'),
