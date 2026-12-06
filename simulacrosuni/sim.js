@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261205-sx31';
+const VERSION = '20261205-sx32';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -52,7 +52,7 @@ const EXAMS = [
     id: 'ien', kind: 'Examen de admisión', title: 'Ingreso Escolar Nacional', short: 'IEN', byYear: true,
     data: '/simulacrosuni/data/ien/',
     tests: [
-      ['2026-1', [[18, 8], [26, 7], [35, 12], [43, 11.5], [52, 12], [60, 11.5]], '2026-1', '2026-1'],
+      ['2026-1', [[18, 8], [26, 7], [35, 12], [43, 11.5], [52, 12], [60, 11.5]], '2026-1'],
       ['2025-1', [[24, 8], [32, 5.5], [46, 14], [60, 12]], '2025-1'],
       ['2024-1', [[25, 8], [33, 5.5], [46, 15], [60, 11.5]], null, '2024-1']
     ].map(([id, by, goal, rank]) => ({id, name: `IEN ${id}`, order: id, count: 60, minutes: H3, scoring: {max: 600, by}, goal, rank}))
@@ -493,8 +493,7 @@ async function goalTable(e, t, g) {
   }
   if (!t.goal) return null;
   const C = await loadCortes();
-  return t.goal === '2026-1' ? {label: 'IEN 2026-1', scale: 600, score: g.score, mods: C.MODS, careers: C.IEN_2026_1}
-    : {label: 'IEN 2025-1', scale: 20, score: nota(g.score, t.scoring.max), careers: C.IEN_2025_1};
+  return {label: `IEN ${t.goal}`, scale: 20, score: nota(g.score, t.scoring.max), careers: C[t.goal === '2026-1' ? 'IEN_2026_1' : 'IEN_2025_1']};
 }
 async function goal(e, t, g) {
   const T = await goalTable(e, t, g).catch(() => null), box = $('[data-goal]');
@@ -504,18 +503,14 @@ async function goal(e, t, g) {
   let pref = {};
   try { pref = JSON.parse(localStorage.getItem(GOAL)) || {}; } catch {}
   const names = Object.keys(T.careers).sort((a, b) => a.localeCompare(b, 'es'));
-  const mod = T.mods?.[pref.mod] ? pref.mod : 0;
   box.innerHTML = `<h3>¿Ingresarías?</h3>${T.head ? `<p class="sx-goalhead">${T.head}</p>` : ''}
-    <div class="sx-goalpick"><label><span>Carrera</span><select data-career><option value="">Elige tu carrera</option>${names.map(n => `<option${n === pref.career ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>${T.mods ? `
-      <label><span>Modalidad</span><select data-mod>${T.mods.map((m, i) => `<option value="${i}"${i === mod ? ' selected' : ''}>${m}</option>`).join('')}</select></label>` : ''}</div>
+    <div class="sx-goalpick"><label><span>Carrera</span><select data-career><option value="">Elige tu carrera</option>${names.map(n => `<option${n === pref.career ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>
     <div class="sx-goalout" aria-live="polite"></div>`;
   const paint = save => {
-    const c = $('[data-career]', box).value, m = T.mods ? +$('[data-mod]', box).value : (pref.mod ?? 0), out = $('.sx-goalout', box);
-    if (save) try { localStorage.setItem(GOAL, JSON.stringify(pref = {career: c || pref.career, mod: m})); } catch {}
+    const c = $('[data-career]', box).value, out = $('.sx-goalout', box);
+    if (save && c) try { localStorage.setItem(GOAL, JSON.stringify(pref = {career: c})); } catch {}
     if (!c) { out.innerHTML = ''; return; }
-    const mm = T.mods ? T.careers[c][m] : T.careers[c];
-    if (!mm) { out.innerHTML = `<p class="sx-goalv is-out"><b>Sin ingresantes</b><span>en esta modalidad en el ${T.label}</span></p>`; return; }
-    const [lo, hi] = mm, gap = T.score - lo, edge = T.scale * .02, nota20 = T.scale === 20;
+    const [lo, hi] = T.careers[c], gap = T.score - lo, edge = T.scale * .02, nota20 = T.scale === 20;
     const f = v => nota20 ? num(v, 3) : num(v), unit = nota20 ? ' de nota' : ' pts';
     const [cls, word] = gap >= edge ? ['is-in', 'Ingresas'] : gap >= 0 ? ['is-edge', 'Ingresas a las justas'] : gap > -edge ? ['is-near', 'No ingresas, por poco'] : ['is-out', 'No ingresas'];
     out.innerHTML = `<p class="sx-goalv ${cls}"><b>${word}</b><span>${gap < 0 ? `Te faltan ${f(-gap)}${unit}` : T.score > hi ? 'Superas el máximo' : `${f(gap)}${unit} sobre el mínimo`}</span></p>
