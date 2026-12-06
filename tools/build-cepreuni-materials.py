@@ -256,7 +256,7 @@ def build(tree, cyc):
             if not adicional:
                 title = re.sub(r'^((?:LIBRO|SEMANA)\s+\d+)\s*-\s*[^()—–]+$', lambda m: m[1].title(), title, flags=re.I)
             items.append({**base, 'c': course, 'k': 'adicional' if adicional else 'libro', 't': title,
-                          'w': week_of(raw) if adicional and 'sesi' in low else None})
+                          'w': week_of(raw) if adicional and re.search(r'sesi|semana', low) else None})
         else:  # sílabos, información general, cronogramas
             course = course_of(raw)
             items.append({**base, 'c': course, 'k': 'info', 't': clean(raw, course)})
