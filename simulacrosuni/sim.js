@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261205-sx30';
+const VERSION = '20261205-sx31';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -13,13 +13,13 @@ const H3 = 180;
 const EXAMS = [
   {
     id: 'uni-2026-2', kind: 'Examen de admisión', title: 'Admisión UNI 2026-2', short: 'UNI 2026-2', date: '',
-    data: '/simulacrosuni/data/uni-2026-2/', total: 1800,
+    data: '/simulacrosuni/data/uni-2026-2/', total: 1800, goal: 'uni',
     tests: [
-      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {correct: 6, wrong: -1.2, max: 600},
+      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {max: 600, by: [[100, 6]]},
         stats: {src: '/admission-2026-2-exam1-summary.js', global: 'UNIVERSE_ADMISSION_2026_2'}},
-      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3, scoring: {correct: 15, wrong: -3, max: 600},
+      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]},
         stats: {src: '/admission-2026-2-exam2-summary.js', global: 'UNIVERSE_ADMISSION_2026_2_EXAM2'}},
-      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {correct: 15, wrong: -3, max: 600},
+      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]},
         stats: {src: '/admission-2026-2-exam3-summary.js', global: 'UNIVERSE_ADMISSION_2026_2_EXAM3'}}
     ]
   },
@@ -36,7 +36,8 @@ const EXAMS = [
   {
     id: 'ien-2027', kind: 'Simulacro', tag: 'IEN · 18 oct. 2026', title: 'Simulacro IEN 2027', short: 'IEN 2027', date: '18 oct. 2026',
     data: '/simulacrosuni/data/ien-2027/',
-    tests: [{id: 'simulacro', name: 'Simulacro IEN · Admisión 2027', order: 'Prueba única', count: 60, minutes: H3}]
+    tests: [{id: 'simulacro', name: 'Simulacro IEN · Admisión 2027', order: 'Prueba única', count: 60, minutes: H3,
+      scoring: {max: 600, by: [[20, 7.5], [28, 6.25], [60, 12.5]]}, goal: '2026-1', rank: 'sim-2027'}]
   },
   {
     id: 'cepreuni-2026-2', kind: 'Simulacro', tag: 'CEPRE-UNI', title: 'Simulacro CEPRE-UNI 2026-2', short: 'CEPRE-UNI 2026-2', date: '',
@@ -44,10 +45,17 @@ const EXAMS = [
     tests: [{id: 'simulacro', name: 'Simulacro CEPRE-UNI 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   },
   // Ingreso Escolar Nacional: examen real de cada año, en el orden del cuadernillo.
+  // scoring.by: [última pregunta, puntos por correcta]; la incorrecta resta la quinta parte y el blanco vale 0.
+  // 2025-1 y 2026-1 (Prueba 2) y el simulacro 2027 salen de sus carátulas; la Prueba 1 y 2024-1 se deducen del total
+  // oficial por prueba del reglamento (244 + 356 en 2024-1, 600 en total).
   {
     id: 'ien', kind: 'Examen de admisión', title: 'Ingreso Escolar Nacional', short: 'IEN', byYear: true,
     data: '/simulacrosuni/data/ien/',
-    tests: ['2026-1', '2025-1', '2024-1'].map(id => ({id, name: `IEN ${id}`, order: id, count: 60, minutes: H3}))
+    tests: [
+      ['2026-1', [[18, 8], [26, 7], [35, 12], [43, 11.5], [52, 12], [60, 11.5]], '2026-1', '2026-1'],
+      ['2025-1', [[24, 8], [32, 5.5], [46, 14], [60, 12]], '2025-1'],
+      ['2024-1', [[25, 8], [33, 5.5], [46, 15], [60, 11.5]], null, '2024-1']
+    ].map(([id, by, goal, rank]) => ({id, name: `IEN ${id}`, order: id, count: 60, minutes: H3, scoring: {max: 600, by}, goal, rank}))
   },
   // 5.ª práctica calificada: una prueba por ciclo, con las preguntas de ese ciclo en el orden del cuadernillo.
   {
@@ -163,21 +171,29 @@ function loadStats(t) {
 
 // ─── Calificación ───
 // Las preguntas anuladas (`void`) no suman ni restan y no cuentan en el total.
+// Puntos de una correcta según la pregunta (UNI: la incorrecta resta la quinta parte, el blanco no resta).
+const worth = (t, i) => t.scoring?.by.find(([last]) => i < last)[1];
+const round2 = v => Math.round(v * 100) / 100;
 function grade(d, t, r) {
   const rows = new Map();
-  let right = 0, wrong = 0, blank = 0, voided = 0;
+  let right = 0, wrong = 0, blank = 0, voided = 0, raw = 0;
   d.questions.forEach((q, i) => {
     const s = d.sectionOf(i);
-    if (!rows.has(s[0])) rows.set(s[0], {name: s[0], right: 0, wrong: 0, blank: 0, n: 0});
+    if (!rows.has(s[0])) rows.set(s[0], {name: s[0], right: 0, wrong: 0, blank: 0, n: 0, score: 0});
     if (q.void) { voided++; return; }
-    const row = rows.get(s[0]), a = r.answers[i];
+    const row = rows.get(s[0]), a = r.answers[i], v = t.scoring ? worth(t, i) : 1;
     row.n++;
-    if (!a) { blank++; row.blank++; } else if (a === d.answers[i]) { right++; row.right++; } else { wrong++; row.wrong++; }
+    if (!a) { blank++; row.blank++; return; }
+    const p = a === d.answers[i] ? v : t.scoring ? -v / 5 : 0;
+    if (p > 0) { right++; row.right++; } else { wrong++; row.wrong++; }
+    row.score += p; raw += p;
   });
-  const sc = t.scoring, pts = x => sc ? x.right * sc.correct + x.wrong * sc.wrong : x.right;
-  return {right, wrong, blank, voided, valid: d.questions.length - voided, score: pts({right, wrong}),
-    rows: [...rows.values()].filter(x => x.n).map(x => ({...x, score: pts(x)}))};
+  // Art. 83 del reglamento: un puntaje menor que 1 se califica con 1.
+  return {right, wrong, blank, voided, valid: d.questions.length - voided, score: t.scoring ? Math.max(1, round2(raw)) : right,
+    rows: [...rows.values()].filter(x => x.n).map(x => ({...x, score: round2(x.score)}))};
 }
+// Nota sobre 20 con tres decimales truncados, como la publica la UNI.
+const nota = (score, max) => Math.floor(score / max * 20 * 1000 + 1e-6) / 1000;
 const outOf = (t, g) => t.scoring ? t.scoring.max : g.valid;
 function finish(e, t, auto) {
   const r = record(e, t);
@@ -308,10 +324,10 @@ function questionHTML(d, e, t, i, answer, review) {
   let verdict = '';
   if (q.void) verdict = `<p class="sx-verdict is-void">${q.void}</p>`;
   else if (review) {
-    const sc = t.scoring;
+    const v = t.scoring && worth(t, i);
     verdict = !answer ? `<p class="sx-verdict is-blank">Sin responder · Correcta: <b>${key}</b></p>`
-      : answer === key ? `<p class="sx-verdict is-right">Correcta${sc ? ` · +${num(sc.correct)}` : ''}</p>`
-      : `<p class="sx-verdict is-wrong">Marcaste <b>${answer}</b> · Correcta: <b>${key}</b>${sc ? ` · ${num(sc.wrong)}` : ''}</p>`;
+      : answer === key ? `<p class="sx-verdict is-right">Correcta${v ? ` · +${num(v, 2)}` : ''}</p>`
+      : `<p class="sx-verdict is-wrong">Marcaste <b>${answer}</b> · Correcta: <b>${key}</b>${v ? ` · ${num(-v / 5, 2)}` : ''}</p>`;
   }
   return `<header class="sx-qhead"><span class="sx-qnum">${i + 1}<small>/${n}</small></span><span class="sx-subject">${s[0]}</span></header>
     <div class="sx-stem">${q.q.replace(/\[\[(?:fig|svg):(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${list2}${q.after ? `<p class="sx-after">${q.after}</p>` : ''}
@@ -430,11 +446,13 @@ async function results(e, t, d) {
     <section class="sx-score">
       <div class="sx-scoremain"><span class="sx-kind">${e.tests.length > 1 ? `${e.title} · ${t.order}` : `${e.kind} · ${e.tag}`}</span><h2>${e.tests.length > 1 ? t.name : e.title}</h2>
         <p class="sx-big"><b data-count-to="${g.score}">${num(g.score)}</b><span>/ ${num(max, 0)} ${sc ? 'puntos' : 'correctas'}</span></p>
-        <div class="sx-meter" aria-hidden="true"><i style="--p:${pct}%"></i></div>
+        <div class="sx-meter" aria-hidden="true"><i style="--p:${pct}%"></i></div>${sc && !e.total ? `
+        <p class="sx-nota">Nota <b>${num(nota(g.score, max), 3)}</b> / 20</p>` : ''}
         <p class="sx-when">${r.auto ? '<b>Se acabó el tiempo.</b> ' : ''}${when(r.end)} · ${span(r.end - r.start)} de ${hours(t)}${g.voided ? ` · ${g.voided} anulada${g.voided > 1 ? 's' : ''}` : ''}</p>
         <p class="sx-compare" data-compare></p></div>
       <dl class="sx-tally"><div class="is-right"><dt>Correctas</dt><dd>${g.right}</dd></div><div class="is-wrong"><dt>Incorrectas</dt><dd>${g.wrong}</dd></div><div class="is-blank"><dt>En blanco</dt><dd>${g.blank}</dd></div></dl>
     </section>
+    <section class="sx-goal" data-goal hidden></section>
     <section class="sx-breakdown"><h3>Por curso</h3><ul>${g.rows.map(x => `<li><span class="sx-bname">${x.name}</span><span class="sx-bnum">${x.right}/${x.n}${sc ? ` · ${num(x.score)}` : ''}</span><span class="sx-bbar" aria-hidden="true"><i class="r" style="--w:${x.right / x.n * 100}%"></i><i class="w" style="--w:${x.wrong / x.n * 100}%"></i></span></li>`).join('')}</ul></section>
     <section class="sx-review"><header><h3>Revisión</h3>
       <div class="sx-filters" role="group" aria-label="Filtrar preguntas"><button type="button" data-filter="all" aria-pressed="true">Todas</button><button type="button" data-filter="wrong" aria-pressed="false">Incorrectas ${g.wrong}</button><button type="button" data-filter="blank" aria-pressed="false">En blanco ${g.blank}</button><button type="button" data-filter="right" aria-pressed="false">Correctas ${g.right}</button></div></header>
@@ -444,12 +462,67 @@ async function results(e, t, d) {
     <div class="sx-again"><a class="sx-btn sx-btn--primary" href="#">Volver a los simulacros</a><button type="button" class="sx-btn" data-act="retake" data-exam="${e.id}" data-test="${t.id}">Volver a rendir</button></div>`;
   typeset(root); fitMath(root); fitOptions(root); fitFigures(root);
   countUp($('[data-count-to]'), g.score);
+  goal(e, t, g);
   const s = await loadStats(t), box = $('[data-compare]');
   if (s && box) {
     const rows = s.scoreFrequencies || [], total = rows.reduce((a, x) => a + x.count, 0);
     const below = rows.filter(x => x.score < g.score).reduce((a, x) => a + x.count, 0);
     box.innerHTML = `En el examen real: promedio <b>${num(s.stats.mean)}</b>, máximo <b>${num(s.stats.maximum)}</b>${total ? `. Superas al <b>${num(below / total * 100, 0)}&nbsp;%</b> de ${num(s.stats.present, 0)} postulantes.` : '.'}`;
   }
+  if (t.rank && box) {
+    const all = (await loadCortes()).RANK[t.rank], s10 = Math.round(g.score * 10);
+    let lo = 0, hi = all.length; // primer puntaje mayor que el tuyo (la lista va de menor a mayor)
+    while (lo < hi) { const m = (lo + hi) >> 1; if (all[m] > s10) hi = m; else lo = m + 1; }
+    box.innerHTML = `Puesto <b>${num(all.length - lo + 1, 0)}</b> de ${num(all.length, 0)} ${t.rank === 'sim-2027' ? 'en el simulacro' : 'en el examen real'}.`;
+  }
+}
+
+// ─── ¿Ingresarías? ───
+// Compara con el mínimo y el máximo de los ingresantes de cada carrera. «A las justas»: a menos del 2 % de la escala del mínimo.
+const GOAL = 'universe-sim-goal';
+let cortesP, admissionP;
+const loadCortes = () => cortesP ||= import(`/simulacrosuni/data/cortes.js?v=${VERSION}`);
+const loadAdmission = () => admissionP ||= (window.UNIVERSE_ADMISSION_DATA ? Promise.resolve() : addScript('/admission-data.js')).then(() => window.UNIVERSE_ADMISSION_DATA);
+async function goalTable(e, t, g) {
+  if (e.goal === 'uni') {
+    if (!e.tests.every(x => record(e, x)?.end)) return {pending: `Entrega las ${e.tests.length} pruebas para ver si ingresas.`};
+    const total = round2((await Promise.all(e.tests.map(x => loadTest(e, x).then(d => grade(d, x, record(e, x)).score)))).reduce((a, b) => a + b, 0));
+    const D = (await loadAdmission()).DATA['2026-2'];
+    return {label: 'Admisión 2026-2', scale: 1800, score: total, head: `Total <b>${num(total)}</b> / 1 800 · nota <b>${num(nota(total, 1800), 3)}</b>`,
+      careers: Object.fromEntries(Object.entries(D).map(([c, x]) => [c, [x.minRaw, x.maxRaw]]))};
+  }
+  if (!t.goal) return null;
+  const C = await loadCortes();
+  return t.goal === '2026-1' ? {label: 'IEN 2026-1', scale: 600, score: g.score, mods: C.MODS, careers: C.IEN_2026_1}
+    : {label: 'IEN 2025-1', scale: 20, score: nota(g.score, t.scoring.max), careers: C.IEN_2025_1};
+}
+async function goal(e, t, g) {
+  const T = await goalTable(e, t, g).catch(() => null), box = $('[data-goal]');
+  if (!T || !box) return;
+  box.hidden = false;
+  if (T.pending) { box.innerHTML = `<p class="sx-goalhead">${T.pending}</p>`; return; }
+  let pref = {};
+  try { pref = JSON.parse(localStorage.getItem(GOAL)) || {}; } catch {}
+  const names = Object.keys(T.careers).sort((a, b) => a.localeCompare(b, 'es'));
+  const mod = T.mods?.[pref.mod] ? pref.mod : 0;
+  box.innerHTML = `<h3>¿Ingresarías?</h3>${T.head ? `<p class="sx-goalhead">${T.head}</p>` : ''}
+    <div class="sx-goalpick"><label><span>Carrera</span><select data-career><option value="">Elige tu carrera</option>${names.map(n => `<option${n === pref.career ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>${T.mods ? `
+      <label><span>Modalidad</span><select data-mod>${T.mods.map((m, i) => `<option value="${i}"${i === mod ? ' selected' : ''}>${m}</option>`).join('')}</select></label>` : ''}</div>
+    <div class="sx-goalout" aria-live="polite"></div>`;
+  const paint = save => {
+    const c = $('[data-career]', box).value, m = T.mods ? +$('[data-mod]', box).value : (pref.mod ?? 0), out = $('.sx-goalout', box);
+    if (save) try { localStorage.setItem(GOAL, JSON.stringify(pref = {career: c || pref.career, mod: m})); } catch {}
+    if (!c) { out.innerHTML = ''; return; }
+    const mm = T.mods ? T.careers[c][m] : T.careers[c];
+    if (!mm) { out.innerHTML = `<p class="sx-goalv is-out"><b>Sin ingresantes</b><span>en esta modalidad en el ${T.label}</span></p>`; return; }
+    const [lo, hi] = mm, gap = T.score - lo, edge = T.scale * .02, nota20 = T.scale === 20;
+    const f = v => nota20 ? num(v, 3) : num(v), unit = nota20 ? ' de nota' : ' pts';
+    const [cls, word] = gap >= edge ? ['is-in', 'Ingresas'] : gap >= 0 ? ['is-edge', 'Ingresas a las justas'] : gap > -edge ? ['is-near', 'No ingresas, por poco'] : ['is-out', 'No ingresas'];
+    out.innerHTML = `<p class="sx-goalv ${cls}"><b>${word}</b><span>${gap < 0 ? `Te faltan ${f(-gap)}${unit}` : T.score > hi ? 'Superas el máximo' : `${f(gap)}${unit} sobre el mínimo`}</span></p>
+      <p class="sx-goalr">${T.label} · ${nota20 ? 'nota ' : ''}mínima <b>${f(lo)}</b> · máxima <b>${f(hi)}</b>${c === 'Arquitectura' ? ' · Arquitectura suma la prueba vocacional' : ''}</p>`;
+  };
+  box.addEventListener('change', () => paint(true));
+  paint(false);
 }
 function countUp(el, to) {
   if (!el || reduced.matches || !to) return;

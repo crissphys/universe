@@ -331,3 +331,25 @@ body.sx-focus .sx-wrap { padding-top: 0; }
   .sx-resume-dot { animation: none; }
   .sx-nav, .sx-nav.is-open { transition: none; }
 }
+
+/* Nota y ¿Ingresarías? */
+.sx-nota { margin: 12px 0 0; font-size: 15px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.sx-nota b { color: var(--fg); font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.sx-goal { padding: 28px 0; border-bottom: 1px solid var(--line); }
+.sx-goal h3 { margin: 0 0 12px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.sx-goalhead { margin: 0 0 14px; font-size: 14.5px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.sx-goalhead b { color: var(--fg); }
+.sx-goal > .sx-goalhead:only-child { margin: 0; }
+.sx-goalpick { display: grid; gap: 10px; }
+@media (min-width: 640px) { .sx-goalpick { grid-template-columns: 1fr 1fr; max-width: 720px; } }
+.sx-goalpick label { display: grid; gap: 6px; font-size: 13px; color: var(--fg-2); }
+.sx-goalpick select { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--surface); color: var(--fg); font: inherit; font-size: 16px; }
+.sx-goalout:empty { display: none; }
+.sx-goalv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 16px 0 0; font-variant-numeric: tabular-nums; }
+.sx-goalv b { font-size: clamp(22px, 6vw, 28px); font-weight: 600; letter-spacing: -.03em; }
+.sx-goalv span { font-size: 15px; color: var(--fg-2); }
+.sx-goalv.is-in b { color: var(--ok); }
+.sx-goalv.is-edge b, .sx-goalv.is-near b { color: var(--warn); }
+.sx-goalv.is-out b { color: var(--bad); }
+.sx-goalr { margin: 6px 0 0; font-size: 14px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+.sx-goalr b { color: var(--fg); }

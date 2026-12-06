@@ -7,7 +7,7 @@ const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 export default {
   id: 'simulacro',
   sections: [
-    ['Razonamiento lógico', 1, 4], ['Razonamiento matemático', 5, 10], ['Razonamiento verbal', 11, 21],
+    ['Razonamiento lógico', 1, 4], ['Razonamiento matemático', 5, 10], ['Razonamiento verbal', 11, 20], ['Lenguaje', 21, 21],
     ['Historia', 22, 22], ['Geografía', 23, 23], ['Economía', 24, 24], ['Psicología', 25, 26], ['Actualidad', 27, 28],
     ['Física', 29, 36], ['Química', 37, 44], ['Aritmética', 45, 48], ['Álgebra', 49, 52], ['Geometría', 53, 56], ['Trigonometría', 57, 60]
   ],
