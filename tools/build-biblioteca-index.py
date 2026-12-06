@@ -151,6 +151,15 @@ def main():
         if books:
             links.append({'name': name, 'url': url, 'n': len(books), 'one': one, 'many': many, 'drive': ids})
     out = {'updated': date.today().isoformat(), 'courses': search['courses'], 'pubs': pubs, 'sets': sets, 'links': links}
+    # pages with <body data-src=...> load only their own books: write biblioteca/<folder>/libros.json for them
+    for folder, key, _ in PUBS + SETS:
+        page = ROOT / 'biblioteca' / folder / 'index.html'
+        if page.exists() and 'data-src="/biblioteca/' + folder + '/libros.json"' in page.read_text(encoding='utf-8'):
+            keep = ('catalog', 'section', 'title', 'url', 'image', 'drivePreview', 'series', 'author', 'upcoming')
+            own = [{k: b[k] for k in keep if b.get(k) not in (None, '', False)} for b in data['catalogs'].get(key, []) if b]
+            lp = ROOT / 'biblioteca' / folder / 'libros.json'
+            lp.write_text(json.dumps(own, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+            print(f'{lp.relative_to(ROOT)}: {len(own)} libros, {lp.stat().st_size} bytes')
     path = ROOT / 'biblioteca' / 'indice.json'
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     total = sum(s['n'] for s in pubs + sets)

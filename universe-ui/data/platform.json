@@ -29746,18 +29746,6 @@
       {
         "catalog": "Matemática elemental",
         "section": "Libros de texto",
-        "title": "Manual de matemáticas para la enseñanza media",
-        "url": "https://drive.google.com/file/d/1NV0yBI6zU_zx36qg6SuX0fUstFM8Mbc8/view?usp=drive_link",
-        "image": "/biblioteca/galaxia/portada.svg",
-        "drivePreview": true,
-        "series": "V. Litvinenko · A. G. Tsipkin",
-        "author": "Editorial MIR",
-        "upcoming": false,
-        "sourceTitle": "Manual de Matemáticas para la Enseñanza Media - V. Litvinenko - A. G. Tsipkin - MIR.pdf"
-      },
-      {
-        "catalog": "Matemática elemental",
-        "section": "Libros de texto",
         "title": "Álgebra y funciones elementales",
         "url": "https://drive.google.com/file/d/118HUSiN8JPDPd-IeDhKlv7rs6jJ3YGGV/view?usp=drive_link",
         "image": "/biblioteca/galaxia/portada.svg",
@@ -31127,6 +31115,18 @@
         "catalog": "Probabilidad y estadística",
         "section": "Libros de texto",
         "title": "Teoría de probabilidades y estadística matemática",
+        "url": "https://drive.google.com/file/d/1xP2gGZ3N1m3N3yjpmoXBpDC8SEZTYK-j/view?usp=drive_link",
+        "image": "/biblioteca/galaxia/portada.svg",
+        "drivePreview": true,
+        "series": "V. E. Gmurman",
+        "author": "Editorial MIR",
+        "upcoming": false,
+        "sourceTitle": "Teoría de Probabilidades y Estadística Matemática - Gert Maibaum.pdf"
+      },
+      {
+        "catalog": "Probabilidad y estadística",
+        "section": "Libros de texto",
+        "title": "Teoría de probabilidades y estadística matemática",
         "url": "https://drive.google.com/file/d/1u6s1H7wRqIXv-jSPyxTIYWMiI0loT4zZ/view?usp=drive_link",
         "image": "/biblioteca/galaxia/portada.svg",
         "drivePreview": true,
@@ -31138,14 +31138,14 @@
       {
         "catalog": "Probabilidad y estadística",
         "section": "Libros de texto",
-        "title": "Teoría de probabilidades y estadística matemática",
-        "url": "https://drive.google.com/file/d/1xP2gGZ3N1m3N3yjpmoXBpDC8SEZTYK-j/view?usp=drive_link",
+        "title": "Manual de la teoría de probabilidades y estadística matemática",
+        "url": "https://drive.google.com/file/d/1NV0yBI6zU_zx36qg6SuX0fUstFM8Mbc8/view?usp=drive_link",
         "image": "/biblioteca/galaxia/portada.svg",
         "drivePreview": true,
-        "series": "Gert Maibaum",
+        "series": "V. S. Koroliuk y otros",
         "author": "Editorial MIR",
         "upcoming": false,
-        "sourceTitle": "Teoría de Probabilidades y Estadística Matemática - Gert Maibaum.pdf"
+        "sourceTitle": "Manual de Matemáticas para la Enseñanza Media - V. Litvinenko - A. G. Tsipkin - MIR.pdf"
       },
       {
         "catalog": "Probabilidad y estadística",

@@ -28,6 +28,7 @@
     "/biblioteca/manhattan/covers/*",
     "/biblioteca/megabyte/covers/*",
     "/biblioteca/mir/covers/*",
+    "/biblioteca/mir/libros.json",
     "/biblioteca/moshera/covers/*",
     "/biblioteca/pamer/covers/*",
     "/biblioteca/rodo/assets/*",

@@ -2,7 +2,8 @@
   'use strict';
 
   // platform.json is the same book list the rest of the site uses; <body data-*> picks the catalog
-  const DATA_URL = '/universe-ui/data/platform.json';
+  // data-src: a page may load its own small book list (biblioteca/<folder>/libros.json) instead of the whole platform.json
+  const DATA_URL = document.body.dataset.src || '/universe-ui/data/platform.json';
   // data-key: platform.json key when it differs from the folder (librosuniversitarios -> college)
   const { catalog: CAT, key: KEY = CAT, name: NAME, store: STORE } = document.body.dataset;
   const BASE = `/biblioteca/${CAT}/`;
@@ -725,7 +726,7 @@
     try {
       const [list, man] = await Promise.all([
         fetch(DATA_URL, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-          .then(d => d.catalogs[KEY]),
+          .then(d => Array.isArray(d) ? d : d.catalogs[KEY]),
         fetch(COVERS_URL).then(r => r.ok ? r.json() : {}).catch(() => ({}))
       ]);
       covers = man.covers || {};
