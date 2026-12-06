@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar.
 
-const VERSION = '20261205-sx35';
+const VERSION = '20261205-sx36';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -10,13 +10,13 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const ALPHA = ['a', 'b', 'c', 'd', 'e', 'f'];
 const H3 = 180;
 
-// Calificación de la carátula de cada 5.ª PC: [correcta, blanco, incorrecta] para matemática y ciencias y para humanidades.
-// Desde 2025-2: 3,31 / 0,35 / 0 y 1,73 / 0,35 / 0 (máximo 150). Antes: 5 / 0,5 / 0 y 2 / 0,5 / 0 (218 con 52 preguntas);
-// 2013-2 restaba (−0,5 y −0,2) y 2015-2 no daba puntos por blanco en humanidades. Ciclos sin carátula: la regla de su época.
+// Calificación impresa en la carátula de la 5.ª PC: [correcta, blanco, incorrecta] para matemática y ciencias y para humanidades
+// (filosofía y psicología). Solo los ciclos cuya carátula se leyó; los demás se cuentan como correctas.
+const PC_NEW = [[3.31, .35, 0], [1.73, .35, 0]], PC_OLD = [[5, .5, 0], [2, .5, 0]];
+const PC_RULE = {'2026-2': PC_NEW, '2026-1': PC_NEW, '2025-2': PC_NEW, '2025-1': PC_OLD, '2024-2': PC_OLD, '2024-1': PC_OLD, '2023-1': PC_OLD, '2017-2': PC_OLD, '2011-2': PC_OLD};
 function pcScoring(id) {
-  const [m, h] = id >= '2025-2' ? [[3.31, .35, 0], [1.73, .35, 0]] : id === '2013-2' ? [[5, .5, -.5], [2, 0, -.2]]
-    : id === '2015-2' ? [[5, .5, 0], [2, 0, 0]] : [[5, .5, 0], [2, .5, 0]];
-  return {def: m, sec: {'Filosofía': h, 'Psicología': h}, floor: 0};
+  const r = PC_RULE[id];
+  return r && {def: r[0], sec: {'Filosofía': r[1], 'Psicología': r[1]}, floor: 0};
 }
 const EXAMS = [
   {
@@ -34,15 +34,12 @@ const EXAMS = [
   {
     id: 'uni-2026-2-s1', kind: 'Simulacro UNI', tag: 'UNI · presencial', title: '1.er simulacro UNI 2026-2', short: '1.er simulacro 2026-2', date: '',
     data: '/simulacrosuni/data/uni-2026-2-s1/',
-    // Sin tabla oficial: cada pregunta vale lo que en el examen ordinario (aptitud y humanidades 6, matemática y ciencias 15).
-    tests: [{id: 'simulacro', name: '1.er simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3,
-      scoring: {by: [[26, 6], [60, 15]]}, goal: 'adm'}]
+    tests: [{id: 'simulacro', name: '1.er simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   },
   {
     id: 'uni-2026-2-s2', kind: 'Simulacro UNI', tag: 'UNI · presencial', title: '2.º simulacro UNI 2026-2', short: '2.º simulacro 2026-2', date: '',
     data: '/simulacrosuni/data/uni-2026-2-s2/',
-    tests: [{id: 'simulacro', name: '2.º simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3,
-      scoring: {by: [[36, 15], [60, 6]]}, goal: 'adm'}]
+    tests: [{id: 'simulacro', name: '2.º simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   },
   {
     id: 'ien-2027', kind: 'Simulacro', tag: 'IEN · 18 oct. 2026', title: 'Simulacro IEN 2027', short: 'IEN 2027', date: '18 oct. 2026',
@@ -53,22 +50,14 @@ const EXAMS = [
   {
     id: 'cepreuni-2026-2', kind: 'Simulacro', tag: 'CEPRE-UNI', title: 'Simulacro CEPRE-UNI 2026-2', short: 'CEPRE-UNI 2026-2', date: '',
     data: '/simulacrosuni/data/cepreuni-2026-2/',
-    // Calificación del examen parcial CEPRE-UNI 2026-2: matemática y ciencias 3,75 / −0,75; razonamiento y humanidades 1,25 / −0,25.
-    tests: [{id: 'simulacro', name: 'Simulacro CEPRE-UNI 2026-2', order: 'Prueba única', count: 60, minutes: H3,
-      scoring: {by: [[16, 1.25], [50, 3.75], [60, 1.25]]}, goal: 'cepre:2026-2'}]
+    tests: [{id: 'simulacro', name: 'Simulacro CEPRE-UNI 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
   },
-  // Ingreso Escolar Nacional: examen real de cada año, en el orden del cuadernillo.
-  // scoring.by: [última pregunta, puntos por correcta]; la incorrecta resta la quinta parte y el blanco vale 0.
-  // 2025-1 y 2026-1 (Prueba 2) y el simulacro 2027 salen de sus carátulas; la Prueba 1 y 2024-1 se deducen del total
-  // oficial por prueba del reglamento (244 + 356 en 2024-1, 600 en total).
+  // Ingreso Escolar Nacional: examen real de cada año, en el orden del cuadernillo. Sin puntaje: de la Prueba 1 no hay
+  // carátula con su calificación (solo de la Prueba 2), así que se cuentan correctas.
   {
     id: 'ien', kind: 'Examen de admisión', title: 'Ingreso Escolar Nacional', short: 'IEN', byYear: true,
     data: '/simulacrosuni/data/ien/',
-    tests: [
-      ['2026-1', [[18, 8], [26, 7], [35, 12], [43, 11.5], [52, 12], [60, 11.5]], '2026-1'],
-      ['2025-1', [[24, 8], [32, 5.5], [46, 14], [60, 12]], '2025-1'],
-      ['2024-1', [[25, 8], [33, 5.5], [46, 15], [60, 11.5]], null, '2024-1']
-    ].map(([id, by, goal, rank]) => ({id, name: `IEN ${id}`, order: id, count: 60, minutes: H3, scoring: {max: 600, by}, goal, rank}))
+    tests: ['2026-1', '2025-1', '2024-1'].map(id => ({id, name: `IEN ${id}`, order: id, count: 60, minutes: H3}))
   },
   // 5.ª práctica calificada: una prueba por ciclo, con las preguntas de ese ciclo en el orden del cuadernillo.
   {
@@ -80,7 +69,7 @@ const EXAMS = [
       ['2017-2', 52], ['2017-1', 52], ['2016-2', 52], ['2016-1', 45], ['2015-2', 45], ['2015-1', 52], ['2014-2', 52], ['2014-1', 44],
       ['2013-2', 52], ['2012-2', 52], ['2012-1', 52], ['2011-2', 52], ['2011-1', 52], ['2010-2', 51], ['2010-1', 35], ['2009-2', 35],
       ['2009-1', 36], ['2008-2', 42], ['2008-1', 42], ['2007-2', 42], ['2007-1', 42], ['2006-2', 42], ['2006-1', 42]
-    ].map(([id, count]) => ({id, name: `5.ª PC ${id}`, order: id, count, minutes: H3, scoring: pcScoring(id), goal: `cepre:${id}`}))
+    ].map(([id, count]) => ({id, name: `5.ª PC ${id}`, order: id, count, minutes: H3, scoring: pcScoring(id), goal: PC_RULE[id] && `cepre:${id}`}))
   }
 ];
 
@@ -492,7 +481,7 @@ async function results(e, t, d) {
     const all = (await loadCortes()).RANK[t.rank], s10 = Math.round(g.score * 10);
     let lo = 0, hi = all.length; // primer puntaje mayor que el tuyo (la lista va de menor a mayor)
     while (lo < hi) { const m = (lo + hi) >> 1; if (all[m] > s10) hi = m; else lo = m + 1; }
-    box.innerHTML = `Puesto <b>${num(all.length - lo + 1, 0)}</b> de ${num(all.length, 0)} ${t.rank === 'sim-2027' ? 'en el simulacro' : 'en el examen real'}.`;
+    box.innerHTML = `Puesto <b>${num(all.length - lo + 1, 0)}</b> de ${num(all.length, 0)} en el simulacro.`;
   }
 }
 
@@ -514,18 +503,15 @@ async function goalTable(e, t, g) {
   }
   if (!t.goal) return null;
   const score = nota(g.score, g.max);
-  if (t.goal === 'adm') {
-    const D = (await loadAdmission()).DATA['2026-2'];
-    return {label: 'Admisión 2026-2', scale: 20, score, careers: Object.fromEntries(Object.entries(D).map(([c, x]) => [c, [x.min20, x.max20]]))};
-  }
   if (t.goal.startsWith('cepre:')) {
-    // Ponderado mínimo y máximo de los ingresantes del ciclo (Lima); sin datos del ciclo, el último publicado.
-    const J = await loadCepre(), want = t.goal.slice(6), cy = J.cuts.Lima[want] ? want : Object.keys(J.cuts.Lima).sort().pop();
+    // Ponderado mínimo y máximo de los ingresantes del mismo ciclo (Lima); sin cortes de ese ciclo no hay veredicto.
+    const J = await loadCepre(), cy = t.goal.slice(6);
+    if (!J.cuts.Lima[cy]) return null;
     const name = Object.fromEntries(J.careers.map(([code, n]) => [code, n]));
     return {label: `CEPRE-UNI ${cy}`, scale: 20, score, careers: Object.fromEntries(Object.entries(J.cuts.Lima[cy]).map(([code, x]) => [name[code], x]))};
   }
   const C = await loadCortes();
-  return {label: `IEN ${t.goal}`, scale: 20, score, careers: C[t.goal === '2026-1' ? 'IEN_2026_1' : 'IEN_2025_1']};
+  return {label: `IEN ${t.goal}`, scale: 20, score, careers: C.IEN_2026_1};
 }
 async function goal(e, t, g) {
   const T = await goalTable(e, t, g).catch(() => null), box = $('[data-goal]');
