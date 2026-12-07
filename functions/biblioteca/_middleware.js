@@ -6,8 +6,12 @@ const PAGES = {
   lumbreras: ['Lumbreras'], cuzcano: ['Cuzcano'], universe: ['Editorial Universe'], amautas: ['Amautas'],
   manhattan: ['Manhattan'], rubinos: ['Rubiños'], rodo: ['Rodo'], librosuniversitarios: ['Libros universitarios', 'college'],
   literatura: ['Literatura'], pamer: ['Pamer'], sanmarcos: ['San Marcos'], trilce: ['Trilce'], megabyte: ['Megabyte'],
-  delta: ['Delta'], mir: ['MIR Moscú'], moshera: ['Moshera'], editoriales: ['Otras editoriales'], cursos: ['Libros por curso']
+  delta: ['Delta'], mir: ['MIR Moscú'], moshera: ['Moshera'], editoriales: ['Otras editoriales'], cursos: ['Libros por curso'],
+  'autor/chang': ['Raymond Chang', 'chang']
 };
+
+// Chang moved from the university books to his own page; old shared links follow him (11.ª was re-uploaded)
+const RENAMED = { '1AqqyMbruo': '1G1jZDBeNf' };
 
 const bookId = (b, i, seen) => {
   let id = ((b.url.match(/\/d\/([\w-]+)/) || b.url.match(/[?&]id=([\w-]+)/) || [, String(i)])[1]).slice(0, 10);
@@ -34,7 +38,7 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const wanted = url.searchParams.get('libro');
-  const cat = (url.pathname.match(/^\/biblioteca\/([a-z]+)\/?(index\.html)?$/) || [])[1];
+  const cat = (url.pathname.match(/^\/biblioteca\/([a-z]+|autor\/[a-z]+)\/?(index\.html)?$/) || [])[1];
   if (!wanted || !Object.hasOwn(PAGES, cat) || request.method !== 'GET') return next();
   const [name, key = cat] = PAGES[cat];
 
@@ -45,7 +49,12 @@ export async function onRequest(context) {
     const seen = new Set();
     const list = data.catalogs[key].filter(b => b && b.url && !b.upcoming);
     const book = list.find((b, i) => bookId(b, i, seen) === wanted);
-    if (!book) return page;
+    if (!book) {
+      if (cat !== 'librosuniversitarios') return page;
+      const id = RENAMED[wanted] || wanted, ids = new Set();
+      const moved = data.catalogs.chang.some((b, i) => bookId(b, i, ids) === id);
+      return moved ? Response.redirect(`${url.origin}/biblioteca/autor/chang/?libro=${encodeURIComponent(id)}`, 302) : page;
+    }
 
     const covers = manifest.covers || {};
     const thumb = covers[book.image];
@@ -65,6 +74,7 @@ export async function onRequest(context) {
       `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${esc(image)}">`;
 
     const res = new HTMLRewriter()
+      .on('meta[property^="og:"]', { element: el => el.remove() }) // page-level preview tags give way to the book's
       .on('title', new Text(title))
       .on('meta[name="description"]', new Attr('content', desc))
       .on('head', new Append(tags))

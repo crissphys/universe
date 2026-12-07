@@ -442,7 +442,7 @@
   }
   function library() {
     if (!index) return;
-    var total = index.pubs.concat(index.sets || []).reduce(function (a, p) { return a + (+p.n || 0); }, 0);
+    var total = index.pubs.concat(index.sets || [], index.authors || []).reduce(function (a, p) { return a + (+p.n || 0); }, 0);
     $('#lib-count').textContent = '· ' + t('lib.count', { n: total.toLocaleString(LOCALE[lang]) });
     var shelf = $('#shelf'); if (shelf.childElementCount) return;
     var pubs = {}; index.pubs.forEach(function (p) { pubs[p.folder] = p; });

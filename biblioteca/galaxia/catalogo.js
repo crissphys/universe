@@ -565,7 +565,7 @@
       if (!clientId) { clientId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()).replace(/[^a-zA-Z0-9]/g, ''); localStorage.setItem('universe_lib_client', clientId); }
       const headers = { 'Content-Type': 'application/json' }, token = localStorage.getItem('universe_auth_token');
       if (token) headers.Authorization = 'Bearer ' + token;
-      fetch('/api/site/library/favorites', { method: 'PUT', headers, keepalive: true, body: JSON.stringify({ key: CAT + '/' + b.id, on, clientId }) }).catch(() => {});
+      fetch('/api/site/library/favorites', { method: 'PUT', headers, keepalive: true, body: JSON.stringify({ key: CAT.replace(/\//g, '-') + '/' + b.id, on, clientId }) }).catch(() => {});
     } catch { /* storage blocked */ }
   }
 

@@ -185,6 +185,15 @@
       : '<li class="favs-empty"><b>Aún no hay favoritos</b><span>Abre un libro y toca la estrella. Los más votados aparecen aquí.</span></li>';
   }
 
+  /* ---------- Authors: the rows are in the HTML; add their count and covers ---------- */
+  function renderAuthors(authors) {
+    authors.forEach(a => {
+      const n = $(`[data-author="${a.folder}"]`), box = $(`[data-covers="${a.folder}"]`);
+      if (n) n.textContent = ` · ${plural(a.n, 'libro', 'libros')}`;
+      if (box) box.innerHTML = a.covers.slice(0, 5).map(c => `<img src="${cover(a.folder, c.t, 240)}" alt="" width="46" height="62" loading="lazy" decoding="async">`).join('');
+    });
+  }
+
   /* ---------- Collections that lead somewhere ---------- */
   function renderStart(sets) {
     $('.start').innerHTML = sets.map(s => `
@@ -318,8 +327,8 @@
       console.error(err);
       return;
     }
-    const { pubs, sets = [], links = [] } = data;
-    sources = [...pubs, ...sets];
+    const { pubs, sets = [], authors = [], links = [] } = data;
+    sources = [...pubs, ...sets, ...authors];
     $('[data-count="books"]').textContent = fmt(sources.reduce((n, s) => n + s.n, 0));
     $('[data-count="pubs"]').textContent = fmt(pubs.length);
     $('.pub-count').textContent = fmt(pubs.length);
@@ -327,6 +336,7 @@
     initSearch();
     renderPublishers(pubs);
     renderStart(sets);
+    renderAuthors(authors);
     renderLinks(links);
     renderFolders();
   }

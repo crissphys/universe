@@ -25,6 +25,8 @@ SETS = [
     ('cursos', 'cursos', 'Libros por curso'), ('literatura', 'literatura', 'Literatura'),
     ('librosuniversitarios', 'college', 'Libros universitarios'),
 ]
+# independent authors, each with a page at /biblioteca/autor/<slug>
+AUTHORS = [('autor/chang', 'chang', 'Raymond Chang')]
 # archives that live on their own pages: key, name, url, singular, plural
 LINKS = [
     ('examenes', 'Exámenes CEPREUNI', '/cepreuni/examenes', 'examen', 'exámenes'),
@@ -129,10 +131,11 @@ def source(folder, key, name, books):
 def main():
     data = json.loads((ROOT / 'universe-ui' / 'data' / 'platform.json').read_text(encoding='utf-8'))
     cat = data.get('catalogs', {})
-    built = [(source(f, k, n, cat.get(k)), 'p') for f, k, n in PUBS] + [(source(f, k, n, cat.get(k)), 's') for f, k, n in SETS]
+    built = [(source(f, k, n, cat.get(k)), 'p') for f, k, n in PUBS] + [(source(f, k, n, cat.get(k)), 's') for f, k, n in SETS] + [(source(f, k, n, cat.get(k)), 'a') for f, k, n in AUTHORS]
     built = [(s, rows, kind) for (s, rows), kind in built if s['n']]
     pubs = [s for s, _, kind in built if kind == 'p']
     sets = [s for s, _, kind in built if kind == 's']
+    authors = [s for s, _, kind in built if kind == 'a']
     # search index: folder list + one compact row per book [title, sub, haystack, id, course, type, cover]
     folders = [s['folder'] for s, _, _ in built]
     books = [[i] + r for i, (_, rows, _) in enumerate(built) for r in rows]
@@ -150,7 +153,7 @@ def main():
         ids = [i for i in (drive_id(b['url']) for b in (pick if len(pick) >= 3 else books)) if i][:COVERS_PER_SOURCE]
         if books:
             links.append({'name': name, 'url': url, 'n': len(books), 'one': one, 'many': many, 'drive': ids})
-    out = {'updated': date.today().isoformat(), 'courses': search['courses'], 'pubs': pubs, 'sets': sets, 'links': links}
+    out = {'updated': date.today().isoformat(), 'courses': search['courses'], 'pubs': pubs, 'sets': sets, 'authors': authors, 'links': links}
     # pages with <body data-src=...> load only their own books: write biblioteca/<folder>/libros.json for them
     for folder, key, _ in PUBS + SETS:
         page = ROOT / 'biblioteca' / folder / 'index.html'
@@ -162,7 +165,7 @@ def main():
             print(f'{lp.relative_to(ROOT)}: {len(own)} libros, {lp.stat().st_size} bytes')
     path = ROOT / 'biblioteca' / 'indice.json'
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    total = sum(s['n'] for s in pubs + sets)
+    total = sum(s['n'] for s in pubs + sets + authors)
     print(f'{path.relative_to(ROOT)}: {len(pubs)} editoriales, {len(sets)} colecciones, {total} libros, {path.stat().st_size} bytes')
 
 

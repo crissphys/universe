@@ -14903,176 +14903,6 @@
         "series": "11.ª edición · Solucionario 2",
         "author": "Sears y Zemansky",
         "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Fundamentos de química",
-        "url": "https://drive.google.com/file/d/1dSupyrhB_3wTkjZaMbvyawO17kO7N3lA/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/fundamentos-quimica-es.png",
-        "series": "1.ª edición en español · 2011 · Español",
-        "author": "Raymond Chang",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Chemistry",
-        "url": "https://drive.google.com/file/d/1llc-6GhmzPYq9rSYgRfX1Y28aOWf78AQ/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/chemistry-6-en.png",
-        "series": "6th Edition · Inglés",
-        "author": "Raymond Chang",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Química",
-        "url": "https://drive.google.com/file/d/1F8mlILhetgyKORtKwi9scM3JFbnwKRh6/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/quimica-10-es.png",
-        "series": "10.ª edición · Español",
-        "author": "Raymond Chang",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Química",
-        "url": "https://drive.google.com/file/d/1B0GLrZ_yXQEyGkORL6t5zKmnayTVw-GT/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/quimica-9-es.png",
-        "series": "9.ª edición · Español",
-        "author": "Raymond Chang",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Química",
-        "url": "https://drive.google.com/file/d/1Rk3evTwtz5wsybhJ7YK8vuxbD4fUfsCM/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/quimica-7-es.png",
-        "series": "7.ª edición · Español",
-        "author": "Raymond Chang",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Química",
-        "url": "https://drive.google.com/file/d/1C3s00OqXR9QBp2r8kTABriDp-SGtxMrd/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/quimica-6-es.png",
-        "series": "6.ª edición · Español",
-        "author": "Raymond Chang",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Química · Capítulo 1",
-        "url": "https://drive.google.com/file/d/1oHcm_BZaze4MNpPtr_noD1EGgRpoCJMR/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/capitulo-1.svg",
-        "series": "El estudio del cambio · Español",
-        "author": "Raymond Chang",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Student Solutions Manual · Chemistry",
-        "url": "https://drive.google.com/file/d/1dpXlXCKsoxcXnW0QuW0jbToEo8gRWLLN/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/solutions-manual-10.svg",
-        "series": "10th Edition · Inglés",
-        "author": "Raymond Chang",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang & Kenneth A. Goldsby",
-        "title": "Chemistry",
-        "url": "https://drive.google.com/file/d/1DgRqTu6zKoYup_bFrPJ24ab0JJWJucFK/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/chemistry-12-en.png",
-        "series": "12th Edition · Inglés",
-        "author": "Raymond Chang & Kenneth A. Goldsby",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang & Kenneth A. Goldsby",
-        "title": "Química",
-        "url": "https://drive.google.com/file/d/10jabcOvZSHg6HQ-erd_MiFy5_EbKyy1l/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/quimica-12-es.png",
-        "series": "12.ª edición · Español",
-        "author": "Raymond Chang & Kenneth A. Goldsby",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang & Kenneth A. Goldsby",
-        "title": "Química",
-        "url": "https://drive.google.com/file/d/1AqqyMbruoZbkJA66jlgYsz4wVhVmzKvh/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/quimica-11-es.png",
-        "series": "11.ª edición · Español",
-        "author": "Raymond Chang & Kenneth A. Goldsby",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang & Kenneth A. Goldsby",
-        "title": "Química",
-        "url": "https://drive.google.com/file/d/1qZLYpahdkZ9JpJIjQVQW0ZZgAOhOCWnl/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/quimica-11-pt.png",
-        "series": "11.ª edição · Portugués",
-        "author": "Raymond Chang & Kenneth A. Goldsby",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang & Jason Overby",
-        "title": "Chemistry",
-        "url": "https://drive.google.com/file/d/1NghfjvUwaMcC10sFfCDYwrLu0EVr7vpO/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/chemistry-15-en.png",
-        "series": "15th Edition · International Student Edition · Inglés",
-        "author": "Raymond Chang & Jason Overby",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang & Jason Overby",
-        "title": "Chemistry",
-        "url": "https://drive.google.com/file/d/1vIbf19h_yMr6CU1exvO7QuRuKcQ2yVvo/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/chemistry-14-en.png",
-        "series": "14th Edition · Inglés",
-        "author": "Raymond Chang & Jason Overby",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang & Jason Overby",
-        "title": "Chemistry",
-        "url": "https://drive.google.com/file/d/1rdppqwUJHLit0iV1_veQLdtEBMIWM1a4/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/chemistry-13-en.png",
-        "series": "13th Edition · Inglés",
-        "author": "Raymond Chang & Jason Overby",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang & Jason Overby",
-        "title": "Química",
-        "url": "https://drive.google.com/file/d/1oWv0kZgEAB6o4ZMXb_tKk84chYBThHdJ/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/quimica-13-es.png",
-        "series": "13.ª edición · Español",
-        "author": "Raymond Chang & Jason Overby",
-        "upcoming": false
-      },
-      {
-        "catalog": "Libros universitarios",
-        "section": "Raymond Chang",
-        "title": "Fisicoquímica para las ciencias químicas y biológicas",
-        "url": "https://drive.google.com/file/d/1PDYFublh9N8cJb4QOYiL4ORCV4nba-UC/view",
-        "image": "/biblioteca/librosuniversitarios/assets/raymond-chang/fisicoquimica-3-es.png",
-        "series": "3.ª edición · 2008 · Español",
-        "author": "Raymond Chang",
-        "upcoming": false
       }
     ],
     "amautas": [
@@ -31338,6 +31168,206 @@
         "author": "Editorial MIR",
         "upcoming": false,
         "sourceTitle": "Lo Demostrable e Indemostrable - Yu. I. Manin - MIR.pdf"
+      }
+    ],
+    "chang": [
+      {
+        "catalog": "Química general",
+        "section": "En español",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/1oWv0kZgEAB6o4ZMXb_tKk84chYBThHdJ/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/quimica-13-es.png",
+        "series": "13.ª edición",
+        "author": "Raymond Chang & Jason Overby",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En español",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/10jabcOvZSHg6HQ-erd_MiFy5_EbKyy1l/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/quimica-12-es.png",
+        "series": "12.ª edición",
+        "author": "Raymond Chang & Kenneth A. Goldsby",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En español",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/1G1jZDBeNfOqEx10H7TBF5Y5wSa_gj0Ng/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/quimica-11-es.png",
+        "series": "11.ª edición",
+        "author": "Raymond Chang & Kenneth A. Goldsby",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En español",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/1F8mlILhetgyKORtKwi9scM3JFbnwKRh6/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/quimica-10-es.png",
+        "series": "10.ª edición",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En español",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/1B0GLrZ_yXQEyGkORL6t5zKmnayTVw-GT/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/quimica-9-es.png",
+        "series": "9.ª edición",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En español",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/1Rk3evTwtz5wsybhJ7YK8vuxbD4fUfsCM/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/quimica-7-es.png",
+        "series": "7.ª edición",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En español",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/1C3s00OqXR9QBp2r8kTABriDp-SGtxMrd/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/quimica-6-es.png",
+        "series": "6.ª edición",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En inglés",
+        "title": "Chemistry",
+        "url": "https://drive.google.com/file/d/1NghfjvUwaMcC10sFfCDYwrLu0EVr7vpO/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/chemistry-15-en.png",
+        "series": "15th Edition · International Student Edition",
+        "author": "Raymond Chang & Jason Overby",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En inglés",
+        "title": "Chemistry",
+        "url": "https://drive.google.com/file/d/1vIbf19h_yMr6CU1exvO7QuRuKcQ2yVvo/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/chemistry-14-en.png",
+        "series": "14th Edition",
+        "author": "Raymond Chang & Jason Overby",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En inglés",
+        "title": "Chemistry",
+        "url": "https://drive.google.com/file/d/1rdppqwUJHLit0iV1_veQLdtEBMIWM1a4/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/chemistry-13-en.png",
+        "series": "13th Edition",
+        "author": "Raymond Chang & Jason Overby",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En inglés",
+        "title": "Chemistry",
+        "url": "https://drive.google.com/file/d/1DgRqTu6zKoYup_bFrPJ24ab0JJWJucFK/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/chemistry-12-en.png",
+        "series": "12th Edition",
+        "author": "Raymond Chang & Kenneth A. Goldsby",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En inglés",
+        "title": "Chemistry",
+        "url": "https://drive.google.com/file/d/1llc-6GhmzPYq9rSYgRfX1Y28aOWf78AQ/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/chemistry-6-en.png",
+        "series": "6th Edition",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Química general",
+        "section": "En portugués",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/1qZLYpahdkZ9JpJIjQVQW0ZZgAOhOCWnl/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/quimica-11-pt.png",
+        "series": "11.ª edição",
+        "author": "Raymond Chang & Kenneth A. Goldsby",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Más obras",
+        "section": "",
+        "title": "Fundamentos de química",
+        "url": "https://drive.google.com/file/d/1dSupyrhB_3wTkjZaMbvyawO17kO7N3lA/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/fundamentos-quimica-es.png",
+        "series": "1.ª edición en español · 2011",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Más obras",
+        "section": "",
+        "title": "Principios esenciales de Química General",
+        "url": "https://drive.google.com/file/d/1UvqpGvDwY4ao_llH3a4ZVWpXhAYK6r7H/view?usp=drive_link",
+        "image": "/biblioteca/galaxia/portada.svg",
+        "series": "4.ª edición",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": true
+      },
+      {
+        "catalog": "Más obras",
+        "section": "",
+        "title": "Fisicoquímica para las ciencias químicas y biológicas",
+        "url": "https://drive.google.com/file/d/1PDYFublh9N8cJb4QOYiL4ORCV4nba-UC/view?usp=drive_link",
+        "image": "/biblioteca/autor/chang/assets/fisicoquimica-3-es.png",
+        "series": "3.ª edición · 2008",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Complementos",
+        "section": "",
+        "title": "Student Solutions Manual · Chemistry",
+        "url": "https://drive.google.com/file/d/1dpXlXCKsoxcXnW0QuW0jbToEo8gRWLLN/view?usp=drive_link",
+        "image": "/biblioteca/galaxia/portada.svg",
+        "series": "Solucionario · 10th Edition",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": true
+      },
+      {
+        "catalog": "Complementos",
+        "section": "",
+        "title": "Química · El estudio del cambio",
+        "url": "https://drive.google.com/file/d/1oHcm_BZaze4MNpPtr_noD1EGgRpoCJMR/view?usp=drive_link",
+        "image": "/biblioteca/galaxia/portada.svg",
+        "series": "Capítulo 1",
+        "author": "Raymond Chang",
+        "upcoming": false,
+        "drivePreview": true
       }
     ]
   },

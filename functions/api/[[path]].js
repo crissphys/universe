@@ -1104,7 +1104,7 @@ async function libraryBooks(request) {
   var map = new Map();
   (index.b || []).forEach(function (row) {
     var folder = index.f && index.f[row[0]];
-    if (folder) map.set(folder + '~' + row[4], { folder: folder, id: row[4], title: row[1], sub: row[2], type: row[6], cover: row[7] || '' });
+    if (folder) map.set(folder.replace(/\//g, '-') + '~' + row[4], { folder: folder, id: row[4], title: row[1], sub: row[2], type: row[6], cover: row[7] || '' });
   });
   libraryBooksCache = { at: Date.now(), map: map };
   return map;

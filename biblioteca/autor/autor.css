@@ -1,0 +1,47 @@
+/* UNIverse · author pages (/biblioteca/autor/<slug>), on top of catalogo.css: portrait + biography instead of the galaxy */
+
+.author { padding: 96px 0 40px; }
+.author-inner { display: grid; gap: 28px; }
+.author-photo { margin: 0; width: min(46vw, 200px); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; background: var(--surface); }
+.author-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.author-copy { min-width: 0; }
+.author .crumb { display: inline-block; margin-block: -12px; padding-block: 12px; color: var(--fg-2); }
+.author h1 { margin: 6px 0 0; font-size: clamp(44px, 12vw, 104px); font-weight: 600; letter-spacing: -.055em; line-height: .94; }
+.author h1 .word { display: inline-block; white-space: nowrap; }
+.author h1 .ch { display: inline-block; }
+.author h1 .h1-sub { margin-top: 12px; }
+.author-bio { margin: 22px 0 0; max-width: 54ch; font-size: clamp(17px, 2.2vw, 20px); line-height: 1.55; color: var(--fg); text-wrap: pretty; }
+.author-facts { display: grid; margin: 28px 0 0; max-width: 720px; }
+.author-facts > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--line); }
+.author-facts dt { font-size: 13px; color: var(--fg-2); }
+.author-facts dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg); text-wrap: pretty; }
+.author .stats { margin-top: 20px; }
+@media (min-width: 640px) { .author-facts > div { grid-template-columns: 112px minmax(0, 1fr); gap: 20px; } }
+@media (min-width: 900px) {
+  .author { padding: 120px 0 56px; }
+  .author-inner { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); gap: 64px; align-items: start; }
+  .author-photo { width: 100%; position: sticky; top: 96px; }
+}
+
+/* entrance, once per visit: the portrait is revealed while the copy staggers in behind it */
+.author-photo { animation: portraitReveal 700ms var(--ease-in-out) both; }
+.author-photo img { animation: portraitSettle 900ms var(--ease-out) both; }
+.author h1 .ch { animation: charIn 420ms var(--ease-out) both; animation-delay: calc(var(--i) * 24ms + 120ms); }
+.author .crumb, .author h1 .h1-sub, .author-bio, .author-facts > div, .author .stats { animation: lineIn 300ms var(--ease-out) both; }
+.author h1 .h1-sub { animation-delay: 280ms; }
+.author-bio { animation-delay: 330ms; }
+.author-facts > div:nth-child(1) { animation-delay: 380ms; }
+.author-facts > div:nth-child(2) { animation-delay: 430ms; }
+.author-facts > div:nth-child(3) { animation-delay: 480ms; }
+.author-facts > div:nth-child(4) { animation-delay: 530ms; }
+.author .stats { animation-delay: 580ms; }
+@keyframes portraitReveal { from { clip-path: inset(0 0 100% 0 round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
+@keyframes portraitSettle { from { transform: scale(1.08); } }
+@keyframes charIn { from { opacity: 0; transform: translateY(.28em); } }
+@keyframes lineIn { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .author-photo, .author h1 .ch, .author .crumb, .author h1 .h1-sub, .author-bio, .author-facts > div, .author .stats { animation: authorFade 240ms ease both; }
+  .author-photo img { animation: none; }
+  @keyframes authorFade { from { opacity: 0; } }
+}
