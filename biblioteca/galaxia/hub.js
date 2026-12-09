@@ -332,8 +332,6 @@
     }
     const { pubs, sets = [], authors = [], links = [] } = data;
     sources = [...pubs, ...sets, ...authors];
-    $('[data-count="books"]').textContent = fmt(sources.reduce((n, s) => n + s.n, 0));
-    $('[data-count="pubs"]').textContent = fmt(pubs.length);
     $('.pub-count').textContent = fmt(pubs.length);
     renderFavs();
     initSearch();

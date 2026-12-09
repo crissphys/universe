@@ -9,13 +9,9 @@
 @media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: center; padding-top: 128px; } }
 @media (max-width: 599px) { .hero { padding-top: 92px; gap: 0; } }
 
-.hero-eyebrow { display: inline-flex; align-items: center; flex-wrap: wrap; margin: 0; min-height: 32px; padding: 4px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: rgba(var(--ink), .03); font-size: 13px; color: var(--fg-2); }
-.hero-eyebrow span { margin-right: 5px; color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 1ch; }
-.hero-eyebrow i { width: 3px; height: 3px; margin: 0 10px; border-radius: 50%; background: var(--fg-3); }
-.hero-eyebrow span:empty { display: inline-block; width: 2.4em; height: .9em; border-radius: 4px; vertical-align: -2px; background: linear-gradient(105deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 250% 100%; animation: shimmer 1.3s linear infinite; }
-.hero-title { margin: 20px 0 28px -.02em; max-width: 14ch; font-size: clamp(38px, 5.6vw, 72px); font-weight: 600; letter-spacing: -.052em; line-height: 1; text-wrap: balance; }
+.hero-title { margin: 0 0 28px -.02em; max-width: 14ch; font-size: clamp(38px, 5.6vw, 72px); font-weight: 600; letter-spacing: -.052em; line-height: 1; text-wrap: balance; }
 /* phones: the title is for screen readers and search engines only, so the favorites sit right under the search */
-@media (max-width: 599px) { .hero-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .finder { margin-top: 16px; } }
+@media (max-width: 599px) { .hero-title { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 
 /* search */
 .finder { position: relative; display: flex; align-items: center; height: 64px; padding: 0 8px 0 22px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); box-shadow: var(--lift), 0 24px 48px -28px rgba(0, 0, 0, .8); transition: border-color 160ms ease, box-shadow 200ms ease; }
@@ -97,10 +93,11 @@
   .fav { grid-template-columns: 18px 44px minmax(0, 1fr) auto; gap: 10px; padding-inline: 4px; }
 }
 
-.hub-block { padding-top: 56px; }
+.hub-block { padding-top: 32px; }
+.hero + .hub-block { padding-top: 16px; }
 .hub-h2 { margin: 0 0 20px; font-size: clamp(22px, 3.4vw, 30px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
 .hub-h2 small { margin-left: 10px; font: 500 12px/1 var(--mono); color: var(--fg-3); letter-spacing: 0; vertical-align: middle; }
-@media (min-width: 900px) { .hub-block { padding-top: 88px; } .hub-h2 { margin-bottom: 24px; } }
+@media (min-width: 900px) { .hub-block { padding-top: 56px; } .hero + .hub-block { padding-top: 32px; } .hub-h2 { margin-bottom: 24px; } }
 
 /* ---------- Cards that lead into a collection ---------- */
 .start { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
@@ -206,7 +203,7 @@
 #mas { padding-bottom: 112px; }
 
 /* ---------- Arrival: once, in order ---------- */
-.hero-eyebrow, .hero-title, .finder, .favs { animation: rise 420ms var(--ease-out) both; }
+.hero-title, .finder, .favs { animation: rise 420ms var(--ease-out) both; }
 .hero-title { animation-delay: 40ms; }
 .finder { animation-delay: 90ms; }
 .favs { animation-delay: 160ms; }
@@ -214,8 +211,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hx.is-live .hx-tile, .hx-body, .hx-tile.is-active .hx-body, .hx-tile::before, .hx-rail { transition: none; }
-  .hero-eyebrow, .hero-title, .finder, .favs { animation: none; }
-  .hx-skeleton i, .hero-eyebrow span:empty, .res-sk i, .fav-sk { animation: none; }
+  .hero-title, .finder, .favs { animation: none; }
+  .hx-skeleton i, .res-sk i, .fav-sk { animation: none; }
 }
 
 /* ---------- Authors: one wide row each, no card ---------- */
