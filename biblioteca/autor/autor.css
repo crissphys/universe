@@ -24,6 +24,9 @@
 #collections .col:first-of-type { padding-top: 20px; }
 #collections .col:first-of-type .col-head h2 { font-size: clamp(28px, 6vw, 36px); }
 
+/* the series line ends in the year: wrap it instead of cutting it off */
+.book-series { white-space: normal; }
+
 .author-about { padding-block: 24px 64px; }
 .author-about h2 { margin: 0 0 12px; font-size: 24px; font-weight: 600; letter-spacing: -.03em; }
 .author-facts { display: grid; margin: 0; max-width: 720px; }

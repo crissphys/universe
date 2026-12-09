@@ -7,11 +7,12 @@ const PAGES = {
   manhattan: ['Manhattan'], rubinos: ['Rubiños'], rodo: ['Rodo'], librosuniversitarios: ['Libros universitarios', 'college'],
   literatura: ['Literatura'], pamer: ['Pamer'], sanmarcos: ['San Marcos'], trilce: ['Trilce'], megabyte: ['Megabyte'],
   delta: ['Delta'], mir: ['MIR Moscú'], moshera: ['Moshera'], editoriales: ['Otras editoriales'], cursos: ['Libros por curso'],
-  'autor/chang': ['Raymond Chang', 'chang']
+  'autor/chang': ['Raymond Chang', 'chang'], 'autor/zemansky': ['Mark W. Zemansky', 'zemansky']
 };
 
-// Chang moved from the university books to his own page; old shared links follow him (11.ª was re-uploaded)
-const RENAMED = { '1AqqyMbruo': '1G1jZDBeNf' };
+// Authors moved from the university books to their own pages; old shared links follow them.
+// RENAMED: files that were re-uploaded (old id -> new id)
+const RENAMED = { '1AqqyMbruo': '1G1jZDBeNf', '12Rv_sW6SV': '1ocfQVxH8g', '1QtDr5dI3E': '1WT20BHxOp', '1CDdLsEhC5': '1RFhAfM-u_' };
 
 const bookId = (b, i, seen) => {
   let id = ((b.url.match(/\/d\/([\w-]+)/) || b.url.match(/[?&]id=([\w-]+)/) || [, String(i)])[1]).slice(0, 10);
@@ -51,9 +52,9 @@ export async function onRequest(context) {
     const book = list.find((b, i) => bookId(b, i, seen) === wanted);
     if (!book) {
       if (cat !== 'librosuniversitarios') return page;
-      const id = RENAMED[wanted] || wanted, ids = new Set();
-      const moved = data.catalogs.chang.some((b, i) => bookId(b, i, ids) === id);
-      return moved ? Response.redirect(`${url.origin}/biblioteca/autor/chang/?libro=${encodeURIComponent(id)}`, 302) : page;
+      const id = RENAMED[wanted] || wanted;
+      const author = ['chang', 'zemansky'].find(a => { const ids = new Set(); return data.catalogs[a].some((b, i) => bookId(b, i, ids) === id); });
+      return author ? Response.redirect(`${url.origin}/biblioteca/autor/${author}/?libro=${encodeURIComponent(id)}`, 302) : page;
     }
 
     const covers = manifest.covers || {};

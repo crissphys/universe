@@ -26,7 +26,9 @@ SETS = [
     ('librosuniversitarios', 'college', 'Libros universitarios'),
 ]
 # independent authors, each with a page at /biblioteca/autor/<slug>
-AUTHORS = [('autor/chang', 'chang', 'Raymond Chang')]
+AUTHORS = [('autor/chang', 'chang', 'Raymond Chang'), ('autor/zemansky', 'zemansky', 'Mark W. Zemansky')]
+# every author book ends its series line with the year; these two scans print none and no catalogue settles it
+UNDATED = {'1SQnDZyNdS', '14yTm7w5ZF'}
 # archives that live on their own pages: key, name, url, singular, plural
 LINKS = [
     ('examenes', 'Exámenes CEPREUNI', '/cepreuni/examenes', 'examen', 'exámenes'),
@@ -131,6 +133,9 @@ def source(folder, key, name, books):
 def main():
     data = json.loads((ROOT / 'universe-ui' / 'data' / 'platform.json').read_text(encoding='utf-8'))
     cat = data.get('catalogs', {})
+    for _, key, name in AUTHORS:
+        no_year = [b['url'] for b in cat[key] if not re.search(r'\b(19|20)\d\d$', b.get('series') or '') and drive_id(b['url'])[:10] not in UNDATED]
+        assert not no_year, f'{name}: books without a year at the end of "series": {no_year}'
     built = [(source(f, k, n, cat.get(k)), 'p') for f, k, n in PUBS] + [(source(f, k, n, cat.get(k)), 's') for f, k, n in SETS] + [(source(f, k, n, cat.get(k)), 'a') for f, k, n in AUTHORS]
     built = [(s, rows, kind) for (s, rows), kind in built if s['n']]
     pubs = [s for s, _, kind in built if kind == 'p']
