@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
   <link rel="preload" href="/biblioteca/indice.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="/biblioteca/galaxia/catalogo.css?v=20261122c">
-  <link rel="stylesheet" href="/biblioteca/galaxia/hub.css?v=20261207b">
-  <script src="/biblioteca/galaxia/hub.js?v=20261207" defer></script>
+  <link rel="stylesheet" href="/biblioteca/galaxia/hub.css?v=20261208">
+  <script src="/biblioteca/galaxia/hub.js?v=20261208" defer></script>
   <script src="/planificador/focus.js?v=20261122" defer></script>
 <link rel="stylesheet" href="/assets/theme/theme.css?v=20261122d">
 <script src="/assets/theme/theme.js?v=20261122"></script>
@@ -43,7 +43,7 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-main">
         <p class="hero-eyebrow"><span data-count="books"></span> libros<i></i><span data-count="pubs"></span> editoriales<i></i>gratis</p>
-        <h1 id="hero-title" class="hero-title">Libros preuniversitarios gratis</h1>
+        <h1 id="hero-title" class="hero-title">Libros gratis <span class="h1-sub">Preuniversitarios y universitarios</span></h1>
 
         <form class="finder" role="search" autocomplete="off" novalidate>
           <svg class="finder-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.8"/><path d="m13.4 13.4 3.8 3.8"/></svg>
@@ -52,16 +52,11 @@
           <button class="finder-clear" type="button" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg></button>
           <div id="results" class="results" role="listbox" aria-label="Resultados" hidden></div>
         </form>
-
-        <p class="try">Prueba:
-          <button type="button" data-try="álgebra lumbreras">álgebra lumbreras</button>
-          <button type="button" data-try="solucionario física">solucionario física</button>
-          <button type="button" data-try="trigonometría">trigonometría</button>
-        </p>
       </div>
       <aside class="favs" aria-labelledby="h-favs">
-        <div class="favs-head"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg><h2 id="h-favs" class="favs-h">Favoritos de la comunidad</h2></div>
-        <ol class="favs-list" aria-live="polite"><li class="fav-sk" aria-hidden="true"></li><li class="fav-sk" aria-hidden="true"></li><li class="fav-sk" aria-hidden="true"></li><li class="fav-sk" aria-hidden="true"></li></ol>
+        <div class="favs-head"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.1l5-.7z"/></svg><h2 id="h-favs" class="favs-h">Favoritos de la comunidad</h2>
+          <div class="favs-nav" hidden><button type="button" data-fav="-1" aria-label="Anteriores" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5 7 10l5 5"/></svg></button><button type="button" data-fav="1" aria-label="Siguientes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button></div></div>
+        <ol class="favs-list" aria-live="polite"><li class="fav-sk" aria-hidden="true"></li><li class="fav-sk" aria-hidden="true"></li><li class="fav-sk" aria-hidden="true"></li><li class="fav-sk" aria-hidden="true"></li><li class="fav-sk" aria-hidden="true"></li></ol>
       </aside>
     </section>
 

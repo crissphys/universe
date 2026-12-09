@@ -148,11 +148,6 @@
     box.addEventListener('pointermove', e => { const i = items.indexOf(e.target.closest('[role="option"]')); if (i >= 0 && i !== active) setActive(i); });
     clear.addEventListener('click', () => { input.value = ''; run(); input.focus(); });
     document.addEventListener('pointerdown', e => { if (!form.contains(e.target)) close(); });
-    $('.try').addEventListener('click', e => {
-      const b = e.target.closest('[data-try]');
-      if (!b) return;
-      input.value = b.dataset.try; input.focus(); run();
-    });
     // "/" jumps to the search from anywhere on the page
     document.addEventListener('keydown', e => {
       if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -175,7 +170,7 @@
       top = (await r.json()).top || [];
     } catch { box.hidden = true; return; } // no backend (or offline): the hero keeps just the search
     const name = Object.fromEntries(sources.map(s => [s.folder, s.name]));
-    list.innerHTML = top.length ? top.slice(0, 6).map((b, i) => `
+    list.innerHTML = top.length ? top.slice(0, 20).map((b, i) => `
       <li><a class="fav" href="/biblioteca/${esc(b.folder)}/?libro=${encodeURIComponent(b.id)}">
         <span class="fav-rank">${i + 1}</span>
         ${b.cover ? `<img class="fav-cover" src="${cover(b.folder, b.cover, 240)}" alt="" width="44" height="58" loading="lazy" decoding="async">` : '<span class="fav-cover" aria-hidden="true"></span>'}
@@ -183,6 +178,14 @@
         <span class="fav-n" aria-label="${plural(b.n, 'favorito', 'favoritos')}">${STAR}${fmt(b.n)}</span>
       </a></li>`).join('')
       : '<li class="favs-empty"><b>Aún no hay favoritos</b><span>Abre un libro y toca la estrella. Los más votados aparecen aquí.</span></li>';
+    // pages of 5: swipe on touch, arrows for a mouse
+    const nav = $('.favs-nav'), [prev, next] = $$('button', nav);
+    nav.hidden = top.length <= 5;
+    list.addEventListener('scroll', () => {
+      prev.disabled = list.scrollLeft < 8;
+      next.disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 8;
+    }, { passive: true });
+    nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) list.scrollBy({ left: b.dataset.fav * list.clientWidth }); });
   }
 
   /* ---------- Authors: the rows are in the HTML; add their count and covers ---------- */

@@ -1120,7 +1120,7 @@ async function handleLibraryFavorites(request, env, auth, method, data) {
       var top = Object.keys(counts)
         .filter(function (key) { return Number(counts[key]) > 0 && books.has(key); })
         .sort(function (a, b) { return Number(counts[b]) - Number(counts[a]) || (a < b ? -1 : 1); })
-        .slice(0, 12)
+        .slice(0, 20)
         .map(function (key) { return Object.assign({ n: Number(counts[key]) }, books.get(key)); });
       libraryFavTopCache = { at: now, top: top };
     }
