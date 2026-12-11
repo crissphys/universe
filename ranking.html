@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ranking CEPREUNI 2027-1 | Universe to Study</title>
-<meta name="description" content="Ranking CEPREUNI 2027-1 de Pre Lima, Pre Juliaca y Ciclo Básico por código o nombre, ranking final 2026-2 y puntajes mínimos y máximos de ingreso por carrera.">
+<meta name="description" content="Ranking CEPREUNI 2027-1 de Pre Lima, Pre Juliaca y Ciclo Básico por código o nombre, postulantes por carrera, ranking final 2026-2 y puntajes mínimos y máximos de ingreso por carrera.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#08080a">
 <link rel="canonical" href="https://universetostudy.com/ranking">
@@ -16,10 +16,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/ranking/assets/ranking.css?v=20261122e">
+<link rel="stylesheet" href="/ranking/assets/ranking.css?v=20261211">
+<link rel="stylesheet" href="/assets/postulacion/postulacion.css?v=20261211">
 <script src="/universe-ui/data/cepre-2027-1-ranking.js?v=20261130-2ep" defer></script>
 <script src="/ranking/data/vocacional.js?v=20261130-voc3" defer></script>
-<script src="/ranking/assets/ranking.js?v=20261122" defer></script>
+<script src="/universe-ui/auth.js?v=20261122" defer></script>
+<script src="/assets/postulacion/postulacion.js?v=20261211" defer></script>
+<script src="/ranking/assets/ranking.js?v=20261211" defer></script>
   <script src="/planificador/focus.js?v=20261122" defer></script>
 <link rel="stylesheet" href="/assets/theme/theme.css?v=20261122d">
 <script src="/assets/theme/theme.js?v=20261122"></script>
@@ -57,11 +60,13 @@
 
   <div class="tabs" role="tablist" aria-label="Vista">
     <button role="tab" id="t-c" aria-controls="p-c" aria-selected="true" data-tab="c">2027-1</button>
+    <button role="tab" id="t-p" aria-controls="p-p" aria-selected="false" tabindex="-1" data-tab="p">Por carrera</button>
     <button role="tab" id="t-f" aria-controls="p-f" aria-selected="false" tabindex="-1" data-tab="f">2026-2</button>
-    <button role="tab" id="t-r" aria-controls="p-r" aria-selected="false" tabindex="-1" data-tab="r">Carreras</button>
+    <button role="tab" id="t-r" aria-controls="p-r" aria-selected="false" tabindex="-1" data-tab="r">Puntajes</button>
   </div>
 
   <section id="p-c" role="tabpanel" aria-labelledby="t-c"><div class="board sk" role="status" aria-label="Cargando ranking"><div class="main"><div class="sk-b sk-search"></div><div class="sk-pills"><i class="sk-b"></i><i class="sk-b"></i><i class="sk-b"></i></div><div class="sk-b sk-pano"></div><ul class="sk-rows"><li><i class="sk-b sk-dot"></i><span><i class="sk-b" style="width:46%"></i><i class="sk-b sk-s"></i></span><i class="sk-b sk-n"></i></li><li><i class="sk-b sk-dot"></i><span><i class="sk-b" style="width:83%"></i><i class="sk-b sk-s"></i></span><i class="sk-b sk-n"></i></li><li><i class="sk-b sk-dot"></i><span><i class="sk-b" style="width:82%"></i><i class="sk-b sk-s"></i></span><i class="sk-b sk-n"></i></li><li><i class="sk-b sk-dot"></i><span><i class="sk-b" style="width:81%"></i><i class="sk-b sk-s"></i></span><i class="sk-b sk-n"></i></li><li><i class="sk-b sk-dot"></i><span><i class="sk-b" style="width:80%"></i><i class="sk-b sk-s"></i></span><i class="sk-b sk-n"></i></li><li><i class="sk-b sk-dot"></i><span><i class="sk-b" style="width:79%"></i><i class="sk-b sk-s"></i></span><i class="sk-b sk-n"></i></li><li><i class="sk-b sk-dot"></i><span><i class="sk-b" style="width:78%"></i><i class="sk-b sk-s"></i></span><i class="sk-b sk-n"></i></li><li><i class="sk-b sk-dot"></i><span><i class="sk-b" style="width:77%"></i><i class="sk-b sk-s"></i></span><i class="sk-b sk-n"></i></li></ul></div><div class="sk-aside" aria-hidden="true"><div class="sk-b sk-card"></div></div></div></section>
+  <section id="p-p" role="tabpanel" aria-labelledby="t-p" hidden></section>
   <section id="p-f" role="tabpanel" aria-labelledby="t-f" hidden></section>
   <section id="p-r" role="tabpanel" aria-labelledby="t-r" hidden></section>
 </main>
