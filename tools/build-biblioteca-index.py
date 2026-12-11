@@ -26,9 +26,10 @@ SETS = [
     ('librosuniversitarios', 'college', 'Libros universitarios'),
 ]
 # independent authors, each with a page at /biblioteca/autor/<slug>
-AUTHORS = [('autor/chang', 'chang', 'Raymond Chang'), ('autor/zemansky', 'zemansky', 'Mark W. Zemansky')]
-# every author book ends its series line with the year; this scan prints none and no catalogue settles it
-UNDATED = {'1SQnDZyNdS'}
+AUTHORS = [('autor/chang', 'chang', 'Raymond Chang'), ('autor/zemansky', 'zemansky', 'Mark W. Zemansky'),
+           ('autor/stewart', 'stewart', 'James Stewart')]
+# every author book ends its series line with the year; these two scans print none and no catalogue settles it
+UNDATED = {'1SQnDZyNdS', '1HfH_faFyD'}
 # archives that live on their own pages: key, name, url, singular, plural
 LINKS = [
     ('examenes', 'Exámenes CEPREUNI', '/cepreuni/examenes', 'examen', 'exámenes'),

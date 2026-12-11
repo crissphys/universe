@@ -7,12 +7,13 @@ const PAGES = {
   manhattan: ['Manhattan'], rubinos: ['Rubiños'], rodo: ['Rodo'], librosuniversitarios: ['Libros universitarios', 'college'],
   literatura: ['Literatura'], pamer: ['Pamer'], sanmarcos: ['San Marcos'], trilce: ['Trilce'], megabyte: ['Megabyte'],
   delta: ['Delta'], mir: ['MIR Moscú'], moshera: ['Moshera'], editoriales: ['Otras editoriales'], cursos: ['Libros por curso'],
-  'autor/chang': ['Raymond Chang', 'chang'], 'autor/zemansky': ['Mark W. Zemansky', 'zemansky']
+  'autor/chang': ['Raymond Chang', 'chang'], 'autor/zemansky': ['Mark W. Zemansky', 'zemansky'], 'autor/stewart': ['James Stewart', 'stewart']
 };
 
 // Authors moved from the university books to their own pages; old shared links follow them.
 // RENAMED: files that were re-uploaded (old id -> new id)
-const RENAMED = { '1AqqyMbruo': '1G1jZDBeNf', '12Rv_sW6SV': '1ocfQVxH8g', '1QtDr5dI3E': '1WT20BHxOp', '1CDdLsEhC5': '1RFhAfM-u_' };
+const RENAMED = { '1AqqyMbruo': '1G1jZDBeNf', '12Rv_sW6SV': '1ocfQVxH8g', '1QtDr5dI3E': '1WT20BHxOp', '1CDdLsEhC5': '1RFhAfM-u_',
+  '1uIpUu9gnl': '1GUKN8749N', '18GjlZcu5G': '1uq9Q3jiUr', '18Ui_Wr5j0': '1y1xDUFehb', '1G6Du8Uqrc': '1KuN2yYmy4' };
 
 const bookId = (b, i, seen) => {
   let id = ((b.url.match(/\/d\/([\w-]+)/) || b.url.match(/[?&]id=([\w-]+)/) || [, String(i)])[1]).slice(0, 10);
@@ -53,7 +54,7 @@ export async function onRequest(context) {
     if (!book) {
       if (cat !== 'librosuniversitarios') return page;
       const id = RENAMED[wanted] || wanted;
-      const author = ['chang', 'zemansky'].find(a => { const ids = new Set(); return data.catalogs[a].some((b, i) => bookId(b, i, ids) === id); });
+      const author = ['chang', 'zemansky', 'stewart'].find(a => { const ids = new Set(); return data.catalogs[a].some((b, i) => bookId(b, i, ids) === id); });
       return author ? Response.redirect(`${url.origin}/biblioteca/autor/${author}/?libro=${encodeURIComponent(id)}`, 302) : page;
     }
 

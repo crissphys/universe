@@ -16,7 +16,7 @@ from PIL import Image, ImageOps
 # folder -> where its original cover images live (default biblioteca/<folder>/assets/)
 PREFIX = {'lumbreras': '/assets/library/lumbreras/'}
 # folder -> platform.json key when they differ (same as data-key on the page)
-KEY = {'librosuniversitarios': 'college', 'autor/chang': 'chang', 'autor/zemansky': 'zemansky'}
+KEY = {'librosuniversitarios': 'college', 'autor/chang': 'chang', 'autor/zemansky': 'zemansky', 'autor/stewart': 'stewart'}
 catalog = sys.argv[1] if len(sys.argv) > 1 else sys.exit('usage: make-catalog-covers.py <catalog folder> [git-ref]')
 ref = sys.argv[2] if len(sys.argv) > 2 else None
 root = os.getcwd()
