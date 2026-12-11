@@ -96,6 +96,23 @@
     });
     return map;
   }
+  var EXAMS = {
+    pre: [['pc1', '1.ª práctica'], ['pc2', '2.ª práctica'], ['ep1', '1.er parcial'], ['pc3', '3.ª práctica'], ['pc4', '4.ª práctica'], ['ep2', '2.º parcial'], ['pc5', '5.ª práctica'], ['pc6', '6.ª práctica'], ['pc7', '7.ª práctica'], ['ef', 'Examen final']],
+    basic: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return ['e' + n, n + '.ª evaluación']; })
+  };
+  // Exámenes ya publicados en el ranking: son los que se piden y los que cuentan (los que falten valen 0, como en /ranking).
+  function publishedExams(track) {
+    var data = window.UNIVERSE_CEPRE_2027_1, rows = data && data[track === 'basic' ? 'basic' : 'pre'] || [];
+    var list = EXAMS[track === 'basic' ? 'basic' : 'pre'].filter(function (e) { return rows.some(function (r) { return r[e[0]] != null || r[e[0] + 'Status']; }); });
+    return list.length ? list : EXAMS[track === 'basic' ? 'basic' : 'pre'].slice(0, 1);
+  }
+  function manualAvg(scores, track) {
+    var v5 = window.UNIVERSE_RANKING_V5;
+    if (!scores || !v5 || !v5.current) return null;
+    return v5.weighted(Object.assign({ code: '' }, scores), null, v5.current(track === 'basic' ? 'basic' : 'pre').metas).average;
+  }
+  // [código, ciclo, notas propias?] → ponderado
+  function entryAvg(x, map) { return x[2] ? manualAvg(x[2], x[1]) : map && map[x[0]] ? map[x[0]].avg : null; }
   function trackName(survey) {
     if (!survey) return '';
     if (survey.route === 'admission') return 'Ordinario';
@@ -110,11 +127,12 @@
       step: 'route', route: routeOf(existing), code: existing && existing.code || '',
       careers: existing && Array.isArray(existing.careers) ? existing.careers.slice(0, 3) : [],
       showCode: existing ? existing.showCode !== false : true, match: null,
+      manual: !!(existing && existing.manual), scores: existing && existing.scores ? Object.assign({}, existing.scores) : {},
       emailGrades: existing ? existing.emailGrades === true : true, emailDigest: existing ? existing.emailDigest === true : true, q: '', counts: {}, error: '', saving: false, dir: 1
     };
   }
-  var ORDER = { route: 0, code: 1, career: 2, save: 3 };
-  function stepsFor(route) { return route === 'admission' ? ['route', 'career', 'save'] : ['route', 'code', 'career', 'save']; }
+  var ORDER = { route: 0, code: 1, grades: 2, career: 3, save: 4 };
+  function stepsFor(route) { return route === 'admission' ? ['route', 'career', 'save'] : st && st.manual ? ['route', 'code', 'grades', 'career', 'save'] : ['route', 'code', 'career', 'save']; }
 
   function build() {
     sheet = document.createElement('dialog');
@@ -133,6 +151,14 @@
       if (e.target.name === 'code') { var v = cleanCode(e.target.value); if (v !== e.target.value) e.target.value = v; st.code = v; checkCode(); }
       if (e.target.name === 'q') { st.q = e.target.value; paintCareers(); }
       if (e.target.name === 'show') st.showCode = e.target.checked;
+      if (e.target.name && e.target.name.indexOf('g-') === 0) {
+        var raw = e.target.value.replace(',', '.').replace(/[^0-9.]/g, ''), key = e.target.name.slice(2);
+        if (raw !== e.target.value) e.target.value = raw;
+        var max = st.route === 'basic' ? 20 : 150, n = Number(raw);
+        if (raw !== '' && isFinite(n) && n <= max) st.scores[key] = n; else delete st.scores[key];
+        e.target.toggleAttribute('aria-invalid', raw !== '' && !(n <= max));
+        sheet.querySelector('[data-a="grades-next"]').disabled = !Object.keys(st.scores).length;
+      }
       if (e.target.name === 'mail-grades') st.emailGrades = e.target.checked;
       if (e.target.name === 'mail-digest') st.emailDigest = e.target.checked;
     });
@@ -143,7 +169,8 @@
     opts = opts || {};
     if (!sheet) build();
     st = draft(opts.existing || null);
-    if (opts.route && !st.route) st.route = opts.route;
+    if (opts.route && (!st.route || opts.career)) st.route = opts.route;
+    if (opts.career) { if (st.route === 'admission') st.route = 'basic'; st.careers = [opts.career]; st.step = 'code'; }
     summary().then(function (s) { (s.careers || []).forEach(function (c) { st.counts[c.career] = c; }); if (st.step === 'career') paintCareers(); }).catch(function () {});
     render();
     sheet.showModal();
@@ -168,7 +195,9 @@
       st.route = r; return go(stepsFor(r)[1]);
     }
     if (a === 'switch-track') { st.route = st.match.track; return go('career'); }
-    if (a === 'to-career') return go('career');
+    if (a === 'to-career') { st.manual = false; st.scores = {}; return go('career'); }
+    if (a === 'manual') { st.manual = true; return go('grades'); }
+    if (a === 'grades-next') return go('career');
     if (a === 'pick') return pick(b.getAttribute('data-v'));
     if (a === 'unpick') { st.careers.splice(Number(b.getAttribute('data-i')), 1); return paintCareers(); }
     if (a === 'to-save') return go('save');
@@ -187,7 +216,7 @@
     var steps = stepsFor(st.route || 'pre'), i = steps.indexOf(st.step);
     sheet.querySelector('.pz-dots').innerHTML = steps.map(function (s, k) { return '<li' + (k < i ? ' data-done' : k === i ? ' data-now' : '') + '></li>'; }).join('');
     sheet.querySelector('[data-a="back"]').style.visibility = i > 0 && st.step !== 'done' ? '' : 'hidden';
-    var html = ({ route: viewRoute, code: viewCode, career: viewCareer, save: viewSave, done: viewDone })[st.step]();
+    var html = ({ route: viewRoute, code: viewCode, grades: viewGrades, career: viewCareer, save: viewSave, done: viewDone })[st.step]();
     var stage = sheet.querySelector('.pz-stage'), pane = document.createElement('div');
     pane.className = 'pz-pane'; pane.innerHTML = html;
     pane.style.setProperty('--dx', (st.dir * 14) + 'px');
@@ -211,7 +240,7 @@
   function checkCode() {
     var box = sheet.querySelector('.pz-match'), next = sheet.querySelector('[data-a="to-career"]');
     if (!box) return;
-    st.match = null; next.disabled = true;
+    st.match = null; next.disabled = true; next.hidden = false;
     if (st.code.length < 6) { box.innerHTML = ''; return; }
     box.innerHTML = '<p class="pz-muted">Buscando…</p>';
     var code = st.code;
@@ -219,7 +248,7 @@
       if (code !== st.code || st.step !== 'code') return;
       var m = findCode(data, code);
       st.match = m;
-      if (!m) { box.innerHTML = '<p class="pz-err">No aparece en el ranking 2027-1.</p>'; return; }
+      if (!m) { box.innerHTML = '<p class="pz-err">No aparece en el ranking 2027-1.</p><button type="button" class="pz-btn pz-primary" data-a="manual">Agregar con mis notas</button>'; next.hidden = true; return; }
       var tr = m.track === 'basic' ? 'Ciclo Básico' : 'Pre ' + (m.sede || 'Lima');
       if (m.track !== st.route) {
         box.innerHTML = '<div class="pz-who is-warn"><b>' + esc(m.name) + '</b><small>' + esc(tr) + '</small></div><button type="button" class="pz-btn" data-a="switch-track">Cambiar a ' + (m.track === 'basic' ? 'Básico' : 'Pre') + '</button>';
@@ -228,6 +257,17 @@
       box.innerHTML = '<div class="pz-who"><span class="pz-ok">' + ICON.check + '</span><span><b>' + esc(m.name) + '</b><small>' + esc(tr) + '</small></span></div>';
       next.disabled = false;
     }).catch(function () { box.innerHTML = '<p class="pz-err">Sin conexión con el ranking. Inténtalo de nuevo.</p>'; });
+  }
+  function viewGrades() {
+    var max = st.route === 'basic' ? 20 : 150;
+    // las notas de exámenes que ya no se piden se descartan
+    var keys = publishedExams(st.route).map(function (e) { return e[0]; });
+    Object.keys(st.scores).forEach(function (k) { if (keys.indexOf(k) < 0) delete st.scores[k]; });
+    return '<h2 class="pz-h" id="pz-title">Tus notas</h2><p class="pz-muted">Código <span class="pz-mono">' + esc(st.code) + '</span> · sobre ' + max + '</p><div class="pz-grades">' +
+      publishedExams(st.route).map(function (e, i) {
+        var v = st.scores[e[0]];
+        return '<label class="pz-grade"><span>' + esc(e[1]) + '</span><input name="g-' + e[0] + '" inputmode="decimal" autocomplete="off" placeholder="—" maxlength="7" value="' + (v == null ? '' : esc(v)) + '"' + (i ? '' : ' autofocus') + '></label>';
+      }).join('') + '</div><button type="button" class="pz-btn pz-primary" data-a="grades-next"' + (Object.keys(st.scores).length ? '' : ' disabled') + '>Continuar</button>';
   }
   function viewCareer() {
     var multi = st.route === 'admission';
@@ -269,6 +309,7 @@
     var u = googleUser(), cepre = st.route !== 'admission';
     var rows = '<div class="pz-review"><p><span>Modalidad</span><b>' + ROUTES[st.route].label + '</b></p>' +
       (cepre ? '<p><span>Código</span><b class="pz-mono">' + esc(st.code) + '</b></p>' : '') +
+      (cepre && st.manual ? '<p><span>Notas propias</span><b>' + Object.keys(st.scores).length + '</b></p>' : '') +
       st.careers.map(function (c, k) { return '<p><span>' + (st.careers.length > 1 ? (k + 1) + '.ª opción' : 'Carrera') + '</span><b>' + esc(c) + '</b></p>'; }).join('') + '</div>';
     var sw = function (name, on, label, sub) { return '<label class="pz-switch"><span><b>' + label + '</b><small>' + sub + '</small></span><input type="checkbox" name="' + name + '"' + (on ? ' checked' : '') + '><i aria-hidden="true"></i></label>'; };
     var show = '<div class="pz-switches">' + (cepre ? sw('show', st.showCode, 'Mostrar mi código', 'En la lista de tu carrera, en Ranking') + sw('mail-grades', st.emailGrades, 'Correo con mis notas', 'Cada vez que salga una evaluación') : '') +
@@ -286,7 +327,7 @@
     st.saving = true; st.error = ''; render();
     var body = st.route === 'admission'
       ? { route: 'admission', cycle: '2027-1', faculty: facultyOf(st.careers[0]), careers: st.careers, emailDigest: st.emailDigest }
-      : { route: 'cepreuni', cycle: '2027-1', cepreTrack: st.route, code: st.code, careers: st.careers.slice(0, 1), showCode: st.showCode, emailGrades: st.emailGrades, emailDigest: st.emailDigest };
+      : { route: 'cepreuni', cycle: '2027-1', cepreTrack: st.route, code: st.code, careers: st.careers.slice(0, 1), showCode: st.showCode, emailGrades: st.emailGrades, emailDigest: st.emailDigest, scores: st.manual ? st.scores : undefined };
     auth().siteApi('/ranking-survey-2027-1', 'PUT', body).then(function (r) {
       if (!r || !r.ok || !r.survey) throw new Error('save_not_confirmed');
       mineP = Promise.resolve(r.survey); mineKey = String(googleUser().id || googleUser().email);
@@ -310,12 +351,11 @@
     var chips = [], cepre = survey.route === 'cepreuni';
     if (cepre && survey.cepreTrack === 'pre') {
       chips.push('<span><b>' + int(row.ceprePre) + '</b> postulantes</span>');
-      var map = standings('pre');
-      if (map && map[survey.code] && map[survey.code].avg != null) {
-        var codes = (row.codes || []).filter(function (x) { return x[1] === 'pre'; }).map(function (x) { return x[0]; });
-        if (codes.indexOf(survey.code) < 0) codes.push(survey.code);
-        var avgs = codes.map(function (c) { return map[c] && map[c].avg; }).filter(function (v) { return v != null; });
-        var me = map[survey.code].avg, pos = avgs.filter(function (v) { return v > me; }).length + 1;
+      var map = standings('pre'), mineEntry = [survey.code, 'pre', survey.manual ? survey.scores : null], me = entryAvg(mineEntry, map);
+      if (me != null) {
+        var entries = (row.codes || []).filter(function (x) { return x[1] === 'pre' && x[0] !== survey.code; }).concat([mineEntry]);
+        var avgs = entries.map(function (x) { return entryAvg(x, map); }).filter(function (v) { return v != null; });
+        var pos = avgs.filter(function (v) { return v > me; }).length + 1;
         chips.unshift('<span><b>' + pos + '.º</b> de ' + avgs.length + ' con código</span>');
       }
     } else chips.push('<span><b>' + int(row.admissionFirst) + '</b> la eligen primero</span>');
@@ -358,6 +398,8 @@
     root.querySelector('.pz-seg').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; view = b.getAttribute('data-v'); openCareer = ''; paint(); });
     more.addEventListener('click', function () { limit = 0; paint(); });
     list.addEventListener('click', function (e) {
+      var add = e.target.closest('[data-pz-add]');
+      if (add) return open({ existing: me, route: view === 'pre' ? 'pre' : 'basic', career: add.getAttribute('data-pz-add') });
       var h = e.target.closest('.pz-head'); if (!h) return;
       var c = h.parentNode.getAttribute('data-career');
       openCareer = openCareer === c ? '' : c; paint(c);
@@ -366,15 +408,16 @@
     function codesHTML(c) {
       var track = view === 'pre' ? 'pre' : 'basic', map = standings(track) || {};
       var codes = (c.codes || []).filter(function (x) { return x[1] === track; }).map(function (x) {
-        var r = map[x[0]] || {}; return { code: x[0], name: r.name || '', avg: r.avg, label: r.label || '' };
+        var r = map[x[0]] || {}; return { code: x[0], name: r.name || '', avg: entryAvg(x, map), manual: !!x[2] };
       }).sort(function (a, b) { return (b.avg == null ? -1 : b.avg) - (a.avg == null ? -1 : a.avg) || a.code.localeCompare(b.code); });
       var total = view === 'pre' ? c.ceprePre : c.admissionBasic, hidden = Math.max(0, total - codes.length), myCode = me && me.code;
       var stats = view === 'ord' ? '<p class="pz-stats"><span><b>' + int(c.admissionFirst) + '</b> 1.ª opción</span><span><b>' + int(c.admissionAny) + '</b> en cualquier opción</span><span><b>' + int(c.admissionBasic) + '</b> desde Básico</span></p>' : '';
       var rows = codes.map(function (r, i) {
-        return '<li' + (r.code === myCode ? ' class="is-me"' : '') + '><span class="pz-pos">' + (i + 1) + '</span><span class="pz-mono">' + esc(r.code) + '</span><span class="pz-nm">' + esc(r.name) + '</span><span class="pz-avg">' + (r.avg == null ? '—' : r.avg.toFixed(view === 'pre' ? 2 : 2)) + '</span></li>';
+        return '<li' + (r.code === myCode ? ' class="is-me"' : '') + '><span class="pz-pos">' + (i + 1) + '</span><span class="pz-mono">' + esc(r.code) + '</span><span class="pz-nm">' + (r.manual ? '<em class="pz-tag">Notas propias</em>' : esc(r.name)) + '</span><span class="pz-avg">' + (r.avg == null ? '—' : r.avg.toFixed(2)) + '</span></li>';
       }).join('');
       return stats + (rows ? '<ol class="pz-codes">' + rows + '</ol>' : '') + (hidden ? '<p class="pz-muted pz-hidden">' + (codes.length ? '+ ' : '') + int(hidden) + (hidden === 1 ? ' registro sin código público' : ' registros sin código público') + '</p>' : '') +
-        (!total && view === 'pre' ? '<p class="pz-muted pz-hidden">Aún nadie la registra.</p>' : '');
+        (!total && view === 'pre' ? '<p class="pz-muted pz-hidden">Aún nadie la registra.</p>' : '') +
+        (me && me.careers && me.careers[0] === c.career ? '' : '<button type="button" class="pz-btn pz-add" data-pz-add="' + esc(c.career) + '">Agregar mi código</button>');
     }
     function paint(animateCareer) {
       if (!data) return;

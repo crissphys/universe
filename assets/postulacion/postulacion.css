@@ -198,3 +198,12 @@ html.pz-lock { overflow: hidden; }
   .pz *, .pz-sheet *, .pz-me * { animation: none !important; transition-duration: 0s !important; }
   .pz-sheet-in { transition: none !important; }
 }
+
+/* notas propias */
+.pz-tag { text-transform: none; font-style: normal; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(var(--ink, 255,255,255), .08); color: var(--pz-fg2); }
+.pz-add { margin-top: 12px; min-height: 40px; font-size: 14px; }
+.pz-grades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pz-grade { display: grid; gap: 6px; padding: 10px 12px; border-radius: 14px; background: var(--pz-s2); font-size: 13px; color: var(--pz-fg3); }
+.pz-grade input { width: 100%; min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--pz-fg); font: 500 20px/1 var(--pz-mono); outline: none; }
+.pz-grade:focus-within { box-shadow: 0 0 0 1px rgba(var(--ink, 255,255,255), .35); }
+.pz-grade input[aria-invalid] { color: #ff8a73; }

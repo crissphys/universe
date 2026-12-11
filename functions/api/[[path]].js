@@ -871,6 +871,8 @@ async function authMe(request, env) {
 }
 
 var rankingSurveyCodeCache;
+const MANUAL_PRE_KEYS = ['pc1', 'pc2', 'ep1', 'pc3', 'pc4', 'ep2', 'pc5', 'pc6', 'pc7', 'ef'];
+const MANUAL_BASIC_KEYS = ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9'];
 var rankingSurveySummaryCache;
 
 async function handleRankingSurveySummary(env) {
@@ -895,7 +897,8 @@ function buildRankingSurveySummary(submissions, now) {
     if (row.route === 'cepreuni' && ['pre', 'basic'].includes(row.cepreTrack) && row.careers.length === 1 && careerRows[row.careers[0]]) {
       totals.all++;
       // Solo quien lo aceptó al guardar aparece con su código; las respuestas antiguas siguen anónimas.
-      if (row.showCode === true && /^[A-Z0-9]{6,12}$/.test(row.code)) careerRows[row.careers[0]].codes.push([row.code, row.cepreTrack]);
+      // Visible salvo que la persona lo oculte; las notas propias van solo si su código no está en el ranking.
+      if (row.showCode !== false && /^[A-Z0-9]{6,12}$/.test(row.code)) careerRows[row.careers[0]].codes.push(row.manual === true && row.scores ? [row.code, row.cepreTrack, row.scores] : [row.code, row.cepreTrack]);
       if (row.cepreTrack === 'pre') {
         totals.cepreuni++; totals.ceprePre++; careerRows[row.careers[0]].ceprePre++;
       } else {
@@ -929,7 +932,9 @@ function publicRankingSurvey(row) {
     code: cleanText(row.code, 12),
     faculty: cleanText(row.faculty, 12),
     careers: Array.isArray(row.careers) ? row.careers.slice(0, 3).map(function (career) { return cleanText(career, 80); }) : [],
-    showCode: row.showCode === true,
+    showCode: row.showCode !== false,
+    manual: row.manual === true,
+    scores: row.manual === true && row.scores && typeof row.scores === 'object' ? row.scores : null,
     emailGrades: row.emailGrades === true,
     emailDigest: row.emailDigest === true,
     updatedAt: Number(row.updatedAt) || 0
@@ -968,6 +973,7 @@ async function handleRankingSurvey(request, env, auth, method, data) {
   if (!route || !careers.length || new Set(careers).size !== careers.length) return json({ error: 'invalid_career_selection' }, 400);
 
   var faculty = cleanText(data.faculty, 12).toUpperCase();
+  var manualScores = null;
   var cepreTrack = '';
   var code = '';
   if (route === 'admission') {
@@ -982,7 +988,17 @@ async function handleRankingSurvey(request, env, auth, method, data) {
     code = cleanText(data.code, 12).toUpperCase().replace(/\s+/g, '');
     if (!cepreTrack || !/^[A-Z0-9]{6,12}$/.test(code)) return json({ error: 'invalid_code' }, 400);
     var validCodes = await rankingSurveyCodes(request);
-    if (!validCodes[cepreTrack].has(code)) return json({ error: 'invalid_code' }, 400);
+    if (!validCodes[cepreTrack].has(code)) {
+      // Código fuera del ranking publicado: se acepta con las notas que la persona escribe.
+      var allowed = cepreTrack === 'basic' ? MANUAL_BASIC_KEYS : MANUAL_PRE_KEYS, max = cepreTrack === 'basic' ? 20 : 150;
+      var raw = data.scores && typeof data.scores === 'object' ? data.scores : {};
+      manualScores = {};
+      allowed.forEach(function (key) {
+        var n = Number(raw[key]);
+        if (raw[key] !== '' && raw[key] != null && isFinite(n) && n >= 0 && n <= max) manualScores[key] = Math.round(n * 1000) / 1000;
+      });
+      if (!Object.keys(manualScores).length) return json({ error: 'invalid_code' }, 400);
+    }
   }
 
   var now = Date.now();
@@ -994,7 +1010,9 @@ async function handleRankingSurvey(request, env, auth, method, data) {
     code,
     faculty,
     careers,
-    showCode: route === 'cepreuni' && data.showCode === true,
+    showCode: route === 'cepreuni' && data.showCode !== false,
+    manual: !!manualScores,
+    scores: manualScores,
     emailGrades: route === 'cepreuni' && data.emailGrades === true,
     emailDigest: data.emailDigest === true,
     userId: auth.id,
