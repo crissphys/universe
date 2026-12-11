@@ -21,7 +21,7 @@
     message_short: 'Cuéntanos un poco más: mínimo 15 caracteres.', consent_required: 'Necesitamos tu autorización para atender el reporte.',
     adult_required: 'Confirma esta casilla para continuar.'
   };
-  var PAGES = { '/': 'Inicio', '/admision': 'Admisión UNI', '/cepreuni': 'CEPREUNI', '/ranking': 'Ranking', '/cepreuni/calculadorapre': 'Calculadora de puntaje', '/admision/cantidad-de-postulantes': 'Cantidad de postulantes',
+  var PAGES = { '/': 'Inicio', '/admision': 'Admisión UNI', '/cepreuni': 'CEPREUNI', '/ranking': 'Ranking', '/cepreuni/calculadorapre': 'Calculadora de puntaje', 
     '/temariouni': 'Temario', '/biblioteca': 'Biblioteca', '/simulacrosuni': 'Simulacros UNI', '/simulacros': 'Simulacros', '/planificador': 'Planificador', '/cepreuni/fijas': 'Fijas CEPREUNI',
     '/docentes-cepreuni': 'Guía de aulas y docentes', '/ingresantes-uni-2026-2': 'Ingresantes', '/ingresantes-cepreuni': 'Ingresantes', '/unitalk': 'UNITALK', '/account': 'Mi espacio / cuenta',
     '/metodologia-editorial': 'Metodología editorial', '/terminos': 'Términos o Privacidad', '/privacidad': 'Términos o Privacidad' };

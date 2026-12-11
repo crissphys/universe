@@ -277,3 +277,5 @@ html { scroll-padding-top: 24px; }
   .scale-zone, .scale-mark, .scale-zone > i, .hist .bar i, .bins i, .hist-line, .bins-mean { transition-duration: 0ms !important; }
   .meta-name.swap, .you-out[data-state="on"] .you-res, .mm.is-swap li { animation: none; }
 }
+.sec-link { font-size: 14px; color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; transition: color .16s; }
+@media (hover: hover) and (pointer: fine) { .sec-link:hover { color: var(--fg); } }

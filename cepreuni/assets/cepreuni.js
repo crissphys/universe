@@ -409,7 +409,7 @@
       { t: 'Ranking', d: 'Tu puesto, tu ponderado y cada evaluación, por código o nombre.', u: '/ranking', i: 'rank', cycle: true, g: ['2027-1', '2026-2', 'Carreras'] },
       { t: 'Calculadora de puntaje', d: 'Tu nota, tu carrera y los cortes históricos.', u: '/cepreuni/calculadorapre', i: 'calc', g: ['Puntaje', 'Carrera', 'Cortes'] },
       { t: 'Ingresantes 2026-2', d: 'Quién ingresó y con qué puntaje.', u: '/ingresantes-cepreuni', i: 'users', g: ['Por nombre', 'Por código'] },
-      { t: 'Postulantes 2027-1', d: 'Cuántas personas eligieron cada carrera.', u: '/admision/cantidad-de-postulantes', i: 'users', g: ['Por carrera'] }
+      { t: 'Postulantes por carrera', d: 'Quién postula a cada carrera.', u: '/ranking?vista=postulantes', i: 'users', g: ['Por carrera'] }
     ]],
     ['plan', 'Organizarme', 'Tu ciclo y tu semana', [
       { t: 'Planificador', d: 'Tu horario según tu ciclo y sus exámenes.', u: '/planificador?modo=cepre', i: 'plan', g: ['Temas', 'Tareas', 'Seguimiento'] },

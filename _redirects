@@ -14,8 +14,10 @@
 /calculadora-admision/ /admision 301
 /resultados-admision /admision 301
 /resultados-admision/ /admision 301
-/cantidad-de-postulantes /admision/cantidad-de-postulantes 301
-/cantidad-de-postulantes/ /admision/cantidad-de-postulantes 301
+/cantidad-de-postulantes /ranking?vista=postulantes 301
+/cantidad-de-postulantes/ /ranking?vista=postulantes 301
+/admision/cantidad-de-postulantes /ranking?vista=postulantes 301
+/admision/cantidad-de-postulantes/ /ranking?vista=postulantes 301
 /ranking-admision /admision/ranking 301
 /ranking-admision/ /admision/ranking 301
 /fijas-cepreuni /cepreuni/fijas/ 301

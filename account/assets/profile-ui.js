@@ -51,6 +51,7 @@
       var t = val('academic-track'), r = [err('academic-track', t ? '' : 'Elige tu situación actual.')];
       if (t === 'academy') r.push(err('academy-name', val('academy-name') ? '' : 'Elige tu academia.'), err('academy-cycle', val('academy-cycle') ? '' : 'Elige tu ciclo o modalidad.'));
       if (t === 'cepreuni') r.push(err('cepre-program', val('cepre-program') ? '' : 'Elige tu modalidad CEPREUNI.'));
+      if (t === 'other-university') r.push(err('university-name', val('university-name') ? '' : 'Escribe tu universidad.'));
       if (t === 'uni-student') r.push(err('uni-career', val('uni-career') ? '' : 'Escribe la carrera que estudias.'), err('uni-cycle', val('uni-cycle') ? '' : 'Elige tu ciclo.'));
       r.push(err('community-target', val('community-target') ? '' : 'Elige tu objetivo principal.'));
       return r.every(Boolean);
@@ -105,8 +106,13 @@
   new MutationObserver(meter).observe($('#community-avatar'), { childList: true });
   function rank() {
     var c = $('#cepre-code'), a = $('#act-rank');
-    if (c && c.disabled && c.value) { a.href = '/ranking?q=' + encodeURIComponent(c.value); a.hidden = false; } else a.hidden = true;
+    if (c && c.disabled && c.value) { a.href = '/ranking?q=' + encodeURIComponent(c.value); a.hidden = false; return; }
+    a.hidden = true;
+    // el código del ranking 2027-1 vive en la postulación
+    if (window.UniversePostulacion) window.UniversePostulacion.mine().then(function (m) { if (m && m.code) { a.href = '/ranking?q=' + encodeURIComponent(m.code); a.hidden = false; } }).catch(function () {});
   }
+  addEventListener('universe-postulacion', rank);
+  if (window.UniversePostulacion && $('#pz-account')) window.UniversePostulacion.mountMine($('#pz-account'), { link: '/ranking?vista=postulantes' });
 
   document.addEventListener('account:ready', function (e) {
     var d = e.detail || {};

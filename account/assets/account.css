@@ -183,3 +183,4 @@ body.onb .idn-name { font-size: clamp(1.35rem, 5vw, 1.75rem); }
 .com-editor:empty::before { content: attr(data-placeholder); color: #6b6b74; }
 .com-image-preview img { max-width: 100%; border-radius: 10px; margin-top: 10px; }
 .com-list-title { margin: 22px 0 0; font-size: 15px; font-weight: 600; }
+.pz-account { margin-top: 20px; }

@@ -13,13 +13,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="/biblioteca/galaxia/catalogo.css?v=20261122c">
-  <link rel="stylesheet" href="/admision/assets/admision.css?v=20261122c">
+  <link rel="stylesheet" href="/admision/assets/admision.css?v=20261211">
+  <link rel="stylesheet" href="/assets/postulacion/postulacion.css?v=20261211">
   <script>document.documentElement.classList.add('js')</script>
   <script src="/admission-data.js?v=20261122" defer></script>
   <script src="/admission-2026-2-exam1-summary.js?v=20261122" defer></script>
   <script src="/admission-2026-2-exam2-summary.js?v=20261122" defer></script>
   <script src="/admission-2026-2-exam3-summary.js?v=20261122" defer></script>
   <script src="/admision/assets/admision.js?v=20261122" defer></script>
+  <script src="/universe-ui/auth.js?v=20261122" defer></script>
+  <script src="/assets/postulacion/postulacion.js?v=20261211" defer></script>
+  <script>addEventListener('DOMContentLoaded',function(){UniversePostulacion.mountBoard(document.getElementById('pz-board'),{view:'ord',limit:8})})</script>
   <script src="/planificador/focus.js?v=20261122" defer></script>
 <link rel="stylesheet" href="/assets/theme/theme.css?v=20261122d">
 <script src="/assets/theme/theme.js?v=20261122"></script>
@@ -120,6 +124,14 @@
       </div>
     </section>
 
+    <section class="wrap a-sec" id="postulantes" aria-labelledby="pz-title-sec">
+      <div class="sec-head">
+        <h2 id="pz-title-sec">Postulantes 2027-1</h2>
+        <a class="sec-link" href="/ranking?vista=postulantes">Ver con códigos</a>
+      </div>
+      <div id="pz-board"></div>
+    </section>
+
     <section class="wrap a-sec" id="cortes" aria-labelledby="mm-title">
       <div class="sec-head">
         <h2 id="mm-title">Máximos y mínimos</h2>
@@ -155,7 +167,7 @@
     <section class="wrap a-sec" id="herramientas" aria-labelledby="tools-title">
       <div class="sec-head"><h2 id="tools-title">Herramientas</h2></div>
       <ul class="tools">
-        <li><a href="/admision/cantidad-de-postulantes"><b>Postulantes 2027-1</b><span>Cuántos eligen cada carrera</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg></a></li>
+        <li><a href="/ranking?vista=postulantes"><b>Postulantes por carrera</b><span>Quién postula a cada carrera</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg></a></li>
         <li><a href="/admision/ranking"><b>Ranking de admisión</b><span>Notas por nombre o código</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg></a></li>
         <li><a href="/ingresantes-uni-2026-2"><b>Ingresantes 2026-2</b><span>Ordinario y modalidades</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg></a></li>
         <li><a href="/examenesuni"><b>Exámenes UNI e IEN</b><span>Exámenes y solucionarios desde 1980</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg></a></li>

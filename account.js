@@ -117,6 +117,7 @@
     if ($('cepre-details-wrap')) $('cepre-details-wrap').hidden = !member;
     if ($('academy-wrap')) $('academy-wrap').hidden = !academy;
     if ($('uni-details-wrap')) $('uni-details-wrap').hidden = !uniStudent;
+    if ($('university-wrap')) $('university-wrap').hidden = track !== 'other-university';
     if ($('cepre-code-wrap')) $('cepre-code-wrap').hidden = !member || cycle !== VERIFIED_CEPRE_CYCLE;
     if ($('community-target') && !$('community-target').value) {
       if (member || uniStudent) $('community-target').value = 'UNI';
@@ -126,6 +127,7 @@
       $('academic-explain').textContent =
         track === 'cepreuni' ? 'Selecciona el ciclo 2027 o uno anterior y luego indica si perteneces a Básico, PRE, IEN, Intensivo u otra modalidad.' :
         track === 'uni-student' ? 'Indica tu carrera y ciclo actual en la Universidad Nacional de Ingeniería.' :
+        track === 'other-university' ? '' :
         track === 'san-marcos' ? 'Guardaremos tu perfil como postulante San Marcos para personalizar temario, simulacros y avisos.' :
         track === 'academy' ? 'Selecciona la academia a la que asistes y el ciclo o modalidad que llevas.' :
         track === 'independent' ? 'Tu perfil mostrará que estudias de forma autodidacta.' :
@@ -159,6 +161,7 @@
     if (track === 'academy') return [$('academy-name').value, $('academy-cycle').value].filter(Boolean).join(' · ') || 'Estudia en una academia';
     if (track === 'uni-student') return ['Estudiante UNI', $('uni-career').value, $('uni-cycle').value].filter(Boolean).join(' · ');
     if (track === 'san-marcos') return 'Postulante a San Marcos';
+    if (track === 'other-university') return $('university-name').value.trim() || 'Otra universidad';
     if (track === 'independent') return 'Estudiante autodidacta';
     return 'Completa tu situación académica';
   }
@@ -191,6 +194,9 @@
     $('academy-cycle').value = p.academyCycle || '';
     $('uni-career').value = p.uniCareer || '';
     $('uni-cycle').value = p.uniCycle || '';
+    $('cepre-cycles').value = p.cepreCycles || '';
+    $('university-name').value = p.university || '';
+    if (window.UniversePostulacion && !$('uni-careers').children.length) $('uni-careers').innerHTML = window.UniversePostulacion.careers.map(function (c) { return '<option value="' + safe(c.career) + '"></option>'; }).join('');
     var code = normalizeCode(p.cepreCode || '');
     if (code) {
       $('code-current').innerHTML = '<p><span class="code-lock">Código registrado: ' + safe(code) + ' · ' + safe(p.cepreCycle || CURRENT_CEPRE_CYCLE) + '</span></p>';
@@ -207,7 +213,8 @@
     if (state.communityDirty && !force) return;
     var p = state.community || {};
     var fallbackName = repairText([state.profile && state.profile.firstName, state.profile && state.profile.lastName].filter(Boolean).join(' ') || state.user && state.user.name || '');
-    $('community-username').value = p.username || '';
+    // Primera vez: el usuario se propone a partir del nombre de Google (nunca del correo).
+    $('community-username').value = p.username || (fallbackName ? fallbackName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) : '');
     $('community-display-name').value = p.displayName || fallbackName;
     $('community-target').value = p.target || state.profile && state.profile.target || '';
     $('community-intent').value = p.intent || state.profile && state.profile.communityIntent || '';
@@ -295,6 +302,8 @@
       cepreProgram: track === 'cepreuni' ? $('cepre-program').value : '',
       uniCareer: track === 'uni-student' ? $('uni-career').value.trim() : '',
       uniCycle: track === 'uni-student' ? $('uni-cycle').value : '',
+      cepreCycles: track === 'cepreuni' ? $('cepre-cycles').value : '',
+      university: track === 'other-university' ? $('university-name').value.trim() : '',
       communityIntent: $('community-intent').value,
       target: $('community-target').value,
       animationsEnabled: $('universe-animations-enabled') ? $('universe-animations-enabled').checked : true,
@@ -314,6 +323,7 @@
     if (academicData.academicTrack === 'cepreuni' && !academicData.cepreProgram) return 'Selecciona tu modalidad CEPREUNI: Básico, PRE, IEN, Intensivo u otra.';
     if (academicData.academicTrack === 'uni-student' && !academicData.uniCareer) return 'Escribe la carrera que estudias en la UNI.';
     if (academicData.academicTrack === 'uni-student' && !academicData.uniCycle) return 'Selecciona tu ciclo universitario.';
+    if (academicData.academicTrack === 'other-university' && !academicData.university) return 'Escribe el nombre de tu universidad.';
     if (!academicData.target) return 'Selecciona tu objetivo principal.';
     if (!publicData.intent) return 'Indica si quieres apoyar, buscas material o ambas cosas.';
     return '';
@@ -708,7 +718,7 @@
         });
       });
     }
-    ['academic-track', 'academy-name', 'academy-cycle', 'cepre-cycle', 'cepre-program', 'uni-career', 'uni-cycle', 'community-intent', 'community-target'].forEach(function (id) {
+    ['academic-track', 'academy-name', 'academy-cycle', 'cepre-cycle', 'cepre-cycles', 'cepre-program', 'uni-career', 'uni-cycle', 'university-name', 'community-intent', 'community-target'].forEach(function (id) {
       if ($(id)) $(id).addEventListener('change', toggleAcademicFields);
     });
     bindComunicados();
@@ -737,6 +747,8 @@
       'cepre-program',
       'uni-career',
       'uni-cycle',
+      'cepre-cycles',
+      'university-name',
       'community-show-avatar',
       'community-show-academy',
       'community-show-cycle',

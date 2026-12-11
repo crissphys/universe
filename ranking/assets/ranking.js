@@ -28,13 +28,13 @@
   /* ---------- URL (vista, sede, q) ---------- */
   var params = new URLSearchParams(location.search);
   var S = {
-    tab: ({ '2026-2': 'f', carreras: 'r' })[params.get('vista')] || 'c',
+    tab: ({ '2026-2': 'f', carreras: 'r', postulantes: 'p' })[params.get('vista')] || 'c',
     track: ({ juliaca: 'juliaca', basico: 'basic' })[params.get('sede')] || 'pre',
     q: params.get('q') || ''
   };
   function syncUrl() {
     var n = new URLSearchParams();
-    if (S.tab === 'f') n.set('vista', '2026-2'); if (S.tab === 'r') n.set('vista', 'carreras');
+    if (S.tab === 'f') n.set('vista', '2026-2'); if (S.tab === 'r') n.set('vista', 'carreras'); if (S.tab === 'p') n.set('vista', 'postulantes');
     if (S.tab === 'c' && S.track !== 'pre') n.set('sede', S.track === 'basic' ? 'basico' : 'juliaca');
     if (S.tab === 'c' && boards.c && boards.c.q) n.set('q', boards.c.q);
     try { history.replaceState(null, '', location.pathname + (n.toString() ? '?' + n : '')); } catch (e) { /* file:// */ }
@@ -117,6 +117,7 @@
     }
   };
   if (!document.getElementById('p-c')) return;
+  window.UNIVERSE_RANKING_V5.current = function (k) { return buildCurrent(k); };
 
   var cacheC = {};
   function buildCurrent(key) {
@@ -587,10 +588,11 @@
     var switched = shownTab !== null && shownTab !== t;
     shownTab = S.tab = t;
     tabs.forEach(function (b) { var on = b.getAttribute('data-tab') === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
-    ['c', 'f', 'r'].forEach(function (k) { $('#p-' + k).hidden = k !== t; });
+    ['c', 'p', 'f', 'r'].forEach(function (k) { $('#p-' + k).hidden = k !== t; });
     $('#steps').hidden = t !== 'c';
     if (switched) Object.keys(boards).forEach(function (k) { if (boards[k].sel) boards[k].select(null); });
-    if (!inited[t]) {
+    if (t === 'p' && !inited.p && window.UniversePostulacion) { inited.p = true; window.UniversePostulacion.mountBoard($('#p-p')); }
+    if (!inited[t] && t !== 'p') {
       inited[t] = true;
       var panel = $('#p-' + t); panel.innerHTML = skeletonHTML();
       withData(t).then(function () { if (t === 'f') mountFinal(); else careers.init(); headMeta(S.tab); })

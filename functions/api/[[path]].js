@@ -37,7 +37,7 @@ const ACADEMIES = [
   'Integral Class', 'Academia Prisma', 'Academia Euclides', 'Academia Apolo',
   'Academia Mendel', 'Otra academia'
 ];
-const ACADEMIC_TRACKS = ['cepreuni', 'uni-student', 'san-marcos', 'academy', 'independent'];
+const ACADEMIC_TRACKS = ['cepreuni', 'uni-student', 'san-marcos', 'other-university', 'academy', 'independent'];
 const TARGETS = ['UNI', 'San Marcos', 'Otra universidad', 'Aún no lo decido'];
 const COMMUNITY_INTENTS = ['offering', 'seeking', 'both', 'networking'];
 const UNI_SURVEY_FACULTIES = {
@@ -361,6 +361,8 @@ function sanitizeAcademicProfile(data, existing, auth) {
     cepreProgram: track === 'cepreuni' ? cleanText(data.cepreProgram !== undefined ? data.cepreProgram : existing.cepreProgram, 40) : '',
     uniCareer: track === 'uni-student' ? cleanText(data.uniCareer !== undefined ? data.uniCareer : existing.uniCareer, 80) : '',
     uniCycle: track === 'uni-student' ? cleanText(data.uniCycle !== undefined ? data.uniCycle : existing.uniCycle, 30) : '',
+    cepreCycles: track === 'cepreuni' ? cleanText(data.cepreCycles !== undefined ? data.cepreCycles : existing.cepreCycles, 10) : '',
+    university: track === 'other-university' ? cleanText(data.university !== undefined ? data.university : existing.university, 80) : '',
     communityIntent: COMMUNITY_INTENTS.includes(data.communityIntent) ? data.communityIntent : existing.communityIntent || '',
     target: TARGETS.includes(data.target) ? data.target : existing.target || '',
     animationsEnabled: cleanBoolean(data.animationsEnabled, existing.animationsEnabled !== false),
@@ -877,7 +879,7 @@ async function handleRankingSurveySummary(env) {
   var careerRows = {};
   Object.keys(UNI_SURVEY_FACULTIES).forEach(function (faculty) {
     UNI_SURVEY_FACULTIES[faculty].forEach(function (career) {
-      careerRows[career] = { career: career, faculty: faculty, ceprePre: 0, admissionBasic: 0, admissionFirst: 0, admissionAny: 0 };
+      careerRows[career] = { career: career, faculty: faculty, ceprePre: 0, admissionBasic: 0, admissionFirst: 0, admissionAny: 0, codes: [] };
     });
   });
   var totals = { all: 0, cepreuni: 0, ceprePre: 0, admission: 0, admissionDirect: 0, admissionBasic: 0 };
@@ -885,6 +887,8 @@ async function handleRankingSurveySummary(env) {
     if (!row || row.completed !== true || row.cycle !== '2027-1' || !Array.isArray(row.careers)) return;
     if (row.route === 'cepreuni' && ['pre', 'basic'].includes(row.cepreTrack) && row.careers.length === 1 && careerRows[row.careers[0]]) {
       totals.all++;
+      // Solo quien lo aceptó al guardar aparece con su código; las respuestas antiguas siguen anónimas.
+      if (row.showCode === true && /^[A-Z0-9]{6,12}$/.test(row.code)) careerRows[row.careers[0]].codes.push([row.code, row.cepreTrack]);
       if (row.cepreTrack === 'pre') {
         totals.cepreuni++; totals.ceprePre++; careerRows[row.careers[0]].ceprePre++;
       } else {
@@ -920,6 +924,7 @@ function publicRankingSurvey(row) {
     code: cleanText(row.code, 12),
     faculty: cleanText(row.faculty, 12),
     careers: Array.isArray(row.careers) ? row.careers.slice(0, 3).map(function (career) { return cleanText(career, 80); }) : [],
+    showCode: row.showCode === true,
     updatedAt: Number(row.updatedAt) || 0
   };
 }
@@ -982,6 +987,7 @@ async function handleRankingSurvey(request, env, auth, method, data) {
     code,
     faculty,
     careers,
+    showCode: route === 'cepreuni' && data.showCode === true,
     userId: auth.id,
     email: auth.email,
     provider: 'google',
@@ -1383,6 +1389,7 @@ async function saveCommunityProfile(env, auth, data, academic) {
       academic.academicTrack === 'cepreuni' ? 'CEPREUNI' :
       academic.academicTrack === 'uni-student' ? 'Universidad Nacional de Ingeniería' :
       academic.academicTrack === 'san-marcos' ? 'Postulante San Marcos' :
+      academic.academicTrack === 'other-university' ? cleanText(academic.university, 60) || 'Otra universidad' :
       academic.academicTrack === 'independent' ? 'Estudiante independiente' : cleanText(existing.academy, 60),
     cycle: cleanText(academic.academicTrack === 'cepreuni' ? academic.cepreCycle : academic.academicTrack === 'academy' ? academic.academyCycle : '', 30),
     academicTrack: ACADEMIC_TRACKS.includes(academic.academicTrack) ? academic.academicTrack : existing.academicTrack || '',
@@ -1490,6 +1497,8 @@ async function handleUnitalk(request, env, subpath) {
       cepreProgram: academic.cepreProgram,
       uniCareer: academic.uniCareer,
       uniCycle: academic.uniCycle,
+      cepreCycles: academic.cepreCycles,
+      university: academic.university,
       communityIntent: academic.communityIntent,
       target: academic.target,
       animationsEnabled: academic.animationsEnabled,
