@@ -1,0 +1,14 @@
+import fs from 'fs';
+const dir = process.argv[2];
+const src = fs.readFileSync(dir + '/functions/api/[[path]].js', 'utf8');
+const at = src.indexOf('async function rankingSurveyCodes'); const fn = src.slice(at, src.indexOf('\n}\n', at) + 3);
+const data = fs.readFileSync(dir + '/universe-ui/data/cepre-2027-1-ranking.js', 'utf8');
+globalThis.fetch = async () => ({ ok: true, text: async () => data });
+const cleanText = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+const get = new Function('cleanText', 'var rankingSurveyCodeCache;' + fn + 'return rankingSurveyCodes;')(cleanText);
+const c = await get({ url: 'https://x/' });
+const d = JSON.parse(data.match(/=(\{[\s\S]*\});?\s*$/)[1]);
+const miss = t => d[t].filter(r => !c[t].has(r.code)).length;
+console.assert(c.pre.has('2620322B'), '2620322B');
+console.assert(!miss('pre') && !miss('basic'), 'missing');
+console.log('pre', c.pre.size, '/', d.pre.length, 'basic', c.basic.size, '/', d.basic.length, '2620322B', c.pre.has('2620322B'));

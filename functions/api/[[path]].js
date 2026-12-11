@@ -942,7 +942,7 @@ function publicRankingSurvey(row) {
 }
 
 async function rankingSurveyCodes(request) {
-  if (rankingSurveyCodeCache) return rankingSurveyCodeCache;
+  if (rankingSurveyCodeCache && Date.now() - rankingSurveyCodeCache.at < 10 * 60 * 1000) return rankingSurveyCodeCache;
   var assetUrl = new URL('/universe-ui/data/cepre-2027-1-ranking.js', request.url);
   var response = await fetch(assetUrl.toString(), { headers: { Accept: 'application/javascript' } });
   if (!response.ok) throw new Error('ranking_data_unavailable');
@@ -950,10 +950,14 @@ async function rankingSurveyCodes(request) {
   var match = source.match(/window\.UNIVERSE_CEPRE_2027_1=(\{[\s\S]*\});?\s*$/);
   if (!match) throw new Error('ranking_data_invalid');
   var data = JSON.parse(match[1]);
+  // Las filas son objetos { code, ... }; row[0] queda por si vuelve el formato compacto.
+  var codeOf = function (row) { return cleanText(row && (row.code || row[0]), 12).toUpperCase(); };
   rankingSurveyCodeCache = {
-    pre: new Set((Array.isArray(data.pre) ? data.pre : []).map(function (row) { return cleanText(row && row[0], 12); })),
-    basic: new Set((Array.isArray(data.basic) ? data.basic : []).map(function (row) { return cleanText(row && row[0], 12); }))
+    at: Date.now(),
+    pre: new Set((Array.isArray(data.pre) ? data.pre : []).map(codeOf).filter(Boolean)),
+    basic: new Set((Array.isArray(data.basic) ? data.basic : []).map(codeOf).filter(Boolean))
   };
+  if (!rankingSurveyCodeCache.pre.size) { rankingSurveyCodeCache = null; throw new Error('ranking_data_invalid'); }
   return rankingSurveyCodeCache;
 }
 
