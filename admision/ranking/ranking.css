@@ -105,6 +105,16 @@
 .ra-kv dt { font-size: 12.5px; color: var(--fg-3); }
 .ra-kv dd { margin: 6px 0 0; font: 500 17px/1 var(--mono); font-variant-numeric: tabular-nums; }
 
+@media (max-width: 979px) {
+  .ra-hero .ra-sum { margin-top: 24px; animation: fIn 600ms var(--ease-out) 320ms both; }
+  .ra-hero .ra-sum h2 { margin-bottom: 10px; }
+  .ra-hero .ra-hist { height: 76px; gap: 2px; }
+  .ra-hero .ra-kv { grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
+  .ra-hero .ra-kv div { padding: 10px 10px 11px; }
+  .ra-hero .ra-kv dt { font-size: 11px; line-height: 1.2; }
+  .ra-hero .ra-kv dd { font-size: 14px; }
+}
+
 /* ---------- detail: sheet on phone, aside on desktop ---------- */
 .ra-side:focus { outline: none; }
 .ra-side-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }

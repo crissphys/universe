@@ -340,7 +340,16 @@
   });
   $('[data-stat-inc]').textContent = nf0.format(rows.length - N);
 
+  // phone: the summary sits under the title (the list below never ends); desktop: in the aside
+  const hero = $('.ra-hero'), aside = $('.ra-aside');
+  const placeSum = () => {
+    if (phone.matches) { hero.append(sum); sum.hidden = false; }
+    else { aside.prepend(sum); sum.hidden = !!S.open; }
+  };
+  phone.addEventListener('change', placeSum);
+
   // ---------- boot ----------
+  placeSum();
   $('#q').value = S.q;
   setSort(S.sort, true);
   renderSummary();
