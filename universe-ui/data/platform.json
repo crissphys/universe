@@ -31683,6 +31683,17 @@
       },
       {
         "catalog": "Cálculo",
+        "section": "En español",
+        "title": "Cálculo. Conceptos y contextos",
+        "url": "https://drive.google.com/file/d/1-6cU0HYsCfedkTWMLSOYRzMolWo9faWf/view?usp=drive_link",
+        "image": "/biblioteca/autor/stewart/assets/cc-3.jpg",
+        "series": "3.ª edición · 2006",
+        "author": "James Stewart",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Cálculo",
         "section": "En inglés",
         "title": "Calculus",
         "url": "https://drive.google.com/file/d/1xgZm9V9yh-1bngwYfJwpVgeBZul0vrQP/view?usp=drive_link",
@@ -31764,6 +31775,17 @@
         "title": "Calculus",
         "url": "https://drive.google.com/file/d/1h5dqOgJrj1bZfL7ZNP2LKXANEuyiJX2z/view?usp=drive_link",
         "image": "/biblioteca/autor/stewart/assets/calculus-7.jpg",
+        "series": "7th Edition · 2012",
+        "author": "James Stewart",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Cálculo",
+        "section": "En inglés",
+        "title": "Calculus: Early Transcendentals",
+        "url": "https://drive.google.com/file/d/1DlhjfJx0pXwG2n1plEam9tRm6CbiSaPk/view?usp=drive_link",
+        "image": "/biblioteca/autor/stewart/assets/et-7.jpg",
         "series": "7th Edition · 2012",
         "author": "James Stewart",
         "upcoming": false,
@@ -31909,6 +31931,17 @@
         "image": "/biblioteca/autor/stewart/assets/pt-1-5.jpg",
         "series": "5.ª edição · 2006",
         "author": "James Stewart",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Varias variables",
+        "section": "En español",
+        "title": "Cálculo de varias variables. Trascendentes tempranas",
+        "url": "https://drive.google.com/file/d/1hEnZeIsWromW329O_fP4e1UqRbnLh9uR/view?usp=drive_link",
+        "image": "/biblioteca/autor/stewart/assets/tt2-9.jpg",
+        "series": "9.ª edición · 2021",
+        "author": "James Stewart, Daniel Clegg y Saleem Watson",
         "upcoming": false,
         "drivePreview": false
       },
@@ -32201,6 +32234,17 @@
       {
         "catalog": "Solucionarios",
         "section": "",
+        "title": "Student Solutions Manual · Calculus: Early Transcendentals",
+        "url": "https://drive.google.com/file/d/1SwLwyqUop9JAvsbE2FhIen3wySQFGCsQ/view?usp=drive_link",
+        "image": "/biblioteca/autor/stewart/assets/et-9.jpg",
+        "series": "9th Edition · 2021",
+        "author": "James Stewart",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Solucionarios",
+        "section": "",
         "title": "Student Solutions Manual · Multivariable Calculus",
         "url": "https://drive.google.com/file/d/1hGzeLrRvIFJQ5TPXTbUfjlWiy2XERVRE/view?usp=drive_link",
         "image": "/biblioteca/autor/stewart/assets/sol-mv-8.jpg",
@@ -32245,11 +32289,33 @@
       {
         "catalog": "Solucionarios",
         "section": "",
+        "title": "Solutions Manual · Calculus: Early Transcendentals",
+        "url": "https://drive.google.com/file/d/1TzYdrsOncFIYO5EIp3Qi1yufuijIDL4_/view?usp=drive_link",
+        "image": "/biblioteca/autor/stewart/assets/et-6.jpg",
+        "series": "6th Edition",
+        "author": "James Stewart",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Solucionarios",
+        "section": "",
         "title": "Complete Solutions Manual · Multivariable Calculus",
         "url": "https://drive.google.com/file/d/1Rx2rTk_Ni_1FXHva5zhF2i8qoW3qhGRc/view?usp=drive_link",
         "image": "/biblioteca/autor/stewart/assets/sol-mv-5.jpg",
         "series": "5th Edition · 2003",
         "author": "Dan Clegg y Barbara Frank",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Solucionarios",
+        "section": "",
+        "title": "Solutions Manual · Single Variable Calculus",
+        "url": "https://drive.google.com/file/d/1NVJSpQJiVCIkDnbhRCjlwxux4hNxn9yF/view?usp=drive_link",
+        "image": "/biblioteca/autor/stewart/assets/tt1-4.jpg",
+        "series": "4th Edition",
+        "author": "James Stewart",
         "upcoming": false,
         "drivePreview": false
       }
