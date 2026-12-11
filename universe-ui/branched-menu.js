@@ -25,7 +25,7 @@ const defaults = [
 
 const routeAliases = {
   '/cepreuni': ['/cepreuni/calculadorapre', '/cepreuni/fijas', '/informacion-cepreuni', '/ingresantes-cepreuni', '/docentes-cepreuni'],
-  '/admision': ['/admision/cantidad-de-postulantes', '/fichas-admision', '/ranking', '/ranking-admision', '/ingresantes-uni-2026-2']
+  '/admision': ['/admision/cantidad-de-postulantes', '/fichas-admision', '/ranking', '/admision/ranking', '/ingresantes-uni-2026-2']
 };
 const matchesRoute = (activePath, value) => {
   const path = value.replace(/\/$/, '') || '/';

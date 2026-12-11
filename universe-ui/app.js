@@ -47,7 +47,7 @@ const pages=[
  {name:'Información CEPREUNI',desc:'Normas oficiales, estrategia de estudio y consejos prácticos en un solo lugar.',url:'/informacion-cepreuni',keys:'normas reglamento faltas asistencia pagos estudiante familia'},
  {name:'Ingresantes CEPREUNI 2026-2',desc:'Busca a una persona por su nombre o código y celebra su ingreso.',url:'/ingresantes-cepreuni',keys:'ingresantes vacantes especialidad sede codigo nombre'},
  {name:'Ingresantes UNI 2026-2',desc:'Ordinario, primeros puestos y modalidades extraordinarias. Busca por nombre o código.',url:'/ingresantes-uni-2026-2',keys:'ingresantes admision uni codigo nombre'},
- {name:'Ranking final Admisión UNI',desc:'Notas de Humanidades, Matemática, Física y Química por nombre o código.',url:'/ranking-admision',keys:'ranking admision uni notas puesto promedio'},
+ {name:'Ranking final Admisión UNI',desc:'Notas de Humanidades, Matemática, Física y Química por nombre o código.',url:'/admision/ranking',keys:'ranking admision uni notas puesto promedio'},
  {name:'Máximos y mínimos de Admisión UNI',desc:'Cómo cambian los cortes por especialidad en cada concurso.',url:'/admision#cortes',keys:'resultados cortes maximos minimos puntajes carrera especialidad'},
  {name:'Calculadora de Admisión UNI',desc:'Tu avance sobre 600, 1200 o 1800 puntos, comparado con los cortes de tu carrera.',url:'/admision#meta',keys:'calcular puntaje admision uni examen carrera'},
  {name:'Fijas de Admisión UNI',desc:'Cursos y temas del temario UNI separados por examen, con los temas más recurrentes.',url:'/fichas-admision',keys:'fijas admision uni temas recurrentes repaso'},
