@@ -109,7 +109,8 @@
     return {
       step: 'route', route: routeOf(existing), code: existing && existing.code || '',
       careers: existing && Array.isArray(existing.careers) ? existing.careers.slice(0, 3) : [],
-      showCode: existing ? existing.showCode !== false : true, match: null, q: '', counts: {}, error: '', saving: false, dir: 1
+      showCode: existing ? existing.showCode !== false : true, match: null,
+      emailGrades: existing ? existing.emailGrades === true : true, emailDigest: existing ? existing.emailDigest === true : true, q: '', counts: {}, error: '', saving: false, dir: 1
     };
   }
   var ORDER = { route: 0, code: 1, career: 2, save: 3 };
@@ -132,6 +133,8 @@
       if (e.target.name === 'code') { var v = cleanCode(e.target.value); if (v !== e.target.value) e.target.value = v; st.code = v; checkCode(); }
       if (e.target.name === 'q') { st.q = e.target.value; paintCareers(); }
       if (e.target.name === 'show') st.showCode = e.target.checked;
+      if (e.target.name === 'mail-grades') st.emailGrades = e.target.checked;
+      if (e.target.name === 'mail-digest') st.emailDigest = e.target.checked;
     });
     sheet.addEventListener('submit', function (e) { e.preventDefault(); if (st.step === 'code' && st.match && st.match.track === st.route) go('career'); });
     addEventListener('universe-google-auth', function () { if (sheet.open && st.step === 'save') render(); });
@@ -267,7 +270,9 @@
     var rows = '<div class="pz-review"><p><span>Modalidad</span><b>' + ROUTES[st.route].label + '</b></p>' +
       (cepre ? '<p><span>Código</span><b class="pz-mono">' + esc(st.code) + '</b></p>' : '') +
       st.careers.map(function (c, k) { return '<p><span>' + (st.careers.length > 1 ? (k + 1) + '.ª opción' : 'Carrera') + '</span><b>' + esc(c) + '</b></p>'; }).join('') + '</div>';
-    var show = cepre ? '<label class="pz-switch"><span><b>Mostrar mi código</b><small>En la lista de tu carrera, en Ranking</small></span><input type="checkbox" name="show"' + (st.showCode ? ' checked' : '') + '><i aria-hidden="true"></i></label>' : '';
+    var sw = function (name, on, label, sub) { return '<label class="pz-switch"><span><b>' + label + '</b><small>' + sub + '</small></span><input type="checkbox" name="' + name + '"' + (on ? ' checked' : '') + '><i aria-hidden="true"></i></label>'; };
+    var show = '<div class="pz-switches">' + (cepre ? sw('show', st.showCode, 'Mostrar mi código', 'En la lista de tu carrera, en Ranking') + sw('mail-grades', st.emailGrades, 'Correo con mis notas', 'Cada vez que salga una evaluación') : '') +
+      sw('mail-digest', st.emailDigest, 'Resumen semanal', 'Cuántos postulan a tu carrera') + '</div>';
     var foot = u
       ? '<p class="pz-acct">' + esc(u.email) + '</p><button type="button" class="pz-btn pz-primary" data-a="save"' + (st.saving ? ' disabled' : '') + '>' + (st.saving ? 'Guardando…' : 'Guardar') + '</button>'
       : '<div class="pz-gsi" data-google-signin data-gsi-text="continue_with" data-gsi-shape="pill" data-gsi-theme="filled_black"><div data-google-signin-slot></div></div>';
@@ -280,8 +285,8 @@
     if (!googleUser()) return render();
     st.saving = true; st.error = ''; render();
     var body = st.route === 'admission'
-      ? { route: 'admission', cycle: '2027-1', faculty: facultyOf(st.careers[0]), careers: st.careers }
-      : { route: 'cepreuni', cycle: '2027-1', cepreTrack: st.route, code: st.code, careers: st.careers.slice(0, 1), showCode: st.showCode };
+      ? { route: 'admission', cycle: '2027-1', faculty: facultyOf(st.careers[0]), careers: st.careers, emailDigest: st.emailDigest }
+      : { route: 'cepreuni', cycle: '2027-1', cepreTrack: st.route, code: st.code, careers: st.careers.slice(0, 1), showCode: st.showCode, emailGrades: st.emailGrades, emailDigest: st.emailDigest };
     auth().siteApi('/ranking-survey-2027-1', 'PUT', body).then(function (r) {
       if (!r || !r.ok || !r.survey) throw new Error('save_not_confirmed');
       mineP = Promise.resolve(r.survey); mineKey = String(googleUser().id || googleUser().email);

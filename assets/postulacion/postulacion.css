@@ -178,6 +178,7 @@ html.pz-lock { overflow: hidden; }
 .pz-review p + p { border-top: 1px solid var(--pz-line); }
 .pz-review span { color: var(--pz-fg3); white-space: nowrap; }
 .pz-review b { font-weight: 500; text-align: right; }
+.pz-switches { display: grid; gap: 14px; padding: 4px 0; }
 .pz-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; }
 .pz-switch span { display: flex; flex-direction: column; gap: 2px; }
 .pz-switch b { font-weight: 500; font-size: 15px; }

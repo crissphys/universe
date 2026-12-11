@@ -1,0 +1,40 @@
+name: Correos de UNIverse
+
+# Notas: cada 6 horas (solo escribe a quien aún no recibió la evaluación más reciente).
+# Resumen de postulantes: lunes 8:00 a. m. (Lima).
+on:
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "grades o digest"
+        required: true
+        default: grades
+      dry_run:
+        description: "Solo contar, sin enviar"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "40 */6 * * *"
+    - cron: "0 13 * * 1"
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar
+        env:
+          NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
+          KIND: ${{ github.event.inputs.kind || (github.event.schedule == '0 13 * * 1' && 'digest' || 'grades') }}
+          DRY: ${{ github.event.inputs.dry_run == 'true' }}
+        shell: bash
+        run: |
+          if [ -z "$NOTIFY_SECRET" ]; then echo "Falta el secreto NOTIFY_SECRET."; exit 0; fi
+          body=$(printf '{"kind":"%s","dryRun":%s}' "$KIND" "$DRY")
+          code=$(curl -s -o out.json -w '%{http_code}' -X POST https://universetostudy.com/api/site/notify/run \
+            -H "Content-Type: application/json" -H "X-Notify-Secret: $NOTIFY_SECRET" -d "$body")
+          jq 'del(.preview.html)' out.json || cat out.json
+          [ "$code" = "200" ]

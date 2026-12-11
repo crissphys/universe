@@ -1,4 +1,5 @@
 import { EXAM_BANKS, DEFAULT_EXAM_ID, getExamBank } from '../exam-data.js';
+import { SITE, standings, gradesEmail, digestEmail } from '../notify-lib.js';
 
 const RATE = new Map();
 
@@ -876,6 +877,12 @@ async function handleRankingSurveySummary(env) {
   var now = Date.now();
   if (rankingSurveySummaryCache && now - rankingSurveySummaryCache.at < 30000) return json(rankingSurveySummaryCache.data);
   var submissions = await firebase(env, SITE_ROOT + '/rankingSurvey2027_1/submissions', 'GET') || {};
+  var data = buildRankingSurveySummary(submissions, now);
+  rankingSurveySummaryCache = { at: now, data: data };
+  return json(data);
+}
+
+function buildRankingSurveySummary(submissions, now) {
   var careerRows = {};
   Object.keys(UNI_SURVEY_FACULTIES).forEach(function (faculty) {
     UNI_SURVEY_FACULTIES[faculty].forEach(function (career) {
@@ -903,9 +910,7 @@ async function handleRankingSurveySummary(env) {
       new Set(row.careers).forEach(function (career) { careerRows[career].admissionAny++; });
     }
   });
-  var data = { cycle: '2027-1', totals: totals, careers: Object.values(careerRows), updatedAt: now };
-  rankingSurveySummaryCache = { at: now, data: data };
-  return json(data);
+  return { cycle: '2027-1', totals: totals, careers: Object.values(careerRows), updatedAt: now };
 }
 
 function rankingSurveyFacultyForCareer(career) {
@@ -925,6 +930,8 @@ function publicRankingSurvey(row) {
     faculty: cleanText(row.faculty, 12),
     careers: Array.isArray(row.careers) ? row.careers.slice(0, 3).map(function (career) { return cleanText(career, 80); }) : [],
     showCode: row.showCode === true,
+    emailGrades: row.emailGrades === true,
+    emailDigest: row.emailDigest === true,
     updatedAt: Number(row.updatedAt) || 0
   };
 }
@@ -988,6 +995,8 @@ async function handleRankingSurvey(request, env, auth, method, data) {
     faculty,
     careers,
     showCode: route === 'cepreuni' && data.showCode === true,
+    emailGrades: route === 'cepreuni' && data.emailGrades === true,
+    emailDigest: data.emailDigest === true,
     userId: auth.id,
     email: auth.email,
     provider: 'google',
@@ -996,6 +1005,8 @@ async function handleRankingSurvey(request, env, auth, method, data) {
   };
   var existing = await firebase(env, submissionPath, 'GET');
   if (existing && Number(existing.createdAt)) survey.createdAt = Number(existing.createdAt);
+  // Sin volver a enviar las notas ya avisadas al mismo código.
+  if (existing && existing.gradesKey && existing.code === code) survey.gradesKey = cleanText(existing.gradesKey, 400);
 
   var ownerPath = '';
   var ownerWasCreated = false;
@@ -1025,6 +1036,73 @@ async function handleRankingSurvey(request, env, auth, method, data) {
   }
   rankingSurveySummaryCache = null;
   return json({ ok: true, survey: publicRankingSurvey(survey) });
+}
+
+/* ---------- correos: notas nuevas y resumen semanal (los dispara .github/workflows/notify.yml) ---------- */
+async function unsubscribeUrl(env, uid) {
+  return SITE + '/api/site/notify/unsubscribe?u=' + encodeURIComponent(uid) + '&t=' + await hmac(env.SESSION_SECRET, 'unsub:' + uid);
+}
+
+async function handleNotifyUnsubscribe(request, env) {
+  var url = new URL(request.url), uid = cleanId(url.searchParams.get('u')), token = String(url.searchParams.get('t') || '');
+  var ok = !!(uid && env.SESSION_SECRET && token === await hmac(env.SESSION_SECRET, 'unsub:' + uid));
+  if (ok) await firebase(env, SITE_ROOT + '/rankingSurvey2027_1/submissions/' + uid, 'PATCH', { emailGrades: false, emailDigest: false });
+  var msg = ok ? 'Listo. Ya no recibirás correos de UNIverse.' : 'Este enlace no es válido.';
+  return new Response('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNIverse</title>' +
+    '<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#08080a;color:#f4f4f5;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px">' +
+    '<div><p style="font-size:20px;font-weight:600;margin:0 0 16px">' + msg + '</p><a href="/ranking?vista=postulantes" style="color:#a1a1aa">Volver a UNIverse</a></div></body></html>',
+    { status: ok ? 200 : 400, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+
+async function sendMailBatch(env, mails) {
+  // Resend acepta hasta 100 correos por llamada.
+  for (var i = 0; i < mails.length; i += 100) {
+    var res = await fetch('https://api.resend.com/emails/batch', {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(mails.slice(i, i + 100))
+    });
+    if (!res.ok) throw new Error('mail_http_' + res.status + ' ' + (await res.text()).slice(0, 200));
+  }
+}
+
+async function handleNotifyRun(request, env, data) {
+  if (!env.NOTIFY_SECRET || !env.SESSION_SECRET) return json({ error: 'notify_disabled' }, 503);
+  var given = request.headers.get('X-Notify-Secret') || '';
+  if (await hmac(env.SESSION_SECRET, given) !== await hmac(env.SESSION_SECRET, env.NOTIFY_SECRET)) return json({ error: 'forbidden' }, 403);
+  data = data && typeof data === 'object' ? data : {};
+  var kind = data.kind === 'digest' ? 'digest' : data.kind === 'grades' ? 'grades' : '';
+  if (!kind) return json({ error: 'invalid_kind' }, 400);
+  var dryRun = data.dryRun === true;
+  if (!dryRun && !env.RESEND_API_KEY) return json({ error: 'mail_not_configured' }, 503);
+  var from = env.MAIL_FROM || 'UNIverse <avisos@universetostudy.com>';
+  var limit = Math.max(1, Math.min(900, Number(data.limit) || 900)); // límite de subpeticiones por ejecución
+
+  var asset = new URL('/universe-ui/data/cepre-2027-1-ranking.js?t=' + Date.now(), request.url);
+  var src = await (await fetch(asset.toString(), { cache: 'no-store' })).text();
+  var match = src.match(/window\.UNIVERSE_CEPRE_2027_1=(\{[\s\S]*\});?\s*$/);
+  if (!match) return json({ error: 'ranking_data_invalid' }, 500);
+  var st = standings(JSON.parse(match[1]));
+  var submissions = await firebase(env, SITE_ROOT + '/rankingSurvey2027_1/submissions', 'GET') || {};
+  var summary = kind === 'digest' ? buildRankingSurveySummary(submissions, Date.now()) : null;
+
+  var mails = [], marks = {}, skipped = 0;
+  for (var uid of Object.keys(submissions)) {
+    var row = submissions[uid];
+    if (!row || row.completed !== true || row.cycle !== '2027-1' || !row.email) continue;
+    if (kind === 'grades' && (row.emailGrades !== true || row.route !== 'cepreuni' || row.gradesKey === st.key)) continue;
+    if (kind === 'digest' && row.emailDigest !== true) continue;
+    if (mails.length >= limit) { skipped++; continue; }
+    var unsub = await unsubscribeUrl(env, uid);
+    var mail = kind === 'grades' ? gradesEmail(row, st, unsub) : digestEmail(row, summary, st, unsub);
+    if (!mail) continue;
+    mails.push({ from: from, to: [row.email], subject: mail.subject, html: mail.html, text: mail.text, headers: { 'List-Unsubscribe': '<' + unsub + '>' } });
+    if (kind === 'grades') marks[cleanId(uid) + '/gradesKey'] = st.key;
+  }
+  if (dryRun) return json({ ok: true, kind: kind, dryRun: true, count: mails.length, skipped: skipped, preview: mails[0] ? { subject: mails[0].subject, html: mails[0].html } : null });
+  if (mails.length) await sendMailBatch(env, mails);
+  if (Object.keys(marks).length) await firebase(env, SITE_ROOT + '/rankingSurvey2027_1/submissions', 'PATCH', marks);
+  return json({ ok: true, kind: kind, sent: mails.length, skipped: skipped });
 }
 
 async function handleComunicados(request, env, auth, method, path, data) {
@@ -1161,6 +1239,8 @@ async function handleSite(request, env, subpath) {
   var data = method === 'GET' || method === 'DELETE' ? undefined : await request.json().catch(function () { return {}; });
 
   if (path === '/ranking-survey-2027-1/summary' && method === 'GET') return handleRankingSurveySummary(env);
+  if (path === '/notify/unsubscribe' && method === 'GET') return handleNotifyUnsubscribe(request, env);
+  if (path === '/notify/run' && method === 'POST') return handleNotifyRun(request, env, data);
   if (path === '/ranking-survey-2027-1') return handleRankingSurvey(request, env, auth, method, data);
   if (path === '/library/favorites') return handleLibraryFavorites(request, env, auth, method, data);
 
