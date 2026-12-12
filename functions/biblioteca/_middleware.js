@@ -7,7 +7,7 @@ const PAGES = {
   manhattan: ['Manhattan'], rubinos: ['Rubiños'], rodo: ['Rodo'], librosuniversitarios: ['Libros universitarios', 'college'],
   literatura: ['Literatura'], pamer: ['Pamer'], sanmarcos: ['San Marcos'], trilce: ['Trilce'], megabyte: ['Megabyte'],
   delta: ['Delta'], mir: ['MIR Moscú'], moshera: ['Moshera'], editoriales: ['Otras editoriales'], cursos: ['Libros por curso'],
-  'autor/chang': ['Raymond Chang', 'chang'], 'autor/zemansky': ['Mark W. Zemansky', 'zemansky'], 'autor/stewart': ['James Stewart', 'stewart']
+  'autor/chang': ['Raymond Chang', 'chang'], 'autor/zemansky': ['Mark W. Zemansky', 'zemansky'], 'autor/stewart': ['James Stewart', 'stewart'], 'autor/venero': ['Jesús Armando Venero', 'venero']
 };
 
 // Authors moved from the university books to their own pages; old shared links follow them.

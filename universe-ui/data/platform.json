@@ -32319,6 +32319,107 @@
         "upcoming": false,
         "drivePreview": false
       }
+    ],
+    "venero": [
+      {
+        "catalog": "Matemática básica",
+        "section": "",
+        "title": "Matemática básica",
+        "url": "https://drive.google.com/file/d/1vZaUWVQwee-CbEImAyvqd12igl1oMkoF/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/mb-2d.jpg",
+        "series": "2.ª edición digital · 2024",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Matemática básica",
+        "section": "",
+        "title": "Matemática básica",
+        "url": "https://drive.google.com/file/d/1l7_wr7L68Jt2r2_O4VUn6kSuaHd4xCly/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/mb-1d.jpg",
+        "series": "1.ª edición digital · 2020",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Matemática básica",
+        "section": "",
+        "title": "Matemática básica",
+        "url": "https://drive.google.com/file/d/1iSgWpyD3ucgh-F2InEKntOlMsYa4vhDi/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/mb-1.jpg",
+        "series": "1.ª edición impresa · 1990",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Introducción al análisis",
+        "section": "",
+        "title": "Introducción al análisis matemático",
+        "url": "https://drive.google.com/file/d/1pPfId28gO32vnhtNO8phQQtVWawcUorZ/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/intro-2d.jpg",
+        "series": "2.ª edición digital · 2024",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Introducción al análisis",
+        "section": "",
+        "title": "Introducción al análisis matemático",
+        "url": "https://drive.google.com/file/d/1Umos7wPO9QFWVWOBLU90MpSujbomJEP9/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/intro-1.jpg",
+        "series": "1.ª edición impresa · 1995",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Análisis matemático",
+        "section": "",
+        "title": "Análisis matemático 1",
+        "url": "https://drive.google.com/file/d/1wDjippuwUUB-mwMvkG7fDSYh9_fwbHxD/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/am1-2d.jpg",
+        "series": "2.ª edición digital · 2024",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Análisis matemático",
+        "section": "",
+        "title": "Análisis matemático 1",
+        "url": "https://drive.google.com/file/d/1NspqeKjErN5KeVzJ7FJK3b7LQUOeWvsL/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/am1-2.jpg",
+        "series": "2.ª edición · 2010",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Análisis matemático",
+        "section": "",
+        "title": "Análisis matemático 2",
+        "url": "https://drive.google.com/file/d/1hvdCsvfiD3IRK3o0LapQrrxy3Q69m79B/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/am2-2.jpg",
+        "series": "2.ª edición · 2012",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      },
+      {
+        "catalog": "Análisis matemático",
+        "section": "",
+        "title": "Análisis matemático 2",
+        "url": "https://drive.google.com/file/d/1AAinh960NU__PENeUkJkxOtipRFxr_Js/view?usp=drive_link",
+        "image": "/biblioteca/autor/venero/assets/am2-1d.jpg",
+        "series": "1.ª edición digital · 2020",
+        "author": "J. Armando Venero B.",
+        "upcoming": false,
+        "drivePreview": false
+      }
     ]
   },
   "collegeLinks": [],

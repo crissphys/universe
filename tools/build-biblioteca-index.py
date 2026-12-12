@@ -27,7 +27,8 @@ SETS = [
 ]
 # independent authors, each with a page at /biblioteca/autor/<slug>
 AUTHORS = [('autor/chang', 'chang', 'Raymond Chang'), ('autor/zemansky', 'zemansky', 'Mark W. Zemansky'),
-           ('autor/stewart', 'stewart', 'James Stewart')]
+           ('autor/stewart', 'stewart', 'James Stewart'),
+           ('autor/venero', 'venero', 'Jesús Armando Venero')]
 # every author book ends its series line with the year; these files print none and no catalogue settles it
 UNDATED = {'1SQnDZyNdS', '1HfH_faFyD', '1TzYdrsOnc', '1NVJSpQJiV'}
 # archives that live on their own pages: key, name, url, singular, plural
