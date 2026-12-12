@@ -5,7 +5,8 @@ import { onRequest } from '../functions/api/[[path]].js';
 
 const seen = [];
 globalThis.fetch = async (u, init = {}) => {
-  const body = JSON.parse(init.body), text = body.messages[0].content;
+  const body = JSON.parse(init.body), c = body.messages[0].content;
+  const text = Array.isArray(c) ? c.map(p => p.text || '<img src="' + p.image_url.url + '" />').join(' ') : c;
   seen.push({ model: body.model, text });
   if (/pizarra digital/.test(text)) return Response.json({ choices: [{ message: { content: 'f(x) = -|x| dibujada como una V invertida con vértice en (0,0).' } }] });
   if (/PREGUNTA 2/.test(text) && body.model.includes('kimi')) return new Response('down', { status: 503 }); // cae al modelo de respaldo

@@ -1324,7 +1324,7 @@ async function handleSimulacros(request, env, auth, method, path, data) {
 // con el enunciado, la solución de referencia y el puntaje impreso; la pizarra de la pregunta la transcribe antes un
 // modelo con visión, y también recibe lo que el estudiante calculó en la calculadora mientras estaba en esa pregunta.
 var GRADER_MODELS = ['moonshotai/kimi-k3.1-pro', 'nvidia/nemotron-3-ultra-550b-a55b'];
-var BOARD_MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
+var BOARD_MODELS = ['nvidia/nemotron-3.5-super-vl-120b-a12b', 'google/gemma-3-12b-it'];
 
 async function nvidiaChat(env, model, content, maxTokens, timeoutMs) {
   var controller = new AbortController();
@@ -1382,7 +1382,8 @@ async function handleDesarrollo(request, env, method, path, data) {
     var prompt = 'Esta es la pizarra digital donde un estudiante resolvió la pregunta ' + q.n + ' de un examen de Cálculo Diferencial. ' +
       'Transcribe fielmente TODO lo que escribió (fórmulas en LaTeX, en orden de arriba abajo) y, si dibujó una gráfica, descríbela con precisión: ejes, ' +
       'asíntotas, cortes, puntos marcados con sus valores, forma y concavidad de cada rama. No corrijas ni completes nada: solo transcribe. Si está vacía, responde VACIA.';
-    boardText[q.n] = await nvidiaChat(env, BOARD_MODEL, prompt + ' <img src="' + img + '" />', 1500, 60000);
+    var content = [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: img } }];
+    for (var i = 0; i < BOARD_MODELS.length && !boardText[q.n]; i++) boardText[q.n] = await nvidiaChat(env, BOARD_MODELS[i], content, 4000, 70000);
   }));
 
   // 2) Corrección por pregunta.
