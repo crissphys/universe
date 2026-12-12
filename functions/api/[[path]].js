@@ -1323,8 +1323,9 @@ async function handleSimulacros(request, env, auth, method, path, data) {
 // Exámenes de desarrollo (/simulacrosuni #fc-calculo/...): no tienen clave. Cada pregunta la corrige un modelo de texto
 // con el enunciado, la solución de referencia y el puntaje impreso; la pizarra de la pregunta la transcribe antes un
 // modelo con visión, y también recibe lo que el estudiante calculó en la calculadora mientras estaba en esa pregunta.
-var GRADER_MODELS = ['moonshotai/kimi-k3.1-pro', 'nvidia/nemotron-3-ultra-550b-a55b'];
-var BOARD_MODELS = ['nvidia/nemotron-3.5-super-vl-120b-a12b', 'google/gemma-3-12b-it'];
+// La API gratuita de NVIDIA a veces responde 503 "Overloaded" (cola llena): se reintenta con otros modelos y con espera.
+var GRADER_MODELS = ['moonshotai/kimi-k3.1-pro', 'nvidia/nemotron-3-ultra-550b-a55b', 'mistralai/mistral-large-4-1t-a52b', 'moonshotai/kimi-k3.1-pro', 'z-ai/glm-5.3-flash', 'nvidia/nemotron-3-ultra-550b-a55b'];
+var BOARD_MODELS = ['nvidia/nemotron-3.5-super-vl-120b-a12b', 'google/gemma-3-12b-it', 'nvidia/nemotron-3.5-super-vl-120b-a12b'];
 
 async function nvidiaChat(env, model, content, maxTokens, timeoutMs) {
   var controller = new AbortController();
@@ -1429,7 +1430,9 @@ async function handleDesarrollo(request, env, method, path, data) {
       text = await nvidiaChat(env, (i === 0 && env.NVIDIA_GRADER_MODEL) || GRADER_MODELS[i], prompt, 6000, 110000);
       if (text && !extractJsonObjectFromText(text)) { gradeFail[q.n + '.' + i] = 'unparsable: ' + text.slice(0, 160); text = null; }
       else if (!text) gradeFail[q.n + '.' + i] = (nvidiaChat.lastError || 'empty') + ' (' + (Date.now() - t0) + ' ms)';
+      if (!text && i < GRADER_MODELS.length - 1) await new Promise(function (r) { setTimeout(r, 1500 + 1500 * i); });
     }
+    if (text) gradeFail = Object.fromEntries(Object.entries(gradeFail).filter(function (e) { return e[0].split('.')[0] !== String(q.n); }));
     var parsed = text ? extractJsonObjectFromText(text) : null;
     var items = parsed && Array.isArray(parsed.items) ? parsed.items : null;
     return units.map(function (u) {
