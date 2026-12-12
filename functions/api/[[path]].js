@@ -1336,10 +1336,11 @@ async function nvidiaChat(env, model, content, maxTokens, timeoutMs) {
       body: JSON.stringify({ model: model, messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: maxTokens }),
       signal: controller.signal
     });
-    if (!res.ok) return null;
+    if (!res.ok) { nvidiaChat.lastError = res.status + ' ' + (await res.text()).slice(0, 200); return null; }
     var data = await res.json();
     return String(data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '').trim() || null;
-  } catch (_) {
+  } catch (e) {
+    nvidiaChat.lastError = String(e && e.name || e);
     return null;
   } finally {
     clearTimeout(timer);
@@ -1375,7 +1376,7 @@ async function handleDesarrollo(request, env, method, path, data) {
   var calc = data.calc && typeof data.calc === 'object' ? data.calc : {};
 
   // 1) Pizarras: transcripción de lo escrito y dibujado, una por pregunta.
-  var boardText = {};
+  var boardText = {}, boardFail = {};
   await Promise.all(exam.questions.map(async function (q) {
     var img = String(boards[q.n] || '');
     if (!img || img.length > 600000 || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(img)) return;
@@ -1384,6 +1385,7 @@ async function handleDesarrollo(request, env, method, path, data) {
       'asíntotas, cortes, puntos marcados con sus valores, forma y concavidad de cada rama. No corrijas ni completes nada: solo transcribe. Si está vacía, responde VACIA.';
     var content = [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: img } }];
     for (var i = 0; i < BOARD_MODELS.length && !boardText[q.n]; i++) boardText[q.n] = await nvidiaChat(env, BOARD_MODELS[i], content, 4000, 70000);
+    if (!boardText[q.n]) boardFail[q.n] = nvidiaChat.lastError || 'empty';
   }));
 
   // 2) Corrección por pregunta.
@@ -1437,7 +1439,7 @@ async function handleDesarrollo(request, env, method, path, data) {
   }));
   var flat = [].concat.apply([], results);
   var total = flat.reduce(function (a, r) { return a + (r.pts || 0); }, 0);
-  return json({ ok: true, exam: exam.id, total: Math.round(total * 100) / 100, max: 20, complete: flat.every(function (r) { return r.pts !== null; }), units: flat, gradedAt: Date.now() });
+  return json({ ok: true, exam: exam.id, total: Math.round(total * 100) / 100, max: 20, complete: flat.every(function (r) { return r.pts !== null; }), units: flat, boardsRead: Object.keys(boardText).filter(function (n) { return boardText[n]; }), boardsFailed: boardFail, gradedAt: Date.now() });
 }
 
 // Library favorites: the star on a book (catalogo.js) is a public vote. One vote per account, or per device
