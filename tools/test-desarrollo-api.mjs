@@ -22,23 +22,23 @@ const call = async body => {
 };
 
 const png = 'data:image/jpeg;base64,' + Buffer.from('fake').toString('base64');
-let r = await call({ exam: '2025-2', answers: { '1a': { lines: ['f(x)=-|x|'] }, '2a': { fields: { L: '1' } } }, boards: { 1: png }, calc: { 1: [['2+\\cos\\pi', '1']] } });
-assert.equal(r.status, 200);
-const by = Object.fromEntries(r.body.units.map(u => [u.id, u]));
+const body = { exam: '2025-2', answers: { '1a': { lines: ['f(x)=-|x|'] }, '2a': { fields: { L: '1' } } }, boards: { 1: png }, calc: { 1: [['2+\\cos\\pi', '1']] } };
+const by = {};
+for (const q of [1, 2, 3]) { const r = await call({ ...body, q }); assert.equal(r.status, 200); assert.equal(r.body.units.length, 1); Object.assign(by, Object.fromEntries(r.body.units.map(u => [u.id, u]))); }
 assert.equal(by.q1.pts, 4, 'score is clamped to the max');
 assert.equal(by.q2.pts, 4, 'fallback model graded q2');
 assert.equal(by.q3.pts, 0); assert.equal(by.q3.comment, 'Sin respuesta.');
-assert.equal(r.body.total, 8); assert.equal(r.body.complete, true);
 const q1 = seen.find(s => /PREGUNTA 1/.test(s.text)).text;
 assert.ok(q1.includes('f(x)=-|x|') && q1.includes('V invertida') && q1.includes('2+\\cos\\pi = 1'), 'grader sees answer, board and calculator');
 assert.ok(seen.some(s => s.model.includes('-vl-') && s.text.includes('<img src="' + png)), 'board went to the vision model');
 assert.ok(!seen.some(s => /PREGUNTA 3/.test(s.text)), 'empty question is not sent');
 
-// 2024-2 se califica por parte (1a, 1b, …): 11 unidades.
+// 2024-2 se califica por parte: la pregunta 1 tiene 4 unidades (1a–1d).
 seen.length = 0;
-r = await call({ exam: '2024-2', answers: { '1a': { vf: 'F', text: 'contraejemplo' } } });
-assert.equal(r.body.units.length, 11); assert.equal(r.body.units.find(u => u.id === '1a').pts, 1);
+const r = await call({ exam: '2024-2', q: 1, answers: { '1a': { vf: 'F', text: 'contraejemplo' } } });
+assert.equal(r.body.units.length, 4); assert.equal(r.body.units.find(u => u.id === '1a').pts, 1);
 
-assert.equal((await call({ exam: 'nope' })).status, 400);
+assert.equal((await call({ exam: 'nope', q: 1 })).status, 400);
+assert.equal((await call({ exam: '2025-2', q: 9 })).status, 400);
 assert.equal((await onRequest({ request: new Request('https://site.test/api/site/desarrollo/grade', { method: 'POST', body: '{}' }), env: {} })).status, 503);
 console.log('ok');

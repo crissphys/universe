@@ -1368,10 +1368,16 @@ async function handleDesarrollo(request, env, method, path, data) {
   if (path !== '/desarrollo/grade' || method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
   if (!env.NVIDIA_API_KEY) return json({ error: 'model_not_configured' }, 503);
   if (Number(request.headers.get('Content-Length') || 0) > 3500000) return json({ error: 'payload_too_large' }, 413);
-  if (!rateLimit(request, 'desk-grade', 4, 600000)) return json({ error: 'rate_limited' }, 429);
+  // Una petición por pregunta (la página las manda en paralelo): Cloudflare corta toda respuesta que pase de 100 s.
+  if (!rateLimit(request, 'desk-grade', 30, 600000)) return json({ error: 'rate_limited' }, 429);
   data = data && typeof data === 'object' ? data : {};
   var exam = DESK_FINALS.find(function (e) { return e.id === data.exam; });
   if (!exam) return json({ error: 'unknown_exam' }, 400);
+  var only = exam.questions.find(function (q) { return q.n === Number(data.q); });
+  if (!only) return json({ error: 'unknown_question' }, 400);
+  exam = { id: exam.id, questions: [only] };
+  var deadline = Date.now() + 80000;
+  var left = function () { return deadline - Date.now(); };
   var answers = data.answers && typeof data.answers === 'object' ? data.answers : {};
   var boards = data.boards && typeof data.boards === 'object' ? data.boards : {};
   var calc = data.calc && typeof data.calc === 'object' ? data.calc : {};
@@ -1385,7 +1391,7 @@ async function handleDesarrollo(request, env, method, path, data) {
       'Transcribe fielmente TODO lo que escribió (fórmulas en LaTeX, en orden de arriba abajo) y, si dibujó una gráfica, descríbela con precisión: ejes, ' +
       'asíntotas, cortes, puntos marcados con sus valores, forma y concavidad de cada rama. No corrijas ni completes nada: solo transcribe. Si está vacía, responde VACIA.';
     var content = [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: img } }];
-    for (var i = 0; i < BOARD_MODELS.length && !boardText[q.n]; i++) boardText[q.n] = await nvidiaChat(env, BOARD_MODELS[i], content, 4000, 70000);
+    for (var i = 0; i < BOARD_MODELS.length && !boardText[q.n] && left() > 50000; i++) boardText[q.n] = await nvidiaChat(env, BOARD_MODELS[i], content, 4000, Math.min(30000, left() - 45000));
     if (!boardText[q.n]) boardFail[q.n] = nvidiaChat.lastError || 'empty';
   }));
 
@@ -1425,12 +1431,12 @@ async function handleDesarrollo(request, env, method, path, data) {
       calcRows.length ? '\nCálculos que hizo en la calculadora:\n' + calcRows.join('\n') : ''
     ].join('\n');
     var text = null;
-    for (var i = 0; i < GRADER_MODELS.length && !text; i++) {
+    for (var i = 0; i < GRADER_MODELS.length && !text && left() > 8000; i++) {
       var t0 = Date.now();
-      text = await nvidiaChat(env, (i === 0 && env.NVIDIA_GRADER_MODEL) || GRADER_MODELS[i], prompt, 6000, 110000);
+      text = await nvidiaChat(env, (i === 0 && env.NVIDIA_GRADER_MODEL) || GRADER_MODELS[i], prompt, 6000, Math.min(60000, left()));
       if (text && !extractJsonObjectFromText(text)) { gradeFail[q.n + '.' + i] = 'unparsable: ' + text.slice(0, 160); text = null; }
       else if (!text) gradeFail[q.n + '.' + i] = (nvidiaChat.lastError || 'empty') + ' (' + (Date.now() - t0) + ' ms)';
-      if (!text && i < GRADER_MODELS.length - 1) await new Promise(function (r) { setTimeout(r, 1500 + 1500 * i); });
+      if (!text && i < GRADER_MODELS.length - 1 && left() > 12000) await new Promise(function (r) { setTimeout(r, 1500 + 1000 * i); });
     }
     if (text) gradeFail = Object.fromEntries(Object.entries(gradeFail).filter(function (e) { return e[0].split('.')[0] !== String(q.n); }));
     var parsed = text ? extractJsonObjectFromText(text) : null;

@@ -1,6 +1,6 @@
 // Exámenes de desarrollo (finales UNI): se responden con teclado matemático, casillas, pizarra y calculadora,
 // y los corrige una IA en /api/site/desarrollo/grade. La IA ve las respuestas, la pizarra de cada pregunta y lo calculado.
-import {FINALS, GROUP, units} from '/simulacrosuni/data/calculo-fc/index.js?v=20261211-sx41';
+import {FINALS, GROUP, units} from '/simulacrosuni/data/calculo-fc/index.js?v=20261211-sx42';
 
 export {FINALS, GROUP};
 const STORE = 'universe-desarrollo-v1';
@@ -255,13 +255,23 @@ function worked(a) {
 
 // ─── Corrección y resultados ───
 const ERR = {rate_limited: 'Demasiadas correcciones seguidas. Espera unos minutos y vuelve a intentarlo.', payload_too_large: 'Tus pizarras pesan demasiado. Borra trazos sobrantes y vuelve a intentarlo.', model_not_configured: 'La corrección con IA no está disponible ahora.'};
-async function grade(exam) {
-  const r = recordOf(exam.id);
-  const boards = Object.fromEntries(Object.entries(r.boards || {}).map(([n, b]) => [n, boardImage(b)]).filter(([, v]) => v));
-  const res = await fetch('/api/site/desarrollo/grade', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({exam: exam.id, answers: r.answers, boards, calc: r.calc})});
-  const j = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(ERR[j.error] || 'No se pudo corregir. Revisa tu conexión y vuelve a intentarlo.');
-  return j;
+// Una petición por pregunta, en paralelo; solo se piden las que aún no tienen nota. Devuelve todas las unidades del examen.
+async function grade(exam, prev) {
+  const r = recordOf(exam.id), done = Object.fromEntries((prev?.units || []).filter(u => u.pts !== null).map(u => [u.id, u]));
+  const all = units(exam), errors = [];
+  const todo = exam.questions.filter(q => all.some(u => u.n === q.n && !done[u.id]));
+  await Promise.all(todo.map(async q => {
+    const img = boardImage(r.boards?.[q.n]);
+    const answers = Object.fromEntries(q.parts.map(p => [p.id, r.answers[p.id]]).filter(([, a]) => a));
+    try {
+      const res = await fetch('/api/site/desarrollo/grade', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({exam: exam.id, q: q.n, answers, boards: img ? {[q.n]: img} : {}, calc: {[q.n]: r.calc?.[q.n] || []}})});
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) { errors.push(j.error); return; }
+      for (const u of j.units) if (u.pts !== null) done[u.id] = u;
+    } catch { errors.push('network'); }
+  }));
+  if (!Object.keys(done).length && errors.length) throw new Error(ERR[errors[0]] || 'No se pudo corregir. Revisa tu conexión y vuelve a intentarlo.');
+  return {units: all.map(u => done[u.id] || {id: u.id, max: u.max, pts: null, comment: 'No se pudo corregir esta pregunta. Vuelve a intentarlo.'})};
 }
 async function results(root, exam, h) {
   const r = recordOf(exam.id);
@@ -271,9 +281,8 @@ async function results(root, exam, h) {
     root.innerHTML = `${head}<section class="sx-score dx-grading"><div class="sx-scoremain"><span class="sx-kind">${GROUP.kind} · ${GROUP.title}</span><h2>${exam.title}</h2>
       <p class="dx-wait" role="status"><i aria-hidden="true"></i>${r.result ? 'Terminando la corrección…' : 'La IA está corrigiendo tu examen…'}<small>Lee tus respuestas, tu pizarra y tus cálculos. Puede tardar hasta dos minutos.</small></p></div></section>`;
     try {
-      const g = await grade(exam), cur = recordOf(exam.id);
+      const g = await grade(exam, r.result), cur = recordOf(exam.id);
       if (!cur || cur.start !== r.start) return;
-      if (cur.result) g.units = g.units.map(u => u.pts === null ? cur.result.units.find(x => x.id === u.id && x.pts !== null) || u : u); // conserva lo ya corregido
       g.total = Math.round(g.units.reduce((a, u) => a + (u.pts || 0), 0) * 100) / 100; g.complete = g.units.every(u => u.pts !== null);
       cur.result = g; put(exam.id, cur);
     } catch (e) {
