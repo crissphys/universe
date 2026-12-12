@@ -1,4 +1,5 @@
-/* CEPREUNI · biblioteca de exámenes. Datos: examenes.json (una sección por evaluación, archivos en Drive). */
+/* CEPREUNI · biblioteca de exámenes y reforzamientos. Datos: examenes.json (una sección por evaluación) y reforzamientos.json
+   (tools/build-cepreuni-reforzamientos.py); archivos en Drive. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -17,8 +18,12 @@
     '6pc': { code: '6PC', short: '6.ª PC', long: '6.ª práctica calificada', weeks: '17–18', keys: 'pc6 sexta practica' },
     '7pc': { code: '7PC', short: '7.ª PC', long: '7.ª práctica calificada', weeks: '19–20', keys: 'pc7 septima practica' },
     'examen-final': { code: 'EF', short: 'Examen final', long: 'Examen final', weeks: '15–20', keys: 'ef final examen', big: true },
+    extra: { code: 'Extra', short: 'Material general', long: 'Material general', weeks: '', keys: 'general otros extra' }, // solo reforzamientos
   };
-  const OLD = 'antes', SETS = 'colecciones';
+  const OLD = 'antes', SETS = 'colecciones', OTHER = 'Otros';
+  const COURSE_ORDER = ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Física', 'Química'];
+  const SRC = { ex: '/cepreuni/examenes/examenes.json?v=20261114', re: '/cepreuni/examenes/reforzamientos.json?v=20261211' };
+  const SUB = { ex: 'Prácticas calificadas, parciales y finales desde 1992', re: 'Reforzamientos y repasos de cada prueba' };
   const CHEV = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
   const PREV = CHEV('M12.5 4.5 7 10l5.5 5.5'), NEXT = CHEV('M7.5 4.5 13 10l-5.5 5.5');
 
@@ -50,10 +55,12 @@
   const evalsEl = $('.x-evals'), cyclesEl = $('.x-cycles'), res = $('#res'), consoleEl = $('.console');
   const viewer = $('.x-viewer'), frame = $('.x-frame', viewer);
   const params = new URLSearchParams(location.search);
-  const state = { q: '', ev: '', cycle: '' };
+  const tabs = document.querySelectorAll('.x-tabs button'), folderLink = $('[data-folder]'), sub = $('#hero-title .h1-sub');
+  const state = { q: '', ev: '', cycle: '' }; // en reforzamientos, cycle guarda el curso
   let docs = [], byId = new Map(), cycles = [], list = [], openIdx = -1, intro = true;
+  let kind = params.get('tipo') === 'reforzamientos' ? 're' : 'ex';
 
-  const cycleOf = d => (d.set ? SETS : d.key < 20230 ? OLD : d.cycle);
+  const cycleOf = d => (kind === 're' ? d.course || OTHER : d.set ? SETS : d.key < 20230 ? OLD : d.cycle);
   const match = (d, words) => words.every(w => d.h.includes(w));
   function filtered(skip) {
     const words = fold(state.q).split(/\s+/).filter(Boolean);
@@ -65,6 +72,18 @@
 
   function card(d, i, mode) {
     const e = EVAL[d.ev];
+    if (kind === 're') {
+      // Con un curso elegido el título es la prueba; si no, el curso (o el nombre del material).
+      const head = mode === 'cycle' && d.course ? e.short : d.title;
+      const meta = [mode === 'flat' && e.short, esc(d.cycle), esc(d.note), d.pages && `${d.pages.length} fotos`,
+        ...d.tags.map(t => (t === 'Solucionario' || t === 'Fijas' ? `<mark>${t}</mark>` : t))].filter(Boolean);
+      return `<li style="--i:${Math.min(i, 9)}"><a class="x-card" href="${esc(d.url)}" target="_blank" rel="noopener" data-id="${esc(d.id)}">`
+        + `<span class="x-thumb"><em class="is-word" aria-hidden="true">${esc(d.course || e.code)}</em>`
+        + `<img src="${thumb(d.id, 480)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="400" alt="">`
+        + `<b class="x-badge${e.big ? ' is-big' : ''}">${e.code}</b></span>`
+        + `<strong>${esc(head)}</strong>${meta.length ? `<small>${meta.join(' · ')}</small>` : ''}`
+        + '</a></li>';
+    }
     // Con un ciclo elegido el título es la evaluación; si no, el ciclo.
     const head = mode === 'cycle' && !d.set ? e.short : d.title;
     const lead = mode === 'cycle' && !d.set ? d.title : mode === 'flat' || mode === 'cycle' ? e.short : '';
@@ -86,25 +105,26 @@
     evalsEl.innerHTML = `<button type="button" data-ev="" aria-pressed="${!state.ev}">Todas<span>${byEv.length}</span></button>`
       + Object.entries(EVAL).map(([k, e]) => {
         const n = byEv.filter(d => d.ev === k).length;
+        if (k === 'extra' && !n && state.ev !== k) return '';
         return `<button type="button" data-ev="${k}" aria-pressed="${state.ev === k}"${n || state.ev === k ? '' : ' disabled'}>${e.short}<span>${n}</span></button>`;
       }).join('');
     cyclesEl.innerHTML = `<button type="button" data-cycle="" aria-pressed="${!state.cycle}">Todos<span>${byCycle.length}</span></button>`
       + cycles.map(c => [c, byCycle.filter(d => cycleOf(d) === c).length]).filter(([c, n]) => n || c === state.cycle)
-        .map(([c, n]) => `<button type="button" data-cycle="${c}" aria-pressed="${state.cycle === c}"${/^\d/.test(c) ? ' class="is-num"' : ''}>${c === OLD ? 'Antes de 2023' : c === SETS ? 'Colecciones' : c}<span>${n}</span></button>`).join('');
+        .map(([c, n]) => `<button type="button" data-cycle="${esc(c)}" aria-pressed="${state.cycle === c}"${/^\d/.test(c) ? ' class="is-num"' : ''}>${esc(cycleLabel(c))}<span>${n}</span></button>`).join('');
 
     count.textContent = flat ? hits.length : '';
     clearBtn.hidden = !state.q;
     let html;
     if (!hits.length) {
       list = [];
-      html = `<div class="x-empty"><h2>${flat ? `Sin resultados para «${esc(state.q.trim())}»` : 'No hay exámenes con estos filtros'}</h2><button type="button" data-reset>Ver todos</button></div>`;
+      html = `<div class="x-empty"><h2>${flat ? `Sin resultados para «${esc(state.q.trim())}»` : `No hay ${kind === 're' ? 'material' : 'exámenes'} con estos filtros`}</h2><button type="button" data-reset>Ver todos</button></div>`;
     } else if (state.ev || state.cycle || flat) {
       // Una sola grilla: por evaluación (más reciente primero) o el ciclo completo en orden de evaluación.
       const mode = flat ? 'flat' : state.ev ? 'ev' : 'cycle';
       list = mode === 'cycle' ? sortCycle(hits) : sortNew(hits);
       const e = EVAL[state.ev];
-      const h = mode === 'ev' ? `<h2>${e.long}<span>${list.length}</span><i>Semanas ${e.weeks}</i></h2>`
-        : mode === 'cycle' ? `<h2>${state.cycle === OLD ? 'Antes de 2023' : state.cycle === SETS ? 'Colecciones' : `Ciclo ${state.cycle}`}<span>${list.length}</span></h2>` : '';
+      const h = mode === 'ev' ? `<h2>${e.long}<span>${list.length}</span>${weeks(e)}</h2>`
+        : mode === 'cycle' ? `<h2>${esc(kind === 're' || !/^\d/.test(state.cycle) ? cycleLabel(state.cycle) : `Ciclo ${state.cycle}`)}<span>${list.length}</span></h2>` : '';
       html = `<section class="x-sec">${h}<ul class="x-grid">${list.map((d, i) => card(d, i, mode === 'ev' ? 'ev' : mode)).join('')}</ul></section>`;
     } else {
       // Vista inicial: una fila por evaluación.
@@ -113,7 +133,7 @@
         const l = sortNew(hits.filter(d => d.ev === k));
         if (!l.length) return '';
         list.push(...l);
-        return `<section class="x-sec" id="e-${k}"><h2><button type="button" class="x-more" data-ev="${k}">${e.long}<span>${l.length}</span>${NEXT}</button><i>Semanas ${e.weeks}</i>${nav}</h2>`
+        return `<section class="x-sec" id="e-${k}"><h2><button type="button" class="x-more" data-ev="${k}">${e.long}<span>${l.length}</span>${NEXT}</button>${weeks(e)}${nav}</h2>`
           + `<div class="x-railbox"><ul class="x-rail">${l.map((d, i) => card(d, i, 'ev')).join('')}</ul></div></section>`;
       }).join('');
     }
@@ -125,8 +145,12 @@
     syncUrl();
   }
 
+  function cycleLabel(c) { return c === OLD ? 'Antes de 2023' : c === SETS ? 'Colecciones' : c; }
+  function weeks(e) { return e.weeks ? `<i>Semanas ${e.weeks}</i>` : ''; }
+
   function syncUrl() {
     const p = new URLSearchParams();
+    if (kind === 're') p.set('tipo', 'reforzamientos');
     if (state.ev) p.set('e', state.ev);
     if (state.cycle) p.set('ciclo', state.cycle);
     if (openIdx > -1 && list[openIdx]) p.set('doc', list[openIdx].id);
@@ -147,12 +171,18 @@
     if (!d) return;
     openIdx = idx;
     const e = EVAL[d.ev];
-    vTitle.textContent = d.set ? `${e.short} · ${d.title}` : `${e.short} · ${d.cycle || d.title}`;
-    vMeta.textContent = [e.long, ...d.tags].join(' · ');
+    vTitle.textContent = kind === 're' ? `${e.short} · ${d.title}` : d.set ? `${e.short} · ${d.title}` : `${e.short} · ${d.cycle || d.title}`;
+    vMeta.textContent = (kind === 're' ? [e.long, d.cycle, d.note, ...d.tags] : [e.long, ...d.tags]).filter(Boolean).join(' · ');
     vOpen.href = d.url;
     vPos.textContent = `${idx + 1} / ${list.length}`;
     vPrev.disabled = idx === 0;
     vNext.disabled = idx === list.length - 1;
+    if (d.pages) { // fotos sueltas: todas las páginas en una columna
+      frame.classList.add('is-ready');
+      frame.innerHTML = `<div class="x-pages">${d.pages.map((id, n) => `<img src="${thumb(id, 1600)}" alt="Página ${n + 1}" referrerpolicy="no-referrer" loading="${n < 2 ? 'eager' : 'lazy'}">`).join('')}</div>`;
+      syncUrl();
+      return;
+    }
     // La primera página aparece al instante; el PDF completo la reemplaza al cargar.
     frame.classList.remove('is-ready');
     frame.innerHTML = `<img class="x-poster" src="${thumb(d.id, 1000)}" alt="" referrerpolicy="no-referrer"><span class="x-loading" role="status">Cargando documento</span>`
@@ -225,31 +255,63 @@
   totop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
   /* ---------- Carga ---------- */
-  fetch('/cepreuni/examenes/examenes.json?v=20261114').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  const sets = {};
+  const rank = c => (c === OTHER ? 99 : COURSE_ORDER.includes(c) ? COURSE_ORDER.indexOf(c) : 50);
+  function prep(k, data) {
     const order = Object.keys(EVAL);
-    docs = data.sections.filter(s => EVAL[s.id]).flatMap(s => s.documents.map(doc => parse(doc, s.id)));
-    docs.forEach((d, i) => {
+    const all = k === 'ex'
+      ? data.sections.filter(s => EVAL[s.id]).flatMap(s => s.documents.map(doc => parse(doc, s.id)))
+      : data.docs.filter(r => EVAL[r.e]).map(r => ({
+        id: r.i, url: `https://drive.google.com/file/d/${encodeURIComponent(r.i)}/view`, ev: r.e, cycle: r.y, course: r.c,
+        title: r.c || r.n || 'Material', note: r.c ? r.n || '' : '', key: r.k, set: false, tags: r.t || [], raw: r.n || '', pages: r.p,
+      }));
+    const ids = new Map();
+    all.forEach((d, i) => {
       const e = EVAL[d.ev];
       d.i = i; d.e = order.indexOf(d.ev);
-      d.h = fold([d.raw, d.title, d.cycle, e.code, e.short, e.long, e.keys, ...d.tags, d.set ? 'coleccion' : ''].join(' '));
-      byId.set(d.id, d);
+      d.h = fold([d.raw, d.title, d.cycle, d.course, d.note, e.code, e.short, e.long, e.keys, ...d.tags, d.set ? 'coleccion' : ''].join(' '));
+      ids.set(d.id, d);
     });
-    const recent = [...new Set(docs.filter(d => !d.set && d.key >= 20230).sort((a, b) => b.key - a.key).map(d => d.cycle))];
-    cycles = [...recent, OLD, SETS];
-    const years = docs.filter(d => !d.set && d.key).map(d => Math.floor(d.key >= 10000 ? d.key / 10 : d.key));
-    $('[data-stat="docs"]').textContent = docs.length;
-    $('[data-stat="range"]').textContent = `${Math.min(...years)}–${Math.max(...years)}`;
-    if (EVAL[params.get('e')]) state.ev = params.get('e');
-    if (cycles.includes(params.get('ciclo'))) state.cycle = params.get('ciclo');
-    render();
+    const cyc = k === 're' ? [...new Set(all.map(d => d.course || OTHER))].sort((a, b) => rank(a) - rank(b))
+      : [...new Set(all.filter(d => !d.set && d.key >= 20230).sort((a, b) => b.key - a.key).map(d => d.cycle)), OLD, SETS];
+    const years = all.filter(d => !d.set && d.key).map(d => Math.floor(d.key >= 10000 ? d.key / 10 : d.key));
+    return { docs: all, byId: ids, cycles: cyc, range: years.length ? `${Math.min(...years)}–${Math.max(...years)}` : '' };
+  }
+  const get = k => (sets[k] ? Promise.resolve(sets[k]) : fetch(SRC[k]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => (sets[k] = prep(k, data))));
+
+  function use(k) {
+    kind = k;
+    tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === k));
+    sub.textContent = SUB[k];
+    folderLink.hidden = k === 're'; // los reforzamientos vienen de varias carpetas
+    q.placeholder = k === 're' ? 'Buscar física, 3PC, 2026-1…' : 'Buscar 2024-1, 3PC, final…';
+    cyclesEl.setAttribute('aria-label', k === 're' ? 'Curso' : 'Ciclo');
+    return get(k).then(s => {
+      if (kind !== k) return;
+      ({ docs, byId, cycles } = s);
+      if (!cycles.includes(state.cycle)) state.cycle = '';
+      if (state.ev && !docs.some(d => d.ev === state.ev)) state.ev = '';
+      $('[data-stat="docs"]').textContent = docs.length;
+      $('[data-stat="range"]').textContent = s.range;
+      render();
+    });
+  }
+  function fail() {
+    res.setAttribute('aria-busy', 'false');
+    res.innerHTML = '<div class="x-empty"><h2>No se pudo cargar la biblioteca</h2><button type="button" onclick="location.reload()">Reintentar</button></div>';
+  }
+
+  // Cambiar de pestaña conserva la prueba elegida y la búsqueda.
+  $('.x-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.kind !== kind) use(b.dataset.kind).catch(fail); });
+
+  if (EVAL[params.get('e')]) state.ev = params.get('e');
+  state.cycle = params.get('ciclo') || '';
+  use(kind).then(() => {
     onScroll();
     const deep = params.get('doc');
     if (deep && byId.has(deep)) {
       if (!list.some(d => d.id === deep)) { state.ev = byId.get(deep).ev; state.cycle = ''; render(); }
       open(deep);
     }
-  }).catch(() => {
-    res.setAttribute('aria-busy', 'false');
-    res.innerHTML = '<div class="x-empty"><h2>No se pudo cargar la biblioteca</h2><button type="button" onclick="location.reload()">Reintentar</button></div>';
-  });
+  }).catch(fail);
 })();
