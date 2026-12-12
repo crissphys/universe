@@ -30,7 +30,7 @@ AUTHORS = [('autor/chang', 'chang', 'Raymond Chang'), ('autor/zemansky', 'zemans
            ('autor/stewart', 'stewart', 'James Stewart'),
            ('autor/venero', 'venero', 'Jesús Armando Venero')]
 # every author book ends its series line with the year; these files print none and no catalogue settles it
-UNDATED = {'1SQnDZyNdS', '1HfH_faFyD', '1TzYdrsOnc', '1NVJSpQJiV', '18SupD7yr9'}
+UNDATED = {'1SQnDZyNdS', '1HfH_faFyD', '1TzYdrsOnc', '1NVJSpQJiV'}
 # archives that live on their own pages: key, name, url, singular, plural
 LINKS = [
     ('examenes', 'Exámenes CEPREUNI', '/cepreuni/examenes', 'examen', 'exámenes'),
