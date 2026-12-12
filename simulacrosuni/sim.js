@@ -2,9 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261211-sx38';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261211-sx40';
+import * as Desk from '/simulacrosuni/desarrollo.js?v=20261211-sx40';
 
-const VERSION = '20261211-sx38';
+const VERSION = '20261211-sx40';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -156,6 +157,17 @@ function cycleCell(e, t) {
   if (r?.end) return `<a class="sx-cycle" data-state="done" style="${col}" href="#${e.id}/${t.id}">${head}<span data-score="${e.id}/${t.id}">Calificando…</span></span></a>`;
   return `<button type="button" class="sx-cycle" style="${col}" data-act="start" data-exam="${e.id}" data-test="${t.id}">${head}${t.count} preguntas</span></button>`;
 }
+// Examen de desarrollo: sin clave ni límite de tiempo; lo corrige una IA sobre 20.
+function deskRow(x, i) {
+  const r = Desk.recordOf(x.id), meta = `<span>${x.questions.length} preguntas</span><span>Desarrollo</span><span>${x.date}</span>`;
+  let state = 'idle', status = '', side = `<button type="button" class="sx-go" data-act="dstart" data-desk="${x.id}">Empezar ${ICON.play}</button>`;
+  if (r && !r.end) { state = 'live'; status = '<span class="sx-state is-live"><i></i>En curso</span>'; side = `<a class="sx-go sx-go--live" href="#${Desk.GROUP.id}/${x.id}">Continuar ${ICON.arrow}</a>`; }
+  else if (r?.end) {
+    state = 'done'; side = `<a class="sx-go sx-go--ghost" href="#${Desk.GROUP.id}/${x.id}">Resultados</a>`;
+    status = `<span class="sx-state is-done">${r.result?.complete ? `<b>${num(r.result.total)}</b>&nbsp;/ 20` : 'Por corregir'}</span>`;
+  }
+  return `<li class="sx-test" data-state="${state}" style="--i:${i}"><div class="sx-test-main"><span class="sx-order">${x.course}</span><h3>${x.title}</h3><p class="sx-meta">${meta}${status}</p></div>${side}</li>`;
+}
 function home() {
   document.title = 'Simulacros UNI con tiempo y clave · UNIverse to Study';
   let i = 0;
@@ -167,6 +179,8 @@ function home() {
       <span class="sx-resume-time"><b data-clockto="${live.r.start + dur(live.t)}">${clock(remaining(live.t, live.r))}</b><small>${Object.keys(live.r.answers).length}/${live.t.count} respondidas</small></span>
       <span class="sx-resume-go" aria-hidden="true">${ICON.arrow}</span></a>` : '';
   const multi = EXAMS.filter(e => e.tests.length > 1 && !e.byYear), sims = EXAMS.filter(e => e.tests.length === 1);
+  const desk = `<section class="sx-group" aria-labelledby="g-${Desk.GROUP.id}"><header class="sx-group-head"><span class="sx-kind">${Desk.GROUP.kind}</span><h2 id="g-${Desk.GROUP.id}">${Desk.GROUP.title}</h2></header>`+
+    `<ol class="sx-tests">${Desk.FINALS.map(x => deskRow(x, i++)).join('')}</ol></section>`;
   const years = EXAMS.filter(e => e.byYear).map(e => {
     const rows = new Map();
     for (const t of e.tests) { const y = t.id.slice(0, 4); if (!rows.has(y)) rows.set(y, []); rows.get(y).push(t); }
@@ -182,7 +196,7 @@ function home() {
       <ol class="sx-tests">${e.tests.map(t => testRow(e, t, i++)).join('')}</ol></section>`;
   }).join('') + (sims.length ? `<section class="sx-group sx-group--sims" aria-labelledby="g-sims">
       <header class="sx-group-head"><span class="sx-kind">Práctica</span><h2 id="g-sims">Simulacros</h2></header>
-      <ol class="sx-tests">${sims.map(e => testRow(e, e.tests[0], i++, true)).join('')}</ol></section>` : '') + years;
+      <ol class="sx-tests">${sims.map(e => testRow(e, e.tests[0], i++, true)).join('')}</ol></section>` : '') + desk + years;
   root.innerHTML = `${resume}<div class="sx-groups"><section class="sx-group sx-week" data-week aria-label="Mejores de la semana" hidden></section>${groups}</div>`;
   week();
   // Puntajes: necesitan la clave, que se carga solo para las pruebas entregadas.
@@ -526,8 +540,18 @@ async function route() {
   settleExpired();
   const [eid, tid] = location.hash.slice(1).split('/');
   const e = EXAMS.find(x => x.id === eid), t = e?.tests.find(x => x.id === tid), r = t && record(e, t);
-  current = null;
+  current = null; root.onclick = null;
   document.documentElement.classList.remove('sx-lock');
+  if (eid === Desk.GROUP.id) {
+    const x = Desk.FINALS.find(f => f.id === tid);
+    if (x && Desk.recordOf(x.id)) {
+      document.body.classList.add('sx-focus');
+      root.innerHTML = `<p class="sx-loading" role="status">Cargando ${esc(x.title)}…</p>`;
+      await ensureKatex();
+      if (run === token) await Desk.view(root, x, {ICON, esc, num, typeset, fitMath, confirmBox});
+      return;
+    }
+  }
   document.body.classList.toggle('sx-focus', !!r);
   if (!r) {
     home();
@@ -581,6 +605,14 @@ root.addEventListener('click', async ev => {
   const act = el.dataset.act;
   const e = EXAMS.find(x => x.id === el.dataset.exam) || current?.e;
   const t = e?.tests.find(x => x.id === el.dataset.test) || current?.t;
+  if (act === 'dstart') {
+    const x = Desk.FINALS.find(f => f.id === el.dataset.desk);
+    const ok = await confirmBox({title: `${Desk.GROUP.title} · ${x.title}`, body: `<b>${x.questions.length} preguntas de desarrollo · sobre 20</b><br>Respondes con teclado matemático, casillas, pizarra y calculadora. No hay límite de tiempo: el reloj solo mide. Al entregar, una IA corrige tus respuestas, tu pizarra y tus cálculos, con puntaje parcial.`, ok: 'Empezar'});
+    if (!ok) return;
+    Desk.start(x.id);
+    location.hash = `${Desk.GROUP.id}/${x.id}`;
+    return;
+  }
   if (act === 'start') {
     let last = 'public';
     try { last = localStorage.getItem(MODE) || last; } catch {}

@@ -2,6 +2,7 @@ import { EXAM_BANKS, DEFAULT_EXAM_ID, getExamBank } from '../exam-data.js';
 import { SITE, standings, gradesEmail, digestEmail } from '../notify-lib.js';
 import { EXAMS as SIM_EXAMS, grade as simGrade, nota as simNota } from '../../simulacrosuni/exams.js';
 import SIM_KEYS from '../sim-keys.js';
+import { FINALS as DESK_FINALS } from '../../simulacrosuni/data/calculo-fc/index.js';
 
 const RATE = new Map();
 
@@ -1319,6 +1320,125 @@ async function handleSimulacros(request, env, auth, method, path, data) {
   return json({ error: 'method_not_allowed' }, 405);
 }
 
+// Exámenes de desarrollo (/simulacrosuni #fc-calculo/...): no tienen clave. Cada pregunta la corrige un modelo de texto
+// con el enunciado, la solución de referencia y el puntaje impreso; la pizarra de la pregunta la transcribe antes un
+// modelo con visión, y también recibe lo que el estudiante calculó en la calculadora mientras estaba en esa pregunta.
+var GRADER_MODELS = ['moonshotai/kimi-k3.1-pro', 'nvidia/nemotron-3-ultra-550b-a55b'];
+var BOARD_MODEL = 'nvidia/nemotron-3.5-super-vl-120b-a12b';
+
+async function nvidiaChat(env, model, content, maxTokens, timeoutMs) {
+  var controller = new AbortController();
+  var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+  try {
+    var res = await fetch(NVIDIA_CHAT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + env.NVIDIA_API_KEY },
+      body: JSON.stringify({ model: model, messages: [{ role: 'user', content: content }], temperature: 0.2, max_tokens: maxTokens }),
+      signal: controller.signal
+    });
+    if (!res.ok) return null;
+    var data = await res.json();
+    return String(data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content || '').trim() || null;
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function deskPlain(html) {
+  return String(html || '').replace(/<svg[\s\S]*?<\/svg>/g, '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
+}
+
+function deskAnswer(part, a) {
+  a = a || {};
+  var out = [];
+  if (part.input === 'vf') out.push('Marcó: ' + (a.vf === 'V' ? 'Verdadero' : a.vf === 'F' ? 'Falso' : '(no marcó)'));
+  (part.fields || []).forEach(function (f) { out.push(deskPlain(f.label) + ' ' + (cleanText(a.fields && a.fields[f.id], 300) || '(vacío)')); });
+  var lines = (Array.isArray(a.lines) ? a.lines : []).map(function (l) { return cleanText(l, 600); }).filter(Boolean).slice(0, 40);
+  if (lines.length) out.push('Desarrollo (LaTeX, una línea por renglón):\n' + lines.join('\n'));
+  var text = cleanText(a.text, 3000).trim();
+  if (text) out.push('Explicación escrita:\n' + text);
+  return out.join('\n');
+}
+
+async function handleDesarrollo(request, env, method, path, data) {
+  if (path !== '/desarrollo/grade' || method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+  if (!env.NVIDIA_API_KEY) return json({ error: 'model_not_configured' }, 503);
+  if (Number(request.headers.get('Content-Length') || 0) > 3500000) return json({ error: 'payload_too_large' }, 413);
+  if (!rateLimit(request, 'desk-grade', 4, 600000)) return json({ error: 'rate_limited' }, 429);
+  data = data && typeof data === 'object' ? data : {};
+  var exam = DESK_FINALS.find(function (e) { return e.id === data.exam; });
+  if (!exam) return json({ error: 'unknown_exam' }, 400);
+  var answers = data.answers && typeof data.answers === 'object' ? data.answers : {};
+  var boards = data.boards && typeof data.boards === 'object' ? data.boards : {};
+  var calc = data.calc && typeof data.calc === 'object' ? data.calc : {};
+
+  // 1) Pizarras: transcripción de lo escrito y dibujado, una por pregunta.
+  var boardText = {};
+  await Promise.all(exam.questions.map(async function (q) {
+    var img = String(boards[q.n] || '');
+    if (!img || img.length > 600000 || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(img)) return;
+    var prompt = 'Esta es la pizarra digital donde un estudiante resolvió la pregunta ' + q.n + ' de un examen de Cálculo Diferencial. ' +
+      'Transcribe fielmente TODO lo que escribió (fórmulas en LaTeX, en orden de arriba abajo) y, si dibujó una gráfica, descríbela con precisión: ejes, ' +
+      'asíntotas, cortes, puntos marcados con sus valores, forma y concavidad de cada rama. No corrijas ni completes nada: solo transcribe. Si está vacía, responde VACIA.';
+    boardText[q.n] = await nvidiaChat(env, BOARD_MODEL, prompt + ' <img src="' + img + '" />', 1500, 60000);
+  }));
+
+  // 2) Corrección por pregunta.
+  var results = await Promise.all(exam.questions.map(async function (q) {
+    var units = q.pts ? [{ id: 'q' + q.n, max: q.pts, parts: q.parts }] : q.parts.map(function (p) { return { id: p.id, max: p.pts, parts: [p] }; });
+    var calcRows = (Array.isArray(calc[q.n]) ? calc[q.n] : []).slice(-30).map(function (r) {
+      return Array.isArray(r) ? cleanText(r[0], 200) + ' = ' + cleanText(r[1], 120) : '';
+    }).filter(Boolean);
+    var board = boardText[q.n] && !/^VACIA/i.test(boardText[q.n]) ? boardText[q.n] : '';
+    var worked = function (a) {
+      a = a || {};
+      return a.vf === 'V' || a.vf === 'F' || String(a.text || '').trim() || (Array.isArray(a.lines) && a.lines.some(function (l) { return String(l || '').trim(); })) ||
+        Object.keys(a.fields || {}).some(function (k) { return String(a.fields[k] || '').trim(); });
+    };
+    var empty = !board && !q.parts.some(function (p) { return worked(answers[p.id]); });
+    if (empty) return units.map(function (u) { return { id: u.id, max: u.max, pts: 0, comment: 'Sin respuesta.' }; });
+    var prompt = [
+      'Eres profesor de Cálculo Diferencial de la Facultad de Ciencias de la UNI y corriges un examen final escrito.',
+      'Reglas:',
+      '- Acepta cualquier método matemáticamente válido. La solución de referencia es solo una de muchas formas correctas.',
+      '- Da puntaje parcial según lo logrado: planteamiento correcto, desarrollo justificado y resultado. Un resultado correcto sin ningún desarrollo vale poco; un error de cálculo menor con todo lo demás bien pierde poco.',
+      '- En verdadero o falso, marcar bien sin una justificación válida vale como máximo la cuarta parte; una justificación que contradice lo marcado no suma.',
+      '- En una demostración evalúa el rigor: hipótesis verificadas, teorema usado correctamente y conclusión.',
+      '- Considera juntos la respuesta escrita, la transcripción de la pizarra y los cálculos de la calculadora: todo es trabajo del estudiante.',
+      '- No inventes trabajo que el estudiante no hizo. Usa múltiplos de 0.25.',
+      '- Escribe un comentario breve en español (máximo dos frases) que diga qué está bien y qué falta, sin copiar la solución completa.',
+      'Responde SOLO con este JSON: {"items":[{"id":"...","puntos":0,"comentario":"..."}]} con un item por cada unidad de abajo.',
+      '',
+      'PREGUNTA ' + q.n + (q.q ? ': ' + deskPlain(q.q) : ''),
+      units.map(function (u) {
+        return '### Unidad ' + u.id + ' (máximo ' + u.max + ' puntos)\n' + u.parts.map(function (p) {
+          return (p.label ? 'Parte ' + p.label + ') ' : '') + deskPlain(p.q) + '\nSolución de referencia: ' + deskPlain(p.sol) + '\nRespuesta del estudiante:\n' + (deskAnswer(p, answers[p.id]) || '(vacía)');
+        }).join('\n\n');
+      }).join('\n\n'),
+      board ? '\nPizarra del estudiante (transcripción):\n' + board : '',
+      calcRows.length ? '\nCálculos que hizo en la calculadora:\n' + calcRows.join('\n') : ''
+    ].join('\n');
+    var text = null;
+    for (var i = 0; i < GRADER_MODELS.length && !text; i++) {
+      text = await nvidiaChat(env, (i === 0 && env.NVIDIA_GRADER_MODEL) || GRADER_MODELS[i], prompt, 6000, 110000);
+      if (text && !extractJsonObjectFromText(text)) text = null;
+    }
+    var parsed = text ? extractJsonObjectFromText(text) : null;
+    var items = parsed && Array.isArray(parsed.items) ? parsed.items : null;
+    return units.map(function (u) {
+      var it = items && items.find(function (x) { return x && String(x.id) === u.id; });
+      if (!it) return { id: u.id, max: u.max, pts: null, comment: 'No se pudo corregir esta pregunta. Vuelve a intentarlo.' };
+      var pts = Math.max(0, Math.min(u.max, Math.round(Number(it.puntos) * 4) / 4 || 0));
+      return { id: u.id, max: u.max, pts: pts, comment: cleanText(it.comentario, 400) };
+    });
+  }));
+  var flat = [].concat.apply([], results);
+  var total = flat.reduce(function (a, r) { return a + (r.pts || 0); }, 0);
+  return json({ ok: true, exam: exam.id, total: Math.round(total * 100) / 100, max: 20, complete: flat.every(function (r) { return r.pts !== null; }), units: flat, gradedAt: Date.now() });
+}
+
 // Library favorites: the star on a book (catalogo.js) is a public vote. One vote per account, or per device
 // when signed out. votes/<actor>/<folder~id> holds the vote, counts/<folder~id> the total (atomic increment).
 var LIB_FAV_ROOT = SITE_ROOT + '/libraryFavorites';
@@ -1389,6 +1509,7 @@ async function handleSite(request, env, subpath) {
   if (path === '/ranking-survey-2027-1') return handleRankingSurvey(request, env, auth, method, data);
   if (path === '/library/favorites') return handleLibraryFavorites(request, env, auth, method, data);
   if (path.startsWith('/simulacros/')) return handleSimulacros(request, env, auth, method, path, data);
+  if (path.startsWith('/desarrollo/')) return handleDesarrollo(request, env, method, path, data);
 
   if (method === 'GET' && path === '/public') return json(sanitizePublicSiteData(await firebase(env, SITE_ROOT + '/public', 'GET')));
 
