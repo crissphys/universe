@@ -1376,7 +1376,7 @@ async function handleDesarrollo(request, env, method, path, data) {
   var calc = data.calc && typeof data.calc === 'object' ? data.calc : {};
 
   // 1) Pizarras: transcripción de lo escrito y dibujado, una por pregunta.
-  var boardText = {}, boardFail = {};
+  var boardText = {}, boardFail = {}, gradeFail = {};
   await Promise.all(exam.questions.map(async function (q) {
     var img = String(boards[q.n] || '');
     if (!img || img.length > 600000 || !/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(img)) return;
@@ -1425,8 +1425,10 @@ async function handleDesarrollo(request, env, method, path, data) {
     ].join('\n');
     var text = null;
     for (var i = 0; i < GRADER_MODELS.length && !text; i++) {
+      var t0 = Date.now();
       text = await nvidiaChat(env, (i === 0 && env.NVIDIA_GRADER_MODEL) || GRADER_MODELS[i], prompt, 6000, 110000);
-      if (text && !extractJsonObjectFromText(text)) text = null;
+      if (text && !extractJsonObjectFromText(text)) { gradeFail[q.n + '.' + i] = 'unparsable: ' + text.slice(0, 160); text = null; }
+      else if (!text) gradeFail[q.n + '.' + i] = (nvidiaChat.lastError || 'empty') + ' (' + (Date.now() - t0) + ' ms)';
     }
     var parsed = text ? extractJsonObjectFromText(text) : null;
     var items = parsed && Array.isArray(parsed.items) ? parsed.items : null;
@@ -1439,7 +1441,7 @@ async function handleDesarrollo(request, env, method, path, data) {
   }));
   var flat = [].concat.apply([], results);
   var total = flat.reduce(function (a, r) { return a + (r.pts || 0); }, 0);
-  return json({ ok: true, exam: exam.id, total: Math.round(total * 100) / 100, max: 20, complete: flat.every(function (r) { return r.pts !== null; }), units: flat, boardsRead: Object.keys(boardText).filter(function (n) { return boardText[n]; }), boardsFailed: boardFail, gradedAt: Date.now() });
+  return json({ ok: true, exam: exam.id, total: Math.round(total * 100) / 100, max: 20, complete: flat.every(function (r) { return r.pts !== null; }), units: flat, boardsRead: Object.keys(boardText).filter(function (n) { return boardText[n]; }), boardsFailed: boardFail, gradeFailed: gradeFail, gradedAt: Date.now() });
 }
 
 // Library favorites: the star on a book (catalogo.js) is a public vote. One vote per account, or per device
