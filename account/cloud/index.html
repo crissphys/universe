@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/assets/home/home.css?v=20261122d">
-<link rel="stylesheet" href="/account/assets/account.css?v=20261211">
+<link rel="stylesheet" href="/account/assets/account.css?v=20261211b">
 <link rel="stylesheet" href="/assets/postulacion/postulacion.css?v=20261212">
 <script>(function(d){d.className='js';try{if(!localStorage.getItem('universe_auth_token'))location.replace('/account')}catch(e){}})(document.documentElement)</script>
 <script src="/universe-ui/auth.js?v=20261122" defer></script>
@@ -24,6 +24,7 @@
 <script src="/account.js?v=20261211" defer></script>
 <script src="/assets/postulacion/postulacion.js?v=20261212" defer></script>
 <script src="/account/assets/profile-ui.js?v=20261211" defer></script>
+<script type="module" src="/account/assets/simulacros.js?v=20261211"></script>
   <script src="/planificador/focus.js?v=20261122" defer></script>
 <link rel="stylesheet" href="/assets/theme/theme.css?v=20261122d">
 <script src="/assets/theme/theme.js?v=20261122"></script>
@@ -72,6 +73,7 @@
         <button class="tab" role="tab" type="button" data-tab="perfil" aria-controls="panel-perfil" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c1.3-3.3 4-5 7.2-5s5.9 1.7 7.2 5"/></svg>Identidad</button>
         <button class="tab" role="tab" type="button" data-tab="academico" aria-controls="panel-academico" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c1.6 1.6 3.4 2.4 5.5 2.4s3.9-.8 5.5-2.4V11M21.5 9v5"/></svg>Académico</button>
         <button class="tab" role="tab" type="button" data-tab="comunidad" aria-controls="panel-comunidad" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2"/><path d="M3 19c.9-2.8 3.2-4.3 6-4.3s5.1 1.5 6 4.3M15.5 6.2a3.2 3.2 0 0 1 0 5.6M17.5 14.9c1.6.6 2.8 2 3.5 4.1"/></svg>Comunidad</button>
+        <button class="tab" role="tab" type="button" data-tab="simulacros" aria-controls="panel-simulacros" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg>Simulacros</button>
         <button class="tab" role="tab" type="button" data-tab="preferencias" aria-controls="panel-preferencias" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>Preferencias</button>
         <button class="tab" role="tab" type="button" data-tab="admin" id="tab-admin" aria-controls="admin-panel" aria-selected="false" tabindex="-1" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.9 7 9.5 4.1-1.6 7-5.2 7-9.5V6z"/></svg>Administración</button>
       </nav>
@@ -131,6 +133,11 @@
             <label class="switch-row" for="community-show-cycle"><span>Mostrar ciclo, modalidad o carrera</span><input id="community-show-cycle" type="checkbox" checked></label>
             <label class="switch-row" for="community-show-target"><span>Mostrar objetivo y lo que busco</span><input id="community-show-target" type="checkbox" checked></label>
           </div>
+        </section>
+
+        <section class="panel" id="panel-simulacros" data-panel="simulacros" role="tabpanel" aria-labelledby="panel-simulacros-t">
+          <div class="panel-head"><h2 id="panel-simulacros-t">Simulacros</h2></div>
+          <div class="sim-mine" id="sim-mine"><p class="account-status">Cargando…</p></div>
         </section>
 
         <section class="panel" id="panel-preferencias" data-panel="preferencias" role="tabpanel" aria-labelledby="panel-preferencias-t">

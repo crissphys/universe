@@ -1,77 +1,15 @@
 // Simulacros UNI: exámenes de admisión y simulacros, pregunta por pregunta, con su tiempo y calificados al final.
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
-// se cierre la página. La clave de cada prueba se carga solo al calificar.
+// se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
+// se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261211-sx38';
 
-const VERSION = '20261205-sx36';
+const VERSION = '20261211-sx38';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 const ALPHA = ['a', 'b', 'c', 'd', 'e', 'f'];
-const H3 = 180;
-
-// Calificación impresa en la carátula de la 5.ª PC: [correcta, blanco, incorrecta] para matemática y ciencias y para humanidades
-// (filosofía y psicología). Solo los ciclos cuya carátula se leyó; los demás se cuentan como correctas.
-const PC_NEW = [[3.31, .35, 0], [1.73, .35, 0]], PC_OLD = [[5, .5, 0], [2, .5, 0]];
-const PC_RULE = {'2026-2': PC_NEW, '2026-1': PC_NEW, '2025-2': PC_NEW, '2025-1': PC_OLD, '2024-2': PC_OLD, '2024-1': PC_OLD, '2023-1': PC_OLD, '2017-2': PC_OLD, '2011-2': PC_OLD};
-function pcScoring(id) {
-  const r = PC_RULE[id];
-  return r && {def: r[0], sec: {'Filosofía': r[1], 'Psicología': r[1]}, floor: 0};
-}
-const EXAMS = [
-  {
-    id: 'uni-2026-2', kind: 'Examen de admisión', title: 'Admisión UNI 2026-2', short: 'UNI 2026-2', date: '',
-    data: '/simulacrosuni/data/uni-2026-2/', total: 1800, goal: 'uni',
-    tests: [
-      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {max: 600, by: [[100, 6]]},
-        stats: {src: '/admission-2026-2-exam1-summary.js', global: 'UNIVERSE_ADMISSION_2026_2'}},
-      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]},
-        stats: {src: '/admission-2026-2-exam2-summary.js', global: 'UNIVERSE_ADMISSION_2026_2_EXAM2'}},
-      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]},
-        stats: {src: '/admission-2026-2-exam3-summary.js', global: 'UNIVERSE_ADMISSION_2026_2_EXAM3'}}
-    ]
-  },
-  {
-    id: 'uni-2026-2-s1', kind: 'Simulacro UNI', tag: 'UNI · presencial', title: '1.er simulacro UNI 2026-2', short: '1.er simulacro 2026-2', date: '',
-    data: '/simulacrosuni/data/uni-2026-2-s1/',
-    tests: [{id: 'simulacro', name: '1.er simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
-  },
-  {
-    id: 'uni-2026-2-s2', kind: 'Simulacro UNI', tag: 'UNI · presencial', title: '2.º simulacro UNI 2026-2', short: '2.º simulacro 2026-2', date: '',
-    data: '/simulacrosuni/data/uni-2026-2-s2/',
-    tests: [{id: 'simulacro', name: '2.º simulacro presencial de admisión 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
-  },
-  {
-    id: 'ien-2027', kind: 'Simulacro', tag: 'IEN · 18 oct. 2026', title: 'Simulacro IEN 2027', short: 'IEN 2027', date: '18 oct. 2026',
-    data: '/simulacrosuni/data/ien-2027/',
-    tests: [{id: 'simulacro', name: 'Simulacro IEN · Admisión 2027', order: 'Prueba única', count: 60, minutes: H3,
-      scoring: {max: 600, by: [[20, 7.5], [28, 6.25], [60, 12.5]]}, goal: '2026-1', rank: 'sim-2027'}]
-  },
-  {
-    id: 'cepreuni-2026-2', kind: 'Simulacro', tag: 'CEPRE-UNI', title: 'Simulacro CEPRE-UNI 2026-2', short: 'CEPRE-UNI 2026-2', date: '',
-    data: '/simulacrosuni/data/cepreuni-2026-2/',
-    tests: [{id: 'simulacro', name: 'Simulacro CEPRE-UNI 2026-2', order: 'Prueba única', count: 60, minutes: H3}]
-  },
-  // Ingreso Escolar Nacional: examen real de cada año, en el orden del cuadernillo. Sin puntaje: de la Prueba 1 no hay
-  // carátula con su calificación (solo de la Prueba 2), así que se cuentan correctas.
-  {
-    id: 'ien', kind: 'Examen de admisión', title: 'Ingreso Escolar Nacional', short: 'IEN', byYear: true,
-    data: '/simulacrosuni/data/ien/',
-    tests: ['2026-1', '2025-1', '2024-1'].map(id => ({id, name: `IEN ${id}`, order: id, count: 60, minutes: H3}))
-  },
-  // 5.ª práctica calificada: una prueba por ciclo, con las preguntas de ese ciclo en el orden del cuadernillo.
-  {
-    id: 'pc5', kind: 'CEPRE-UNI', title: '5.ª práctica calificada', short: 'CEPRE-UNI', byYear: true,
-    data: '/simulacrosuni/data/pc5/',
-    tests: [
-      ['2026-2', 52], ['2026-1', 52], ['2025-2', 52], ['2025-1', 52], ['2024-2', 52], ['2024-1', 52], ['2023-2', 52], ['2023-1', 52],
-      ['2022-2', 35], ['2022-1', 35], ['2020-2', 52], ['2020-1', 52], ['2019-2', 52], ['2019-1', 52], ['2018-2', 45], ['2018-1', 45],
-      ['2017-2', 52], ['2017-1', 52], ['2016-2', 52], ['2016-1', 45], ['2015-2', 45], ['2015-1', 52], ['2014-2', 52], ['2014-1', 44],
-      ['2013-2', 52], ['2012-2', 52], ['2012-1', 52], ['2011-2', 52], ['2011-1', 52], ['2010-2', 51], ['2010-1', 35], ['2009-2', 35],
-      ['2009-1', 36], ['2008-2', 42], ['2008-1', 42], ['2007-2', 42], ['2007-1', 42], ['2006-2', 42], ['2006-1', 42]
-    ].map(([id, count]) => ({id, name: `5.ª PC ${id}`, order: id, count, minutes: H3, scoring: pcScoring(id), goal: PC_RULE[id] && `cepre:${id}`}))
-  }
-];
 
 const root = document.getElementById('sx');
 const $ = (s, el = root) => el.querySelector(s);
@@ -172,36 +110,6 @@ function loadStats(t) {
 }
 
 // ─── Calificación ───
-// Las preguntas anuladas (`void`) no suman ni restan y no cuentan en el total.
-// Puntos [correcta, blanco, incorrecta] de cada pregunta: por número (`by`: [última, correcta, blanco?, incorrecta?]) o por curso
-// (`sec`: curso → [correcta, blanco, incorrecta], `def` para el resto). Sin blanco ni incorrecta: blanco 0 e incorrecta −1/5.
-const worth = (t, i, d) => {
-  const S = t.scoring;
-  if (!S) return null;
-  const [c, b = 0, w = -c / 5] = S.by ? S.by.find(([last]) => i < last).slice(1) : S.sec[d.sectionOf(i)[0]] || S.def;
-  return {c, b, w};
-};
-const round2 = v => Math.round(v * 100) / 100;
-function grade(d, t, r) {
-  const rows = new Map();
-  let right = 0, wrong = 0, blank = 0, voided = 0, raw = 0, top = 0;
-  d.questions.forEach((q, i) => {
-    const s = d.sectionOf(i);
-    if (!rows.has(s[0])) rows.set(s[0], {name: s[0], right: 0, wrong: 0, blank: 0, n: 0, score: 0});
-    if (q.void) { voided++; return; }
-    const row = rows.get(s[0]), a = r.answers[i], v = worth(t, i, d) || {c: 1, b: 0, w: 0};
-    row.n++; top += v.c;
-    const p = !a ? v.b : a === d.answers[i] ? v.c : v.w;
-    if (!a) { blank++; row.blank++; } else if (a === d.answers[i]) { right++; row.right++; } else { wrong++; row.wrong++; }
-    row.score += p; raw += p;
-  });
-  // UNI, Art. 83 del reglamento: un puntaje menor que 1 se califica con 1 (`floor`).
-  return {right, wrong, blank, voided, valid: d.questions.length - voided, max: t.scoring?.max ?? round2(top),
-    score: t.scoring ? Math.max(t.scoring.floor ?? 1, round2(raw)) : right,
-    rows: [...rows.values()].filter(x => x.n).map(x => ({...x, score: round2(x.score)}))};
-}
-// Nota sobre 20 con tres decimales truncados, como la publica la UNI.
-const nota = (score, max) => Math.floor(score / max * 20 * 1000 + 1e-6) / 1000;
 const outOf = (t, g) => t.scoring ? g.max : g.valid;
 function finish(e, t, auto) {
   const r = record(e, t);
@@ -275,7 +183,8 @@ function home() {
   }).join('') + (sims.length ? `<section class="sx-group sx-group--sims" aria-labelledby="g-sims">
       <header class="sx-group-head"><span class="sx-kind">Práctica</span><h2 id="g-sims">Simulacros</h2></header>
       <ol class="sx-tests">${sims.map(e => testRow(e, e.tests[0], i++, true)).join('')}</ol></section>` : '') + years;
-  root.innerHTML = `${resume}<div class="sx-groups">${groups}</div>`;
+  root.innerHTML = `${resume}<div class="sx-groups"><section class="sx-group sx-week" data-week aria-label="Mejores de la semana" hidden></section>${groups}</div>`;
+  week();
   // Puntajes: necesitan la clave, que se carga solo para las pruebas entregadas.
   for (const e of EXAMS) {
     const done = e.tests.filter(t => record(e, t)?.end);
@@ -352,7 +261,9 @@ function confirmBox({title, body, ok, cancel = 'Cancelar', danger = false}) {
     document.body.append(dlg);
     const close = v => { dlg.classList.add('is-closing'); setTimeout(() => { dlg.close(); dlg.remove(); }, reduced.matches ? 0 : 140); resolve(v); };
     dlg.addEventListener('click', ev => {
-      const b = ev.target.closest('button'); if (b) return close(b.value === 'yes');
+      // Con opciones (público/anónimo) devuelve la elegida en vez de `true`.
+      const b = ev.target.closest('button'); if (b) return close(b.value === 'yes' && (dlg.querySelector('input:checked')?.value || true));
+      if (ev.target.closest('label')) return;
       const box = dlg.getBoundingClientRect();
       if (ev.clientX < box.left || ev.clientX > box.right || ev.clientY < box.top || ev.clientY > box.bottom) close(false);
     });
@@ -457,10 +368,10 @@ async function results(e, t, d) {
         <div class="sx-meter" aria-hidden="true"><i style="--p:${pct}%"></i></div>${sc && !e.total ? `
         <p class="sx-nota">Nota <b>${num(nota(g.score, max), 3)}</b> / 20</p>` : ''}
         <p class="sx-when">${r.auto ? '<b>Se acabó el tiempo.</b> ' : ''}${when(r.end)} · ${span(r.end - r.start)} de ${hours(t)}${g.voided ? ` · ${g.voided} anulada${g.voided > 1 ? 's' : ''}` : ''}</p>
-        <p class="sx-compare" data-compare></p></div>
+        <p class="sx-saved" data-saved hidden></p><p class="sx-compare" data-compare></p></div>
       <dl class="sx-tally"><div class="is-right"><dt>Correctas</dt><dd>${g.right}</dd></div><div class="is-wrong"><dt>Incorrectas</dt><dd>${g.wrong}</dd></div><div class="is-blank"><dt>En blanco</dt><dd>${g.blank}</dd></div></dl>
     </section>
-    <section class="sx-goal" data-goal hidden></section>
+    <section class="sx-goal" data-goal hidden></section><section class="sx-board" data-board hidden></section>
     <section class="sx-breakdown"><h3>Por curso</h3><ul>${g.rows.map(x => `<li><span class="sx-bname">${x.name}</span><span class="sx-bnum">${x.right}/${x.n}${sc ? ` · ${num(x.score)}` : ''}</span><span class="sx-bbar" aria-hidden="true"><i class="r" style="--w:${x.right / x.n * 100}%"></i><i class="w" style="--w:${x.wrong / x.n * 100}%"></i></span></li>`).join('')}</ul></section>
     <section class="sx-review"><header><h3>Revisión</h3>
       <div class="sx-filters" role="group" aria-label="Filtrar preguntas"><button type="button" data-filter="all" aria-pressed="true">Todas</button><button type="button" data-filter="wrong" aria-pressed="false">Incorrectas ${g.wrong}</button><button type="button" data-filter="blank" aria-pressed="false">En blanco ${g.blank}</button><button type="button" data-filter="right" aria-pressed="false">Correctas ${g.right}</button></div></header>
@@ -471,6 +382,11 @@ async function results(e, t, d) {
   typeset(root); fitMath(root); fitOptions(root); fitFigures(root);
   countUp($('[data-count-to]'), g.score);
   goal(e, t, g);
+  sync(e, t).then(s => {
+    const el = $('[data-saved]');
+    if (s && el) { el.innerHTML = SAVED[s.error || (s.noProfile ? 'noProfile' : s.public ? 'public' : 'anon')]; el.hidden = false; }
+    board(e, t);
+  });
   const s = await loadStats(t), box = $('[data-compare]');
   if (s && box) {
     const rows = s.scoreFrequencies || [], total = rows.reduce((a, x) => a + x.count, 0);
@@ -483,6 +399,65 @@ async function results(e, t, d) {
     while (lo < hi) { const m = (lo + hi) >> 1; if (all[m] > s10) hi = m; else lo = m + 1; }
     box.innerHTML = `Puesto <b>${num(all.length - lo + 1, 0)}</b> de ${num(all.length, 0)} en el simulacro.`;
   }
+}
+
+// ─── Cuenta y ranking ───
+// La prueba se guarda en la cuenta al verse su resultado (y se reintenta en cada visita hasta lograrlo).
+// El servidor recalcula la nota; solo las pruebas públicas entran al ranking de la prueba y al de la semana.
+const MODE = 'universe-sim-mode';
+const authToken = () => { try { return localStorage.getItem('universe_auth_token'); } catch { return null; } };
+async function api(path, body) {
+  const headers = {'Content-Type': 'application/json'}, tk = authToken();
+  if (tk) headers.Authorization = 'Bearer ' + tk;
+  const res = await fetch('/api/site/simulacros/' + path, body ? {method: 'POST', headers, body: JSON.stringify(body)} : {headers, cache: 'no-store'});
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw Object.assign(new Error(j.error || 'error'), {status: res.status});
+  return j;
+}
+async function sync(e, t) {
+  const r = record(e, t);
+  if (!r?.end || !r.mode || r.saved) return r?.saved || null;
+  if (!authToken()) return {error: 'login'};
+  const send = pub => api('attempt', {test: `${e.id}/${t.id}`, start: r.start, end: r.end, answers: r.answers, public: pub});
+  let res, noProfile = false;
+  try { res = await send(r.mode === 'public'); } catch (err) {
+    if (err.message === 'profile_required') { noProfile = true; res = await send(false).catch(() => null); }
+    if (!res) return {error: err.status === 401 ? 'login' : 'net'};
+  }
+  const now = record(e, t);
+  if (now?.start !== r.start) return null; // se volvió a rendir mientras tanto
+  now.saved = {public: res.attempt.public, noProfile};
+  setRecord(e, t, now);
+  return now.saved;
+}
+const SAVED = {
+  public: 'Guardada en tu <a href="/account/cloud#simulacros">perfil</a> · pública',
+  anon: 'Guardada en tu <a href="/account/cloud#simulacros">perfil</a> · anónima, fuera del ranking',
+  noProfile: 'Guardada como anónima: crea tu @usuario en tu <a href="/account/cloud">perfil</a> para entrar al ranking',
+  login: '<a href="/account">Inicia sesión</a> otra vez para guardarla en tu perfil',
+  net: 'No se pudo guardar en tu perfil; se reintenta al volver a abrir este resultado'
+};
+const avatar = x => x.avatar ? `<img class="sx-av" src="${esc(x.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="sx-av" aria-hidden="true">${esc((x.displayName || '?').trim()[0] || '?').toUpperCase()}</span>`;
+const who = (x, more = '') => x.username ? `<a class="sx-who" href="/unitalk/perfil/${encodeURIComponent(x.username)}"><b>${esc(x.displayName)}</b><small>@${esc(x.username)}${more && ' · ' + esc(more)}</small></a>` : `<span class="sx-who"><b>${esc(x.displayName)}</b>${more && `<small>${esc(more)}</small>`}</span>`;
+const pts = (x, scored) => `<span>${scored ? `${num(x.score)}<small> / ${num(x.max)}</small>` : `${x.right}<small> / ${x.valid}</small>`}</span>`;
+async function board(e, t) {
+  const box = $('[data-board]');
+  const B = await api(`board?test=${e.id}/${t.id}`).catch(() => null);
+  if (!B?.total || !box?.isConnected) return;
+  box.hidden = false;
+  box.innerHTML = `<h3>Ranking UNIverse</h3><ol class="sx-rank">${B.top.map((x, i) => `<li${B.me?.rank === i + 1 ? ' class="is-me"' : ''}><span class="sx-rk">${i + 1}</span>${avatar(x)}${who(x)}<span class="sx-pts">${pts(x, t.scoring)}</span></li>`).join('')}</ol>
+    <p class="sx-rankfoot">${B.me ? `Tu puesto: <b>${num(B.me.rank, 0)}</b> de ${num(B.total, 0)}` : `${num(B.total, 0)} ${B.total === 1 ? 'persona' : 'personas'} en el ranking`} · mejor nota pública de cada uno</p>`;
+}
+let weekP, weekAt = 0;
+async function week() {
+  if (!weekP || Date.now() - weekAt > 60000) { weekAt = Date.now(); weekP = api('week').catch(() => null); }
+  const W = await weekP, box = $('[data-week]');
+  if (!W?.top.length || !box) return;
+  const nameOfRef = ref => { const [a, b] = ref.split('/'), e = EXAMS.find(x => x.id === a), t = e?.tests.find(x => x.id === b); return e && t ? nameOf(e, t) : ''; };
+  const scored = ref => { const [a, b] = ref.split('/'); return !!EXAMS.find(x => x.id === a)?.tests.find(x => x.id === b)?.scoring; };
+  box.hidden = false;
+  box.innerHTML = `<header class="sx-group-head"><span class="sx-kind">Ranking</span><h2>Mejores de la semana</h2></header>
+    <ol class="sx-rank sx-rank--week">${W.top.map((x, i) => `<li><span class="sx-rk">${i + 1}</span>${avatar(x)}${who(x, nameOfRef(x.test))}<span class="sx-pts">${pts(x, scored(x.test))}</span></li>`).join('')}</ol>`;
 }
 
 // ─── ¿Ingresarías? ───
@@ -607,9 +582,16 @@ root.addEventListener('click', async ev => {
   const e = EXAMS.find(x => x.id === el.dataset.exam) || current?.e;
   const t = e?.tests.find(x => x.id === el.dataset.test) || current?.t;
   if (act === 'start') {
-    const ok = await confirmBox({title: e.tests.length > 1 ? t.name : e.title, body: `<b>${t.count} preguntas · ${hours(t)}</b><br>El tiempo empieza ahora y no se pausa, aunque cierres la página. Al llegar a cero la prueba se entrega sola.`, ok: 'Empezar'});
+    let last = 'public';
+    try { last = localStorage.getItem(MODE) || last; } catch {}
+    const pick = (v, b, s) => `<label class="sx-mode"><input type="radio" name="mode" value="${v}"${v === last ? ' checked' : ''}><span><b>${b}</b><small>${s}</small></span></label>`;
+    const modes = authToken() ? `</p><div class="sx-modes" role="radiogroup" aria-label="Cómo se guarda tu nota">${pick('public', 'Pública', 'Tu nota entra al ranking')}${pick('anon', 'Anónima', 'Solo la ves en tu perfil')}</div><p>`
+      : '<br><a href="/account">Inicia sesión</a> para guardar tu nota en tu perfil y entrar al ranking.';
+    const ok = await confirmBox({title: e.tests.length > 1 ? t.name : e.title, body: `<b>${t.count} preguntas · ${hours(t)}</b><br>El tiempo empieza ahora y no se pausa, aunque cierres la página. Al llegar a cero la prueba se entrega sola.${modes}`, ok: 'Empezar'});
     if (!ok) return;
-    setRecord(e, t, {start: Date.now(), answers: {}, flags: [], cur: 0});
+    const mode = ok === 'public' || ok === 'anon' ? ok : undefined;
+    if (mode) try { localStorage.setItem(MODE, mode); } catch {}
+    setRecord(e, t, {start: Date.now(), answers: {}, flags: [], cur: 0, mode});
     location.hash = `${e.id}/${t.id}`;
   } else if (act === 'retake') {
     const ok = await confirmBox({title: '¿Volver a rendir?', body: 'Se borran tus respuestas y tu resultado de esta prueba.', ok: 'Borrar y volver', danger: true});

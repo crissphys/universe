@@ -1,5 +1,7 @@
 import { EXAM_BANKS, DEFAULT_EXAM_ID, getExamBank } from '../exam-data.js';
 import { SITE, standings, gradesEmail, digestEmail } from '../notify-lib.js';
+import { EXAMS as SIM_EXAMS, grade as simGrade, nota as simNota } from '../../simulacrosuni/exams.js';
+import SIM_KEYS from '../sim-keys.js';
 
 const RATE = new Map();
 
@@ -1196,6 +1198,127 @@ async function handleComunicados(request, env, auth, method, path, data) {
   return json({ error: 'method_not_allowed' }, 405);
 }
 
+// Simulacros (/simulacrosuni): each finished test is saved to the account. The score is recomputed here from the
+// answers with the same code the page uses (simulacrosuni/exams.js) and the keys in sim-keys.js.
+// attempts/<uid>/<id>: every attempt, public or anonymous (only its owner reads it).
+// board/<exam~test>/<uid>: best public attempt per person and test. week/<monday>/<uid>: best public nota of the week (Lima).
+var SIM_ROOT = SITE_ROOT + '/simulacrosV1';
+var SIM_DAY = 86400000;
+var simCache = new Map();
+
+function simFind(ref) {
+  var parts = String(ref || '').split('/');
+  var exam = SIM_EXAMS.find(function (x) { return x.id === parts[0]; });
+  var test = exam && exam.tests.find(function (x) { return x.id === parts[1]; });
+  var keys = test && SIM_KEYS[exam.id + '/' + test.id];
+  return keys ? { exam: exam, test: test, keys: keys, ref: exam.id + '/' + test.id, slot: exam.id + '~' + test.id } : null;
+}
+
+function simScore(found, answers) {
+  var k = found.keys, voids = new Set(k.void);
+  var d = {
+    questions: Array.from({ length: k.n }, function (_, i) { return { void: voids.has(i) }; }),
+    answers: Array.from(atob(k.key)).reverse(),
+    sectionOf: function (i) { return k.sections.find(function (s) { return i + 1 >= s[1] && i + 1 <= s[2]; }); }
+  };
+  var g = simGrade(d, found.test, { answers: answers });
+  var max = found.test.scoring ? g.max : g.valid;
+  return {
+    score: g.score, max: max, nota: simNota(g.score, max), right: g.right, wrong: g.wrong, blank: g.blank, valid: g.valid,
+    rows: g.rows.map(function (r) { return { name: r.name, right: r.right, wrong: r.wrong, blank: r.blank, n: r.n, score: r.score }; })
+  };
+}
+
+// Monday 00:00 in Lima (UTC−5, no DST) of the week that contains ts.
+function simWeek(ts) {
+  var d = new Date(ts - 5 * 3600000), back = (d.getUTCDay() + 6) % 7;
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - back)).toISOString().slice(0, 10);
+}
+
+// Better = higher nota; same nota, less time.
+function simBetter(a, b) { return !b || a.nota > b.nota || (a.nota === b.nota && a.dur < b.dur); }
+
+async function simPeople(env, rows) {
+  return Promise.all(rows.map(async function (row) {
+    var p = publicProfile(await communityProfileById(env, row.uid), null);
+    return Object.assign({}, row, { uid: undefined, username: p.username, displayName: p.displayName, avatar: p.avatar || '' });
+  }));
+}
+
+// shortcut: reads the whole node and sorts here (fine for a few thousand rows); move to an indexed query if it grows.
+async function simRanking(env, path) {
+  var hit = simCache.get(path);
+  if (hit && Date.now() - hit.at < 30000) return hit.rows;
+  var all = (await firebase(env, path, 'GET')) || {};
+  var rows = Object.keys(all).map(function (uid) { return Object.assign({ uid: uid }, all[uid]); })
+    .sort(function (a, b) { return b.nota - a.nota || a.dur - b.dur || a.at - b.at; });
+  simCache.set(path, { at: Date.now(), rows: rows });
+  return rows;
+}
+
+async function handleSimulacros(request, env, auth, method, path, data) {
+  var url = new URL(request.url);
+  if (path === '/simulacros/board' && method === 'GET') {
+    if (!rateLimit(request, 'sim-read', 120, 60000)) return json({ error: 'rate_limited' }, 429);
+    var found = simFind(url.searchParams.get('test'));
+    if (!found) return json({ error: 'unknown_test' }, 400);
+    var rows = await simRanking(env, SIM_ROOT + '/board/' + found.slot);
+    var mine = auth ? rows.findIndex(function (r) { return r.uid === auth.id; }) : -1;
+    var top = await simPeople(env, rows.slice(0, 20));
+    return json({ ok: true, total: rows.length, top: top, me: mine >= 0 ? { rank: mine + 1, nota: rows[mine].nota, score: rows[mine].score } : null });
+  }
+  if (path === '/simulacros/week' && method === 'GET') {
+    if (!rateLimit(request, 'sim-read', 120, 60000)) return json({ error: 'rate_limited' }, 429);
+    var week = simWeek(Date.now());
+    var weekRows = await simRanking(env, SIM_ROOT + '/week/' + week);
+    return json({ ok: true, week: week, total: weekRows.length, top: await simPeople(env, weekRows.slice(0, 12)) });
+  }
+  if (!auth) return json({ error: 'login_required' }, 401);
+  var mineRoot = SIM_ROOT + '/attempts/' + cleanId(auth.id);
+  if (path === '/simulacros/mine' && method === 'GET') {
+    var saved = (await firebase(env, mineRoot, 'GET')) || {};
+    var list = Object.keys(saved).map(function (id) { return Object.assign({ id: id }, saved[id]); })
+      .sort(function (a, b) { return b.end - a.end; });
+    return json({ ok: true, attempts: list });
+  }
+  if (path === '/simulacros/attempt' && method === 'POST') {
+    if (!rateLimit(request, 'sim-write', 20, 60000)) return json({ error: 'rate_limited' }, 429);
+    data = data && typeof data === 'object' ? data : {};
+    var test = simFind(data.test);
+    if (!test) return json({ error: 'unknown_test' }, 400);
+    var now = Date.now(), start = Number(data.start), end = Number(data.end), limit = test.test.minutes * 60000;
+    if (!(start > 0 && end >= start && end - start <= limit + 120000 && end <= now + 60000 && end >= now - 14 * SIM_DAY)) return json({ error: 'bad_time' }, 400);
+    var answers = {};
+    Object.keys(data.answers && typeof data.answers === 'object' ? data.answers : {}).forEach(function (i) {
+      var n = Number(i), a = data.answers[i];
+      if (Number.isInteger(n) && n >= 0 && n < test.keys.n && ['A', 'B', 'C', 'D', 'E'].includes(a)) answers[n] = a;
+    });
+    var isPublic = data.public === true;
+    if (isPublic) {
+      var profile = await communityProfileById(env, auth.id);
+      if (!profile || !profile.username) return json({ error: 'profile_required' }, 403);
+    }
+    var result = simScore(test, answers);
+    var id = cleanId(test.slot + '~' + start);
+    var attempt = Object.assign({ test: test.ref, start: start, end: end, dur: end - start, public: isPublic, at: now, answers: answers }, result);
+    if (!(await firebaseReserve(env, mineRoot + '/' + id, attempt))) {
+      return json({ ok: true, duplicate: true, attempt: Object.assign({ id: id }, await firebase(env, mineRoot + '/' + id, 'GET')) });
+    }
+    if (isPublic) {
+      var entry = { nota: result.nota, score: result.score, max: result.max, right: result.right, valid: result.valid, dur: attempt.dur, at: now, test: test.ref };
+      var boardPath = SIM_ROOT + '/board/' + test.slot + '/' + cleanId(auth.id);
+      if (simBetter(entry, await firebase(env, boardPath, 'GET'))) await firebase(env, boardPath, 'PUT', entry);
+      var weekPath = SIM_ROOT + '/week/' + simWeek(end) + '/' + cleanId(auth.id);
+      var prev = await firebase(env, weekPath, 'GET');
+      var best = simBetter(entry, prev) ? entry : prev;
+      await firebase(env, weekPath, 'PUT', Object.assign({}, best, { count: ((prev && prev.count) || 0) + 1 }));
+      simCache.clear();
+    }
+    return json({ ok: true, attempt: Object.assign({ id: id }, attempt) });
+  }
+  return json({ error: 'method_not_allowed' }, 405);
+}
+
 // Library favorites: the star on a book (catalogo.js) is a public vote. One vote per account, or per device
 // when signed out. votes/<actor>/<folder~id> holds the vote, counts/<folder~id> the total (atomic increment).
 var LIB_FAV_ROOT = SITE_ROOT + '/libraryFavorites';
@@ -1265,6 +1388,7 @@ async function handleSite(request, env, subpath) {
   if (path === '/notify/run' && method === 'POST') return handleNotifyRun(request, env, data);
   if (path === '/ranking-survey-2027-1') return handleRankingSurvey(request, env, auth, method, data);
   if (path === '/library/favorites') return handleLibraryFavorites(request, env, auth, method, data);
+  if (path.startsWith('/simulacros/')) return handleSimulacros(request, env, auth, method, path, data);
 
   if (method === 'GET' && path === '/public') return json(sanitizePublicSiteData(await firebase(env, SITE_ROOT + '/public', 'GET')));
 
