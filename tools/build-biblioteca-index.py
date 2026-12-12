@@ -174,6 +174,49 @@ def main():
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     total = sum(s['n'] for s in pubs + sets + authors)
     print(f'{path.relative_to(ROOT)}: {len(pubs)} editoriales, {len(sets)} colecciones, {total} libros, {path.stat().st_size} bytes')
+    image_sitemap(cat)
+
+
+def image_sitemap(cat):
+    """biblioteca/sitemap-imagenes.xml: the cover of every book under the page that shows it (listed in robots.txt).
+
+    The covers are painted by JavaScript, so the sitemap is what lets Google Images find all of them.
+    Prefers the original local raster; else the 480 px WebP the page shows; else a local SVG.
+    """
+    from urllib.parse import quote
+    site = 'https://universetostudy.com'
+    blocks, n, skipped = [], 0, []
+    for folder, key, _ in PUBS + SETS + AUTHORS:
+        man_path = ROOT / 'biblioteca' / folder / 'covers' / 'manifest.json'
+        covers = json.loads(man_path.read_text(encoding='utf-8')).get('covers', {}) if man_path.exists() else {}
+        locs = []
+        for b in cat.get(key) or []:
+            if not b or not b.get('url') or b.get('upcoming'):
+                continue
+            image = b.get('image') or ''
+            local = ROOT / image.lstrip('/') if image.startswith('/') else None
+            thumb = covers.get(image) or covers.get(drive_id(b['url']) or '')
+            small = ROOT / 'biblioteca' / folder / 'covers' / (thumb['t'] + '-480.webp') if thumb else None
+            if local and local.suffix.lower() in ('.jpg', '.jpeg', '.png', '.webp') and local.exists():
+                loc = image
+            elif small and small.exists():
+                loc = f'/biblioteca/{folder}/covers/{thumb["t"]}-480.webp'
+            elif local and local.exists():
+                loc = image
+            else:
+                skipped.append((folder, b.get('title')))
+                continue
+            if loc not in locs:
+                locs.append(loc)
+        if locs:
+            n += len(locs)
+            imgs = ''.join(f'<image:image><image:loc>{site}{quote(l, safe="/")}</image:loc></image:image>' for l in locs)
+            blocks.append(f'  <url><loc>{site}/biblioteca/{folder}</loc>{imgs}</url>\n')
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(blocks) + '</urlset>\n')
+    out = ROOT / 'biblioteca' / 'sitemap-imagenes.xml'
+    out.write_text(xml, encoding='utf-8')
+    print(f'{out.relative_to(ROOT)}: {n} imágenes en {len(blocks)} páginas, {out.stat().st_size} bytes; sin imagen local: {len(skipped)} {skipped[:5]}')
 
 
 if __name__ == '__main__':

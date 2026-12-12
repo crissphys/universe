@@ -216,7 +216,7 @@
     const eager = eagerLeft > 0; if (eager) eagerLeft--;
     const nd = opts.needles || [];
     btn.innerHTML =
-      `<span class="cover"${tint(b)}><img ${coverSrc(b, 'card')} alt="" width="300" height="400" ${eager ? (eagerLeft === 3 ? 'fetchpriority="high"' : '') : 'loading="lazy"'} decoding="async"></span>` +
+      `<span class="cover"${tint(b)}><img ${coverSrc(b, 'card')} alt="${esc([b.alt, b.series].filter(Boolean).join(', '))}" width="300" height="400" ${eager ? (eagerLeft === 3 ? 'fetchpriority="high"' : '') : 'loading="lazy"'} decoding="async"></span>` +
       (saved.has(b.id) ? `<span class="flag" aria-hidden="true">${ICON.star}</span>` : '') +
       `<span class="book-meta"><span class="book-series">${highlight(b.series, nd)}</span><span class="book-title">${highlight(b.title, nd)}</span>` +
       (opts.showCol ? `<span class="book-col">${b.col.number} · ${esc(b.col.name)}</span>` : '') + `</span>`;

@@ -7,3 +7,4 @@ Disallow: /account?*
 
 Sitemap: https://universetostudy.com/sitemap.xml
 Sitemap: https://universetostudy.com/resumenes/sitemap.xml
+Sitemap: https://universetostudy.com/biblioteca/sitemap-imagenes.xml
