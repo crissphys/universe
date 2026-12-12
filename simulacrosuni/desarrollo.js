@@ -1,6 +1,6 @@
 // Exámenes de desarrollo (finales UNI): se responden con teclado matemático, casillas, pizarra y calculadora,
 // y los corrige una IA en /api/site/desarrollo/grade. La IA ve las respuestas, la pizarra de cada pregunta y lo calculado.
-import {FINALS, GROUP, units} from '/simulacrosuni/data/calculo-fc/index.js?v=20261211-sx40';
+import {FINALS, GROUP, units} from '/simulacrosuni/data/calculo-fc/index.js?v=20261211-sx41';
 
 export {FINALS, GROUP};
 const STORE = 'universe-desarrollo-v1';
