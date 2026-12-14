@@ -208,11 +208,11 @@
       var v = rows.map(function (r) { return r.v[i].value; }), mu = v.reduce(function (s, x) { return s + x; }, 0) / v.length;
       var hi = rows.reduce(function (a, r) { return r.v[i].value > a.v[i].value ? r : a; }, rows[0]);
       var lo = rows.reduce(function (a, r) { return r.v[i].value < a.v[i].value ? r : a; }, rows[0]);
-      return { label: m.label, n: v.length, sd: sdOf(v, mu), max: hi.v[i].value, maxWho: who(rows, i, hi.v[i].value), min: lo.v[i].value, minWho: who(rows, i, lo.v[i].value) };
+      return { label: m.label, n: v.length, mean: mu, sd: sdOf(v, mu), max: hi.v[i].value, maxWho: who(rows, i, hi.v[i].value), min: lo.v[i].value, minWho: who(rows, i, lo.v[i].value) };
     });
     return (ds._st = { sd: sdOf(vals, ds.mean), min: Math.min.apply(null, vals), per: per });
   }
-  var SLIDES = ['Distribución', 'Resumen', 'Desviación estándar por prueba', 'Nota máxima por prueba', 'Nota mínima por prueba'];
+  var SLIDES = ['Distribución', 'Promedios por prueba', 'Resumen', 'Desviación estándar por prueba', 'Nota máxima por prueba', 'Nota mínima por prueba'];
   function summaryHTML(ds) {
     var st = statsOf(ds), top = ds.scored[0];
     function item(l, v, n) { return '<div><dt>' + l + '</dt><dd><strong>' + v + '</strong>' + (n ? '<small>' + esc(n) + '</small>' : '') + '</dd></div>'; }
@@ -222,14 +222,15 @@
   function metricHTML(ds, key) {
     var per = statsOf(ds).per, scale = key === 'sd' ? (Math.max.apply(null, per.map(function (p) { return p.n ? p.sd : 0; })) || 1) : ds.max;
     return '<ul class="metric">' + per.map(function (p) {
-      return '<li><span>' + esc(p.label) + '</span><b>' + (p.n ? fmt(p[key], 2) : '—') + '</b><i style="--w:' + (p.n ? Math.min(100, p[key] / scale * 100) : 0).toFixed(1) + '%"></i>' + (p.n && key !== 'sd' ? '<small class="who-code">' + esc(p[key + 'Who']) + '</small>' : '') + '</li>';
+      var whoHTML = p.n && (key === 'max' || key === 'min') ? '<small class="who-code">' + esc(p[key + 'Who']) + '</small>' : '';
+      return '<li><span>' + esc(p.label) + '</span><b>' + (p.n ? fmt(p[key], 2) : '—') + '</b><i style="--w:' + (p.n ? Math.min(100, p[key] / scale * 100) : 0).toFixed(1) + '%"></i>' + whoHTML + '</li>';
     }).join('') + '</ul>';
   }
   function tableHTML(ds) {
-    return '<table class="ptable"><thead><tr><th scope="col">Prueba</th><th scope="col" title="Desviación estándar">Desv. est.</th><th scope="col">Máxima</th><th scope="col">Mínima</th></tr></thead><tbody>' +
+    return '<table class="ptable"><thead><tr><th scope="col">Prueba</th><th scope="col">Promedio</th><th scope="col" title="Desviación estándar">Desv. est.</th><th scope="col">Máxima</th><th scope="col">Mínima</th></tr></thead><tbody>' +
       statsOf(ds).per.map(function (p) {
-        if (!p.n) return '<tr><th scope="row">' + esc(p.label) + '</th><td>—</td><td>—</td><td>—</td></tr>';
-        return '<tr><th scope="row">' + esc(p.label) + '</th><td>' + fmt(p.sd, 2) + '</td><td>' + fmt(p.max, 2) + '<small class="who-code">' + esc(p.maxWho) + '</small></td><td>' + fmt(p.min, 2) + '<small class="who-code">' + esc(p.minWho) + '</small></td></tr>';
+        if (!p.n) return '<tr><th scope="row">' + esc(p.label) + '</th><td>—</td><td>—</td><td>—</td><td>—</td></tr>';
+        return '<tr><th scope="row">' + esc(p.label) + '</th><td>' + fmt(p.mean, 2) + '</td><td>' + fmt(p.sd, 2) + '</td><td>' + fmt(p.max, 2) + '<small class="who-code">' + esc(p.maxWho) + '</small></td><td>' + fmt(p.min, 2) + '<small class="who-code">' + esc(p.minWho) + '</small></td></tr>';
       }).join('') + '</tbody></table>';
   }
   var CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>', CHEV_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
@@ -239,10 +240,10 @@
     function sec(i, cls, body) { return '<section class="slide ' + cls + '" aria-label="' + SLIDES[i] + '"><h3>' + SLIDES[i] + '</h3>' + body + '</section>'; }
     return '<div class="pano-head"><button type="button" class="pv prev" aria-label="Datos anteriores" disabled>' + CHEV_L + '</button><h3 class="pv-title" aria-live="polite">' + SLIDES[0] + '</h3><button type="button" class="pv next" aria-label="Más datos">' + CHEV_R + '</button></div>' +
       '<div class="slides" role="group" aria-roledescription="carrusel" aria-label="Estadísticas">' +
-      sec(0, '', histHTML(ds, { link: true, range: ds._range })) + sec(1, '', summaryHTML(ds)) +
-      sec(2, 'm-only', metricHTML(ds, 'sd')) + sec(3, 'm-only', metricHTML(ds, 'max')) + sec(4, 'm-only', metricHTML(ds, 'min')) +
+      sec(0, '', histHTML(ds, { link: true, range: ds._range })) + sec(1, 'm-only', metricHTML(ds, 'mean')) + sec(2, '', summaryHTML(ds)) +
+      sec(3, 'm-only', metricHTML(ds, 'sd')) + sec(4, 'm-only', metricHTML(ds, 'max')) + sec(5, 'm-only', metricHTML(ds, 'min')) +
       '<section class="slide d-only" aria-label="Por prueba"><h3>Por prueba</h3>' + tableHTML(ds) + '</section></div>' +
-      '<div class="dots" aria-hidden="true"><i aria-current="true"></i><i></i><i></i><i></i><i></i></div>';
+      '<div class="dots" aria-hidden="true">' + SLIDES.map(function (_, i) { return '<i' + (i === 0 ? ' aria-current="true"' : '') + '></i>'; }).join('') + '</div>';
   }
 
   /* ---------- result ---------- */
