@@ -15,14 +15,14 @@ for (const source of publication.sources) {
   assert.equal(source.sede, 'Lima');
   assert.equal(source.exam, 'pc5');
   assert.equal(source.rows.length, source.count);
-  for (const correction of source.corrections || []) {
-    const old = lookup.get(correction.from);
-    if (old && old.pc5 === correction.score) {
+  for (const mapping of source.codeMappings || []) {
+    const old = lookup.get(mapping.from);
+    if (old && old.pc5 === mapping.score) {
       delete old.pc5;
       delete old.pc5Status;
       if (Object.keys(old).every(key => key === 'code' || key === 'sede')) {
         data.pre = data.pre.filter(row => row !== old);
-        lookup.delete(correction.from);
+        lookup.delete(mapping.from);
       }
     }
   }
