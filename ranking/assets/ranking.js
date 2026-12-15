@@ -119,13 +119,18 @@
   if (!document.getElementById('p-c')) return;
   window.UNIVERSE_RANKING_V5.current = function (k) { return buildCurrent(k); };
 
-  var cacheC = {};
+  var cacheC = {}, PREV_SKIP = 'pc5';
   function buildCurrent(key) {
     if (cacheC[key]) return cacheC[key];
     var t = TRACKS[key];
     var raws = ((cur && cur[t.src]) || []).filter(function (r) { return !t.sede || (r.sede || 'Lima') === t.sede; });
     var metas = t.metas.filter(function (m) { return raws.some(function (r) { return score(r[m.key]) != null || r[m.key + 'Status']; }); });
     var rows = raws.map(function (r) { return rowFrom(r, metas); });
+    // Puesto anterior = el ranking sin PREV_SKIP (la última nota publicada); cambiarlo al importar la siguiente.
+    var pm = metas.filter(function (m) { return m.key !== PREV_SKIP; });
+    var prev = {};
+    finish({ metas: pm, rows: raws.map(function (r) { return rowFrom(r, pm); }) }).rows.forEach(function (r) { prev[r.code] = r.place; });
+    rows.forEach(function (r) { r.prevPlace = prev[r.code]; });
     return (cacheC[key] = finish({ label: t.label, max: t.max, scoreLabel: t.src === 'basic' ? 'Promedio' : 'Ponderado', metas: metas, rows: rows, hasNames: rows.some(function (r) { return r.name; }), dropText: 'Tu nota más baja entre las prácticas no cuenta' }));
   }
 
@@ -352,12 +357,13 @@
     B.select = selectRow;
 
     function rowHTML(r, ds) {
-      var m = r.place && r.place <= 3 ? ' m' + r.place : '';
+      var m = r.place && r.place <= 3 ? ' m' + r.place : '', d = r.place && r.prevPlace ? r.prevPlace - r.place : null;
+      var mv = d == null ? '' : '<span class="mv ' + (d > 0 ? 'up">▲ +' + d : d < 0 ? 'dn">▼ −' + -d : 'eq">=') + '</span>';
       var title = r.name || (ds.hasNames ? 'Nombre no publicado' : r.code);
       var small = (r.name || ds.hasNames ? '<span class="mono">' + esc(r.code) + '</span>' : '') + (opt.sedeTag && r.sede ? '<span>' + esc(r.sede) + '</span>' : '') +
         (r.entrant ? '<span class="tag tag-in" title="' + esc(r.entrant.especialidad + ' · ' + r.entrant.facultad) + '">' + esc(r.entrant.codigoEspecialidad) + ' · ' + esc(r.entrant.especialidad) + '</span>' : '');
       return '<li><button type="button" class="row" data-code="' + esc(r.code) + '" aria-expanded="' + (r.code === B.sel) + '">' +
-        '<span class="pl' + m + '">' + (r.place == null ? '—' : r.place) + '</span>' +
+        '<span class="pc"><span class="pl' + m + '">' + (r.place == null ? '—' : r.place) + '</span>' + mv + '</span>' +
         '<span class="who"><b>' + esc(title) + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span>' +
         '<span class="sc"><b>' + fmt(r.avg) + '</b><i style="--w:' + (r.avg == null ? 0 : Math.min(100, r.avg / ds.max * 100)).toFixed(1) + '%"></i></span></button></li>';
     }
