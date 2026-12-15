@@ -59,7 +59,7 @@ near(run(pa.map((y, i) => i === 16 ? xa * 200 : y), true).p, 15, 1e-4);
 const vocational = { window: {} };
 vm.runInNewContext(fs.readFileSync('ranking/data/vocacional.js', 'utf8'), vocational);
 const exams = vocational.window.UNIVERSE_VOCACIONAL.exams;
-assert.deepEqual(Array.from(exams, e => e.key), ['voc1', 'voc2', 'voc3']);
+assert.deepEqual(Array.from(exams, e => e.key), ['voc1', 'voc2', 'voc3', 'voc4']);
 const reviewed = JSON.parse(fs.readFileSync('data/cepreuni/2027-1/vocational-1-and-3.json', 'utf8'));
 for (const source of reviewed.sources) {
   const exam = exams.find(e => e.key === source.exam);

@@ -119,15 +119,15 @@
   if (!document.getElementById('p-c')) return;
   window.UNIVERSE_RANKING_V5.current = function (k) { return buildCurrent(k); };
 
-  var cacheC = {}, PREV_SKIP = 'pc5';
+  var cacheC = {}, PREV_SKIP = { pre: 'pc5', juliaca: 'pc5', basic: 'e7' };
   function buildCurrent(key) {
     if (cacheC[key]) return cacheC[key];
     var t = TRACKS[key];
     var raws = ((cur && cur[t.src]) || []).filter(function (r) { return !t.sede || (r.sede || 'Lima') === t.sede; });
     var metas = t.metas.filter(function (m) { return raws.some(function (r) { return score(r[m.key]) != null || r[m.key + 'Status']; }); });
     var rows = raws.map(function (r) { return rowFrom(r, metas); });
-    // Puesto anterior = el ranking sin PREV_SKIP (la última nota publicada); cambiarlo al importar la siguiente.
-    var pm = metas.filter(function (m) { return m.key !== PREV_SKIP; });
+    // Puesto anterior = el ranking sin la última nota publicada de cada pista (PREV_SKIP); cambiarla al importar la siguiente.
+    var pm = metas.filter(function (m) { return m.key !== PREV_SKIP[key]; });
     var prev = {};
     finish({ metas: pm, rows: raws.map(function (r) { return rowFrom(r, pm); }) }).rows.forEach(function (r) { prev[r.code] = r.place; });
     rows.forEach(function (r) { r.prevPlace = prev[r.code]; });

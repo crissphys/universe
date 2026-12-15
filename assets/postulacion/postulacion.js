@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var API = '/api/site/ranking-survey-2027-1';
-  var RANK_SRC = '/universe-ui/data/cepre-2027-1-ranking.js?v=20261130-2ep';
+  var RANK_SRC = '/universe-ui/data/cepre-2027-1-ranking.js?v=20261215-dec13';
   // Mismo orden y nombres que UNI_SURVEY_FACULTIES en functions/api: el servidor rechaza cualquier otra carrera.
   var FACULTIES = {
     FAUA: ['Arquitectura, Urbanismo y Artes', ['Arquitectura', 'Urbanismo']],
