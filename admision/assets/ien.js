@@ -168,10 +168,13 @@
     chip.hidden = state.career < 0;
     if (state.career >= 0) chip.textContent = `${D.careers[state.career]} ✕`;
     $('.ien-count').textContent = `${nf0.format(rows.length)} resultado${rows.length === 1 ? '' : 's'}`;
-    $('.ien-list tbody').innerHTML = rows.slice(0, state.shown).map((r) => `<tr class="${r[4] >= 0 ? 'is-adm' : ''}">
-      <td>${rank.get(r[0]) ?? '—'}</td>
-      <th scope="row">${esc(r[1])}<small>${esc(r[0])} · ${esc(D.modalities[r[2]])}${isArq(r) ? ' · Arquitectura' : ''}</small>${r[4] >= 0 ? `<small class="ien-in">Ingresó: ${esc(D.careers[r[4]])}</small>` : ''}</th>
-      <td>${r[3] == null ? 'Ausente' : `<b>${f1(r[3])}</b>`}${isArq(r) && r[6] != null ? `<small>Voc. ${f1(r[5])}<br>Final ${f1(r[6])}</small>` : ''}</td></tr>`).join('');
+    $('.ien-list tbody').innerHTML = rows.slice(0, state.shown).map((r) => {
+      const pos = rank.get(r[0]);
+      return `<tr class="${r[4] >= 0 ? 'is-adm' : ''}${pos <= 3 ? ` top-${pos}` : ''}">
+      <td class="ien-pos"><span>${pos ?? '—'}</span></td>
+      <th scope="row">${esc(r[1])}<span class="ien-meta"><code>${esc(r[0])}</code>${esc(D.modalities[r[2]])}${isArq(r) ? ' · Arquitectura' : ''}</span>${r[4] >= 0 ? `<span class="ien-in"><span class="sr-only">Ingresó: </span><span aria-hidden="true">✓ </span>${esc(D.careers[r[4]])}</span>` : ''}</th>
+      <td class="ien-score">${r[3] == null ? '<span class="ien-absent">Ausente</span>' : `<b>${f1(r[3])}</b><i style="--w:${Math.min(100, r[3] / SCALE * 100).toFixed(1)}%" aria-hidden="true"></i>`}${isArq(r) && r[6] != null ? `<small>Voc. ${f1(r[5])}<br>Final ${f1(r[6])}</small>` : ''}</td></tr>`;
+    }).join('');
     moreL.hidden = rows.length <= state.shown;
   }
   search.addEventListener('input', () => { state.q = search.value; state.shown = PAGE; if (D) renderList(); });

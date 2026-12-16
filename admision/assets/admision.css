@@ -296,10 +296,10 @@ html[data-vista="ien"] .v-uni, html:not([data-vista="ien"]) .v-ien { display: no
 .ien-key i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
 
 .ien-scroll { overflow-x: auto; }
-.ien-mods, .ien-list { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.ien-mods th, .ien-mods td, .ien-list th, .ien-list td { padding: 11px 8px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
-.ien-mods thead th, .ien-list thead th { font: 500 11.5px/1 var(--mono); color: var(--fg-3); }
-.ien-mods th:first-child, .ien-list th:nth-child(2) { text-align: left; }
+.ien-mods { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ien-mods th, .ien-mods td { padding: 11px 8px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.ien-mods thead th { font: 500 11.5px/1 var(--mono); color: var(--fg-3); }
+.ien-mods th:first-child { text-align: left; }
 .ien-mods tbody th { min-width: 150px; font-size: 14.5px; font-weight: 500; }
 .ien-bar { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: rgba(var(--ink), .06); overflow: hidden; }
 .ien-bar i { display: block; height: 100%; background: var(--accent); }
@@ -315,11 +315,30 @@ html[data-vista="ien"] .v-uni, html:not([data-vista="ien"]) .v-ien { display: no
 .ien-check input { width: 18px; height: 18px; accent-color: var(--accent); }
 .ien-chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--accent); background: none; color: var(--fg); font-size: 13.5px; }
 .ien-count { margin-left: auto; font: 500 12px/1 var(--mono); color: var(--fg-3); }
-.ien-list td:first-child { width: 1%; text-align: left; font: 500 12px/1.6 var(--mono); color: var(--fg-3); }
-.ien-list tbody th { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
-.ien-list small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--fg-3); }
-.ien-list .ien-in { color: var(--accent); }
-.ien-list tr.is-adm { background: rgba(255, 107, 74, .07); }
+/* Lista de resultados: una tarjeta por postulante (sigue siendo una tabla para lectores de pantalla). */
+.ien-list { width: 100%; border-collapse: separate; border-spacing: 0 8px; font-variant-numeric: tabular-nums; }
+.ien-list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ien-list tbody tr > * { padding: 14px 8px; background: var(--card); border-block: 1px solid var(--line); vertical-align: middle; text-align: left; transition: background-color 160ms ease, border-color 160ms ease; }
+.ien-list tbody tr > :first-child { width: 1%; padding-left: 12px; border-left: 1px solid var(--line); border-radius: 18px 0 0 18px; text-align: center; }
+.ien-list tbody tr > :last-child { width: 1%; padding-right: 14px; border-right: 1px solid var(--line); border-radius: 0 18px 18px 0; text-align: right; }
+@media (hover: hover) and (pointer: fine) { .ien-list tbody tr:hover > * { background: var(--surface-2); } }
+.ien-list tbody tr.is-adm > * { background: color-mix(in oklab, var(--accent) 9%, var(--card)); border-color: color-mix(in oklab, var(--accent) 34%, transparent); }
+.ien-pos span { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 6px; border-radius: 999px; background: rgba(var(--ink), .07); font: 500 12px/1 var(--mono); color: var(--fg-2); }
+.ien-list .top-1 .ien-pos span { background: linear-gradient(140deg, #ffe59a, #e2a114); color: #2b1d00; box-shadow: 0 6px 18px -6px rgba(226, 161, 20, .8); }
+.ien-list .top-2 .ien-pos span { background: linear-gradient(140deg, #f4f6f9, #a9b2bf); color: #171b21; }
+.ien-list .top-3 .ien-pos span { background: linear-gradient(140deg, #f3c29b, #b86b34); color: #2a1304; }
+.ien-list tbody th { font-size: 14.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; overflow-wrap: anywhere; }
+.ien-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 6px; font-size: 12px; font-weight: 400; letter-spacing: 0; color: var(--fg-3); }
+.ien-meta code { padding: 2px 6px; border-radius: 6px; background: rgba(var(--ink), .07); font: 500 11px/1.4 var(--mono); color: var(--fg-2); }
+.ien-in { display: inline-block; margin-top: 8px; padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 18%, transparent); font-size: 12px; font-weight: 500; line-height: 1.35; letter-spacing: 0; color: color-mix(in oklab, var(--accent) 62%, var(--fg)); }
+.ien-score { min-width: 76px; }
+@media (min-width: 720px) { .ien-score { min-width: 200px; } .ien-score b { font-size: 24px; } }
+.ien-score b { display: block; font-size: 21px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.ien-score i { display: block; height: 5px; margin-top: 8px; border-radius: 3px; background: linear-gradient(90deg, var(--you) var(--w), rgba(var(--ink), .09) var(--w)); }
+.is-adm .ien-score b { color: var(--accent); }
+.is-adm .ien-score i { background: linear-gradient(90deg, var(--accent) var(--w), rgba(var(--ink), .09) var(--w)); }
+.ien-score small { display: block; margin-top: 6px; font-size: 11.5px; line-height: 1.45; color: var(--fg-3); }
+.ien-absent { font-size: 12.5px; color: var(--fg-3); }
 .ien-last { padding-bottom: 96px; scroll-margin-top: 16px; }
 #ien > .a-sec:first-child { padding-top: 28px; }
 /* En IEN la cabecera es compacta para que los resultados salgan al inicio. */
