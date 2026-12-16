@@ -238,7 +238,7 @@
   form.addEventListener('reset', () => { state.scores = [null, null, null]; store.set('adm_scores', 'null'); ins.forEach((x) => x.removeAttribute('aria-invalid')); setTimeout(() => { renderYou(); if (syncExam) syncExam(-1); }); });
 
   /* ---------- Máximos y mínimos por concurso ---------- */
-  const mm = $('.mm'), more = $('.more'), cyc = $('.cyc'), sum = $('.mm-sum');
+  const mm = $('#cortes .mm'), more = $('#cortes .more'), cyc = $('#cortes .cyc'), sum = $('.mm-sum');
   const FIRST = 8, META = '2027-1';
   let cycle = LAST, sort = 'min', open = false;
   const fromCycle = new URLSearchParams(location.search).get('concurso');
@@ -253,7 +253,7 @@
     const rows = mmRows();
     const hasComp = rows.some((r) => r.apps && r.cap);
     if (!hasComp && sort === 'comp') sort = 'min';
-    $$('.seg button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.sort === sort); if (b.dataset.sort === 'comp') b.hidden = !hasComp; });
+    $$('#cortes .seg button').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.sort === sort); if (b.dataset.sort === 'comp') b.hidden = !hasComp; });
     const comp = (r) => (r.apps && r.cap ? r.apps / r.cap : -1);
     rows.sort(sort === 'az' ? (a, b) => a.c.localeCompare(b.c, 'es') : sort === 'comp' ? (a, b) => comp(b) - comp(a) : (a, b) => b.val - a.val);
     $$('button', cyc).forEach((b) => b.setAttribute('aria-pressed', b.dataset.y === cycle));
@@ -288,7 +288,7 @@
     open = !open; renderMM(false);
     if (!open) $('#cortes').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
-  $$('.seg button').forEach((b) => b.addEventListener('click', () => { if (sort !== b.dataset.sort) { sort = b.dataset.sort; renderMM(true); } }));
+  $$('#cortes .seg button').forEach((b) => b.addEventListener('click', () => { if (sort !== b.dataset.sort) { sort = b.dataset.sort; renderMM(true); } }));
 
   /* ---------- Resultados 2026-2 ---------- */
   const EXAMS = [
@@ -296,10 +296,10 @@
     { id: 'e2', name: 'Matemática', d: window.UNIVERSE_ADMISSION_2026_2_EXAM2 },
     { id: 'e3', name: 'Física y Química', d: window.UNIVERSE_ADMISSION_2026_2_EXAM3 },
   ].filter((x) => x.d && x.d.stats);
-  const tabs = $('.exam-tabs'), stats = $('.exam-stats'), bins = $('.bins'), pin = $('.pct input'), pout = $('.pct output');
+  const tabs = $('.exam-tabs'), stats = $('#resultados .exam-stats'), bins = $('#resultados .bins'), pin = $('#resultados .pct input'), pout = $('#resultados .pct output');
   let ex = 0;
   const slot = () => Number(EXAMS[ex].id.slice(1)) - 1;
-  const plabel = $('.pct span');
+  const plabel = $('#resultados .pct span');
   const day = (s) => new Date(s + 'T12:00:00').toLocaleDateString('es-PE', { day: 'numeric', month: 'short' }).replace('.', '');
   tabs.innerHTML = EXAMS.map((x, i) => `<button type="button" role="tab" id="tab-${x.id}" aria-selected="${i === 0}" data-i="${i}">${x.name}<small>${day(x.d.publishedAt)}</small></button>`).join('');
   tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && +b.dataset.i !== ex) { ex = +b.dataset.i; renderExam(true); } });
@@ -319,7 +319,7 @@
     if (document.activeElement !== pin) pin.value = ins[slot()].value;
     plabel.textContent = `Tu nota de ${x.name}`;
     $$('button', tabs).forEach((b, i) => { b.setAttribute('aria-selected', i === ex); b.tabIndex = i === ex ? 0 : -1; });
-    $('.exam').setAttribute('aria-labelledby', `tab-${x.id}`);
+    $('#resultados .exam').setAttribute('aria-labelledby', `tab-${x.id}`);
     stats.innerHTML = [['Rindieron', nf0.format(st.present)], ['Promedio', nf1.format(st.mean)], ['Más alto', nf0.format(st.maximum)], ['Desviación', nf1.format(st.standardDeviationPopulation)]]
       .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
     const top = Math.max(...st.bins.map((b) => b.count));

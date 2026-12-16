@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Admisión UNI 2027-1: puntajes mínimos, máximos y resultados | UNIverse</title>
-  <meta name="description" content="Puntajes mínimos y máximos de ingreso a la UNI por carrera (2022-2 a 2026-2), resultados de Admisión UNI 2026-2 y cuánto necesitas en 2027-1.">
+  <meta name="description" content="Puntajes mínimos y máximos de ingreso a la UNI por carrera (2022-2 a 2026-2), resultados del IEN 2027-1 y de Admisión UNI 2026-2, y cuánto necesitas en 2027-1.">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://universetostudy.com/admision">
   <meta name="theme-color" content="#08080a">
@@ -13,14 +13,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="/biblioteca/galaxia/catalogo.css?v=20261122c">
-  <link rel="stylesheet" href="/admision/assets/admision.css?v=20261211">
+  <link rel="stylesheet" href="/admision/assets/admision.css?v=20261216">
   <link rel="stylesheet" href="/assets/postulacion/postulacion.css?v=20261212">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');(function(){var q=new URLSearchParams(location.search);document.documentElement.dataset.vista=q.get('vista')==='uni'||q.has('carrera')||q.has('concurso')||/^#(meta|postulantes|cortes|resultados|herramientas)$/.test(location.hash)?'uni':'ien'})()</script>
   <script src="/admission-data.js?v=20261122" defer></script>
   <script src="/admission-2026-2-exam1-summary.js?v=20261122" defer></script>
   <script src="/admission-2026-2-exam2-summary.js?v=20261122" defer></script>
   <script src="/admission-2026-2-exam3-summary.js?v=20261122" defer></script>
-  <script src="/admision/assets/admision.js?v=20261122" defer></script>
+  <script src="/admision/assets/admision.js?v=20261216" defer></script>
+  <script src="/admision/assets/ien.js?v=20261216" defer></script>
   <script src="/universe-ui/auth.js?v=20261122" defer></script>
   <script src="/assets/postulacion/postulacion.js?v=20261215-dec13" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){UniversePostulacion.mountBoard(document.getElementById('pz-board'),{view:'ord',limit:8})})</script>
@@ -29,7 +30,7 @@
 <script src="/assets/theme/theme.js?v=20261122"></script>
 </head>
 <body>
-  <a class="skip" href="#meta">Saltar al puntaje de tu carrera</a>
+  <a class="skip" href="#main">Saltar al contenido</a>
 
   <header class="top">
     <div class="wrap top-inner">
@@ -45,10 +46,14 @@
 
   <main id="main">
     <section class="a-hero wrap" aria-labelledby="hero-title">
+      <div class="seg vista" role="group" aria-label="Examen">
+        <button type="button" data-vista="ien" aria-pressed="true">IEN UNI</button>
+        <button type="button" data-vista="uni" aria-pressed="false">UNI 2026-2</button>
+      </div>
       <p class="a-kicker">Concurso 2027-1</p>
       <h1 id="hero-title" aria-label="Admisión UNI: Puntajes mínimos y máximos de ingreso por carrera"><span class="w">Admisión</span> <em class="w">UNI</em> <span class="h1-sub">Puntajes mínimos y máximos de ingreso por carrera</span></h1>
 
-      <div class="pick" role="search">
+      <div class="pick v-uni" role="search">
         <div class="search-box pick-box">
           <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg>
           <label class="sr-only" for="career">Busca tu carrera</label>
@@ -60,7 +65,68 @@
       </div>
     </section>
 
-    <section id="meta" class="wrap a-meta" aria-live="polite" aria-labelledby="meta-name">
+    <div id="ien" class="v-ien">
+      <section class="wrap a-sec" aria-labelledby="ien-title">
+        <div class="sec-head"><h2 id="ien-title">IEN 2027-1</h2></div>
+        <div class="cyc ien-mod" role="group" aria-label="Modalidad"></div>
+        <p class="ien-status" role="status"></p>
+        <dl class="exam-stats ien-stats"></dl>
+        <div class="exam ien-dist">
+          <div class="bins" role="img"></div>
+          <div class="bins-axis" aria-hidden="true"><span>0</span><span>300</span><span>600</span></div>
+          <label class="pct">
+            <span>Tu nota en el IEN</span>
+            <input id="ien-score" inputmode="decimal" placeholder="0–600" maxlength="6">
+            <output></output>
+          </label>
+        </div>
+        <p class="ien-key"><i></i>Ingresantes</p>
+      </section>
+
+      <section class="wrap a-sec" aria-labelledby="ien-mods-title">
+        <div class="sec-head"><h2 id="ien-mods-title">Por modalidad</h2></div>
+        <div class="ien-scroll" tabindex="0" role="region" aria-labelledby="ien-mods-title">
+          <table class="ien-mods">
+            <thead><tr><th scope="col">Modalidad</th><th scope="col">Postulantes</th><th scope="col">Rindieron</th><th scope="col">Ingresantes</th><th scope="col">Promedio</th><th scope="col">Mediana</th><th scope="col">Máximo</th><th scope="col">Mínimo</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="wrap a-sec" aria-labelledby="ien-cortes-title">
+        <div class="sec-head">
+          <h2 id="ien-cortes-title">Cortes por carrera</h2>
+          <div class="seg ien-sort" role="group" aria-label="Ordenar">
+            <button type="button" data-sort="min" aria-pressed="true">Corte</button>
+            <button type="button" data-sort="n" aria-pressed="false">Ingresantes</button>
+            <button type="button" data-sort="az" aria-pressed="false">A–Z</button>
+          </div>
+        </div>
+        <ol class="mm ien-careers" aria-labelledby="ien-cortes-title"></ol>
+        <button class="more ien-more-c" type="button" aria-expanded="false" hidden></button>
+      </section>
+
+      <section class="wrap a-sec ien-last" id="ien-lista" aria-labelledby="ien-lista-title">
+        <div class="sec-head">
+          <h2 id="ien-lista-title">Todas las notas</h2>
+          <a class="sec-link" href="https://puntajes.admision.uni.edu.pe/" target="_blank" rel="noopener noreferrer">Fuente oficial UNI</a>
+        </div>
+        <div class="ien-tools">
+          <label class="sr-only" for="ien-q">Buscar por nombre o código</label>
+          <input id="ien-q" type="search" placeholder="Nombre o código" autocomplete="off" spellcheck="false">
+          <label class="ien-check"><input id="ien-adm" type="checkbox">Solo ingresantes</label>
+          <button class="ien-chip" type="button" hidden></button>
+          <span class="ien-count" aria-live="polite"></span>
+        </div>
+        <table class="ien-list">
+          <thead><tr><th scope="col">Puesto</th><th scope="col">Postulante</th><th scope="col">Examen</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button class="more ien-more-l" type="button" hidden>Ver más</button>
+      </section>
+    </div>
+
+    <section id="meta" class="wrap a-meta v-uni" aria-live="polite" aria-labelledby="meta-name">
       <div class="meta-card">
         <div class="meta-head">
           <p class="meta-label">Meta 2027-1</p>
@@ -124,7 +190,7 @@
       </div>
     </section>
 
-    <section class="wrap a-sec" id="postulantes" aria-labelledby="pz-title-sec">
+    <section class="wrap a-sec v-uni" id="postulantes" aria-labelledby="pz-title-sec">
       <div class="sec-head">
         <h2 id="pz-title-sec">Postulantes 2027-1</h2>
         <a class="sec-link" href="/ranking?vista=postulantes">Ver con códigos</a>
@@ -132,7 +198,7 @@
       <div id="pz-board"></div>
     </section>
 
-    <section class="wrap a-sec" id="cortes" aria-labelledby="mm-title">
+    <section class="wrap a-sec v-uni" id="cortes" aria-labelledby="mm-title">
       <div class="sec-head">
         <h2 id="mm-title">Máximos y mínimos</h2>
         <div class="seg" role="group" aria-label="Ordenar">
@@ -147,7 +213,7 @@
       <button class="more" type="button" aria-expanded="false" hidden></button>
     </section>
 
-    <section class="wrap a-sec" id="resultados" aria-labelledby="res-title">
+    <section class="wrap a-sec v-uni" id="resultados" aria-labelledby="res-title">
       <div class="sec-head">
         <h2 id="res-title">Resultados 2026-2</h2>
       </div>
@@ -164,7 +230,7 @@
       </div>
     </section>
 
-    <section class="wrap a-sec" id="herramientas" aria-labelledby="tools-title">
+    <section class="wrap a-sec v-uni" id="herramientas" aria-labelledby="tools-title">
       <div class="sec-head"><h2 id="tools-title">Herramientas</h2></div>
       <ul class="tools">
         <li><a href="/ranking?vista=postulantes"><b>Postulantes por carrera</b><span>Quién postula a cada carrera</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 13 13 7M8 7h5v5"/></svg></a></li>

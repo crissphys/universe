@@ -279,3 +279,46 @@ html { scroll-padding-top: 24px; }
 }
 .sec-link { font-size: 14px; color: var(--fg-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; transition: color .16s; }
 @media (hover: hover) and (pointer: fine) { .sec-link:hover { color: var(--fg); } }
+
+/* ---------- Vistas IEN UNI / UNI 2026-2 ---------- */
+html[data-vista="ien"] .v-uni, html:not([data-vista="ien"]) .v-ien { display: none !important; }
+.vista { justify-self: start; margin-bottom: 18px; grid-column: 1 / -1; }
+.vista button { height: 36px; padding: 0 18px; font-size: 14.5px; }
+
+#ien:not(.is-ready) .ien-stats, #ien:not(.is-ready) .ien-dist, #ien:not(.is-ready) .ien-key { display: none; }
+.ien-status { margin: 12px 0 0; color: var(--fg-3); }
+.ien-status:empty { margin: 0; }
+.ien-stats { margin-top: 20px; }
+@media (min-width: 640px) { .exam-stats.ien-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.ien-dist .bins i { position: relative; overflow: hidden; }
+.ien-dist .bins u { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); }
+.ien-key { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 13px; color: var(--fg-3); }
+.ien-key i { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); }
+
+.ien-scroll { overflow-x: auto; }
+.ien-mods, .ien-list { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ien-mods th, .ien-mods td, .ien-list th, .ien-list td { padding: 11px 8px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+.ien-mods thead th, .ien-list thead th { font: 500 11.5px/1 var(--mono); color: var(--fg-3); }
+.ien-mods th:first-child, .ien-list th:nth-child(2) { text-align: left; }
+.ien-mods tbody th { min-width: 150px; font-size: 14.5px; font-weight: 500; }
+.ien-bar { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: rgba(var(--ink), .06); overflow: hidden; }
+.ien-bar i { display: block; height: 100%; background: var(--accent); }
+
+.ien-careers .nm small { font: 500 11px/1 var(--mono); color: var(--fg-3); }
+.ien-careers button:has(.ien-cuts) { grid-template-areas: "n name val" "n bar bar" "n sub sub" "n cuts cuts"; }
+.ien-careers .sub.ien-cuts { grid-area: cuts; white-space: normal; }
+.ien-none { padding: 14px 0; color: var(--fg-3); }
+
+.ien-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; font-size: 14px; color: var(--fg-2); }
+.ien-tools input[type="search"] { flex: 1 1 260px; min-width: 0; height: 48px; padding: 0 16px; font: 400 16px/1 var(--sans); color: var(--fg); background: var(--surface); border: 1px solid var(--line-2); border-radius: 14px; }
+.ien-check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.ien-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.ien-chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--accent); background: none; color: var(--fg); font-size: 13.5px; }
+.ien-count { margin-left: auto; font: 500 12px/1 var(--mono); color: var(--fg-3); }
+.ien-list td:first-child { width: 1%; text-align: left; font: 500 12px/1.6 var(--mono); color: var(--fg-3); }
+.ien-list tbody th { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.ien-list small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--fg-3); }
+.ien-list .ien-in { color: var(--accent); }
+.ien-list tr.is-adm { background: rgba(255, 107, 74, .07); }
+.ien-last { padding-bottom: 96px; scroll-margin-top: 16px; }
+#ien > .a-sec:first-child { padding-top: 28px; }
