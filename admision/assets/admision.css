@@ -322,3 +322,10 @@ html[data-vista="ien"] .v-uni, html:not([data-vista="ien"]) .v-ien { display: no
 .ien-list tr.is-adm { background: rgba(255, 107, 74, .07); }
 .ien-last { padding-bottom: 96px; scroll-margin-top: 16px; }
 #ien > .a-sec:first-child { padding-top: 28px; }
+/* En IEN la cabecera es compacta para que los resultados salgan al inicio. */
+html[data-vista="ien"] .a-hero { padding-top: 76px; }
+.ien-tools { margin-top: 12px; }
+html[data-vista="ien"] .a-hero h1 { font-size: clamp(40px, 12vw, 72px); }
+.ien-go { display: inline-flex; align-items: center; margin-top: 0; color: var(--fg); text-decoration: none; }
+.ien-src { margin: 16px 0 0; }
+#ien-estadisticas { scroll-margin-top: 0; }

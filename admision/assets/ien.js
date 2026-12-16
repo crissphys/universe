@@ -82,6 +82,8 @@
     $('.ien-mod').innerHTML = ['Todas', ...D.modalities].map((m, i) => `<button type="button" data-m="${i - 1}" aria-pressed="${i === 0}">${esc(m)}</button>`).join('');
     renderMods();
     render();
+    // Enlace directo: el ancla solo existe con su altura final después de pintar los datos.
+    if (location.hash === '#ien-estadisticas') $('#ien-estadisticas').scrollIntoView();
   }
 
   function render() {

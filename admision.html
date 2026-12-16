@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="/biblioteca/galaxia/catalogo.css?v=20261122c">
-  <link rel="stylesheet" href="/admision/assets/admision.css?v=20261216">
+  <link rel="stylesheet" href="/admision/assets/admision.css?v=20261216b">
   <link rel="stylesheet" href="/assets/postulacion/postulacion.css?v=20261212">
   <script>document.documentElement.classList.add('js');(function(){var q=new URLSearchParams(location.search);document.documentElement.dataset.vista=q.get('vista')==='uni'||q.has('carrera')||q.has('concurso')||/^#(meta|postulantes|cortes|resultados|herramientas)$/.test(location.hash)?'uni':'ien'})()</script>
   <script src="/admission-data.js?v=20261122" defer></script>
@@ -21,7 +21,7 @@
   <script src="/admission-2026-2-exam2-summary.js?v=20261122" defer></script>
   <script src="/admission-2026-2-exam3-summary.js?v=20261122" defer></script>
   <script src="/admision/assets/admision.js?v=20261216" defer></script>
-  <script src="/admision/assets/ien.js?v=20261216" defer></script>
+  <script src="/admision/assets/ien.js?v=20261216b" defer></script>
   <script src="/universe-ui/auth.js?v=20261122" defer></script>
   <script src="/assets/postulacion/postulacion.js?v=20261215-dec13" defer></script>
   <script>addEventListener('DOMContentLoaded',function(){UniversePostulacion.mountBoard(document.getElementById('pz-board'),{view:'ord',limit:8})})</script>
@@ -66,10 +66,30 @@
     </section>
 
     <div id="ien" class="v-ien">
-      <section class="wrap a-sec" aria-labelledby="ien-title">
-        <div class="sec-head"><h2 id="ien-title">IEN 2027-1</h2></div>
+      <section class="wrap a-sec" id="ien-lista" aria-labelledby="ien-title">
+        <div class="sec-head">
+          <h2 id="ien-title">Resultados IEN 2027-1</h2>
+          <a class="more ien-go" href="#ien-estadisticas">Ver estadísticas ↓</a>
+        </div>
         <div class="cyc ien-mod" role="group" aria-label="Modalidad"></div>
         <p class="ien-status" role="status"></p>
+        <div class="ien-tools">
+          <label class="sr-only" for="ien-q">Buscar por nombre o código</label>
+          <input id="ien-q" type="search" placeholder="Nombre o código" autocomplete="off" spellcheck="false">
+          <label class="ien-check"><input id="ien-adm" type="checkbox">Solo ingresantes</label>
+          <button class="ien-chip" type="button" hidden></button>
+          <span class="ien-count" aria-live="polite"></span>
+        </div>
+        <table class="ien-list">
+          <thead><tr><th scope="col">Puesto</th><th scope="col">Postulante</th><th scope="col">Examen</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button class="more ien-more-l" type="button" hidden>Ver más</button>
+        <p class="ien-src"><a class="sec-link" href="https://puntajes.admision.uni.edu.pe/" target="_blank" rel="noopener noreferrer">Fuente oficial UNI</a></p>
+      </section>
+
+      <section class="wrap a-sec" id="ien-estadisticas" aria-labelledby="ien-est-title">
+        <div class="sec-head"><h2 id="ien-est-title">Estadísticas</h2></div>
         <dl class="exam-stats ien-stats"></dl>
         <div class="exam ien-dist">
           <div class="bins" role="img"></div>
@@ -93,7 +113,7 @@
         </div>
       </section>
 
-      <section class="wrap a-sec" aria-labelledby="ien-cortes-title">
+      <section class="wrap a-sec ien-last" aria-labelledby="ien-cortes-title">
         <div class="sec-head">
           <h2 id="ien-cortes-title">Cortes por carrera</h2>
           <div class="seg ien-sort" role="group" aria-label="Ordenar">
@@ -104,25 +124,6 @@
         </div>
         <ol class="mm ien-careers" aria-labelledby="ien-cortes-title"></ol>
         <button class="more ien-more-c" type="button" aria-expanded="false" hidden></button>
-      </section>
-
-      <section class="wrap a-sec ien-last" id="ien-lista" aria-labelledby="ien-lista-title">
-        <div class="sec-head">
-          <h2 id="ien-lista-title">Todas las notas</h2>
-          <a class="sec-link" href="https://puntajes.admision.uni.edu.pe/" target="_blank" rel="noopener noreferrer">Fuente oficial UNI</a>
-        </div>
-        <div class="ien-tools">
-          <label class="sr-only" for="ien-q">Buscar por nombre o código</label>
-          <input id="ien-q" type="search" placeholder="Nombre o código" autocomplete="off" spellcheck="false">
-          <label class="ien-check"><input id="ien-adm" type="checkbox">Solo ingresantes</label>
-          <button class="ien-chip" type="button" hidden></button>
-          <span class="ien-count" aria-live="polite"></span>
-        </div>
-        <table class="ien-list">
-          <thead><tr><th scope="col">Puesto</th><th scope="col">Postulante</th><th scope="col">Examen</th></tr></thead>
-          <tbody></tbody>
-        </table>
-        <button class="more ien-more-l" type="button" hidden>Ver más</button>
       </section>
     </div>
 
