@@ -42,8 +42,8 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fold = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
   const SCALE = 600, BIN = 30, FIRST = 8, PAGE = 50;
-  const state = { mod: -1, sort: 'min', openC: false, q: '', career: -1, onlyAdm: false, shown: PAGE };
-  let D = null, scoped = [], ranked = [], rank = new Map(), S = null;
+  const state = { sort: 'min', openC: false, q: '', career: -1, onlyAdm: false, shown: PAGE };
+  let D = null, ranked = [], rank = new Map(), S = null;
 
   /* ---------- Cambio de vista ---------- */
   const tabs = $$('.vista button');
@@ -79,7 +79,6 @@
   function init() {
     $('.ien-status').textContent = '';
     box.classList.add('is-ready');
-    $('.ien-mod').innerHTML = ['Todas', ...D.modalities].map((m, i) => `<button type="button" data-m="${i - 1}" aria-pressed="${i === 0}">${esc(m)}</button>`).join('');
     renderMods();
     render();
     // Enlace directo: el ancla solo existe con su altura final después de pintar los datos.
@@ -87,12 +86,10 @@
   }
 
   function render() {
-    scoped = state.mod < 0 ? D.rows : D.rows.filter((r) => r[2] === state.mod);
-    S = stats(scoped);
-    ranked = scoped.slice().sort((a, b) => (b[3] ?? -1) - (a[3] ?? -1) || a[1].localeCompare(b[1], 'es'));
+    S = stats(D.rows);
+    ranked = D.rows.slice().sort((a, b) => (b[3] ?? -1) - (a[3] ?? -1) || a[1].localeCompare(b[1], 'es'));
     rank = new Map();
     ranked.forEach((r, i) => { if (r[3] != null) rank.set(r[0], i && ranked[i - 1][3] === r[3] ? rank.get(ranked[i - 1][0]) : i + 1); });
-    $$('.ien-mod button').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.m === state.mod));
     $('.ien-stats').innerHTML = [['Postulantes', nf0.format(S.total)], ['Rindieron', nf0.format(S.present)], ['Ausentes', nf0.format(S.absent)], ['Ingresantes', nf0.format(S.admitted)],
       ['Puntaje máximo', f1(S.max)], ['Puntaje mínimo', f1(S.min)], ['Promedio', f1(S.mean)], ['Mediana', f1(S.median)], ['Desviación', f1(S.sd)]]
       .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
@@ -109,7 +106,7 @@
   }
   function renderBins() {
     const bins = Array.from({ length: SCALE / BIN }, (_, i) => ({ low: i * BIN, high: (i + 1) * BIN, n: 0, adm: 0 }));
-    scoped.forEach((r) => { if (r[3] == null) return; const b = bins[Math.min(bins.length - 1, Math.floor(r[3] / BIN))]; b.n++; if (r[4] >= 0) b.adm++; });
+    D.rows.forEach((r) => { if (r[3] == null) return; const b = bins[Math.min(bins.length - 1, Math.floor(r[3] / BIN))]; b.n++; if (r[4] >= 0) b.adm++; });
     const top = Math.max(1, ...bins.map((b) => b.n)), you = yourScore(), has = you != null && !Number.isNaN(you);
     const el = $('.ien-dist .bins');
     el.innerHTML = bins.map((b, i) => {
@@ -136,17 +133,17 @@
   /* ---------- Cortes por carrera ---------- */
   const mm = $('.ien-careers'), more = $('.ien-more-c');
   function renderCareers() {
-    const rows = byCareer(scoped);
+    const rows = byCareer(D.rows);
     rows.sort(state.sort === 'az' ? (a, b) => D.careers[a.c].localeCompare(D.careers[b.c], 'es') : state.sort === 'n' ? (a, b) => b.n - a.n || b.min - a.min : (a, b) => b.min - a.min);
     $$('.ien-sort button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.sort === state.sort));
     const pct = (v) => Math.min(100, v / SCALE * 100);
     mm.innerHTML = rows.map((g, i) => {
-      const mods = state.mod < 0 ? [...g.mods].sort((a, b) => a[0] - b[0]).map(([m, v]) => `${esc(D.modalities[m].split(' ')[0].replace('Talento', 'Beca 18'))} <b>${f1(v)}</b>`).join(' · ') : '';
+      const mods = [...g.mods].sort((a, b) => a[0] - b[0]).map(([m, v]) => `${esc(D.modalities[m].split(' ')[0].replace('Talento', 'Beca 18'))} <b>${f1(v)}</b>`).join(' · ');
       return `<li class="${i >= FIRST ? 'is-extra' : ''}" style="--i:${Math.min(i, 12)}"><button type="button" data-c="${g.c}">
         <span class="n">${String(i + 1).padStart(2, '0')}</span><span class="nm">${esc(D.careers[g.c])}${g.arq ? ' <small>final</small>' : ''}</span><span class="val">${f1(g.min)}<small> mín.</small></span>
         <span class="br" aria-hidden="true"><i style="--a:${pct(g.min).toFixed(2)}%;--w:${((g.max - g.min) / SCALE).toFixed(4)}"></i></span>
-        <span class="sub">Máx. <b>${f1(g.max)}</b> · Prom. <b>${f1(g.mean)}</b> · ${g.n} ingresante${g.n === 1 ? '' : 's'}</span>${mods ? `<span class="sub ien-cuts">Corte ${mods}</span>` : ''}</button></li>`;
-    }).join('') || '<li class="ien-none">Esta modalidad no publica ingresantes.</li>';
+        <span class="sub">Máx. <b>${f1(g.max)}</b> · Prom. <b>${f1(g.mean)}</b> · ${g.n} ingresante${g.n === 1 ? '' : 's'}</span><span class="sub ien-cuts">Corte ${mods}</span></button></li>`;
+    }).join('');
     mm.classList.toggle('is-open', state.openC);
     more.hidden = rows.length <= FIRST;
     more.setAttribute('aria-expanded', state.openC);
@@ -181,11 +178,5 @@
   only.addEventListener('change', () => { state.onlyAdm = only.checked; state.shown = PAGE; if (D) renderList(); });
   chip.addEventListener('click', () => { state.career = -1; renderList(); });
   moreL.addEventListener('click', () => { state.shown += PAGE; renderList(); });
-  $('.ien-mod').addEventListener('click', (e) => {
-    const b = e.target.closest('button'); if (!b) return;
-    Object.assign(state, { mod: +b.dataset.m, career: -1, shown: PAGE, openC: false });
-    render();
-  });
-
   show(root.dataset.vista === 'uni' ? 'uni' : 'ien', false);
 })();
