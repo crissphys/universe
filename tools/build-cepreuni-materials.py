@@ -17,6 +17,7 @@ CYCLES = {  # cycle -> (Drive folder, page folder); newest first = the order of 
     '2027-1': ('1JhM-qksx9sTQRJqtNkeFYUwsm2RhZ4cV', 'materialespre'),
     '2026-2': ('1eZLZyRRbs46_IlVQyYjXrpCNGuWo5OGW', 'materialespre'),
     '2026-1': ('1F-1tbNGVQ_34leVy3Yfb1mmDF6eqLZax', 'materialespre'),
+    '2022-2': ('13l5s4m75ondDac-uJNd8ku1Mq_hbTD6P', 'materialespre'),
     '2027': ('1P9142BrZzvwineILYUaEfo1F1eTKJmnP', 'materialesien'),
     '2026': ('1aWpK2Y4IlggeZZHggSEnelaD2Mffrtxx', 'materialesien'),
     '2025': ('1wnVmcDyJMShYL0RTzHsfSk43Bl-yyHu6', 'materialesien'),
@@ -30,7 +31,7 @@ COURSES = ['Aritmética', 'Razonamiento Matemático', 'Álgebra', 'Geometría', 
 # (course, folded keys that identify it); the first match wins, so "verbal" precedes the maths names
 COURSE_KEYS = [('Razonamiento Verbal', ('verbal',)), ('Razonamiento Matemático', ('razonamiento matem',)),
                ('Aritmética', ('arit', 'artim')), ('Álgebra', ('algebra',)), ('Geometría', ('geometr',)),
-               ('Trigonometría', ('trigono',)), ('Física', ('fisica',)), ('Química', ('quimica',)),
+               ('Trigonometría', ('trigono', 'trigom')), ('Física', ('fisica',)), ('Química', ('quimica',)),
                ('Lenguaje', ('lenguaje',)), ('Literatura', ('literatura',)), ('Inglés', ('ingles', 'verbo correcto')),
                ('Psicología', ('psicolog',)), ('Historia', ('historia',)), ('Geografía', ('geograf',)),
                ('Economía', ('econom',)), ('Filosofía', ('filosof',))]
@@ -116,6 +117,9 @@ def clean(name, course='General', keep_year=False):
     t = re.sub(r'\[\d+\]|\s*\((?:\d+|copia)\)', '', t.replace('_', ' '))
     t = re.sub(r'\s*[-–—]\s*(?:Ciclo Pre\s+)?CEPREUNI(?:\s+20\d\d-\d)?', '', t)
     t = re.sub(r'\s*[-–—]?\s*(?<!\w)IEN\s*(?:20\d\d)?(?!\w)', '', t)
+    t = re.sub(r'\s+[-–—]\s+PRE\s+20\d\d-[12]$', '', t)  # 2022-2: "(Álgebra) Libro 1 - PRE 2022-2"
+    t = re.sub(r'\s*[-–]\s*[A-ZÁÉÍÓÚÑ. ]+\s2022-[12](?=\s*-|\s*$)', '', t)  # "SOLUCIONARIO 1 AL 15 - GEOMETRÍA 2022-2 - SEMANA 1"
+    t = re.sub(r'^Semana\s+\d+(?:\.\d+)?\s*\[([^\]]+)\]\s*', r'\1 ', t)  # "Semana 4.1 [Inecuaciones]": the card shows the week
     if not keep_year:
         t = re.sub(r'\s*[-–—]?\s*(?<!\w)(?:PRE|Pre|CICLO PRE|CEPRE UNI)?[\s-]*20(?:26|27)\s*[-–]?\s*(?:I{1,2}|1|2)(?!\w)', '', t)
     for _ in range(2):  # "Teoría Pre 2027-1b" needs two passes
@@ -123,6 +127,9 @@ def clean(name, course='General', keep_year=False):
     t = re.sub(r'^\s*(?:S\d+[ab]?\s*[-–]?\s*|\d+(?:[.,]\d+)?\s*[-–.]?\s+(?=\D)|\d+[SV]\s+)', '', t)
     if course != 'General':  # the section header already says the course
         keys = next(k for c, k in COURSE_KEYS if c == course)
+        m = re.match(r'\((\w[^)]*)\)\s*', t)
+        if m and fold(m[1]).startswith(keys):
+            t = t[m.end():]
         m = re.match(r'(\w+)\s*[-–—·]\s*', t)
         if m and fold(m[1]).startswith(keys):
             t = t[m.end():]
@@ -207,7 +214,8 @@ def build(tree, cyc):
                 continue
             course = course_of(raw, *sub)
             k = 'info' if re.search(r'silabo|horario', low) else 'libro' if 'material de estudio' in low else 'solucionario'
-            items.append({**base, 'c': course, 'k': k, 't': clean(raw, course), 'e': event_of(raw) if k == 'solucionario' else ''})
+            items.append({**base, 'c': course, 'k': k, 't': clean(raw, course), 'e': event_of(raw) if k == 'solucionario' else '',
+                          'w': week_of(raw) if 'semana' in low else None})
         elif 'repaso' in top:
             leaf = sub[-1] if sub else ''
             if PAGE_REPASO.match(raw):
@@ -256,7 +264,8 @@ def build(tree, cyc):
             if not adicional:
                 title = re.sub(r'^((?:LIBRO|SEMANA)\s+\d+)\s*-\s*[^()—–]+$', lambda m: m[1].title(), title, flags=re.I)
             items.append({**base, 'c': course, 'k': 'adicional' if adicional else 'libro', 't': title,
-                          'w': week_of(raw) if adicional and re.search(r'sesi|semana', low) else None})
+                          'w': week_of(raw) if adicional and re.search(r'sesi|semana', low) else
+                          week_of(re.sub(r'^\D+', '', raw)) if adicional and 'enunciados' in low else None})
         else:  # sílabos, información general, cronogramas
             course = course_of(raw)
             items.append({**base, 'c': course, 'k': 'info', 't': clean(raw, course)})
