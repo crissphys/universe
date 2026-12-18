@@ -403,7 +403,8 @@
     ]],
     ['study', 'Estudiar', 'Material y clases', [
       { t: 'Materiales PRE', d: 'Todo el ciclo ordenado por curso y semana.', u: '/cepreuni/materialespre', i: 'book', g: ['Clases', 'Libros', 'Repasos', 'Solucionarios'] },
-      { t: 'Materiales IEN', d: 'Clases, libros y problemas de cada ciclo.', u: '/cepreuni/materialesien', i: 'book', g: ['Clases', 'Libros', 'Problemas'] }
+      { t: 'Materiales IEN', d: 'Clases, libros y problemas de cada ciclo.', u: '/cepreuni/materialesien', i: 'book', g: ['Clases', 'Libros', 'Problemas'] },
+      { t: 'Materiales Intensivo', d: 'Clases, libros y evaluaciones del ciclo.', u: '/cepreuni/materialesintensivo', i: 'book', g: ['Clases', 'Libros', 'Evaluaciones'] }
     ]],
     ['result', 'Resultados', 'Cómo vas', [
       { t: 'Ranking', d: 'Tu puesto, tu ponderado y cada evaluación, por código o nombre.', u: '/ranking', i: 'rank', cycle: true, g: ['2027-1', '2026-2', 'Carreras'] },
