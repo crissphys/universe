@@ -18,6 +18,7 @@ CYCLES = {  # cycle -> (Drive folder, page folder); newest first = the order of 
     '2026-2': ('1eZLZyRRbs46_IlVQyYjXrpCNGuWo5OGW', 'materialespre'),
     '2026-1': ('1F-1tbNGVQ_34leVy3Yfb1mmDF6eqLZax', 'materialespre'),
     '2022-2': ('13l5s4m75ondDac-uJNd8ku1Mq_hbTD6P', 'materialespre'),
+    '2026-1@intensivo': ('1Ot9CqnVrOGdTI8rQ8JMgKQwC6pKPN-fe', 'materialesintensivo'),  # "@page" only keeps the key unique; the file is materiales-2026-1.json
     '2027': ('1P9142BrZzvwineILYUaEfo1F1eTKJmnP', 'materialesien'),
     '2026': ('1aWpK2Y4IlggeZZHggSEnelaD2Mffrtxx', 'materialesien'),
     '2025': ('1wnVmcDyJMShYL0RTzHsfSk43Bl-yyHu6', 'materialesien'),
@@ -73,6 +74,8 @@ def course_of(*texts):
     """First text that names a course wins (file name before its folders)."""
     for t in texts:
         f = fold(t)
+        if re.search(r'(?<!\w)rv(?!\w)', f):  # "RV INTENSIVO", "RV - Material"
+            return 'Razonamiento Verbal'
         for c, keys in COURSE_KEYS:
             if any(k in f for k in keys):
                 return c
@@ -157,12 +160,39 @@ def repaso_title(name, course):
     return (t[:1].upper() + t[1:]) if len(t) > 3 else 'Repaso'
 
 
+EV_ORDER = {'PC1': 1, 'PC2': 2, 'PC3': 3, 'PC4': 4, 'PC5': 5, 'PC6': 6, 'PC7': 7, 'EP': 8, '1EP': 8, '2EP': 9, 'EF': 10}
+PROPER = re.compile(r'\b(grecia|roma|tahuantinsuyo|per[uú]|edad media|revoluci[oó]n francesa|primera guerra mundial|nuevo orden mundial)\b', re.I)
+
+
+def sentence(t):
+    """ALL-CAPS Drive names -> sentence case, keeping the few proper nouns of the Historia titles."""
+    if not t.isupper():
+        return t[:1].upper() + t[1:]
+    t = t.lower()
+    t = PROPER.sub(lambda m: m[0].title(), t)
+    return re.sub(r'(^|\.\s+)(\w)', lambda m: m[1] + m[2].upper(), t)
+
+
+def intensivo_root(raw):
+    """Loose files at the root of the Intensivo folder: the cycle's exams (official or rebuilt by UNIverse) and its info sheets."""
+    low = fold(raw)
+    rebuilt = ' · Reconstruido' if 'reconstru' in low else ''
+    e = event_of(raw) or ('EP' if 'parcial' in low else '')
+    if e.startswith('PC'):
+        return 'evaluacion', f'{e[2]}.ª PC{rebuilt}', e
+    if e in ('EP', 'EF'):
+        return 'evaluacion', ('Examen parcial' if e == 'EP' else 'Examen final') + rebuilt, e
+    title = 'Cronograma' if 'cronograma' in low else 'Horario de clases' if 'horario' in low else 'Guía del estudiante' if 'guia' in low else clean(raw)
+    return 'info', title, ''
+
+
 def pretty(folder_name):
     """'🧪 | QUÍMICA (UNIverse)' -> 'QUÍMICA (UNIverse)'."""
     return re.sub(r'^[^\w(]+\|?\s*', '', folder_name).strip()
 
 
 def build(tree, cyc):
+    intensivo = cyc.endswith('@intensivo')
     folders = {n['id']: n for n in tree if n['folder']}
     items, groups = [], {}
 
@@ -178,7 +208,10 @@ def build(tree, cyc):
         low = fold(raw)
         base = dict(i=n['id'], d=iso(n['mod']), x=ext if ext in SHOWN_EXT else '')
 
-        if not path:  # loose files at the cycle root
+        if intensivo and not path:
+            k, title, e = intensivo_root(raw)
+            items.append({**base, 'c': 'General', 'k': k, 't': title, 'e': e})
+        elif not path:  # loose files at the cycle root
             course = course_of(raw)
             if 'resultado' in low:
                 items.append({**base, 'c': 'General', 'k': 'resultado', 't': 'Resultados de admisión'})
@@ -189,7 +222,7 @@ def build(tree, cyc):
         elif 'ppts' in top or 'presentaciones' in top:
             course = course_of(sub[0] if sub else raw)
             k = 'solucionario' if 'solucionario' in low else 'repaso' if re.search(r'retroalimentaci|recopilaci', low) else 'clase'
-            title = repaso_title(raw, course) if k == 'repaso' else clean(raw, course)
+            title = repaso_title(raw, course) if k == 'repaso' else sentence(clean(raw, course))
             if sub and 'by criss' in fold(sub[0]):
                 title += ' · Criss'
             it = {**base, 'c': course, 'k': k, 't': title}
@@ -230,8 +263,11 @@ def build(tree, cyc):
             k = 'solucionario' if 'solucionario' in low else 'repaso'
             items.append({**base, 'c': course, 'k': k, 't': repaso_title(raw, course) if k == 'repaso' else clean(raw, course),
                           'e': event_of(leaf) or event_of(raw)})
-        elif 'resultado' in top:
-            if cyc == '2027-1':
+        elif 'resultado' in top or (intensivo and 'notas' in top):
+            if intensivo:
+                n = re.match(r'RESULTADOS(\d)P', raw, re.I)[1]
+                title, e = f'{n}.ª PC', f'PC{n}'
+            elif cyc == '2027-1':
                 sede = 'Juliaca' if 'juliaca' in low else 'Lima'
                 pc = re.search(r'(?<!\d)([1-7])\.?.?\s*pc', low)
                 voc = re.search(r'(\d)\s*e\w*\s*vocacional', low)
@@ -257,6 +293,9 @@ def build(tree, cyc):
         elif 'evaluacion' in top:
             course = course_of(sub[0] if sub else raw, raw)
             items.append({**base, 'c': course, 'k': 'evaluacion', 't': clean(raw, course), 'w': week_of(raw), 'p': part_of(raw)})
+        elif intensivo and 'material' in top:  # one study book per course (+ the complete one)
+            course = course_of(raw)
+            items.append({**base, 'c': course, 'k': 'libro', 't': 'Material de estudio' if course != 'General' else 'Material completo'})
         elif 'material' in top or 'laboratorio' in top:
             adicional = bool(sub) and 'laboratorio' not in top
             course = course_of(sub[0] if adicional else raw)
@@ -268,7 +307,7 @@ def build(tree, cyc):
                           week_of(re.sub(r'^\D+', '', raw)) if adicional and 'enunciados' in low else None})
         else:  # sílabos, información general, cronogramas
             course = course_of(raw)
-            items.append({**base, 'c': course, 'k': 'info', 't': clean(raw, course)})
+            items.append({**base, 'c': course, 'k': 'info', 't': 'Sílabo' if intensivo and 'silabo' in low else clean(raw, course)})
 
     for path, files in groups.items():
         kind = files[0]['kind']
@@ -297,7 +336,7 @@ def build(tree, cyc):
 
     def key(a):
         e = a.get('e') or ''
-        third = -int(e[2:]) if a['k'] == 'resultado' and e[2:].isdigit() else (a.get('w') or 99)
+        third = -int(e[2:]) if a['k'] == 'resultado' and e[2:].isdigit() else EV_ORDER.get(e, 99) if a['k'] == 'evaluacion' and not a.get('w') else (a.get('w') or 99)
         return (order[a['c']], kind_rank[a['k']], third, e, a.get('p') or '', a['t'])
     same = lambda it: (it['c'], it['k'], it['t'], it.get('w'), it.get('p'), it.get('e'))
     pdfs = {same(it) for it in items if not it['x']}
@@ -313,8 +352,9 @@ def run(cyc, tree_path=None):
     folder, page = CYCLES[cyc]
     tree = json.load(open(tree_path, encoding='utf-8')) if tree_path else walk(folder, [])
     items = build(tree, cyc)
-    dest = ROOT / page / f'materiales-{cyc}.json'
-    dest.write_text(json.dumps({'cycle': cyc, 'built': date.today().isoformat(), 'courses': COURSES, 'items': items},
+    name = cyc.split('@')[0]
+    dest = ROOT / page / f'materiales-{name}.json'
+    dest.write_text(json.dumps({'cycle': name, 'built': date.today().isoformat(), 'courses': COURSES, 'items': items},
                                ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(cyc, len(items), 'items ->', dest.name)
 

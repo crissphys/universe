@@ -2,8 +2,8 @@
 
 /* ---------- Hero ---------- */
 .m-hero { position: relative; padding-top: 104px; padding-bottom: 20px; isolation: isolate; }
-.m-hero::before { content: ""; position: absolute; inset: 0 0 -40px; z-index: -1; background: radial-gradient(60% 90% at 78% 0%, rgba(255, 107, 74, .1), transparent 70%); pointer-events: none; }
-.m-hero h1 { margin: 0 0 0 -.03em; white-space: nowrap; font-size: clamp(32px, 9.6vw, 96px); font-weight: 600; letter-spacing: -.06em; line-height: .92; }
+.m-hero::before { content: ""; position: absolute; inset: 0 0 -40px; z-index: -1; background: radial-gradient(60% 90% at 78% 0%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 70%); pointer-events: none; }
+.m-hero h1 { margin: 0 0 0 -.03em; font-size: clamp(32px, 9.6vw, 96px); font-weight: 600; letter-spacing: -.06em; line-height: .92; }
 .m-hero h1 em { font-style: normal; color: var(--accent); white-space: nowrap; }
 .m-hero .stats { margin-top: 18px; }
 

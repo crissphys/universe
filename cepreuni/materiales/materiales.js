@@ -9,7 +9,7 @@
     ['problemas', 'Problemas'], ['evaluacion', 'Evaluaciones'], ['solucionario', 'Solucionarios'], ['resultado', 'Resultados'], ['info', 'Información']];
   const TAG = { video: 'Video', clase: 'Clase', libro: 'Libro', adicional: 'Extra', repaso: 'Repaso', pizarra: 'Pizarra', problemas: 'Problemas', evaluacion: 'Evaluación', solucionario: 'Solución', resultado: 'Resultado', info: 'Info' };
   const LABEL = { video: 'Video', clase: 'Diapositivas', libro: 'Material de estudio', adicional: 'Material adicional', repaso: 'Repaso', pizarra: 'Pizarra', problemas: 'Problemas', evaluacion: 'Evaluación', solucionario: 'Solucionario', resultado: 'Resultados', info: 'Información' };
-  const EVENT = { '1EP': '1.er parcial', '2EP': '2.º parcial', EF: 'Examen final', PC1: '1.ª PC', PC2: '2.ª PC', PC3: '3.ª PC', PC4: '4.ª PC', PC5: '5.ª PC', PC6: '6.ª PC', PC7: '7.ª PC', 'Selección': 'Selección' };
+  const EVENT = { EP: 'Examen parcial', '1EP': '1.er parcial', '2EP': '2.º parcial', EF: 'Examen final', PC1: '1.ª PC', PC2: '2.ª PC', PC3: '3.ª PC', PC4: '4.ª PC', PC5: '5.ª PC', PC6: '6.ª PC', PC7: '7.ª PC', 'Selección': 'Selección' };
   const { base, name } = document.body.dataset;
   const CYCLES = document.body.dataset.cycles.split(',');
   const VIDEO_CYCLES = (document.body.dataset.videos || '').split(',').filter(Boolean);
@@ -42,7 +42,8 @@
   const cache = {};
   let items = [], courses = [], pushed = false;
 
-  const style = c => `--h:${HUE[c] ?? 0};--c:${c in HUE ? 1 : 0}`;
+  const BLUE = document.body.hasAttribute('data-blue'); // Intensivo: todos los cursos en la gama azul
+  const style = c => `--h:${BLUE ? 215 + (HUE[c] ?? 0) % 50 : HUE[c] ?? 0};--c:${c in HUE ? 1 : 0}`;
   const match = (it, words) => words.every(w => it.h.includes(w));
   const filtered = skip => {
     const words = fold(state.q).split(/\s+/).filter(Boolean);
