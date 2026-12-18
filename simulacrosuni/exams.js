@@ -7,9 +7,9 @@ export const H3 = 180;
 // (filosofía y psicología). Solo los ciclos cuya carátula se leyó; los demás se cuentan como correctas.
 const PC_NEW = [[3.31, .35, 0], [1.73, .35, 0]], PC_OLD = [[5, .5, 0], [2, .5, 0]];
 const PC_RULE = {'2026-2': PC_NEW, '2026-1': PC_NEW, '2025-2': PC_NEW, '2025-1': PC_OLD, '2024-2': PC_OLD, '2024-1': PC_OLD, '2023-1': PC_OLD, '2017-2': PC_OLD, '2011-2': PC_OLD};
-function pcScoring(id) {
+function pcScoring(id, light = ['Filosofía', 'Psicología']) {
   const r = PC_RULE[id];
-  return r && {def: r[0], sec: {'Filosofía': r[1], 'Psicología': r[1]}, floor: 0};
+  return r && {def: r[0], sec: Object.fromEntries(light.map(c => [c, r[1]])), floor: 0};
 }
 export const EXAMS = [
   {
@@ -51,6 +51,17 @@ export const EXAMS = [
     id: 'ien', kind: 'Examen de admisión', title: 'Ingreso Escolar Nacional', short: 'IEN', byYear: true,
     data: '/simulacrosuni/data/ien/',
     tests: ['2026-1', '2025-1', '2024-1'].map(id => ({id, name: `IEN ${id}`, order: id, count: 60, minutes: H3}))
+  },
+  // Ciclo intensivo CEPRE-UNI 2026-1. Las dos PC traen carátula con su calificación; el parcial y el final no, así que se cuentan correctas.
+  {
+    id: 'intensivo-2026-1', kind: 'CEPRE-UNI', tag: 'CEPRE-UNI · Intensivo', title: 'Intensivo CEPREUNI 2026-1', short: 'Intensivo 2026-1', date: '',
+    data: '/simulacrosuni/data/intensivo-2026-1/',
+    tests: [
+      {id: 'pc1', name: '1.ª práctica calificada', order: '21 dic. 2025', count: 52, minutes: H3, scoring: pcScoring('2026-1', ['Razonamiento matemático', 'Razonamiento verbal', 'Lenguaje'])},
+      {id: 'par', name: 'Examen parcial', order: 'Ciclo intensivo', count: 60, minutes: H3},
+      {id: 'pc2', name: '2.ª práctica calificada', order: '25 ene. 2026', count: 52, minutes: H3, scoring: pcScoring('2026-1', ['Razonamiento matemático', 'Historia', 'Economía'])},
+      {id: 'fin', name: 'Examen final', order: 'Ciclo intensivo', count: 60, minutes: H3}
+    ]
   },
   // 5.ª práctica calificada: una prueba por ciclo, con las preguntas de ese ciclo en el orden del cuadernillo.
   {

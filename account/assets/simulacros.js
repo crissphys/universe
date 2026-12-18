@@ -1,6 +1,6 @@
 // Pestaña Simulacros del perfil: todas las pruebas guardadas desde /simulacrosuni (públicas y anónimas)
 // y los cursos ordenados de menor a mayor acierto, para ver qué reforzar.
-import {EXAMS} from '/simulacrosuni/exams.js?v=20261211-sx42';
+import {EXAMS} from '/simulacrosuni/exams.js?v=20261218-sx43';
 
 const box = document.getElementById('sim-mine');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
