@@ -2,10 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx44';
-import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx44';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx46';
+import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx46';
 
-const VERSION = '20261218-sx44';
+const VERSION = '20261218-sx46';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -462,16 +462,37 @@ async function board(e, t) {
   box.innerHTML = `<h3>Ranking UNIverse</h3><ol class="sx-rank">${B.top.map((x, i) => `<li${B.me?.rank === i + 1 ? ' class="is-me"' : ''}><span class="sx-rk">${i + 1}</span>${avatar(x)}${who(x)}<span class="sx-pts">${pts(x, t.scoring)}</span></li>`).join('')}</ol>
     <p class="sx-rankfoot">${B.me ? `Tu puesto: <b>${num(B.me.rank, 0)}</b> de ${num(B.total, 0)}` : `${num(B.total, 0)} ${B.total === 1 ? 'persona' : 'personas'} en el ranking`} · mejor nota pública de cada uno</p>`;
 }
+// Número que sube hasta su valor (number ticker): ease-out, dígitos tabulares, y fijo si se pide menos movimiento.
+let counted = false;
+function tickPeople(el, to) {
+  const t0 = performance.now(), ms = 1400;
+  if (reduced.matches || counted) { el.textContent = num(to, 0); counted = true; return; }
+  counted = true;
+  const step = now => {
+    const p = Math.min((now - t0) / ms, 1);
+    el.textContent = num(Math.round(to * (1 - (1 - p) ** 4)), 0);
+    if (p < 1 && el.isConnected) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function people(n) {
+  const box = document.querySelector('[data-count]');
+  if (!box || !(n > 0)) return;
+  $('[data-count-label]', box).textContent = n === 1 ? 'persona ya rindió simulacros' : 'personas ya rindieron simulacros';
+  box.hidden = false;
+  tickPeople($('[data-count-n]', box), n);
+}
 let weekP, weekAt = 0;
 async function week() {
   if (!weekP || Date.now() - weekAt > 60000) { weekAt = Date.now(); weekP = api('week').catch(() => null); }
   const W = await weekP, box = $('[data-week]');
+  if (W?.people) people(W.people);
   if (!W?.top.length || !box) return;
   const nameOfRef = ref => { const [a, b] = ref.split('/'), e = EXAMS.find(x => x.id === a), t = e?.tests.find(x => x.id === b); return e && t ? nameOf(e, t) : ''; };
   const scored = ref => { const [a, b] = ref.split('/'); return !!EXAMS.find(x => x.id === a)?.tests.find(x => x.id === b)?.scoring; };
   box.hidden = false;
   box.innerHTML = `<header class="sx-group-head"><span class="sx-kind">Ranking</span><h2>Mejores de la semana</h2></header>
-    <ol class="sx-rank sx-rank--week">${W.top.map((x, i) => `<li><span class="sx-rk">${i + 1}</span>${avatar(x)}${who(x, nameOfRef(x.test))}<span class="sx-pts">${pts(x, scored(x.test))}</span></li>`).join('')}</ol>`;
+    <ol class="sx-rank sx-rank--week">${W.top.slice(0, 3).map((x, i) => `<li style="--i:${i}"><span class="sx-rk">${i + 1}</span>${avatar(x)}${who(x, nameOfRef(x.test))}<span class="sx-pts">${pts(x, scored(x.test))}</span></li>`).join('')}</ol>`;
 }
 
 // ─── ¿Ingresarías? ───

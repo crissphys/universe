@@ -1257,6 +1257,16 @@ async function simRanking(env, path) {
   return rows;
 }
 
+// People who have saved at least one attempt (public or anonymous). shallow=true returns only the uid keys.
+async function simPeopleCount(env) {
+  var hit = simCache.get('people');
+  if (hit && Date.now() - hit.at < 60000) return hit.n;
+  var n = 0;
+  try { n = Object.keys((await firebaseQuery(env, SIM_ROOT + '/attempts', { shallow: 'true' })) || {}).length; } catch (e) { /* the ranking must still load without the counter */ }
+  simCache.set('people', { at: Date.now(), n: n });
+  return n;
+}
+
 async function handleSimulacros(request, env, auth, method, path, data) {
   var url = new URL(request.url);
   if (path === '/simulacros/board' && method === 'GET') {
@@ -1272,7 +1282,7 @@ async function handleSimulacros(request, env, auth, method, path, data) {
     if (!rateLimit(request, 'sim-read', 120, 60000)) return json({ error: 'rate_limited' }, 429);
     var week = simWeek(Date.now());
     var weekRows = await simRanking(env, SIM_ROOT + '/week/' + week);
-    return json({ ok: true, week: week, total: weekRows.length, top: await simPeople(env, weekRows.slice(0, 12)) });
+    return json({ ok: true, week: week, total: weekRows.length, people: await simPeopleCount(env), top: await simPeople(env, weekRows.slice(0, 3)) });
   }
   if (!auth) return json({ error: 'login_required' }, 401);
   var mineRoot = SIM_ROOT + '/attempts/' + cleanId(auth.id);
