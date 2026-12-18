@@ -1511,6 +1511,68 @@ async function handleLibraryFavorites(request, env, auth, method, data) {
   return json({ ok: true, on: on });
 }
 
+// Public comments under the CEPREUNI class videos (/cepreuni/materialespre watch view).
+// Reading is open; writing needs a Google session. Only name/avatar are stored, never the email.
+var VIDEO_COMMENT_ROOT = SITE_ROOT + '/videoComments';
+var VIDEO_FILES = ['/cepreuni/materialespre/videos-2022-2.json'];
+var videoIdsCache = null;
+
+async function videoIds(request) {
+  if (videoIdsCache && Date.now() - videoIdsCache.at < 600000) return videoIdsCache.set;
+  var set = new Set();
+  for (var i = 0; i < VIDEO_FILES.length; i += 1) {
+    var res = await fetch(new URL(VIDEO_FILES[i], request.url).toString());
+    if (!res.ok) throw new Error('video_index_unavailable');
+    ((await res.json()).items || []).forEach(function (row) { if (row && row.i) set.add(row.i); });
+  }
+  videoIdsCache = { at: Date.now(), set: set };
+  return set;
+}
+
+function videoCommentView(c, auth) {
+  return {
+    id: cleanId(c.id), name: cleanText(c.name, 80) || 'Estudiante', avatar: safeAvatar(c.avatar).slice(0, 1800),
+    text: censorText(cleanText(c.text, 600)), ts: Number(c.ts) || 0,
+    mine: !!(auth && auth.id === c.uid), canDelete: !!(auth && (auth.id === c.uid || auth.admin))
+  };
+}
+
+async function handleVideoComments(request, env, auth, method, data) {
+  var url = new URL(request.url);
+  var vid = String(url.searchParams.get('v') || (data && data.v) || '');
+  if (!/^[A-Za-z0-9_-]{11}$/.test(vid) || !(await videoIds(request)).has(vid)) return json({ error: 'unknown_video' }, 400);
+  var base = VIDEO_COMMENT_ROOT + '/' + vid;
+  if (method === 'GET') {
+    if (!rateLimit(request, 'video-comments-read', 90, 60000)) return json({ error: 'rate_limited' }, 429);
+    var all = await firebaseQuery(env, base, { orderBy: '"$key"', limitToLast: '200' }) || {};
+    var list = Object.keys(all).map(function (k) { return all[k]; })
+      .filter(function (c) { return c && c.text && c.status !== 'removed'; })
+      .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); })
+      .map(function (c) { return videoCommentView(c, auth); });
+    return json({ ok: true, comments: list });
+  }
+  if (!auth || auth.provider !== 'google' || !auth.email) return json({ error: 'google_login_required' }, 401);
+  if (method === 'POST') {
+    if (!rateLimit(request, 'video-comments-write', 6, 60000)) return json({ error: 'rate_limited' }, 429);
+    var text = moderateText(data && data.text, 600, 1);
+    if (!text.allowed) return json({ error: text.reason }, 400);
+    var ts = Date.now();
+    var id = ts.toString(36) + '-' + crypto.randomUUID().slice(0, 8);
+    var row = { id: id, uid: auth.id, name: cleanText(auth.name, 80), avatar: safeAvatar(auth.avatar).slice(0, 1800), text: text.text, status: 'visible', ts: ts };
+    await firebase(env, base + '/' + id, 'PUT', row);
+    return json({ ok: true, comment: videoCommentView(row, auth) }, 201);
+  }
+  if (method === 'DELETE') {
+    var cid = cleanId(url.searchParams.get('c'));
+    var found = cid && await firebase(env, base + '/' + cid, 'GET');
+    if (!found) return json({ error: 'comment_not_found' }, 404);
+    if (found.uid !== auth.id && !auth.admin) return json({ error: 'forbidden' }, 403);
+    await firebase(env, base + '/' + cid, 'PATCH', { status: 'removed', removedAt: Date.now(), removedBy: auth.id });
+    return json({ ok: true });
+  }
+  return json({ error: 'method_not_allowed' }, 405);
+}
+
 async function handleSite(request, env, subpath) {
   var auth = await verifySession(request, env);
   var method = request.method.toUpperCase();
@@ -1522,6 +1584,7 @@ async function handleSite(request, env, subpath) {
   if (path === '/notify/run' && method === 'POST') return handleNotifyRun(request, env, data);
   if (path === '/ranking-survey-2027-1') return handleRankingSurvey(request, env, auth, method, data);
   if (path === '/library/favorites') return handleLibraryFavorites(request, env, auth, method, data);
+  if (path === '/videos/comments') return handleVideoComments(request, env, auth, method, data);
   if (path.startsWith('/simulacros/')) return handleSimulacros(request, env, auth, method, path, data);
   if (path.startsWith('/desarrollo/')) return handleDesarrollo(request, env, method, path, data);
 

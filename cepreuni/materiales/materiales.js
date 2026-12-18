@@ -168,6 +168,7 @@
           <button type="button" data-share>${ICON.share}<span>Compartir</span></button>
           <a href="https://www.youtube.com/watch?v=${v.i}" target="_blank" rel="noopener">YouTube ${ICON.ext}</a>
         </div>
+        <section class="w-comments" aria-labelledby="w-cm-h"><h2 id="w-cm-h">Comentarios<span>0</span></h2><div class="w-cm-form"></div><ol class="w-cm-list"></ol></section>
       </div>
       <aside class="w-side">
         <div class="w-doc" hidden></div>
@@ -184,8 +185,64 @@
     try { if (how === 'push') { history.pushState({ v: id }, '', url); pushed = true; } else history.replaceState({ v: id }, '', url); } catch { /* file:// */ }
     scrollTo({ top: 0, behavior: 'instant' });
     watch.querySelector('.w-nx.is-on')?.scrollIntoView({ block: 'nearest' });
+    loadComments(id);
     return true;
   }
+
+  /* ---------- Comentarios públicos (cuenta de Google) ---------- */
+  const AUTH = () => window.UniverseGoogleAuth;
+  const ERR = { google_login_required: 'Inicia sesión con Google para comentar.', rate_limited: 'Vas muy rápido. Espera un momento.', contenido_no_permitido: 'Tu comentario tiene palabras no permitidas.', demasiados_enlaces: 'Solo se permite un enlace por comentario.', contenido_vacio: 'Escribe algo antes de publicar.' };
+  const ago = ts => {
+    const s = Math.max(1, (Date.now() - ts) / 1000);
+    for (const [n, u, p] of [[31536000, 'año', 'años'], [2592000, 'mes', 'meses'], [604800, 'semana', 'semanas'], [86400, 'día', 'días'], [3600, 'hora', 'horas'], [60, 'minuto', 'minutos']])
+      if (s >= n) { const k = Math.floor(s / n); return `hace ${k} ${k === 1 ? u : p}`; }
+    return 'hace un momento';
+  };
+  let comments = [];
+  function commentRow(c) {
+    const initial = esc((c.name || '?').trim().charAt(0).toUpperCase());
+    return `<li class="w-cm" data-cid="${c.id}"><span class="w-av">${c.avatar ? `<img src="${esc(c.avatar)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : initial}</span>`
+      + `<div><p class="w-cm-h"><strong>${esc(c.name)}</strong><time datetime="${new Date(c.ts).toISOString()}">${ago(c.ts)}</time>`
+      + `${c.canDelete ? `<button type="button" data-cm-del="${c.id}">Eliminar</button>` : ''}</p><p class="w-cm-t">${esc(c.text)}</p></div></li>`;
+  }
+  function renderComments() {
+    const box = watch.querySelector('.w-comments');
+    if (!box) return;
+    const me = AUTH()?.isGoogleUser() ? AUTH().user() : null;
+    box.querySelector('h2 span').textContent = comments.length;
+    box.querySelector('.w-cm-form').innerHTML = me
+      ? `<span class="w-av">${me.avatar ? `<img src="${esc(me.avatar)}" alt="" referrerpolicy="no-referrer">` : esc((me.name || '?').charAt(0))}</span>`
+        + `<form data-cm-form><textarea name="text" rows="1" maxlength="600" placeholder="Escribe un comentario público…" aria-label="Comentario" required></textarea>`
+        + `<div class="w-cm-act"><small>Comentas como ${esc(me.name)} · público</small><button type="submit">Comentar</button></div><p class="w-cm-err" role="alert"></p></form>`
+      : `<div class="w-cm-gate"><p>Inicia sesión con tu cuenta de Google para comentar.</p><div data-google-signin data-gsi-text="signin_with"><button type="button" class="w-cm-btn">Iniciar sesión con Google</button></div></div>`;
+    box.querySelector('ol').innerHTML = comments.length ? comments.map(commentRow).join('') : '<li class="w-none">Aún no hay comentarios. Sé el primero.</li>';
+  }
+  async function loadComments(id) {
+    comments = [];
+    renderComments();
+    if (!AUTH()) return;
+    try { const r = await AUTH().siteApi(`/videos/comments?v=${id}`); if (state.video === id) { comments = r.comments || []; renderComments(); } }
+    catch { const ol = watch.querySelector('.w-comments ol'); if (ol && state.video === id) ol.innerHTML = '<li class="w-none">No se pudieron cargar los comentarios.</li>'; }
+  }
+  addEventListener('universe-google-auth', () => { if (state.video) loadComments(state.video); });
+  watch.addEventListener('input', e => { if (e.target.matches('[data-cm-form] textarea')) { e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 'px'; } });
+  watch.addEventListener('submit', async e => {
+    const form = e.target.closest('[data-cm-form]');
+    if (!form) return;
+    e.preventDefault();
+    const btn = form.querySelector('button'), err = form.querySelector('.w-cm-err'), id = state.video;
+    btn.disabled = true; err.textContent = '';
+    try {
+      const r = await AUTH().siteApi(`/videos/comments?v=${id}`, 'POST', { text: form.text.value });
+      if (state.video === id) { comments.unshift(r.comment); renderComments(); }
+    } catch (x) { err.textContent = ERR[x.message] || x.message; btn.disabled = false; }
+  });
+  watch.addEventListener('click', async e => {
+    const del = e.target.closest('[data-cm-del]');
+    if (!del || !confirm('¿Eliminar tu comentario?')) return;
+    try { await AUTH().siteApi(`/videos/comments?v=${state.video}&c=${del.dataset.cmDel}`, 'DELETE'); comments = comments.filter(c => c.id !== del.dataset.cmDel); renderComments(); }
+    catch (x) { alert(ERR[x.message] || x.message); }
+  });
 
   function closeVideo() {
     state.video = '';
