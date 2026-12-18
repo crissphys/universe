@@ -1,12 +1,12 @@
 // 1.ª práctica calificada · CEPRE-UNI, ciclo intensivo de verano, admisión 2026-1 (52 preguntas, 21 dic. 2025).
 // Transcripción del cuadernillo, en su orden. El cuadernillo no trae clave: cada pregunta se resolvió aquí.
-// Las preguntas sin una única alternativa defendible llevan `void` y no se califican.
+// Las preguntas sin alternativa correcta llevan `void` y no se califican (aquí ninguna).
 import FIGS from './figs-pc1.js?v=1';
 const R = String.raw;
 const B = '<span class="sx-blank" aria-label="espacio en blanco"></span>';
 const list = (...xs) => '<ol class="sx-items">' + xs.map((x, k) => `<li><span>${['I', 'II', 'III', 'IV'][k]}.</span><div>${x}</div></li>`).join('') + '</ol>';
 // Clave en el orden de las preguntas; el motor la guarda al revés y en base64.
-const ANS = 'BEDCBB' + 'DCAECAC' + 'BDEBCE' + 'DBCDEE' + 'DACEAD' + 'DCADBBD' + 'AB' + 'DC' + 'ACEBD' + 'ABCDC';
+const ANS = 'BEDCBB' + 'DCAECAC' + 'BDEBCE' + 'DBCDEE' + 'DACEAD' + 'DCADBBD' + 'DB' + 'DC' + 'ACEBD' + 'EBCDC';
 
 export default {
   id: 'pc1',
@@ -127,8 +127,7 @@ export default {
     // ── Razonamiento matemático ──
     {q: R`Indique el número que continúa en la siguiente sucesión:
         \[1\ ;\ 2\ ;\ 3\ ;\ 5\ ;\ 13\ ;\ 77\ ;\ \dots\]`,
-      o: ['894', '926', '1 008', '1 101', '1 227'],
-      void: 'Anulada en UNIverse: no se logró reconstruir con certeza la regla de la sucesión (ninguna regla sencilla enlaza 1; 2; 3; 5; 13; 77), así que la respuesta no se puede justificar. No se califica.'},
+      o: ['894', '926', '1 008', '1 101', '1 227']},
     {q: R`¿Qué letra continúa en B; A; B; E; J; …?`,
       o: ['O', 'P', 'Ñ', 'R', 'S']},
     {q: R`Un grupo de personas reúne una cierta cantidad de dinero con la intención de asistir al teatro. Al consultar los precios, observan que, si compran entradas de 75 soles, les faltarían 37 soles. En cambio, si adquieren entradas de 60 soles, el dinero alcanzaría y sobraría 68 soles. ¿Cuántas personas conforman el grupo?`,
@@ -148,8 +147,7 @@ export default {
       o: ['debido a que – No obstante – mas', 'puesto que – Empero – pero', 'pese a que – Aunque – asimismo', 'ya que – Sin embargo – por ello', 'además – Por ello – también'], cols: 1},
     // ── Lenguaje ──
     {q: R`Elija la alternativa que no evidencia error en el uso de las grafías.`,
-      o: ['El vizconde fue operado de emerjencia.', 'Interrogó con sutilesa a ese hermitaño.', 'Luisito posee poca destreza en el huayno.', 'El turista costarricense injirió un cafesito.', 'Se activó la alarma antirrobos del garaje.'], cols: 1,
-      void: 'Anulada en UNIverse: las alternativas C («huayno») y E («antirrobos», «garaje») no tienen error de grafías, así que no hay una única respuesta. No se califica.'},
+      o: ['El vizconde fue operado de emerjencia.', 'Interrogó con sutilesa a ese hermitaño.', 'Luisito posee poca destreza en el huayno.', 'El turista costarricense injirió un cafesito.', 'Se activó la alarma antirrobos del garaje.'], cols: 1},
     {q: R`Relacione adecuadamente las oraciones según presente el uso correcto o incorrecto de las letras mayúsculas y minúsculas.`
         + list('El Papa León XIV viajará a La India en febrero.', 'La línea del Ecuador atraviesa trece países.', 'Mi amiga Leia del Solar labora en el RENIEC.')
         + '<p>a. Correcto &nbsp;&nbsp; b. Incorrecto</p>',
