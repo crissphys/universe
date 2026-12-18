@@ -2,10 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx51';
-import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx51';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx53';
+import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
-const VERSION = '20261218-sx51';
+const VERSION = '20261218-sx53';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -217,16 +217,26 @@ function home() {
       <ol class="sx-tests">${sims.map(e => testRow(e, e.tests[0], i++, true)).join('')}</ol></section>` : '') + desk + years;
   root.innerHTML = `${resume}<div class="sx-groups"><section class="sx-group sx-week" data-week aria-label="Mejores de la semana" hidden></section>${groups}</div>`;
   week();
-  // Puntajes: necesitan la clave, que se carga solo para las pruebas entregadas.
+  // Puntajes: calificar necesita la clave (un módulo grande por prueba). Se guarda el resultado en el registro y se
+  // reutiliza mientras no cambie la versión del simulador, así volver a la lista no vuelve a cargar los datos.
   for (const e of EXAMS) {
     const done = e.tests.filter(t => record(e, t)?.end);
     let sum = 0, pending = done.length;
-    for (const t of done) loadTest(e, t).then(d => {
-      const g = grade(d, t, record(e, t)), el = $(`[data-score="${e.id}/${t.id}"]`);
-      if (el) el.innerHTML = t.scoring ? `<b>${num(g.score)}</b>&nbsp;/ ${num(g.max)} pts` : `<b>${g.right}</b>&nbsp;/ ${g.valid} correctas`;
-      sum += g.score;
-      if (!--pending && done.length === e.tests.length) { const tot = $(`[data-total="${e.id}"] b`); if (tot) tot.textContent = num(sum); }
-    }).catch(() => {});
+    for (const t of done) {
+      const r = record(e, t);
+      const show = g => {
+        const el = $(`[data-score="${e.id}/${t.id}"]`);
+        if (el) el.innerHTML = t.scoring ? `<b>${num(g.score)}</b>&nbsp;/ ${num(g.max)} pts` : `<b>${g.right}</b>&nbsp;/ ${g.valid} correctas`;
+        sum += g.score;
+        if (!--pending && done.length === e.tests.length) { const tot = $(`[data-total="${e.id}"] b`); if (tot) tot.textContent = num(sum); }
+      };
+      if (r.sum?.v === VERSION) { show(r.sum); continue; }
+      loadTest(e, t).then(d => {
+        const g = grade(d, t, r), now = record(e, t);
+        if (now?.start === r.start) { now.sum = {v: VERSION, score: g.score, max: g.max, right: g.right, valid: g.valid}; setRecord(e, t, now); }
+        show(g);
+      }).catch(() => {});
+    }
   }
 }
 

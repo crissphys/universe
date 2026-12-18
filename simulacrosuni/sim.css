@@ -55,7 +55,7 @@ body.sx-focus .sx-hero, body.sx-focus .foot, body.sx-focus .top { display: none;
 .sx-state.is-live { color: var(--accent); }
 .sx-state.is-live i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 @keyframes sxUp { from { opacity: 0; transform: translateY(8px); } }
-.sx-test.is-target .sx-cover, .sx-group.is-target .sx-cover { box-shadow: 0 0 0 3px var(--accent); transition: box-shadow 400ms ease; }
+.sx-test.is-target .sx-cover, .sx-group.is-target .sx-cover { box-shadow: inset 0 0 0 3px var(--accent); transition: box-shadow 400ms ease; }
 
 /* ---------- Portadas ---------- */
 @font-face { font-family: "SX Yeseva"; src: url(/assets/simulacros/fonts/yeseva-one.woff2) format("woff2"); font-display: swap; }
@@ -65,20 +65,21 @@ body.sx-focus .sx-hero, body.sx-focus .foot, body.sx-focus .top { display: none;
 .sx-tests { display: grid; gap: 26px 16px; list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 640px) { .sx-tests { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 20px; } }
 @media (min-width: 1000px) { .sx-tests { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.sx-card { display: block; animation: sxUp 420ms var(--ease-out) backwards; animation-delay: calc(min(var(--i), 14) * 45ms + 120ms); }
+.sx-card { display: block; content-visibility: auto; contain-intrinsic-size: auto 290px; }
+.sx-card:nth-child(-n+8) { animation: sxUp 420ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 45ms + 120ms); }
 .sx-cv-link { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; border-radius: 22px; container-type: inline-size; transition: transform 200ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
 .sx-cv-link:active { transform: scale(.97); }
-.sx-cv-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-@media (hover: hover) and (pointer: fine) { .sx-cv-link:hover { transform: translateY(-4px); } .sx-cv-link:hover .sx-cover { box-shadow: 0 16px 32px -14px rgba(0, 0, 0, .7); } }
+.sx-cv-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+/* content-visibility recorta lo que sale de la tarjeta: nada de sombras ni desplazamientos hacia afuera */
+@media (hover: hover) and (pointer: fine) { .sx-cv-link:hover .sx-cover { filter: brightness(1.1); } }
 .sx-cover {
   --fd: "SX Bebas"; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; aspect-ratio: 1; padding: 7cqw 7cqw 7cqw;
   border-radius: 22px; background: linear-gradient(155deg, var(--c1), var(--c2)); color: #fff; border: 1.5px solid rgba(255, 255, 255, .16);
-  box-shadow: 0 8px 22px -14px rgba(0, 0, 0, .6); transition: box-shadow 200ms ease;
+  transition: box-shadow 200ms ease;
 }
 .sx-cover > * { position: relative; z-index: 1; }
-/* escudo de la UNI, teñido con el color de acento de cada portada */
-.sx-cover::after { content: ""; position: absolute; z-index: 0; right: -5cqw; bottom: -6cqw; width: 50cqw; aspect-ratio: 1616 / 2000; background: var(--ac); opacity: .4;
-  -webkit-mask: url(/assets/simulacros/uni-seal.webp?v=2) center / contain no-repeat; mask: url(/assets/simulacros/uni-seal.webp?v=2) center / contain no-repeat; }
+/* escudo de la UNI: imagen blanca con transparencia (sin máscara, que obliga a componer cada portada aparte) */
+.sx-cover::after { content: ""; position: absolute; z-index: 0; right: -5cqw; bottom: -6cqw; width: 50cqw; aspect-ratio: 1616 / 2000; opacity: .26; background: url(/assets/simulacros/uni-seal.webp?v=3) center / contain no-repeat; }
 .sx-cover::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; }
 .sx-cover[data-type="uni"]::before { background: radial-gradient(rgba(255, 255, 255, .3) 1.3px, transparent 1.8px) 0 0 / 5cqw 5cqw; -webkit-mask: linear-gradient(225deg, #000 0, transparent 55%); mask: linear-gradient(225deg, #000 0, transparent 55%); }
 .sx-cover[data-type="cepre"]::before { background: repeating-radial-gradient(circle at 100% 0, transparent 0 9cqw, rgba(255, 255, 255, .09) 9cqw 9.8cqw); }
@@ -87,8 +88,8 @@ body.sx-focus .sx-hero, body.sx-focus .foot, body.sx-focus .top { display: none;
 .sx-cover[data-type="desk"]::before { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .08) 0 1px, transparent 1px 6cqw); }
 .sx-cv-tag, .sx-cv-chip { display: inline-block; max-width: 100%; padding: .5em .95em; border-radius: 99px; background: rgba(0, 0, 0, .32); font: 600 5.2cqw/1.1 var(--sans); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sx-cv-chip { margin-top: auto; background: rgba(0, 0, 0, .42); text-transform: none; letter-spacing: .01em; font-weight: 500; }
-.sx-cv-big { margin-top: 5cqw; font-family: var(--fd); font-size: 18cqw; line-height: .92; letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; text-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
-.sx-cv-cycle { margin-top: 2cqw; font-family: var(--fd); font-size: 21cqw; line-height: .95; color: var(--ac); letter-spacing: .01em; font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
+.sx-cv-big { margin-top: 5cqw; font-family: var(--fd); font-size: 18cqw; line-height: .92; letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; }
+.sx-cv-cycle { margin-top: 2cqw; font-family: var(--fd); font-size: 21cqw; line-height: .95; color: var(--ac); letter-spacing: .01em; font-variant-numeric: lining-nums tabular-nums; }
 .sx-cover[data-font="yeseva"] { --fd: "SX Yeseva"; } .sx-cover[data-font="yeseva"] .sx-cv-big { text-transform: none; font-size: 12.5cqw; line-height: 1.02; letter-spacing: -.01em; } .sx-cover[data-font="yeseva"] .sx-cv-cycle { font-size: 16cqw; }
 .sx-cover[data-font="bebas"] { --fd: "SX Bebas"; } .sx-cover[data-font="bebas"] .sx-cv-big { font-size: 24cqw; line-height: .86; } .sx-cover[data-font="bebas"] .sx-cv-cycle { font-size: 24cqw; line-height: .86; }
 .sx-cover[data-font="peace"] { --fd: "SX Peace"; } .sx-cover[data-font="peace"] .sx-cv-big { font-size: 17cqw; line-height: .96; }
@@ -97,8 +98,7 @@ body.sx-focus .sx-hero, body.sx-focus .foot, body.sx-focus .top { display: none;
 .sx-cover[data-font="bebas"][data-len="m"] .sx-cv-big { font-size: 17cqw; } .sx-cover[data-font="bebas"][data-len="l"] .sx-cv-big { font-size: 15cqw; }
 .sx-cover[data-font="peace"][data-len="m"] .sx-cv-big { font-size: 12.5cqw; } .sx-cover[data-font="peace"][data-len="l"] .sx-cv-big { font-size: 10.5cqw; }
 .sx-cover[data-font="russo"][data-len="m"] .sx-cv-big { font-size: 11cqw; } .sx-cover[data-font="russo"][data-len="l"] .sx-cv-big { font-size: 9.5cqw; }
-.sx-card[data-state="live"] .sx-cover { box-shadow: 0 0 0 3px var(--accent), 0 8px 22px -14px rgba(0, 0, 0, .6); }
-.sx-card[data-state="done"] .sx-cover { filter: saturate(.8) brightness(.92); }
+.sx-card[data-state="live"] .sx-cover { box-shadow: inset 0 0 0 3px var(--accent); }
 .sx-card-info { padding: 12px 2px 0; }
 .sx-card-info h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; }
 .sx-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
