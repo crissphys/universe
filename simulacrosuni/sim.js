@@ -2,10 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx46';
-import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx46';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx47';
+import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx47';
 
-const VERSION = '20261218-sx46';
+const VERSION = '20261218-sx47';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -475,6 +475,8 @@ function tickPeople(el, to) {
   };
   requestAnimationFrame(step);
 }
+// Personas que ya habían rendido antes de que el servidor empezara a contar; el contador parte de aquí y suma las cuentas nuevas.
+const PEOPLE_BEFORE = 12765;
 function people(n) {
   const box = document.querySelector('[data-count]');
   if (!box || !(n > 0)) return;
@@ -486,7 +488,7 @@ let weekP, weekAt = 0;
 async function week() {
   if (!weekP || Date.now() - weekAt > 60000) { weekAt = Date.now(); weekP = api('week').catch(() => null); }
   const W = await weekP, box = $('[data-week]');
-  if (W?.people) people(W.people);
+  people(PEOPLE_BEFORE + (W?.people || 0));
   if (!W?.top.length || !box) return;
   const nameOfRef = ref => { const [a, b] = ref.split('/'), e = EXAMS.find(x => x.id === a), t = e?.tests.find(x => x.id === b); return e && t ? nameOf(e, t) : ''; };
   const scored = ref => { const [a, b] = ref.split('/'); return !!EXAMS.find(x => x.id === a)?.tests.find(x => x.id === b)?.scoring; };
