@@ -44,48 +44,64 @@ body.sx-focus .sx-hero, body.sx-focus .foot, body.sx-focus .top { display: none;
 
 /* ---------- Lista ---------- */
 .sx-groups { display: grid; gap: 36px; }
-@media (min-width: 760px) { .sx-group .sx-tests { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1000px) { .sx-group:first-child .sx-tests { grid-template-columns: repeat(3, 1fr); } }
 .sx-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 12px; }
 .sx-kind { width: 100%; font-size: 12.5px; font-weight: 500; color: var(--accent); letter-spacing: .01em; }
 .sx-group-head h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
 .sx-date { font-size: 14px; color: var(--fg-3); }
 .sx-total { width: 100%; margin: 2px 0 0; font-size: 14px; color: var(--fg-2); }
 .sx-total b { color: var(--fg); font-variant-numeric: tabular-nums; }
-.sx-tests { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.sx-test {
-  display: flex; align-items: center; gap: 14px; padding: 16px 16px 16px 18px; border-radius: 16px;
-  background: var(--surface); border: 1px solid var(--line);
-  animation: sxUp 420ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 45ms + 120ms);
-}
-.sx-test[data-state="live"] { border-color: color-mix(in oklab, var(--accent) 40%, transparent); }
-.sx-test-main { flex: 1; min-width: 0; }
-.sx-order { font-size: 12.5px; color: var(--fg-3); }
-.sx-test h3 { margin: 1px 0 4px; font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
-.sx-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: 13.5px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
 .sx-state { display: inline-flex; align-items: center; gap: 6px; }
 .sx-state b { color: var(--fg); font-weight: 600; }
 .sx-state.is-live { color: var(--accent); }
 .sx-state.is-live i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 @keyframes sxUp { from { opacity: 0; transform: translateY(8px); } }
-/* 5.ª PC: un renglón por año, una celda por ciclo (columna 1 = ciclo -1, columna 2 = ciclo -2) */
-.sx-years { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
-@media (min-width: 760px) { .sx-years { grid-template-columns: repeat(2, 1fr); gap: 8px 24px; } }
-.sx-year { display: grid; grid-template-columns: 3.2em 1fr; align-items: center; gap: 10px; animation: sxUp 420ms var(--ease-out) backwards; animation-delay: calc(min(var(--i), 12) * 35ms + 120ms); }
-.sx-yearlabel { font-size: 15px; font-weight: 600; color: var(--fg-2); font-variant-numeric: tabular-nums; }
-.sx-cycles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-auto-flow: dense; }
-.sx-cycle {
-  display: grid; gap: 2px; min-height: 60px; padding: 10px 14px; border-radius: 14px; text-align: left;
-  background: var(--surface); border: 1px solid var(--line); color: var(--fg); font: inherit; text-decoration: none; cursor: pointer;
-  transition: transform 160ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+.sx-test.is-target .sx-cover, .sx-group.is-target .sx-cover { box-shadow: 0 0 0 3px var(--accent); transition: box-shadow 400ms ease; }
+
+/* ---------- Portadas ---------- */
+@font-face { font-family: "SX Yeseva"; src: url(/assets/simulacros/fonts/yeseva-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "SX Bebas"; src: url(/assets/simulacros/fonts/bebas-neue.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "SX Peace"; src: url(/assets/simulacros/fonts/peace-sans.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "SX Russo"; src: url(/assets/simulacros/fonts/russo-one.woff2) format("woff2"); font-display: swap; }
+.sx-tests { display: grid; gap: 26px 16px; list-style: none; margin: 0; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .sx-tests { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 20px; } }
+@media (min-width: 1000px) { .sx-tests { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sx-card { display: block; animation: sxUp 420ms var(--ease-out) backwards; animation-delay: calc(min(var(--i), 14) * 45ms + 120ms); }
+.sx-cv-link { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; border-radius: 22px; container-type: inline-size; transition: transform 200ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.sx-cv-link:active { transform: scale(.97); }
+.sx-cv-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .sx-cv-link:hover { transform: translateY(-4px); } .sx-cv-link:hover .sx-cover { box-shadow: 0 16px 32px -14px rgba(0, 0, 0, .7); } }
+.sx-cover {
+  --fd: "SX Bebas"; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; aspect-ratio: 1; padding: 7cqw 7cqw 7cqw;
+  border-radius: 22px; background: linear-gradient(155deg, var(--c1), var(--c2)); color: #fff; border: 1.5px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 8px 22px -14px rgba(0, 0, 0, .6); transition: box-shadow 200ms ease;
 }
-.sx-cycle > b { font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.sx-cmeta { font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
-.sx-cmeta b { color: var(--fg); font-weight: 600; }
-.sx-cycle[data-state="live"] { border-color: color-mix(in oklab, var(--accent) 45%, transparent); }
-.sx-cycle:active { transform: scale(.97); }
-@media (hover: hover) and (pointer: fine) { .sx-cycle:hover { border-color: rgba(var(--ink), .3); } }
-.sx-test.is-target, .sx-group.is-target .sx-test { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent); transition: box-shadow 400ms ease, border-color 400ms ease; }
+.sx-cover > * { position: relative; z-index: 1; }
+/* escudo de la UNI, teñido con el color de acento de cada portada */
+.sx-cover::after { content: ""; position: absolute; z-index: 0; right: -5cqw; bottom: -6cqw; width: 50cqw; aspect-ratio: 1616 / 2000; background: var(--ac); opacity: .4;
+  -webkit-mask: url(/assets/simulacros/uni-seal.webp?v=2) center / contain no-repeat; mask: url(/assets/simulacros/uni-seal.webp?v=2) center / contain no-repeat; }
+.sx-cover::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; }
+.sx-cover[data-type="uni"]::before { background: radial-gradient(rgba(255, 255, 255, .3) 1.3px, transparent 1.8px) 0 0 / 5cqw 5cqw; -webkit-mask: linear-gradient(225deg, #000 0, transparent 55%); mask: linear-gradient(225deg, #000 0, transparent 55%); }
+.sx-cover[data-type="cepre"]::before { background: repeating-radial-gradient(circle at 100% 0, transparent 0 9cqw, rgba(255, 255, 255, .09) 9cqw 9.8cqw); }
+.sx-cover[data-type="int"]::before, .sx-cover[data-type="sim"]::before { background: repeating-linear-gradient(135deg, rgba(255, 255, 255, .075) 0 4cqw, transparent 4cqw 8cqw); }
+.sx-cover[data-type="ien"]::before { background: linear-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px) 0 0 / 8cqw 8cqw, linear-gradient(90deg, rgba(255, 255, 255, .09) 1px, transparent 1px) 0 0 / 8cqw 8cqw; }
+.sx-cover[data-type="desk"]::before { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .08) 0 1px, transparent 1px 6cqw); }
+.sx-cv-tag, .sx-cv-chip { display: inline-block; max-width: 100%; padding: .5em .95em; border-radius: 99px; background: rgba(0, 0, 0, .32); font: 600 5.2cqw/1.1 var(--sans); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-cv-chip { margin-top: auto; background: rgba(0, 0, 0, .42); text-transform: none; letter-spacing: .01em; font-weight: 500; }
+.sx-cv-big { margin-top: 5cqw; font-family: var(--fd); font-size: 18cqw; line-height: .92; letter-spacing: .005em; text-transform: uppercase; text-wrap: balance; overflow-wrap: anywhere; text-shadow: 0 2px 0 rgba(0, 0, 0, .18); }
+.sx-cv-cycle { margin-top: 2cqw; font-family: var(--fd); font-size: 21cqw; line-height: .95; color: var(--ac); letter-spacing: .01em; font-variant-numeric: lining-nums tabular-nums; text-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
+.sx-cover[data-font="yeseva"] { --fd: "SX Yeseva"; } .sx-cover[data-font="yeseva"] .sx-cv-big { text-transform: none; font-size: 12.5cqw; line-height: 1.02; letter-spacing: -.01em; } .sx-cover[data-font="yeseva"] .sx-cv-cycle { font-size: 16cqw; }
+.sx-cover[data-font="bebas"] { --fd: "SX Bebas"; } .sx-cover[data-font="bebas"] .sx-cv-big { font-size: 24cqw; line-height: .86; } .sx-cover[data-font="bebas"] .sx-cv-cycle { font-size: 24cqw; line-height: .86; }
+.sx-cover[data-font="peace"] { --fd: "SX Peace"; } .sx-cover[data-font="peace"] .sx-cv-big { font-size: 17cqw; line-height: .96; }
+.sx-cover[data-font="russo"] { --fd: "SX Russo"; } .sx-cover[data-font="russo"] .sx-cv-big { font-size: 13.5cqw; line-height: 1; letter-spacing: -.01em; } .sx-cover[data-font="russo"] .sx-cv-cycle { font-size: 17cqw; }
+.sx-cover[data-font="yeseva"][data-len="l"] .sx-cv-big { font-size: 10.5cqw; }
+.sx-cover[data-font="bebas"][data-len="m"] .sx-cv-big { font-size: 17cqw; } .sx-cover[data-font="bebas"][data-len="l"] .sx-cv-big { font-size: 15cqw; }
+.sx-cover[data-font="peace"][data-len="m"] .sx-cv-big { font-size: 12.5cqw; } .sx-cover[data-font="peace"][data-len="l"] .sx-cv-big { font-size: 10.5cqw; }
+.sx-cover[data-font="russo"][data-len="m"] .sx-cv-big { font-size: 11cqw; } .sx-cover[data-font="russo"][data-len="l"] .sx-cv-big { font-size: 9.5cqw; }
+.sx-card[data-state="live"] .sx-cover { box-shadow: 0 0 0 3px var(--accent), 0 8px 22px -14px rgba(0, 0, 0, .6); }
+.sx-card[data-state="done"] .sx-cover { filter: saturate(.8) brightness(.92); }
+.sx-card-info { padding: 12px 2px 0; }
+.sx-card-info h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; text-wrap: balance; }
+.sx-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font-size: 13px; color: var(--fg-2); font-variant-numeric: tabular-nums; }
 
 /* ---------- Botones ---------- */
 .sx-go, .sx-btn {

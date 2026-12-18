@@ -2,10 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx47';
-import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx47';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx51';
+import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx51';
 
-const VERSION = '20261218-sx47';
+const VERSION = '20261218-sx51';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -131,42 +131,64 @@ const ICON = {
   flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17V3.5m0 0h9l-2 3.5 2 3.5H5"/></svg>',
   x: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg>'
 };
+// Cada prueba es una portada cuadrada: tipo de examen = tipografía, colores y trama; ciclo = número grande y variante de color.
+const COVERS = {
+  uni:   {font: 'yeseva', pal: [['#5b0f21', '#a3243c', '#f6cf7d'], ['#4b1033', '#8f2766', '#f8bfd9']]},
+  cepre: {font: 'bebas',  pal: [['#12296b', '#2f66df', '#ffc93c'], ['#0b2f4f', '#1c86c4', '#ffe08a']]},
+  int:   {font: 'peace',  pal: [['#6b0f3a', '#d02a6a', '#ffd3e4']]},
+  ien:   {font: 'russo',  pal: [['#33156f', '#6d3fe0', '#ffa45c'], ['#241050', '#8a46c8', '#ffc08a']]},
+  sim:   {font: 'bebas',  pal: [['#8f2a05', '#f06a1b', '#fff1c9']]},
+  desk:  {font: 'yeseva', pal: [['#0b3547', '#1a7a94', '#c3f1ff']]}
+};
+const INT_SHORT = {pc1: '1.ª PC', par: 'Parcial', pc2: '2.ª PC', fin: 'Final'};
+function face(e, t) {
+  switch (e.id) {
+    case 'uni-2026-2': return {type: 'uni', tag: 'Examen de admisión', big: t.name, cycle: '2026-2', chip: t.order};
+    case 'uni-2026-2-s1': case 'uni-2026-2-s2': return {type: 'sim', tag: 'Simulacro UNI', big: e.id.endsWith('s1') ? 'Simulacro 1' : 'Simulacro 2', cycle: '2026-2', chip: 'Presencial'};
+    case 'ien-2027': return {type: 'ien', tag: 'Simulacro IEN', big: 'Admisión', cycle: '2027', chip: e.date};
+    case 'cepreuni-2026-2': return {type: 'cepre', tag: 'Simulacro', big: 'CEPRE-UNI', cycle: '2026-2', chip: 'Prueba única'};
+    case 'intensivo-2026-1': return {type: 'int', tag: 'Intensivo CEPRE-UNI', big: INT_SHORT[t.id] || t.name, cycle: '2026-1', chip: /\d/.test(t.order) ? t.order : 'Ciclo intensivo'};
+    case 'ien': return {type: 'ien', tag: 'Examen IEN', big: 'Ingreso escolar', cycle: t.id, chip: `${t.count} preguntas`};
+    case 'pc5': return {type: 'cepre', tag: 'CEPRE-UNI', big: '5.ª práctica', cycle: t.id, chip: `${t.count} preguntas`};
+  }
+  return {type: 'sim', tag: e.kind, big: e.short, cycle: '', chip: t.order};
+}
+function cover(f) {
+  const k = COVERS[f.type], [c1, c2, ac] = k.pal[Math.min(/-2$/.test(f.cycle) ? 1 : 0, k.pal.length - 1)];
+  return `<span class="sx-cover" data-font="${k.font}" data-type="${f.type}" data-len="${f.big.length <= 10 ? 's' : f.big.length <= 16 ? 'm' : 'l'}" style="--c1:${c1};--c2:${c2};--ac:${ac}">
+    <span class="sx-cv-tag">${f.tag}</span><span class="sx-cv-big">${f.big}</span>${f.cycle ? `<span class="sx-cv-cycle">${f.cycle}</span>` : ''}<span class="sx-cv-chip">${f.chip}</span></span>`;
+}
+// open: {href} para un enlace (continuar / resultados) o {attrs} para un botón (empezar). La portada entera es el control.
+function card(f, {title, meta, status, state, open, label, i, id}) {
+  const aria = `aria-label="${label}: ${title.replace(/"/g, '')}"`;
+  const ctl = open.href ? `<a class="sx-cv-link" href="${open.href}" ${aria}>` : `<button type="button" class="sx-cv-link" ${open.attrs} ${aria}>`;
+  return `<li class="sx-test sx-card" data-state="${state}" style="--i:${i}"${id ? ` id="${id}"` : ''}>${ctl}${cover(f)}${open.href ? '</a>' : '</button>'}
+    <div class="sx-card-info"><h3>${title}</h3><p class="sx-meta">${meta}${status}</p></div></li>`;
+}
 function testRow(e, t, i, single) {
   const r = record(e, t);
   const meta = `<span>${t.count} preguntas</span><span>${hours(t)}</span>`;
-  let state = 'idle', side = `<button type="button" class="sx-go" data-act="start" data-exam="${e.id}" data-test="${t.id}">Empezar ${ICON.play}</button>`, status = '';
+  let state = 'idle', open = {attrs: `data-act="start" data-exam="${e.id}" data-test="${t.id}"`}, label = 'Empezar', status = '';
   if (r && !r.end) {
-    state = 'live';
+    state = 'live'; label = 'Continuar'; open = {href: `#${e.id}/${t.id}`};
     status = `<span class="sx-state is-live"><i></i>Quedan <b data-left="${r.start + dur(t)}">${span(remaining(t, r))}</b></span>`;
-    side = `<a class="sx-go sx-go--live" href="#${e.id}/${t.id}">Continuar ${ICON.arrow}</a>`;
   } else if (r?.end) {
-    state = 'done';
+    state = 'done'; label = 'Ver resultados'; open = {href: `#${e.id}/${t.id}`};
     status = `<span class="sx-state is-done" data-score="${e.id}/${t.id}">Calificando…</span>`;
-    side = `<a class="sx-go sx-go--ghost" href="#${e.id}/${t.id}">Resultados</a>`;
   }
   // Un simulacro es una sola prueba: la tarjeta lleva el nombre del simulacro, sin repetirlo.
-  const label = single ? e.tag : t.order, title = single ? e.title : t.name;
-  return `<li class="sx-test" data-state="${state}" style="--i:${i}"${single ? ` id="g-${e.id}"` : ''}>
-    <div class="sx-test-main"><span class="sx-order">${label}</span><h3>${title}</h3><p class="sx-meta">${meta}${status}</p></div>${side}</li>`;
-}
-// Celda de un ciclo en la cuadrícula por años: toda la celda abre la prueba (empezar, continuar o ver resultados).
-function cycleCell(e, t) {
-  const r = record(e, t), col = `grid-column:${t.id.slice(-1)}`;
-  const head = `<b>${t.order}</b><span class="sx-cmeta">`;
-  if (r && !r.end) return `<a class="sx-cycle" data-state="live" style="${col}" href="#${e.id}/${t.id}">${head}<span class="sx-state is-live"><i></i><b data-left="${r.start + dur(t)}">${span(remaining(t, r))}</b></span></span></a>`;
-  if (r?.end) return `<a class="sx-cycle" data-state="done" style="${col}" href="#${e.id}/${t.id}">${head}<span data-score="${e.id}/${t.id}">Calificando…</span></span></a>`;
-  return `<button type="button" class="sx-cycle" style="${col}" data-act="start" data-exam="${e.id}" data-test="${t.id}">${head}${t.count} preguntas</span></button>`;
+  return card(face(e, t), {title: single ? e.title : t.name, meta, status, state, open, label, i, id: single ? `g-${e.id}` : ''});
 }
 // Examen de desarrollo: sin clave ni límite de tiempo; lo corrige una IA sobre 20.
 function deskRow(x, i) {
-  const r = Desk.recordOf(x.id), meta = `<span>${x.questions.length} preguntas</span><span>Desarrollo</span><span>${x.date}</span>`;
-  let state = 'idle', status = '', side = `<button type="button" class="sx-go" data-act="dstart" data-desk="${x.id}">Empezar ${ICON.play}</button>`;
-  if (r && !r.end) { state = 'live'; status = '<span class="sx-state is-live"><i></i>En curso</span>'; side = `<a class="sx-go sx-go--live" href="#${Desk.GROUP.id}/${x.id}">Continuar ${ICON.arrow}</a>`; }
+  const r = Desk.recordOf(x.id), meta = `<span>${x.questions.length} preguntas</span><span>Desarrollo</span>`;
+  let state = 'idle', status = '', label = 'Empezar', open = {attrs: `data-act="dstart" data-desk="${x.id}"`};
+  if (r && !r.end) { state = 'live'; label = 'Continuar'; status = '<span class="sx-state is-live"><i></i>En curso</span>'; open = {href: `#${Desk.GROUP.id}/${x.id}`}; }
   else if (r?.end) {
-    state = 'done'; side = `<a class="sx-go sx-go--ghost" href="#${Desk.GROUP.id}/${x.id}">Resultados</a>`;
+    state = 'done'; label = 'Ver resultados'; open = {href: `#${Desk.GROUP.id}/${x.id}`};
     status = `<span class="sx-state is-done">${r.result?.complete ? `<b>${num(r.result.total)}</b>&nbsp;/ 20` : 'Por corregir'}</span>`;
   }
-  return `<li class="sx-test" data-state="${state}" style="--i:${i}"><div class="sx-test-main"><span class="sx-order">${x.course}</span><h3>${x.title}</h3><p class="sx-meta">${meta}${status}</p></div>${side}</li>`;
+  return card({type: 'desk', tag: 'Examen final', big: x.course.split(' · ')[0], cycle: x.id, chip: x.date}, {title: x.title, meta, status, state, open, label, i});
 }
 function home() {
   document.title = 'Simulacros UNI con tiempo y clave · UNIverse to Study';
@@ -181,13 +203,9 @@ function home() {
   const multi = EXAMS.filter(e => e.tests.length > 1 && !e.byYear), sims = EXAMS.filter(e => e.tests.length === 1);
   const desk = `<section class="sx-group" aria-labelledby="g-${Desk.GROUP.id}"><header class="sx-group-head"><span class="sx-kind">${Desk.GROUP.kind}</span><h2 id="g-${Desk.GROUP.id}">${Desk.GROUP.title}</h2></header>`+
     `<ol class="sx-tests">${Desk.FINALS.map(x => deskRow(x, i++)).join('')}</ol></section>`;
-  const years = EXAMS.filter(e => e.byYear).map(e => {
-    const rows = new Map();
-    for (const t of e.tests) { const y = t.id.slice(0, 4); if (!rows.has(y)) rows.set(y, []); rows.get(y).push(t); }
-    return `<section class="sx-group sx-group--years" aria-labelledby="g-${e.id}">
+  const years = EXAMS.filter(e => e.byYear).map(e => `<section class="sx-group sx-group--years" aria-labelledby="g-${e.id}">
       <header class="sx-group-head"><span class="sx-kind">${e.kind}</span><h2 id="g-${e.id}">${e.title}</h2></header>
-      <ol class="sx-years">${[...rows].map(([y, ts]) => `<li class="sx-year" style="--i:${i++}"><span class="sx-yearlabel">${y}</span><div class="sx-cycles">${ts.map(t => cycleCell(e, t)).join('')}</div></li>`).join('')}</ol></section>`;
-  }).join('');
+      <ol class="sx-tests">${e.tests.map(t => testRow(e, t, i++)).join('')}</ol></section>`).join('');
   const groups = multi.map(e => {
     const done = e.tests.filter(t => record(e, t)?.end).length;
     const total = e.total ? `<p class="sx-total" data-total="${e.id}">${done === e.tests.length ? 'Puntaje total: <b>…</b> / ' + num(e.total, 0) : `${done} de ${e.tests.length} pruebas entregadas`}</p>` : '';
