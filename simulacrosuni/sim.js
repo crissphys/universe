@@ -2,10 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261218-sx53';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261221-sx54';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
-const VERSION = '20261218-sx53';
+const VERSION = '20261221-sx54';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -148,6 +148,7 @@ function face(e, t) {
     case 'ien-2027': return {type: 'ien', tag: 'Simulacro IEN', big: 'Admisión', cycle: '2027', chip: e.date};
     case 'cepreuni-2026-2': return {type: 'cepre', tag: 'Simulacro', big: 'CEPRE-UNI', cycle: '2026-2', chip: 'Prueba única'};
     case 'intensivo-2026-1': return {type: 'int', tag: 'Intensivo CEPRE-UNI', big: INT_SHORT[t.id] || t.name, cycle: '2026-1', chip: /\d/.test(t.order) ? t.order : 'Ciclo intensivo'};
+    case 'intensivo-2027-1': return {type: 'int', tag: 'Intensivo CEPRE-UNI', big: '1.ª PC', cycle: '2027-1', chip: `Tipo ${t.type} · ${t.order}`};
     case 'ien': return {type: 'ien', tag: 'Examen IEN', big: 'Ingreso escolar', cycle: t.id, chip: `${t.count} preguntas`};
     case 'pc5': return {type: 'cepre', tag: 'CEPRE-UNI', big: '5.ª práctica', cycle: t.id, chip: `${t.count} preguntas`};
   }
@@ -686,7 +687,8 @@ root.addEventListener('click', async ev => {
     ev.preventDefault(); location.hash = '';
   } else if (act === 'finish' && current) {
     const r = record(current.e, current.t), answered = Object.keys(r.answers).length, n = current.d.questions.length;
-    const ok = await confirmBox({title: '¿Entregar la prueba?', body: `Respondiste <b>${answered} de ${n}</b>.${answered < n ? ` Las ${n - answered} restantes valen 0.` : ''} Te quedan ${span(remaining(current.t, r))}.`, ok: 'Entregar', cancel: 'Seguir'});
+    const blankPoints = current.d.questions.reduce((sum, q, i) => sum + (!q.void && !r.answers[i] ? worth(current.t, i, current.d)?.b || 0 : 0), 0);
+    const ok = await confirmBox({title: '¿Entregar la prueba?', body: `Respondiste <b>${answered} de ${n}</b>.${answered < n ? ` Las ${n - answered} restantes ${blankPoints ? `suman ${num(blankPoints)} puntos en blanco` : 'valen 0'}.` : ''} Te quedan ${span(remaining(current.t, r))}.`, ok: 'Entregar', cancel: 'Seguir'});
     if (!ok || !current) return;
     finish(current.e, current.t, false);
     route(); scrollTo({top: 0});

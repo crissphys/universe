@@ -52,8 +52,18 @@ export const EXAMS = [
     data: '/simulacrosuni/data/ien/',
     tests: ['2026-1', '2025-1', '2024-1'].map(id => ({id, name: `IEN ${id}`, order: id, count: 60, minutes: H3}))
   },
-  // Ciclo intensivo CEPRE-UNI 2026-1. Las dos PC traen carátula con su calificación; el parcial y el final no, así que se cuentan correctas.
+  // Primera PC del Intensivo 2027-1: mismos problemas en dos órdenes, con avance y clave por tipo.
   {
+    id: 'intensivo-2027-1', kind: 'CEPRE-UNI', tag: 'CEPRE-UNI · Intensivo', title: 'Intensivo CEPREUNI 2027-1', short: 'Intensivo 2027-1', date: '20 dic. 2026',
+    data: '/simulacrosuni/data/intensivo-2027-1/',
+    tests: ['P', 'Q'].map(type => ({
+      id: `pc1-${type.toLowerCase()}`, name: `1.ª práctica calificada · Tipo ${type}`, order: '20 dic. 2026', type,
+      count: 52, minutes: H3,
+      scoring: {def: PC_NEW[0], sec: Object.fromEntries(['Razonamiento matemático', 'Razonamiento verbal', 'Lenguaje', 'Economía', 'Historia'].map(c => [c, PC_NEW[1]])), floor: 0}
+    }))
+  },
+  {
+    // Las dos PC de 2026-1 traen su calificación; el parcial y el final solo cuentan correctas.
     id: 'intensivo-2026-1', kind: 'CEPRE-UNI', tag: 'CEPRE-UNI · Intensivo', title: 'Intensivo CEPREUNI 2026-1', short: 'Intensivo 2026-1', date: '',
     data: '/simulacrosuni/data/intensivo-2026-1/',
     tests: [

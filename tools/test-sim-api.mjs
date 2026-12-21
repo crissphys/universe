@@ -72,4 +72,15 @@ assert.deepEqual(r.body.top.map(x => x.username), ['ben', 'ana']);
 r = await call('/simulacros/mine', { user: 'cid' });
 assert.equal(r.body.attempts.length, 1); assert.equal(r.body.attempts[0].public, false); assert.ok(r.body.attempts[0].rows.length > 3);
 r = await call('/simulacros/mine'); assert.equal(r.status, 401);
+
+// The two current Intensivo PC1 types are recognized and regraded by the API.
+for (const id of ['pc1-p', 'pc1-q']) {
+  const ref = 'intensivo-2027-1/' + id, key = [...atob(KEYS[ref].key)].reverse();
+  const answers = Object.fromEntries(key.map((a, i) => [i, a]));
+  const send = (answers, start) => call('/simulacros/attempt', {method: 'POST', user: 'cid', body: {test: ref, start, end: start + 1800000, answers, public: false}});
+  r = await send(answers, now - 10800000);
+  assert.equal(r.status, 200); assert.equal(r.body.attempt.score, 150); assert.equal(r.body.attempt.right, 52); assert.equal(r.body.attempt.max, 150);
+  r = await send({}, now - 14400000);
+  assert.equal(r.status, 200); assert.equal(r.body.attempt.score, 18.2); assert.equal(r.body.attempt.blank, 52);
+}
 console.log('ok');
