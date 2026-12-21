@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var cur = window.UNIVERSE_CEPRE_2027_1 || null;
+  var intensivo = window.UNIVERSE_INTENSIVO_2027_1 || null;
   var official = {}; // 2026-2 y rangos: se cargan al abrir esas vistas
   var h2025 = null;
   var PAGE = 50;
@@ -29,13 +30,13 @@
   var params = new URLSearchParams(location.search);
   var S = {
     tab: ({ '2026-2': 'f', carreras: 'r', postulantes: 'p' })[params.get('vista')] || 'c',
-    track: ({ juliaca: 'juliaca', basico: 'basic' })[params.get('sede')] || 'pre',
+    track: ({ juliaca: 'juliaca', basico: 'basic', intensivo: 'intensivo' })[params.get('sede')] || 'pre',
     q: params.get('q') || ''
   };
   function syncUrl() {
     var n = new URLSearchParams();
     if (S.tab === 'f') n.set('vista', '2026-2'); if (S.tab === 'r') n.set('vista', 'carreras'); if (S.tab === 'p') n.set('vista', 'postulantes');
-    if (S.tab === 'c' && S.track !== 'pre') n.set('sede', S.track === 'basic' ? 'basico' : 'juliaca');
+    if (S.tab === 'c' && S.track !== 'pre') n.set('sede', S.track === 'basic' ? 'basico' : S.track);
     if (S.tab === 'c' && boards.c && boards.c.q) n.set('q', boards.c.q);
     try { history.replaceState(null, '', location.pathname + (n.toString() ? '?' + n : '')); } catch (e) { /* file:// */ }
   }
@@ -57,7 +58,8 @@
   var TRACKS = {
     pre: { label: 'Pre Lima', sede: 'Lima', src: 'pre', max: 150, metas: PRE },
     juliaca: { label: 'Pre Juliaca', sede: 'Juliaca', src: 'pre', max: 150, metas: PRE },
-    basic: { label: 'Ciclo Básico', sede: null, src: 'basic', max: 20, metas: BASIC }
+    basic: { label: 'Ciclo Básico', sede: null, src: 'basic', max: 20, metas: BASIC },
+    intensivo: { label: 'Intensivo', sede: null, src: 'intensivo', max: 150, metas: [{ key: 'pc1', label: '1.ª práctica', step: '1PC', weight: 1 }] }
   };
 
   // Todo examen publicado cuenta: una ausencia o una nota aún no publicada vale 0 hasta que cambie.
@@ -119,11 +121,11 @@
   if (!document.getElementById('p-c')) return;
   window.UNIVERSE_RANKING_V5.current = function (k) { return buildCurrent(k); };
 
-  var cacheC = {}, PREV_SKIP = { pre: 'pc5', juliaca: 'pc5', basic: 'e7' };
+  var cacheC = {}, PREV_SKIP = { pre: 'pc5', juliaca: 'pc5', basic: 'e7', intensivo: 'pc1' };
   function buildCurrent(key) {
     if (cacheC[key]) return cacheC[key];
     var t = TRACKS[key];
-    var raws = ((cur && cur[t.src]) || []).filter(function (r) { return !t.sede || (r.sede || 'Lima') === t.sede; });
+    var raws = ((key === 'intensivo' ? intensivo && intensivo.rows : cur && cur[t.src]) || []).filter(function (r) { return !t.sede || (r.sede || 'Lima') === t.sede; });
     var metas = t.metas.filter(function (m) { return raws.some(function (r) { return score(r[m.key]) != null || r[m.key + 'Status']; }); });
     var rows = raws.map(function (r) { return rowFrom(r, metas); });
     // Puesto anterior = el ranking sin la última nota publicada de cada pista (PREV_SKIP); cambiarla al importar la siguiente.
@@ -131,7 +133,7 @@
     var prev = {};
     finish({ metas: pm, rows: raws.map(function (r) { return rowFrom(r, pm); }) }).rows.forEach(function (r) { prev[r.code] = r.place; });
     rows.forEach(function (r) { r.prevPlace = prev[r.code]; });
-    return (cacheC[key] = finish({ label: t.label, max: t.max, scoreLabel: t.src === 'basic' ? 'Promedio' : 'Ponderado', metas: metas, rows: rows, hasNames: rows.some(function (r) { return r.name; }), dropText: 'Tu nota más baja entre las prácticas no cuenta' }));
+    return (cacheC[key] = finish({ label: t.label, max: t.max, scoreLabel: key === 'intensivo' ? 'Puntaje' : t.src === 'basic' ? 'Promedio' : 'Ponderado', metas: metas, rows: rows, hasNames: rows.some(function (r) { return r.name; }), codeOnly: key === 'intensivo', vocEnabled: key !== 'intensivo', dropText: 'Tu nota más baja entre las prácticas no cuenta' }));
   }
 
   var F_METAS = [
@@ -290,7 +292,7 @@
       '<span class="eq">' + fmt(row.sum, 2) + ' ÷ ' + row.den + ' = <strong>' + fmt(row.avg) + '</strong></span></p>';
     return '<header class="res-head"><div><p class="res-k">' + esc(ds.label) + '</p><h2 id="res-title">' + esc(row.name || (ds.hasNames ? 'Nombre no publicado' : 'Código ' + row.code)) + '</h2>' +
       (row.name || ds.hasNames ? '<p class="code mono">' + esc(row.code) + '</p>' : '') + '</div><button type="button" class="x" data-close aria-label="Cerrar">' + X + '</button></header>' +
-      big + '<h3>Cómo se calculó</h3><ol class="ex">' + items + '</ol>' + calc + vocHTML(row);
+      big + '<h3>Cómo se calculó</h3><ol class="ex">' + items + '</ol>' + calc + (ds.vocEnabled === false ? '' : vocHTML(row));
   }
 
   /* ---------- board (lista + panel) ---------- */
@@ -313,6 +315,15 @@
     var B = { q: '', sort: 'place', shown: PAGE, sel: null, ds: null, list: [], slide: 0 };
     boards[id] = B;
     el.input.placeholder = opt.placeholder;
+    function showActiveTrack() {
+      if (id !== 'c') return;
+      var activeTrack = $('[aria-pressed="true"]', el.pills);
+      if (activeTrack) el.pills.scrollLeft += activeTrack.getBoundingClientRect().left - el.pills.getBoundingClientRect().left - (el.pills.clientWidth - activeTrack.offsetWidth) / 2;
+    }
+    if (id === 'c') {
+      if (document.fonts) document.fonts.ready.then(showActiveTrack);
+      window.addEventListener('resize', showActiveTrack);
+    }
 
     function slidesEl() { return $('.slides', el.inline); }
     function syncSlides() {
@@ -370,6 +381,9 @@
 
     function render(keepShown) {
       var ds = B.ds = opt.dataset();
+      var nameOrder = $('option[value="name"]', el.sort);
+      if (nameOrder) nameOrder.hidden = nameOrder.disabled = !!ds.codeOnly;
+      if (ds.codeOnly && B.sort === 'name') { B.sort = 'place'; el.sort.value = 'place'; }
       if (!keepShown) B.shown = PAGE;
       var ws = words(B.q);
       var list = ds.rows.filter(function (r) { return (!ws.length || hasAll(r.search, ws)) && (!ds._range || (r.avg != null && r.avg >= ds._range[0] && r.avg < ds._range[1] + (ds._range[1] >= histData(ds).hi ? 1e-9 : 0))) && (!opt.filter || opt.filter(r)); });
@@ -391,8 +405,9 @@
         syncSlides();
       }
       el.clear.hidden = !B.q;
-      el.input.placeholder = ds.hasNames || opt.names ? opt.placeholder : 'Busca tu código';
+      el.input.placeholder = !ds.codeOnly && (ds.hasNames || opt.names) ? opt.placeholder : 'Busca tu código';
       el.pills.innerHTML = opt.pills(ds);
+      showActiveTrack();
       if (B.sel) {
         if (ds.rows.some(function (r) { return r.code === B.sel; })) { var keep = B.sel; B.sel = null; selectRow(keep); } else deselect();
       }
@@ -451,7 +466,7 @@
     pills: function () {
       return Object.keys(TRACKS).map(function (k) { return pill('track', k, TRACKS[k].label, S.track === k, int(buildCurrent(k).rows.length)); }).join('');
     },
-    pick: function (k, v) { if (k === 'track') S.track = v; }
+    pick: function (k, v) { if (k === 'track') { S.track = v; steps(); headMeta('c'); if (cdTimer) tickCountdown(); } }
   });
   cB.q = S.q;
 
@@ -549,6 +564,13 @@
   /* ---------- progreso 2027-1 ---------- */
   function steps() {
     if (!cur) return;
+    if (S.track === 'intensivo') {
+      var ds = buildCurrent('intensivo');
+      $('#steps').innerHTML = '<p class="steps-sum"><span><strong>' + ds.metas.length + '</strong> evaluación publicada · Intensivo de Verano 2027-1</span></p><ol>' + ds.metas.map(function (m) {
+        return '<li data-done="true"><abbr title="' + esc(m.label) + '">' + m.step + '</abbr><span class="sr">' + esc(m.label) + ', publicada</span></li>';
+      }).join('') + '</ol>';
+      return;
+    }
     var keys = {}; ['pre', 'juliaca'].forEach(function (k) { buildCurrent(k).metas.forEach(function (m) { keys[m.key] = true; }); });
     var next = PRE.filter(function (m) { return !keys[m.key]; })[0], done = PRE.filter(function (m) { return keys[m.key]; }).length;
     $('#steps').innerHTML = '<p class="steps-sum"><span><strong>' + done + ' de ' + PRE.length + '</strong> evaluaciones</span>' + (next ? '<span>Siguiente: ' + esc(next.label) + '</span>' : '') + '</p><ol>' +
@@ -580,6 +602,7 @@
   var UNI_SOURCE = 'https://puntajes.admision.uni.edu.pe/index.html';
   function headMeta(t) {
     if (t === 'f' && official.published) { $('#updated').textContent = dateEs(official.published); if (official.source) $('#source').href = official.source; }
+    else if (t === 'c' && S.track === 'intensivo' && intensivo) { $('#updated').textContent = dateEs(intensivo.publishedAt); $('#source').href = intensivo.source; }
     else if (t === 'c' && cur) { $('#updated').textContent = dateEs([cur.updatedAt, cur.publishedAt].filter(Boolean).sort().pop()); $('#source').href = UNI_SOURCE; }
   }
   function skeletonHTML() {
@@ -606,6 +629,7 @@
         .catch(function () { inited[t] = false; panel.innerHTML = '<p class="empty">No se pudieron cargar los datos. Vuelve a abrir la pestaña.</p>'; });
     }
     headMeta(t);
+    if (cdTimer) tickCountdown();
     syncUrl();
   }
   tabs.forEach(function (b, i) {
@@ -628,6 +652,8 @@
   var bar = $('#cd'), cdShown = null, cdTimer = null, cdMin = -1;
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function tickCountdown() {
+    if (S.tab === 'c' && S.track === 'intensivo') { bar.hidden = true; document.documentElement.style.setProperty('--cd-h', '0px'); return; }
+    bar.hidden = false;
     var now = Date.now(), next = CALENDAR.filter(function (e) { return e.start + LIVE_MS > now; })[0];
     if (!next) { closeCountdown(); return; }
     if (next !== cdShown) {
@@ -647,7 +673,7 @@
     document.documentElement.style.setProperty('--cd-h', bar.offsetHeight + 'px');
   }
   function closeCountdown() {
-    clearInterval(cdTimer); bar.hidden = true;
+    clearInterval(cdTimer); cdTimer = null; bar.hidden = true;
     document.documentElement.style.setProperty('--cd-h', '0px');
   }
   $('#cd-x').addEventListener('click', closeCountdown);
