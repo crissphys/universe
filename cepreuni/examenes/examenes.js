@@ -22,7 +22,7 @@
   };
   const OLD = 'antes', SETS = 'colecciones', OTHER = 'Otros';
   const COURSE_ORDER = ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Física', 'Química'];
-  const SRC = { ex: '/cepreuni/examenes/examenes.json?v=20261114', re: '/cepreuni/examenes/reforzamientos.json?v=20261211' };
+  const SRC = { ex: '/cepreuni/examenes/examenes.json?v=20261222', re: '/cepreuni/examenes/reforzamientos.json?v=20261211' };
   const SUB = { ex: 'Prácticas calificadas, parciales y finales desde 1992', re: 'Reforzamientos y repasos de cada prueba' };
   const CHEV = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
   const PREV = CHEV('M12.5 4.5 7 10l5.5 5.5'), NEXT = CHEV('M7.5 4.5 13 10l-5.5 5.5');
