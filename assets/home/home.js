@@ -107,6 +107,7 @@
     'r.popular': ['Lo más visitado', 'Most visited', 'Am häufigsten besucht', 'Mais visitados'],
     'r.pages': ['Páginas', 'Pages', 'Seiten', 'Páginas'],
     'r.books': ['Libros', 'Books', 'Bücher', 'Livros'],
+    'r.exams': ['Exámenes CEPREUNI', 'CEPREUNI exams', 'CEPREUNI-Prüfungen', 'Exames CEPREUNI'],
     'r.rank': ['Ranking CEPREUNI', 'CEPREUNI ranking', 'CEPREUNI-Rangliste', 'Ranking CEPREUNI'],
     'r.code': ['Ver el puesto de {x}', 'See the rank of {x}', 'Rang von {x} ansehen', 'Ver a posição de {x}'],
     'r.name': ['Buscar «{x}» en el ranking', 'Find “{x}” in the ranking', '„{x}“ in der Rangliste suchen', 'Buscar “{x}” no ranking'],
@@ -288,6 +289,35 @@
       .catch(function () { books = []; loading = null; });
     return loading;
   }
+  // exámenes CEPREUNI uno por uno: cómo se nombra y se busca cada evaluación
+  var EXAM = {
+    '1pc': ['1.ª PC', '1pc pc1 1ra primera practica calificada'], '2pc': ['2.ª PC', '2pc pc2 2da segunda practica calificada'],
+    '3pc': ['3.ª PC', '3pc pc3 3ra tercera practica calificada'], '4pc': ['4.ª PC', '4pc pc4 4ta cuarta practica calificada'],
+    '5pc': ['5.ª PC', '5pc pc5 5ta quinta practica calificada'], '6pc': ['6.ª PC', '6pc pc6 6ta sexta practica calificada'],
+    '7pc': ['7.ª PC', '7pc pc7 7ma septima practica calificada'], '1ep': ['1.er parcial', '1ep ep1 1er primer examen parcial'],
+    '2ep': ['2.º parcial', '2ep ep2 2do segundo examen parcial'], 'examen-final': ['Examen final', 'ef examen final']
+  };
+  var exams = [], examsLoading = null;
+  function loadExams() {
+    if (!examsLoading) examsLoading = fetch('/cepreuni/examenes/examenes.json?v=20261222b').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        d.sections.forEach(function (sec) {
+          var ev = EXAM[sec.id]; if (!ev) return;
+          sec.documents.forEach(function (x) {
+            var raw = x.title.replace(/\.pdf$/i, ''), one = /(\d{4})-(\d)/.exec(raw);
+            var set = !one || / a | al |colecci/i.test(raw);
+            var name = set ? raw : one[0];
+            var tag = /reconstruido/i.test(raw) ? 'Reconstruido' : /solucionario/i.test(raw) ? 'Solucionario' : '';
+            exams.push({ id: x.id, c: x.cover, t: ev[0] + ' · ' + name, s: 'CEPREUNI' + (tag ? ' · ' + tag : ''), k: set ? 0 : +(one[1] + one[2]),
+              h: norm(ev[0] + ' ' + ev[1] + ' cepreuni cepre examen ' + raw) });
+          });
+        });
+        exams.sort(function (a, b) { return b.k - a.k; });
+        if (input.value.trim()) render();
+      })
+      .catch(function () { examsLoading = null; });
+    return examsLoading;
+  }
   function isCode(q) { return /^\d{6,8}[a-z]?$/i.test(q); }
   function hl(text, words) {
     var w = words.filter(function (x) { return x.length > 1; })[0], n = norm(text), i = w ? n.indexOf(w) : -1;
@@ -315,6 +345,15 @@
     var pages = PAGES.filter(function (p) { var hay = norm(pageTitle(p) + ' ' + t(p[2]) + ' ' + p[4]); return words.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 5);
     if (pages.length) html += '<div class="r-group">' + t('r.pages') + '</div>';
     pages.forEach(function (p) { current.push({ href: p[0] }); html += item(current.length - 1, pageIcon(p), hl(pageTitle(p), words), esc(t(p[2]))); });
+    if (nq.length > 1) {
+      var hits = exams.filter(function (x) { return words.every(function (w) { return x.h.indexOf(w) >= 0; }); });
+      if (hits.length) html += '<div class="r-group">' + t('r.exams') + ' · ' + hits.length + '</div>';
+      hits.slice(0, 8).forEach(function (x) {
+        current.push({ href: '/cepreuni/examenes?doc=' + encodeURIComponent(x.id) });
+        var ico = '<img class="r-cover" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' + esc(x.c || 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(x.id) + '&sz=w120') + '">';
+        html += item(current.length - 1, ico, hl(x.t, words), esc(x.s));
+      });
+    }
     if (books && nq.length > 1) {
       // todas las coincidencias, alternando editoriales para que ninguna tape a las demás
       var byF = {}, order = [], found = [];
@@ -362,11 +401,11 @@
     input.setAttribute('aria-activedescendant', opts[sel].id);
   }
   input.addEventListener('focus', function () {
-    loadBooks(); render();
+    loadBooks(); loadExams(); render();
     // en teléfono el buscador sube bajo la cabecera para que los resultados (que abren hacia abajo) no queden tapados
     if (innerWidth < 1000) setTimeout(function () { form.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
   });
-  input.addEventListener('input', function () { loadBooks(); renderSoon(); });
+  input.addEventListener('input', function () { loadBooks(); loadExams(); renderSoon(); });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(); move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }

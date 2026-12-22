@@ -109,7 +109,7 @@ function loadIndex(){
   fetch('/universe-ui/data/platform.json?v=20261114-calcpre').then(r=>r.json()),
   fetch('/universe-ui/data/library-directory.json').then(r=>r.json()).catch(()=>null),
   fetch('/cepreuni/materialespre/materiales-2027-1.json?v=20261111').then(r=>r.json()).catch(()=>null),
-  fetch('/cepreuni/examenes/examenes.json?v=20261222').then(r=>r.json()).catch(()=>null),
+  fetch('/cepreuni/examenes/examenes.json?v=20261222b').then(r=>r.json()).catch(()=>null),
  ]).then(([d,directory,mats,exams])=>{indexRows=buildIndex(d,directory,mats,exams);return indexRows}).catch(()=>{indexRows=baseRows();return indexRows});
  return indexPromise;
 }

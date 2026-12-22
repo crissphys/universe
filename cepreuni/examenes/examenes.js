@@ -22,7 +22,7 @@
   };
   const OLD = 'antes', SETS = 'colecciones', OTHER = 'Otros';
   const COURSE_ORDER = ['Aritmética', 'Álgebra', 'Geometría', 'Trigonometría', 'Física', 'Química'];
-  const SRC = { ex: '/cepreuni/examenes/examenes.json?v=20261222', re: '/cepreuni/examenes/reforzamientos.json?v=20261211' };
+  const SRC = { ex: '/cepreuni/examenes/examenes.json?v=20261222b', re: '/cepreuni/examenes/reforzamientos.json?v=20261211' };
   const SUB = { ex: 'Prácticas calificadas, parciales y finales desde 1992', re: 'Reforzamientos y repasos de cada prueba' };
   const CHEV = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
   const PREV = CHEV('M12.5 4.5 7 10l5.5 5.5'), NEXT = CHEV('M7.5 4.5 13 10l-5.5 5.5');
@@ -48,7 +48,7 @@
     else if (/COLECCI[OÓ]N/.test(up)) { set = true; title = 'Colección'; key = 0; }
     else if (single) { cycle = single[2] ? `${single[1]}-${single[2]}` : single[1]; title = cycle; key = single[1] * 10 + (+single[2] || 0); }
     else { title = raw; key = 0; }
-    return { id: doc.id, url: doc.url, ev, cycle, title, key, set, tags, raw };
+    return { id: doc.id, url: doc.url, cover: doc.cover, ev, cycle, title, key, set, tags, raw };
   }
 
   const q = $('#q'), clearBtn = $('.search-clear'), count = $('.search-count');
@@ -90,7 +90,7 @@
     const meta = [lead && esc(lead), ...d.tags.map(t => (t === 'Reconstruido' || t === 'Solucionario' ? `<mark>${t}</mark>` : t))].filter(Boolean);
     return `<li style="--i:${Math.min(i, 9)}"><a class="x-card" href="${esc(d.url)}" target="_blank" rel="noopener" data-id="${esc(d.id)}">`
       + `<span class="x-thumb"><em aria-hidden="true">${esc(d.set ? 'Colección' : d.cycle || e.code)}</em>`
-      + `<img src="${thumb(d.id, 480)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="400" alt="">`
+      + `<img src="${d.cover ? esc(d.cover) : thumb(d.id, 480)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="300" height="400" alt="">`
       + `<b class="x-badge${e.big ? ' is-big' : ''}">${e.code}</b></span>`
       + `<strong>${esc(head)}</strong>${meta.length ? `<small>${meta.join(' · ')}</small>` : ''}`
       + '</a></li>';
