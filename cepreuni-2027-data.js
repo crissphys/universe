@@ -37,6 +37,18 @@
     day('Sábado', [session('14:25–15:20', 'Humanidades'), session('15:20–17:50', 'Trigonometría'), session('18:10–20:40', 'Química')])
   ];
 
+  // Intensivo: los dos turnos y módulos repiten los mismos cursos por día; solo cambian las horas y el orden de los bloques.
+  function intensivo(first, second, hum1, hum2, humFirst) {
+    var a = ['Geometría', 'Trigonometría', 'Física', 'Trigonometría', 'Geometría', 'Física'];
+    var b = ['Química', 'Aritmética', 'Química', 'Álgebra', 'Álgebra', 'Aritmética'];
+    var hum = { 1: ['Historia', 'Economía'], 3: ['Razonamiento verbal', 'Lenguaje'] };
+    return ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'].map(function (name, i) {
+      var main = [session(first, a[i]), session(second, b[i])].sort(function (x, y) { return x.time < y.time ? -1 : 1; });
+      var virtual = hum[i] ? [session(hum1, hum[i][0], 'Virtual'), session(hum2, hum[i][1], 'Virtual')] : [];
+      return day(name, humFirst ? virtual.concat(main) : main.concat(virtual));
+    });
+  }
+
   window.UNIVERSE_CEPREUNI_2027 = {
     version: 1,
     source: 'Cronogramas y horarios CEPREUNI 2027 entregados para publicación',
@@ -118,6 +130,27 @@
           { date: '2026-09-20', name: 'Examen parcial', mode: 'Presencial' },
           { date: '2026-10-25', name: 'Segunda autoevaluación', mode: 'Virtual' },
           { date: '2026-11-29', name: 'Examen final', mode: 'Presencial o virtual, según modalidad' }
+        ]
+      },
+      intensivo: {
+        title: 'Ciclo Intensivo de Verano 2027-1', shortTitle: 'Intensivo',
+        startDate: '2026-12-03', planEnd: '2027-02-06', finalDate: '2027-02-07',
+        endLabel: 'Último día de clases', endDateLabel: '6 febrero 2027',
+        schedule: {
+          morning: { label: 'Turno mañana', breakLabel: 'Descanso: 10:15–10:35 · Virtual: 16:55–17:10', modules: {
+            module1: intensivo('07:30–10:15', '10:35–13:20', '16:00–16:55', '17:10–18:05', false),
+            module2: intensivo('10:35–13:20', '07:30–10:15', '16:00–16:55', '17:10–18:05', false)
+          } },
+          afternoon: { label: 'Turno tarde', breakLabel: 'Descanso: 17:10–17:30 · Virtual: 08:55–09:10', modules: {
+            module1: intensivo('14:25–17:10', '17:30–20:15', '08:00–08:55', '09:10–10:05', true),
+            module2: intensivo('17:30–20:15', '14:25–17:10', '08:00–08:55', '09:10–10:05', true)
+          } }
+        },
+        evaluations: [
+          { date: '2026-12-20', name: 'Primera práctica calificada', mode: 'Presencial' },
+          { date: '2027-01-10', name: 'Examen parcial', mode: 'Presencial' },
+          { date: '2027-01-24', name: 'Segunda práctica calificada', mode: 'Presencial' },
+          { date: '2027-02-07', name: 'Examen final', mode: 'Presencial' }
         ]
       }
     }

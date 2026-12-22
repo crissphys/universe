@@ -1,8 +1,8 @@
 /* UNIverse · CEPREUNI · semanas y temas.
    Contrato (solo se agregan campos, nunca se renombran):
    window.UNIVERSE_CEPREUNI_WEEKS = {
-     cycles: { pre|basico|ien: { weeks: [[inicio, fin] x 20] (fechas ISO, lunes a sábado, hora de Lima),
-                                 days:  { 'AAAA-MM-DD': { k: 'off' | 'virtual' | 'rec', t: texto } } } },
+     cycles: { pre|basico|ien|intensivo: { weeks: [[inicio, fin] x 20 (8 en intensivo)] (fechas ISO, lunes a sábado, hora de Lima),
+                                 days:  { 'AAAA-MM-DD': { k: 'off' | 'virtual' | 'rec' | 'alt' (cursos en otro orden) | 'info', t: texto } } } },
      silabo: { pre: { alg|ari|geo|tri|fis|qui: [20 x [temas]], hum: { lit|fil|rv|len|ing|his|eco|geo|psi: [20 x texto] } } }
    }
    Fuentes: cronogramas CEPREUNI 2027-1 (Pre, Básico) y Cronograma IEN 2027 para las fechas; los temas vienen del sílabo
@@ -24,11 +24,26 @@ window.UNIVERSE_CEPREUNI_WEEKS = (function () {
     '2026-12-22': { k: 'rec', t: 'Recuperación de la clase del martes 8 de diciembre.' },
     '2026-12-23': { k: 'rec', t: 'Recuperación de la clase del miércoles 9 de diciembre.' }
   };
+  // Intensivo: el cronograma dice que las semanas 1 y 3 van en días intercalados, sin publicar qué curso toca cada día.
+  var intDays = { '2027-02-15': { k: 'info', t: 'Concurso de Admisión 2027-1: 15, 17 y 19 de febrero.' } };
+  function mark(k, t, dates) { dates.forEach(function (d) { intDays[d] = { k: k, t: t }; }); }
+  mark('alt', 'Cursos en días intercalados: 3, 4, 5, 10, 11 y 12 de diciembre. Confirma tu curso del día con CEPREUNI.', ['2026-12-03', '2026-12-04', '2026-12-05', '2026-12-10', '2026-12-11', '2026-12-12']);
+  mark('off', 'Sin clases del lunes 7 al miércoles 9 de diciembre por feriados.', ['2026-12-07', '2026-12-08', '2026-12-09']);
+  mark('alt', 'Cursos en días intercalados: 21, 22, 23, 28, 29 y 30 de diciembre. Confirma tu curso del día con CEPREUNI.', ['2026-12-21', '2026-12-22', '2026-12-23', '2026-12-28', '2026-12-29', '2026-12-30']);
+  mark('off', 'Sin clases del jueves 24 al sábado 26 de diciembre por Navidad.', ['2026-12-24', '2026-12-25', '2026-12-26']);
+  mark('off', 'Sin clases del jueves 31 de diciembre al sábado 2 de enero por Año Nuevo.', ['2026-12-31', '2027-01-01', '2027-01-02']);
   return {
-    version: '2026-11-05',
+    version: '2026-12-22',
     cycles: {
       pre: { weeks: preWeeks, days: preDays },
       basico: { weeks: preWeeks, days: preDays },
+      intensivo: {
+        weeks: [
+          ['2026-12-03', '2026-12-12'], ['2026-12-14', '2026-12-19'], ['2026-12-21', '2026-12-30'], ['2027-01-04', '2027-01-09'],
+          ['2027-01-11', '2027-01-16'], ['2027-01-18', '2027-01-23'], ['2027-01-25', '2027-01-30'], ['2027-02-01', '2027-02-06']
+        ],
+        days: intDays
+      },
       ien: {
         weeks: [
           ['2026-07-06', '2026-07-11'], ['2026-07-13', '2026-07-18'], ['2026-07-20', '2026-07-25'], ['2026-08-03', '2026-08-08'],

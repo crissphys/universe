@@ -90,4 +90,25 @@ const now = at('2026-11-05T20:00:00Z');
 assert.deepEqual(JSON.parse(JSON.stringify(H.initial('?ciclo=ien&semana=3&vista=dia', null, now))), { cycle: 'ien', wk: 2, view: 'dia' });
 assert.deepEqual(JSON.parse(JSON.stringify(H.initial('?ciclo=constructor&semana=99&vista=x', 'toString', now))), { cycle: 'pre', wk: 9, view: 'curso' });
 assert.equal(H.initial('', 'basico', now).cycle, 'basico');
+
+// Intensivo 2027-1: semanas partidas, días sin clase y horario por turno y módulo
+assert.equal(H.eventsFor('intensivo').map((e) => e.date).join(), '2026-12-20,2027-01-10,2027-01-24,2027-02-07');
+assert.equal(H.weekIndex('intensivo', at('2026-12-09T17:00:00Z')), 0);
+assert.equal(H.weekIndex('intensivo', at('2026-12-20T17:00:00Z')), 2);
+assert.equal(H.weekIndex('intensivo', at('2027-01-01T17:00:00Z')), 3);
+assert.equal(H.weekNotes('intensivo', 0).map((n) => n.date).join(), '2026-12-03,2026-12-07'); // avisos repetidos: uno solo
+assert.equal(H.weekNotes('intensivo', 2).map((n) => n.date).join(), '2026-12-21,2026-12-24,2026-12-31');
+assert.equal(H.weekNotes('intensivo', 7).map((n) => n.date).join(), '2027-02-15');
+const int = ctx.window.UNIVERSE_CEPREUNI_2027.cycles.intensivo.schedule;
+const line = (t, m, d) => int[t].modules[m][d].sessions.map((s) => s.time + ' ' + s.course).join('|');
+assert.equal(line('morning', 'module1', 1), '07:30–10:15 Trigonometría|10:35–13:20 Aritmética|16:00–16:55 Historia|17:10–18:05 Economía');
+assert.equal(line('morning', 'module2', 5), '07:30–10:15 Aritmética|10:35–13:20 Física');
+assert.equal(line('afternoon', 'module1', 3), '08:00–08:55 Razonamiento verbal|09:10–10:05 Lenguaje|14:25–17:10 Trigonometría|17:30–20:15 Álgebra');
+assert.equal(line('afternoon', 'module2', 0), '14:25–17:10 Química|17:30–20:15 Geometría');
+assert.equal(H.initial('?ciclo=intensivo&semana=9', null, at('2026-12-22T17:00:00Z')).wk, 2); // solo hay 8 semanas
+
+// receso y fin de ciclo: no se muestran clases
+assert.equal(H.breakText('pre', '2026-12-28'), 'Las clases se retoman el lunes 4 de enero.');
+assert.equal(H.breakText('pre', '2027-01-04'), '');
+assert.equal(H.breakText('intensivo', '2027-02-08'), 'Las clases del ciclo ya terminaron.');
 console.log('ok · test-cepreuni-hub');

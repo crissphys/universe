@@ -1,13 +1,14 @@
 /* UNIverse · CEPREUNI v4.1 — hub del ciclo.
    Datos: /cepreuni-2027-data.js (ciclos, evaluaciones, horarios) y /cepreuni/data/semanas.js (semanas y temas).
    Todas las fechas y horas se calculan en hora de Lima (UTC-5, sin horario de verano).
-   URL estable: ?ciclo=pre|basico|ien &semana=1..20 &vista=curso|dia (cada valor se valida; lo desconocido se ignora). */
+   URL estable: ?ciclo=pre|basico|ien|intensivo &semana=1..20 (1..8 en intensivo) &vista=curso|dia (cada valor se valida; lo desconocido se ignora). */
 (function () {
   'use strict';
   var DATA = window.UNIVERSE_CEPREUNI_2027, WK = window.UNIVERSE_CEPREUNI_WEEKS;
   var DAY = 864e5, HOUR = 36e5, LIVE = 3 * HOUR, LIMA = -5 * HOUR;
-  var CYCLES = { pre: 'preuniversitario', basico: 'basico', ien: 'ien' };
-  var TITLES = { pre: '2027-1', basico: '2027-1', ien: 'IEN 2027' };
+  var CYCLES = { pre: 'preuniversitario', basico: 'basico', ien: 'ien', intensivo: 'intensivo' };
+  var TITLES = { pre: '2027-1', basico: '2027-1', ien: 'IEN 2027', intensivo: 'Intensivo 2027-1' };
+  var SEDE = { basico: '?sede=basico', intensivo: '?sede=intensivo' }; // pestaña de cada ciclo en /ranking
   var TIMED = { pre: true }; // solo el cronograma Pre publica hora: 9:00 a. m.
   var DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   var SHORT = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
@@ -99,7 +100,16 @@
   // Avisos de una semana: los de sus días y los de recuperación que caen justo después.
   function weekNotes(key, w) {
     var c = WK.cycles[key], rangeEnd = c.weeks[w + 1] ? c.weeks[w + 1][0] : '9999', a = c.weeks[w][0], b = c.weeks[w][1];
-    return Object.keys(c.days).sort().filter(function (d) { return d >= a && d < rangeEnd; }).map(function (d) { return { date: d, k: c.days[d].k, t: c.days[d].t, after: d > b }; });
+    return Object.keys(c.days).sort().filter(function (d, i, all) { return d >= a && d < rangeEnd && !all.slice(0, i).some(function (p) { return p >= a && c.days[p].t === c.days[d].t; }); }).map(function (d) { return { date: d, k: c.days[d].k, t: c.days[d].t, after: d > b }; });
+  }
+  // Fecha fuera de las semanas de clase (receso o fin de ciclo): texto a mostrar; si hay clase, ''.
+  function breakText(key, iso) {
+    var w = WK.cycles[key].weeks;
+    for (var i = 0; i < w.length; i++) {
+      if (iso < w[i][0]) return 'Las clases ' + (i ? 'se retoman' : 'inician') + ' el ' + longDate(w[i][0], { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '') + '.';
+      if (iso <= w[i][1]) return '';
+    }
+    return 'Las clases del ciclo ya terminaron.';
   }
   function initial(search, stored, now) {
     var q = new URLSearchParams(search), c = q.get('ciclo');
@@ -121,7 +131,7 @@
     L.push('END:VCALENDAR');
     return L.join('\r\n') + '\r\n';
   }
-  window.UNIVERSE_CEPREUNI_HUB = { eventsFor: eventsFor, summarize: summarize, relative: relative, mark: mark, courseKey: courseKey, buildIcs: buildIcs, limaIso: limaIso, diffDays: diffDays, weekIndex: weekIndex, weekIndexOfDate: weekIndexOfDate, topicsFor: topicsFor, humFor: humFor, courseRows: courseRows, daysText: daysText, rangeText: rangeText, weekNotes: weekNotes, initial: initial };
+  window.UNIVERSE_CEPREUNI_HUB = { eventsFor: eventsFor, summarize: summarize, relative: relative, mark: mark, courseKey: courseKey, buildIcs: buildIcs, limaIso: limaIso, diffDays: diffDays, weekIndex: weekIndex, weekIndexOfDate: weekIndexOfDate, topicsFor: topicsFor, humFor: humFor, courseRows: courseRows, daysText: daysText, rangeText: rangeText, weekNotes: weekNotes, breakText: breakText, initial: initial };
 
   /* ---------- interfaz ---------- */
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -222,7 +232,7 @@
     shown = sum.next; lastText = ''; srLast = '';
     if (!sum.next) {
       next.innerHTML = '<span class="edge-light"></span><p class="k">Ciclo ' + esc(cycleData().shortTitle) + '</p><div class="next-end"><h2 class="next-name">Todas las evaluaciones ya pasaron</h2><p>Revisa tu puesto y los cortes de ingreso.</p></div>' +
-        '<div class="actions"><a class="btn" href="/ranking' + (S.cycle === 'basico' ? '?sede=basico' : '') + '">Ver ranking ' + ICON.arrow + '</a></div>';
+        '<div class="actions"><a class="btn" href="/ranking' + (SEDE[S.cycle] || '') + '">Ver ranking ' + ICON.arrow + '</a></div>';
     } else {
       var e = sum.next;
       next.innerHTML = '<span class="edge-light"></span>' +
@@ -277,6 +287,7 @@
     }
     if (iso < sc.c.startDate) { msg = 'Las clases inician el ' + longDate(sc.c.startDate, { day: 'numeric', month: 'long' }) + '.'; }
     else if (notes[iso] && notes[iso].k !== 'virtual') { msg = notes[iso].t; }
+    else if (d && breakText(S.cycle, iso)) { msg = breakText(S.cycle, iso); }
     else {
       rows = dayRows(iso, mins);
       if (!rows || rows.every(function (r) { return r.st === 'past'; })) {
@@ -284,6 +295,7 @@
         head = showIso === addDays(iso, 1) ? 'Mañana' : longDate(showIso, { weekday: 'long' });
         rows = dayRows(showIso, null);
         if (notes[showIso] && notes[showIso].k !== 'virtual') { msg = notes[showIso].t; rows = null; }
+        else if (breakText(S.cycle, showIso)) { msg = breakText(S.cycle, showIso); rows = null; }
       }
     }
     var w = weekIndexOfDate(S.cycle, showIso);
@@ -326,13 +338,13 @@
       }).join('') + '</ul>' + (hum ? '<details class="hum bglow"' + (matchMedia('(min-width: 1000px)').matches ? ' open' : '') + '><summary class="hum-sum"><div class="course-n" data-k="hum"><strong>Humanidades</strong><small>' + daysText(hum.days) + '</small></div><span class="hum-more">9 materias' + ICON.down + '</span></summary><span class="edge-light"></span><ul class="hum-list">' +
         humFor(S.cycle, w).map(function (h) { return '<li><span>' + esc(h.n) + '</span><span>' + esc(h.t) + '</span></li>'; }).join('') + '</ul></details>' : '') + '</div>';
     } else {
-      var isCur = w === cur, L = new Date(Date.now() + LIMA), d = L.getUTCDay(), mins = L.getUTCHours() * 60 + L.getUTCMinutes();
+      var isCur = w === cur, L = new Date(Date.now() + LIMA), nd = WK.cycles[S.cycle].days[limaIso(Date.now())], regular = (!nd || nd.k === 'virtual') && !breakText(S.cycle, limaIso(Date.now())), d = L.getUTCDay(), mins = L.getUTCHours() * 60 + L.getUTCMinutes();
       html = '<div class="ctrl"><div class="seg" id="turn" role="group" aria-label="Turno" style="--i:' + (S.turn === 'afternoon' ? 1 : 0) + '"><i class="seg-thumb" aria-hidden="true"></i><button type="button" data-v="morning" aria-pressed="' + (S.turn === 'morning') + '">Mañana</button><button type="button" data-v="afternoon" aria-pressed="' + (S.turn === 'afternoon') + '">Tarde</button></div>' +
         (sc.mods.length > 1 ? '<div class="seg" id="mod" role="group" aria-label="Módulo" style="--i:' + (sc.mod === 'module2' ? 1 : 0) + '"><i class="seg-thumb" aria-hidden="true"></i><button type="button" data-v="module1" aria-pressed="' + (sc.mod === 'module1') + '">Módulo I</button><button type="button" data-v="module2" aria-pressed="' + (sc.mod === 'module2') + '">Módulo II</button></div>' : '') + '</div>' +
         '<div class="days" role="group" aria-label="Día de la semana">' + DAYS.map(function (n, i) {
           return '<button type="button" data-d="' + (i + 1) + '" aria-pressed="' + (S.day === i + 1) + '" aria-label="' + n + (isCur && d === i + 1 ? ', hoy' : '') + '"' + (isCur && d === i + 1 ? ' class="is-today"' : '') + '>' + SHORT[i] + '</button>';
         }).join('') + '</div><div class="sched" id="sched">' + sc.days.map(function (day, i) {
-          var marks = day.sessions.map(function (s) { return { s: s, st: 'plain' }; }), today = isCur && d === i + 1;
+          var marks = day.sessions.map(function (s) { return { s: s, st: 'plain' }; }), today = isCur && regular && d === i + 1;
           if (today) marks = mark(day.sessions, mins);
           return '<section class="day' + (S.day === i + 1 ? ' is-on' : '') + (today ? ' is-today' : '') + '" data-d="' + (i + 1) + '" aria-label="' + day.name + '"><h3>' + day.name + (today ? ', hoy' : '') + '</h3><ul class="trows">' + marks.map(function (m) { return trow(m, w, today); }).join('') + '</ul></section>';
         }).join('') + '</div><p class="brk">' + esc(dash(sc.sh.breakLabel || '')) + '</p>';
@@ -419,14 +431,15 @@
     ]]
   ];
   S.need = 0;
-  function toolHref(t) { return t.cycle && S.cycle === 'basico' ? t.u + '?sede=basico' : t.u; }
+  function toolHref(t) { return t.cycle ? t.u + (SEDE[S.cycle] || '') : t.u; }
   function tile(t, lead) {
     return '<li' + (lead ? ' class="lead"' : '') + '><a class="tile bglow" href="' + toolHref(t) + '"><span class="edge-light"></span><span class="ic">' + svg(t.i) + '</span><span class="tx"><b>' + esc(t.t) + '</b><small>' + esc(t.d) + '</small></span>' +
       (t.g.length ? '<span class="tags">' + t.g.map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</span>' : '') + '<span class="go">' + ICON.arrow + '</span></a></li>';
   }
   function paintTools(animate) {
     var needs = $('#needs'), n = NEEDS[S.need], list = n[3].slice();
-    if (S.cycle === 'ien' && n[0] === 'study') list.unshift(list.splice(1, 1)[0]); // en IEN, sus materiales van primero
+    var own = { ien: 1, intensivo: 2 }[S.cycle];
+    if (own && n[0] === 'study') list.unshift(list.splice(own, 1)[0]); // los materiales del ciclo elegido van primero
     needs.innerHTML = NEEDS.map(function (g, i) {
       return '<button type="button" role="tab" class="need" id="need-' + g[0] + '" data-i="' + i + '" aria-selected="' + (i === S.need) + '" aria-controls="tools" tabindex="' + (i === S.need ? 0 : -1) + '"><span class="need-t">' + g[1] + '</span><span class="need-s">' + g[2] + '</span><small>' + g[3].length + '</small></button>';
     }).join('');
