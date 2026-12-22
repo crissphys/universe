@@ -51,6 +51,7 @@
     'cd.d': ['días', 'days', 'Tage', 'dias'],
     'cd.h': ['horas', 'hours', 'Stunden', 'horas'],
     'cd.m': ['min', 'min', 'Min.', 'min'],
+    'ad': ['Publicidad', 'Advertisement', 'Anzeige', 'Publicidade'],
     'cepre.go': ['Ver el ciclo 2027-1', 'See the 2027-1 cycle', 'Zyklus 2027-1 ansehen', 'Ver o ciclo 2027-1'],
     'cd.done': ['Ya se rindió', 'Already taken', 'Bereits geschrieben', 'Já foi realizada'],
     'rk.label': ['Tu código o apellidos', 'Your code or surname', 'Dein Code oder Nachname', 'Seu código ou sobrenome'],

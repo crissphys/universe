@@ -30,8 +30,6 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
 <script src="/assets/home/home.js?v=20261222b" defer></script>
 <script src="/assets/home/blackhole.js?v=20261201" defer></script>
   <script src="/planificador/focus.js?v=20261121c" defer></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1237378560312131" crossorigin="anonymous"></script>
-<style>.ad-rail{display:none}@media (min-width:1600px){.ad-rail{display:block;position:fixed;top:96px;width:160px;height:600px;z-index:30}.ad-rail.l{left:max(16px,calc(50vw - 620px - 184px))}.ad-rail.r{right:max(16px,calc(50vw - 620px - 184px))}}</style>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -150,6 +148,8 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
       </div>
     </section>
 
+    <aside class="ad" aria-label="Publicidad" data-i18n-aria="ad"><small data-i18n="ad">Publicidad</small><ins class="adsbygoogle" data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221" data-full-width-responsive="false"></ins></aside>
+
     <section class="sec" id="biblioteca" aria-labelledby="p-lib">
       <h2 class="sec-t" id="p-lib" data-i18n="lib.name">Biblioteca</h2>
       <p class="sec-l"><span data-i18n="lib.line">Elige un curso y mira qué editoriales lo tienen.</span> <b class="count" id="lib-count"></b></p>
@@ -161,6 +161,8 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
         <a class="btn ghost" href="/biblioteca/librosuniversitarios" data-i18n="lib.univ">Libros universitarios</a>
       </div>
     </section>
+
+    <aside class="ad" aria-label="Publicidad" data-i18n-aria="ad"><small data-i18n="ad">Publicidad</small><ins class="adsbygoogle" data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221" data-full-width-responsive="false"></ins></aside>
 
     <section class="sec sec-study" id="estudio" aria-labelledby="p-study">
       <div>
@@ -227,8 +229,7 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
   </div>
   <p class="foot-mark" aria-hidden="true">UNIverse</p>
 </footer>
-<ins class="adsbygoogle ad-rail l" data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221"></ins>
-<ins class="adsbygoogle ad-rail r" data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221"></ins>
-<script>/* solo en pantallas anchas: en móvil no se pide anuncio */if(matchMedia('(min-width:1600px)').matches)for(var i=0;i<2;i++)(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+<script>/* anuncios solo en sus dos espacios fijos; AdSense se pide al acercarse al primero */
+new IntersectionObserver(function(e,o){if(!e.some(function(x){return x.isIntersecting}))return;o.disconnect();var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1237378560312131';document.head.appendChild(s);for(var i=0;i<2;i++)(window.adsbygoogle=window.adsbygoogle||[]).push({})},{rootMargin:'600px 0px'}).observe(document.querySelector('.ad'))</script>
 </body>
 </html>
