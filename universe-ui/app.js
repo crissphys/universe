@@ -44,7 +44,7 @@ const tools=[
 const pages=[
  {name:'Plataforma',desc:'Un lugar para conectar lo que aprendes, lo que practicas y lo que quieres alcanzar.',url:'/explorar',keys:'explorar todas las herramientas inicio'},
  {name:'Fijas CEPREUNI',desc:'Los temas con más probabilidad de venir en el 2.º parcial, curso por curso.',url:'/cepreuni/fijas',keys:'cepreuni fijas segundo parcial examen final seleccion temas probables pronostico'},
- {name:'Información CEPREUNI',desc:'Normas oficiales, estrategia de estudio y consejos prácticos en un solo lugar.',url:'/informacion-cepreuni',keys:'normas reglamento faltas asistencia pagos estudiante familia'},
+ {name:'Información CEPREUNI',desc:'Normas oficiales, estrategia de estudio y consejos prácticos en un solo lugar.',url:'/cepreuni/informacion',keys:'normas reglamento faltas asistencia pagos estudiante familia'},
  {name:'Ingresantes CEPREUNI 2026-2',desc:'Busca a una persona por su nombre o código y celebra su ingreso.',url:'/ingresantes-cepreuni',keys:'ingresantes vacantes especialidad sede codigo nombre'},
  {name:'Ingresantes UNI 2026-2',desc:'Ordinario, primeros puestos y modalidades extraordinarias. Busca por nombre o código.',url:'/ingresantes-uni-2026-2',keys:'ingresantes admision uni codigo nombre'},
  {name:'Ranking final Admisión UNI',desc:'Notas de Humanidades, Matemática, Física y Química por nombre o código.',url:'/admision/ranking',keys:'ranking admision uni notas puesto promedio'},
@@ -60,7 +60,7 @@ const pages=[
  {name:'Correcciones',desc:'Reporta una fórmula incorrecta, una nota mal registrada, una fuente dudosa o un error visual.',url:'/correcciones',keys:'error reporte corregir'},
  {name:'Contacto',desc:'Pide ayuda, reporta problemas técnicos o envía observaciones sobre el contenido.',url:'/contacto',keys:'ayuda soporte whatsapp'},
  {name:'Metodología editorial',desc:'Cómo Universe crea, revisa y corrige sus guías, calculadoras y recursos.',url:'/metodologia-editorial',keys:'editorial revision fuentes'},
- {name:'Criss Vásquez',desc:'Fundador y editor de Universe to Study.',url:'/autores/criss-vasquez',keys:'autor creador equipo'},
+ {name:'Quiénes somos',desc:'Criss Vásquez, fundador y director, y el equipo de Universe to Study.',url:'/quienessomos',keys:'autor creador equipo criss vasquez fundador nosotros'},
  {name:'Luhana Belén',desc:'Colaboradora editorial.',url:'/autores/luhana-belen',keys:'autora equipo'},
  {name:'Términos y condiciones',desc:'Reglas claras para usar las herramientas, materiales y espacios comunitarios de Universe to Study.',url:'/terminos',keys:'legal reglas uso'},
  {name:'Política de privacidad',desc:'Qué información utiliza Universe to Study, para qué se usa y qué controles conserva cada usuario.',url:'/privacidad',keys:'legal datos cuenta'}

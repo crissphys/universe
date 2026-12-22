@@ -288,7 +288,7 @@
     ['/planificador', 'study.plan', 'study.plan.s', 'plan', 'planificador plan semana tareas organizar horario estudio academia cronograma calendario rutina repaso pendientes'],
     ['/temariouni', 'study.syl', 'study.syl.s', 'plan', 'temario temas silabo contenidos admision cepreuni'],
     ['/docentes-cepreuni', 'study.room', 'study.room.s', 'info', 'docentes profesores aulas salones guia horario'],
-    ['/informacion-cepreuni', 'study.info', 'study.info.s', 'info', 'informacion cepreuni normas reglamento consejos estrategia']
+    ['/cepreuni/informacion', 'study.info', 'study.info.s', 'info', 'informacion cepreuni normas reglamento consejos estrategia']
   ];
   var POPULAR = [0, 5, 7, 11];
   // claro / oscuro: se guarda por equipo

@@ -415,7 +415,7 @@
     ['plan', 'Organizarme', 'Tu ciclo y tu semana', [
       { t: 'Planificador', d: 'Tu horario según tu ciclo y sus exámenes.', u: '/planificador?modo=cepre', i: 'plan', g: ['Temas', 'Tareas', 'Seguimiento'] },
       { t: 'Guía de aulas', d: 'Docentes y aulas del ciclo.', u: '/docentes-cepreuni', i: 'room', g: ['Docentes', 'Aulas'] },
-      { t: 'Información del ciclo', d: 'Normas, faltas y evaluaciones, para estudiantes y familias.', u: '/informacion-cepreuni', i: 'info', g: ['Normas', 'Evaluaciones', 'Familias'] }
+      { t: 'Información del ciclo', d: 'Normas, faltas y evaluaciones, para estudiantes y familias.', u: '/cepreuni/informacion', i: 'info', g: ['Normas', 'Evaluaciones', 'Familias'] }
     ]]
   ];
   S.need = 0;

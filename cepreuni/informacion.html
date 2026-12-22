@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Información CEPREUNI: normas, evaluación y horarios | UNIverse</title>
+  <meta name="description" content="Asistencia, evaluación, ingreso directo, horarios, pagos y estrategia de estudio en CEPREUNI, para estudiantes y familias.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://universetostudy.com/cepreuni/informacion">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Información CEPREUNI: normas, evaluación y horarios | UNIverse">
+  <meta property="og:description" content="Asistencia, evaluación, ingreso directo, horarios, pagos y estrategia de estudio en CEPREUNI, para estudiantes y familias.">
+  <meta property="og:url" content="https://universetostudy.com/cepreuni/informacion">
+  <meta name="theme-color" content="#08080a">
+  <link rel="icon" href="/favicon.svg?v=20261122">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="/biblioteca/galaxia/catalogo.css?v=20261122c">
+  <link rel="stylesheet" href="/assets/info/info.css?v=20261222">
+  <link rel="stylesheet" href="/assets/theme/theme.css?v=20261122d">
+  <script src="/assets/theme/theme.js?v=20261122"></script>
+  <script>document.documentElement.classList.add('js');(function(){var h=location.hash.slice(1);document.documentElement.dataset.ver=/^(familia|padres|normas|pagos|notas|rutina|clases|libros)$/.test(h)?'familia':'estudiante'})()</script>
+  <script src="/assets/info/info.js?v=20261222" defer></script>
+  <script src="/planificador/focus.js?v=20261122" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/" aria-label="UNIverse to Study, inicio">UNIverse</a>
+      <nav class="top-nav" aria-label="Principal">
+        <a href="/biblioteca">Biblioteca</a>
+        <a href="/cepreuni" aria-current="true">CEPREUNI</a>
+        <a href="/ranking">Ranking</a>
+        <a href="/planificador">Planificador</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="i-hero wrap" aria-labelledby="hero-title">
+      <a class="crumb" href="/cepreuni">CEPREUNI</a>
+      <h1 id="hero-title"><span class="w">Información</span> <em class="w">CEPREUNI</em> <span class="h1-sub">Normas, evaluaciones, horarios y estrategia de estudio</span></h1>
+      <div class="who" role="tablist" aria-label="¿Para quién es esta guía?">
+        <button type="button" role="tab" id="t-est" aria-controls="estudiante" data-ver="estudiante">Soy estudiante</button>
+        <button type="button" role="tab" id="t-fam" aria-controls="familia" data-ver="familia">Soy madre o padre</button>
+      </div>
+    </section>
+
+    <div class="guide wrap" id="estudiante" role="tabpanel" aria-labelledby="t-est">
+      <nav class="toc" aria-label="Secciones para estudiantes">
+        <a href="#asistencia">Asistencia</a><a href="#evaluacion">Evaluación</a><a href="#horario">Horario</a><a href="#estudio">Cómo estudiar</a><a href="#convivencia">Vida en CEPREUNI</a><a href="#recursos">Recursos</a>
+      </nav>
+      <div class="body">
+        <section class="sec" id="asistencia">
+          <h2>Asistencia</h2>
+          <p class="lead">Asiste todos los días y llega a tiempo. Con más de 24 faltas injustificadas pierdes el derecho al ingreso directo.</p>
+          <div class="abs" id="abs">
+            <div class="abs-in">
+              <div class="step"><span id="l-f">Faltas injustificadas</span><div><button type="button" data-k="f" data-d="-1" aria-label="Quitar una falta">−</button><output id="n-f" aria-labelledby="l-f">0</output><button type="button" data-k="f" data-d="1" aria-label="Agregar una falta">+</button></div></div>
+              <div class="step"><span id="l-t">Tardanzas <small>4 = 1 falta</small></span><div><button type="button" data-k="t" data-d="-1" aria-label="Quitar una tardanza">−</button><output id="n-t" aria-labelledby="l-t">0</output><button type="button" data-k="t" data-d="1" aria-label="Agregar una tardanza">+</button></div></div>
+            </div>
+            <div class="abs-out">
+              <p id="abs-msg" aria-live="polite"><b>24</b> faltas como máximo</p>
+              <div class="cells" id="cells" aria-hidden="true"></div>
+            </div>
+          </div>
+          <ul class="points">
+            <li>Justifica ausencias con sustento dentro del plazo indicado.</li>
+            <li>Mantén las cuotas al día antes de evaluaciones.</li>
+          </ul>
+          <h3>Becas y semibecas</h3>
+          <ul class="points">
+            <li>Se solicitan desde el segundo mes, por buen rendimiento y situación económica.</li>
+            <li>El primer puesto de la prueba de selección obtiene beca automática.</li>
+            <li>Las condiciones para conservarla se confirman en la guía del nuevo ciclo.</li>
+          </ul>
+          <p class="tag">Guía del estudiante 2026-2</p>
+        </section>
+
+        <section class="sec" id="evaluacion">
+          <h2>Evaluación e ingreso directo</h2>
+          <p class="lead">20 semanas, 7 prácticas calificadas, 2 parciales y examen final.</p>
+          <div class="seg" id="car" role="group" aria-label="Carrera"><button type="button" data-car="gen" aria-pressed="true">Todas las carreras</button><button type="button" data-car="arq" aria-pressed="false">Arquitectura</button></div>
+          <div class="calc" id="calc" data-car="gen">
+            <p class="formula f-gen">PID = S + 2EP1 + 4EP2 + 6EF</p>
+            <p class="formula f-arq">PAD = PID + 1.54(SV + PVD)</p>
+            <div class="weights" role="img" aria-label="Peso de cada prueba: S suma seis prácticas, EP1 vale 2, EP2 vale 4 y el examen final vale 6">
+              <span style="--w:6"><b>S</b></span><span style="--w:2"><b>EP1</b></span><span style="--w:4"><b>EP2</b></span><span style="--w:6"><b>EF</b></span>
+            </div>
+            <dl class="terms">
+              <div><dt>S</dt><dd>Las <b>cinco mejores</b> notas de PC1 a PC6, más la PC7, que no se descarta.</dd></div>
+              <div><dt>EP1</dt><dd>Primer parcial. Vale <b>2</b>.</dd></div>
+              <div><dt>EP2</dt><dd>Segundo parcial. Vale <b>4</b>.</dd></div>
+              <div><dt>EF</dt><dd>Examen final. Vale <b>6</b>.</dd></div>
+              <div class="f-arq"><dt>SV</dt><dd>Pruebas vocacionales.</dd></div>
+              <div class="f-arq"><dt>PVD</dt><dd>Prueba de aptitud vocacional.</dd></div>
+            </dl>
+            <p class="note f-arq">Revisa cada convocatoria: sus fechas y condiciones pueden cambiar.</p>
+          </div>
+          <h3>Estás compitiendo por una vacante</h3>
+          <ul class="points">
+            <li>En el ciclo PRE cada punto afecta tu posición frente a postulantes que pueden elegir la misma carrera.</li>
+            <li>“Aprobar con 11” no basta como meta: una nota aceptable para una carrera puede ser insuficiente para otra.</li>
+            <li>Revisa los mínimos históricos, el avance del grupo y la demanda de tu especialidad.</li>
+          </ul>
+          <div class="acts"><a class="btn main" href="/cepreuni/calculadorapre">Calcular mi situación</a><a class="btn" href="/ranking">Comparar ciclos</a></div>
+        </section>
+
+        <section class="sec" id="horario">
+          <div class="sec-top"><h2>Horario 2026-2</h2>
+          <div class="seg" id="turno" role="group" aria-label="Turno"><button type="button" data-turno="m" aria-pressed="true">Mañana</button><button type="button" data-turno="t" aria-pressed="false">Tarde</button></div></div>
+          <p class="lead">Puede cambiar en 2027-1: verifica la guía y el aula virtual del nuevo ciclo.</p>
+          <ol class="hours" id="hours">
+            <li><b data-m="07:00" data-t="14:00">07:00</b><span>Abre el ingreso</span></li>
+            <li><b data-m="07:30" data-t="14:25">07:30</b><span>Empieza la clase</span></li>
+            <li><b data-m="07:45" data-t="14:40">07:45</b><span>Termina la tolerancia</span></li>
+            <li><b data-m="13:45" data-t="20:40">13:45</b><span>Salida</span></li>
+          </ol>
+          <ul class="days">
+            <li><b>Lun</b><span>Álgebra</span><span>Trigonometría</span></li>
+            <li><b>Mar</b><span>Geometría</span><span>Física</span></li>
+            <li><b>Mié</b><span>Álgebra</span><span>Aritmética</span></li>
+            <li><b>Jue</b><span>Geometría</span><span>Física</span></li>
+            <li><b>Vie</b><span>Química</span><span>Aritmética</span></li>
+            <li><b>Sáb</b><span>Química</span><span>Trigonometría</span></li>
+          </ul>
+          <ul class="points">
+            <li><span id="hum" data-m="Humanidades va al final del turno. Los módulos intercambian el orden de los bloques." data-t="Humanidades va al inicio del turno. La asignatura específica puede variar entre salones.">Humanidades va al final del turno. Los módulos intercambian el orden de los bloques.</span></li>
+            <li>El laboratorio de Física es obligatorio y va fuera del horario teórico.</li>
+          </ul>
+        </section>
+
+        <section class="sec" id="estudio">
+          <h2>Cómo estudiar</h2>
+          <ol class="plan">
+            <li><b>Un curso de Humanidades por día</b><p>El mismo día que te dicten Economía, Historia, Literatura u otro curso, termina su teoría y crea una hoja de conceptos. No lo acumules para el fin de semana.</p></li>
+            <li><b>Adelanta cuando tengas espacio</b><p>Si acabas el tema del día, lee el siguiente. Avanzar las primeras semanas te deja tiempo para los temas finales, que suelen sentirse más pesados.</p></li>
+            <li><b>Teoría y preguntas</b><p>Resuelve preguntas después de cada lectura, no solo subrayes.</p></li>
+            <li><b>Ciencias todos los días</b><p>Practica un bloque de problemas, corrige el procedimiento y registra el error. Reserva más tiempo para Química y funciones trigonométricas.</p></li>
+            <li><b>No olvides los cursos menos visibles</b><p>Incluye Psicología, Geografía e Inglés aunque no siempre aparezcan con la misma claridad en la programación principal.</p></li>
+            <li><b>Cierre semanal real</b><p>Haz un mini simulacro, revisa tus materiales incompletos y define qué adelantarás la semana siguiente.</p></li>
+          </ol>
+          <h3>Cursos que piden más atención</h3>
+          <dl class="terms wide">
+            <div><dt>Economía</dt><dd>Combina teoría y problemas.</dd></div>
+            <div><dt>Historia</dt><dd>Exige ordenar muchos procesos, personajes y fechas.</dd></div>
+            <div><dt>Química</dt><dd>Suele complicarse en los últimos temas: no la postergues.</dd></div>
+            <div><dt>Trigonometría</dt><dd>Domina identidades, ecuaciones y sobre todo funciones trigonométricas antes de aumentar la dificultad.</dd></div>
+          </dl>
+        </section>
+
+        <section class="sec" id="convivencia">
+          <h2>Vida en CEPREUNI</h2>
+          <p class="lead">Experiencias informales, contadas sin filtro. No es un reglamento oficial ni autoriza incumplir normas, invadir aulas, grabar sin permiso o acosar a otra persona. Separa los hechos de los rumores y confirma las reglas con coordinación.</p>
+          <div class="acc">
+            <details><summary>Elige compañeros que suman</summary><div>
+              <p>Es fácil confundir socializar con dedicarle atención a todo el mundo. Hay personas muy persuasivas que conversan, hacen planes o crean drama durante horas, y así pierdes el bloque que necesitabas para estudiar. Conversa y sé amable, pero no conviertas la popularidad, los rumores o la vida ajena en tu prioridad.</p>
+              <ul class="points"><li>Elige pocos compañeros responsables y observa si realmente estudian.</li><li>No confundas “pasarla bien” con una amistad que te aleja de tu objetivo.</li><li>Si una persona insiste en romper tu horario, limita el contacto sin discutir.</li><li>No participes en chismes, peleas, exposiciones públicas ni capturas de conversaciones.</li></ul></div></details>
+            <details><summary>Forma un grupo de estudio de 3 o 4</summary><div>
+              <p>Con personas que cumplan horarios. Cada sesión debe tener teoría, problemas, corrección y una lista final de dudas, y cada integrante llega con una tarea concreta.</p>
+              <ul class="points"><li>Turno mañana: almuerza primero y luego estudia en la biblioteca o en un espacio permitido.</li><li>Turno tarde: llega con anticipación para encontrar la biblioteca más tranquila.</li><li>Reparte temas y haz que cada persona explique un procedimiento.</li><li>Si el grupo deja de estudiar, aléjate sin culpa y vuelve a tu rutina individual.</li></ul></div></details>
+            <details><summary>No entres a todos los canales</summary><div>
+              <p>UNIverse, Gokuismo y Dibujitos son conocidos entre estudiantes y pueden aportar materiales o avisos. Otros espacios se concentran en show, spam, fotos y mensajes repetidos que saturan tu teléfono y tu atención. Ninguno reemplaza una fuente oficial.</p>
+              <ul class="points"><li>Desactiva la descarga automática.</li><li>Silencia lo no urgente y sal del spam.</li><li>Revisa fecha y autoría, y confirma los avisos importantes con CEPREUNI.</li></ul></div></details>
+            <details><summary>Si decides crear un canal</summary><div>
+              <ul class="points"><li>Administrarlo consume tiempo: hazlo simple, publica solo cuando aporte y opina con respeto.</li><li>Si no quieres exponer tu identidad, no publiques tu número, código, horarios ni fotos tomadas siempre desde tu asiento: la posición de la cámara puede revelar quién eres.</li><li>No subas rostros, notas o conversaciones ajenas.</li><li>Pide permiso antes de registrar una clase: algunos docentes no aceptan fotos o grabaciones y pueden comunicarlo a coordinación.</li></ul>
+              <a class="more" href="/terminos#unitalk">Normas de comunidad</a></div></details>
+            <details><summary>Casi todo material termina circulando</summary><div>
+              <p>Materiales, repasos, libros, pizarras y enlaces suelen aparecer gratis en internet o en algún Drive. Eso no vuelve anónima la autoría ni elimina licencias: una marca de agua puede quitarse. Si elaboras algo propio, aporta explicación, fecha y fuente, y comparte solo lo que tengas derecho a distribuir.</p></div></details>
+            <details><summary>Un momento vergonzoso puede volverse burla</summary><div>
+              <p>Una caída, una risa, una ropa llamativa o un error pequeño puede terminar en fotos, videos, apodos o comentarios. Ocurre con frecuencia, pero no es normal ni está justificado: no alimentes la cadena. Si te pasa, guarda evidencia, bloquea y repórtalo a coordinación o a una persona adulta de confianza.</p></div></details>
+            <details><summary>Lo que pasa en CEPREUNI puede llegar a la UNI</summary><div>
+              <p>La información pasa entre salones, canales y ciclos, y al repetirse puede exagerarse o deformarse. Piensa antes de publicar y no entregues material que pueda usarse contra ti o contra otra persona. Un mensaje privado deja de serlo cuando alguien hace una captura.</p></div></details>
+            <details><summary>Los “cicleros” conocen el terreno, pero no siempre tienen la razón</summary><div>
+              <p>Se llama así, informalmente, a quienes llevan dos o más ciclos CEPREUNI o ya rindieron dos o más procesos de admisión. Suelen conocer profesores, salones y rutinas. Escucha su experiencia, pero verifica los datos y no sustituyas la guía oficial por un rumor.</p></div></details>
+            <details id="classroom-strategy"><summary>“Colarse” a otro salón</summary><div>
+              <p><b>Es una práctica informal, no un derecho del estudiante.</b> Algunos buscan escuchar a otro profesor cuando sienten que aprenden mejor con él.</p>
+              <ul class="points"><li><b>Primera semana:</b> recorren los pasillos, observan qué profesor dicta en cada salón y ubican a quienes ya conocen o les recomendaron.</li><li><b>Desde la semana siguiente:</b> llegan muy temprano al salón elegido, incluso si la clase buscada será en la segunda hora, y se sientan antes que la mayoría para parecer parte del grupo.</li><li><b>Días de entrega de material:</b> regresan a su salón oficial para recibir el módulo, registrar asistencia y evitar problemas con su entrega.</li><li><b>Pizarras y apuntes:</b> toman fotografías o buscan las pizarras compartidas en Drive. Fotografiar, grabar o compartir una clase requiere permiso del docente y respeto a la privacidad de los demás.</li></ul>
+              <p class="warn"><b>El riesgo:</b> entrar sin autorización puede contradecir las reglas de aforo, asistencia o identificación, y pueden pedirte que regreses a tu aula. Lo seguro es solicitar permiso, usar asesorías o pedir apuntes. Nunca ocupes el asiento de otro estudiante ni pierdas una evaluación o entrega de material por estar en otro salón.</p>
+              <p>También circula la idea de que algunos salones con promedios bajos se reorganizan o cierran después del primer o segundo parcial. No aparece como regla automática en la guía: pregunta a tu profesor por el puesto del salón y confirma cualquier cambio con coordinación antes de actuar.</p></div></details>
+          </div>
+        </section>
+
+        <section class="sec" id="recursos">
+          <h2>Recursos</h2>
+          <ul class="links">
+            <li><a href="/cepreuni/fijas"><b>Fijas CEPREUNI</b><span>Temas con más probabilidad en el 2.º parcial, curso por curso</span></a></li>
+            <li><a href="/temariouni?vista=cepreuni"><b>Temario CEPREUNI</b><span>Temas acumulados y asignaturas por prueba</span></a></li>
+            <li><a href="/cepreuni/calculadorapre"><b>Calculadora</b><span>Ponderado, descarte y comparación por carrera</span></a></li>
+            <li><a href="/biblioteca"><b>Biblioteca UNIverse</b><span>Material organizado por curso y colección</span></a></li>
+            <li><a href="/assets/docs/guia-estudiante-cepreuni-2026-2.pdf" target="_blank" rel="noopener"><b>Guía del estudiante 2026-2</b><span>Organización, evaluaciones, asistencia, pagos, horarios y disciplina · PDF, 63 páginas</span></a></li>
+            <li><a href="/assets/docs/manual-biblioteca-cepreuni.pdf" target="_blank" rel="noopener"><b>Manual de biblioteca</b><span>Guía editorial de UNIverse, no reglamento oficial. Confirma horarios y normas con la biblioteca · PDF, 11 páginas</span></a></li>
+          </ul>
+          <div class="vids">
+            <a href="https://www.youtube.com/watch?v=lPUal5j63UE" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="480" height="270" src="https://i.ytimg.com/vi/lPUal5j63UE/mqdefault.jpg" alt=""><b>Semana 9: la memoria</b><span>Psicología · YouTube</span></a>
+            <a href="https://www.youtube.com/watch?v=KGkS1ZDK5-Y" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="480" height="270" src="https://i.ytimg.com/vi/KGkS1ZDK5-Y/mqdefault.jpg" alt=""><b>Superresumen para la 2.ª PC</b><span>Geografía · YouTube</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="guide wrap" id="familia" role="tabpanel" aria-labelledby="t-fam">
+      <nav class="toc" aria-label="Secciones para familias">
+        <a href="#normas">Normas</a><a href="#pagos">Pagos</a><a href="#notas">Leer una nota</a><a href="#rutina">Rutina semanal</a><a href="#clases">Si una clase no funciona</a><a href="#libros">Libros y guía</a>
+      </nav>
+      <div class="body">
+        <section class="sec" id="normas">
+          <h2>Asistencia y comunicación</h2>
+          <p class="lead">No es solo “estudiar”: es competir por una vacante. El ciclo PRE combina preparación e ingreso directo.</p>
+          <dl class="nums">
+            <div><dt>24</dt><dd>faltas injustificadas como máximo. Con más se pierde el derecho al ingreso directo.</dd></div>
+            <div><dt>4</dt><dd>tardanzas equivalen a una falta.</dd></div>
+            <div><dt>2</dt><dd>o más faltas semanales pueden reportarse al apoderado.</dd></div>
+          </dl>
+          <ul class="points">
+            <li>La asistencia diaria y puntual es obligatoria.</li>
+            <li>Las notas, asistencias y tardanzas se consultan con el código y clave del estudiante.</li>
+          </ul>
+          <p class="tag">Guía del estudiante 2026-2. Confirme estas reglas cuando CEPREUNI publique la guía 2027-1.</p>
+        </section>
+
+        <section class="sec" id="pagos">
+          <h2>Pagos 2026-2</h2>
+          <p class="lead">Montos históricos, no una tarifa vigente.</p>
+          <table class="pay">
+            <thead><tr><th scope="col">Cuota</th><th scope="col">Fecha</th><th scope="col">Monto</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2.ª</th><td>4 abr 2026</td><td>S/ 510</td></tr>
+              <tr><th scope="row">3.ª</th><td>2 may 2026</td><td>S/ 510</td></tr>
+              <tr><th scope="row">4.ª</th><td>30 may 2026</td><td>S/ 510</td></tr>
+              <tr><th scope="row">5.ª</th><td>27 jun 2026</td><td>S/ 510</td></tr>
+            </tbody>
+          </table>
+          <ul class="points">
+            <li>10 % de descuento por pagar las cinco cuotas al contado.</li>
+            <li>Hay que estar al día para rendir evaluaciones.</li>
+          </ul>
+          <div class="acts"><a class="btn" href="https://www.cepre.uni.edu.pe/" target="_blank" rel="noopener noreferrer">CEPREUNI oficial</a></div>
+        </section>
+
+        <section class="sec" id="notas">
+          <h2>Cómo leer una nota</h2>
+          <p class="lead">Escala orientativa, no oficial. No predice por sí sola el ingreso: la carrera, el ciclo, los ponderados y el rendimiento de los demás postulantes cambian el contexto.</p>
+          <div class="score" id="score">
+            <label for="nota">Nota <output id="nota-n" for="nota">12.0</output><small>/ 20</small></label>
+            <input id="nota" type="range" min="0" max="20" step="0.1" value="12">
+            <ul>
+              <li data-lo="0"><b>0 – 9.99</b><span>Necesita reconstruir bases, identificar vacíos y recibir apoyo frecuente.</span></li>
+              <li data-lo="10"><b>10 – 11.49</b><span>Hay avance, pero conviene reforzar constancia y corrección de errores.</span></li>
+              <li data-lo="11.5" class="on"><b>11.5 – 13.99</b><span>Rendimiento competitivo en desarrollo; mantenga seguimiento semanal.</span></li>
+              <li data-lo="14"><b>14 o más</b><span>Muy buen desempeño. Mantenga hábitos, descanso y revisión de la carrera elegida.</span></li>
+            </ul>
+          </div>
+          <h3>Para carreras de alta demanda</h3>
+          <p class="txt">No use “aprobar con 11” como única referencia. Compare con mínimos históricos, fórmula ponderada y evolución del ciclo. Revise los datos junto con el estudiante, no a escondidas.</p>
+          <div class="acts"><a class="btn main" href="/cepreuni/calculadorapre">Abrir calculadora</a><a class="btn" href="/ranking">Comparar máximos y mínimos</a></div>
+        </section>
+
+        <section class="sec" id="rutina">
+          <h2>Una rutina familiar que ayuda</h2>
+          <p class="lead">Acompañar bien es crear condiciones, revisar información oficial y conversar sobre dificultades sin convertir cada nota en una amenaza.</p>
+          <dl class="terms wide">
+            <div><dt>Lunes</dt><dd>Definir tres metas académicas alcanzables.</dd></div>
+            <div><dt>Durante la semana</dt><dd>Preguntar qué aprendió y qué todavía no entiende.</dd></div>
+            <div><dt>Práctica mínima</dt><dd>Al menos 20 preguntas pendientes del material de ciencias y 20 del de humanidades, ajustando la carga si hay agotamiento.</dd></div>
+            <div><dt>Fin de semana</dt><dd>Revisar errores, asistencia y próximas evaluaciones.</dd></div>
+          </dl>
+        </section>
+
+        <section class="sec" id="clases">
+          <h2>Si una clase no está funcionando</h2>
+          <h3>Pregunte con ejemplos</h3>
+          <ul class="asks">
+            <li class="no">¿El profesor enseña mal?</li>
+            <li>¿Qué tema no entendiste?</li>
+            <li>¿Qué ejemplo faltó?</li>
+            <li>¿Qué resultado obtuviste después de practicar?</li>
+          </ul>
+          <p class="txt">Así podrá distinguir una dificultad personal de un problema sostenido de enseñanza.</p>
+          <h3>Use el canal correcto</h3>
+          <ol class="chain"><li>Docente</li><li>Coordinador de curso</li><li>Coordinación general</li><li>Dirección</li></ol>
+          <p class="txt">Pase al siguiente solo si no se resuelve. Presente hechos, fechas y solicitudes concretas.</p>
+        </section>
+
+        <section class="sec" id="libros">
+          <h2>Libros y guía</h2>
+          <dl class="terms wide">
+            <div><dt>Geometría y Trigonometría</dt><dd><b>Buscano o Lumbreras.</b> Un libro físico permite marcar, dibujar y practicar sin fatiga de pantalla. Compare el contenido con el sílabo vigente.</dd></div>
+            <div><dt>Aritmética</dt><dd><b>Lumbreras.</b> Útil para teoría progresiva y práctica. Priorice los capítulos que coincidan con la programación semanal.</dd></div>
+            <div><dt>Física y Química</dt><dd><b>Lumbreras, Buscano y textos base.</b> Para ampliar: Química de Raymond Chang y Física universitaria, comenzando por capítulos introductorios.</dd></div>
+          </dl>
+          <ul class="links">
+            <li><a href="/biblioteca"><b>Biblioteca UNIverse</b><span>Use PDFs legalmente disponibles como complemento. Para sesiones largas, alterne pantalla, papel y pausas visuales</span></a></li>
+            <li><a href="/assets/docs/guia-estudiante-cepreuni-2026-2.pdf" target="_blank" rel="noopener"><b>Guía del estudiante 2026-2</b><span>Léala junto con el estudiante · PDF, 63 páginas</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-about">
+          <a class="brand foot-brand" href="/">UNIverse</a>
+          <p>Comunidad educativa independiente.<br>Curiosidad, conocimiento y propósito.</p>
+          <a class="report" href="/correcciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>Reportar un error</a>
+        </div>
+        <nav class="foot-col" aria-labelledby="f-plat">
+          <h2 id="f-plat">Plataforma</h2>
+          <a href="/admision">Admisión</a>
+          <a href="/cepreuni">CEPREUNI</a>
+          <a href="/temariouni">Temario</a>
+          <a href="/planificador">Planificador</a>
+          <a href="/cepreuni/calculadorapre">Calculadora</a>
+          <a href="/ranking">Ranking</a>
+        </nav>
+        <nav class="foot-col" aria-labelledby="f-lib">
+          <h2 id="f-lib">Biblioteca</h2>
+          <a href="/biblioteca">Todas las editoriales</a>
+          <a href="/resumenes">Resúmenes</a>
+          <a href="/biblioteca/lumbreras">Lumbreras</a>
+          <a href="/biblioteca/cuzcano">Cuzcano</a>
+          <a href="/biblioteca/librosuniversitarios">Libros universitarios</a>
+          <a href="/simulacrosuni">Simulacros UNI</a>
+        </nav>
+        <nav class="foot-col" aria-labelledby="f-uni">
+          <h2 id="f-uni">UNIverse</h2>
+          <a href="/quienessomos">Quiénes somos</a>
+          <a href="/metodologia-editorial">Metodología editorial</a>
+          <a href="/contacto">Contacto</a>
+        </nav>
+      </div>
+      <nav class="loop" aria-label="Canales oficiales"><div class="loop-track"><div class="loop-group"><a class="loop-tile" href="https://www.youtube.com/@universepre_official" target="_blank" rel="noopener noreferrer" aria-label="YouTube (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-youtube" src="/assets/channels/youtube.webp" alt="YouTube" width="360" height="81" draggable="false"></a><a class="loop-tile" href="https://whatsapp.com/channel/0029VbBKG4SAojYveJl8MJ0T" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Channels (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-whatsapp" src="/assets/channels/whatsapp.webp" alt="WhatsApp Channels" width="360" height="336" draggable="false"></a><a class="loop-tile" href="https://www.tiktok.com/@universe_preuni" target="_blank" rel="noopener noreferrer" aria-label="TikTok (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-tiktok" src="/assets/channels/tiktok.webp" alt="TikTok" width="319" height="360" draggable="false"></a><a class="loop-tile" href="https://linktr.ee/universetostudy" target="_blank" rel="noopener noreferrer" aria-label="Linktree (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-linktree" src="/assets/channels/linktree.webp" alt="Linktree" width="360" height="73" draggable="false"></a></div><div class="loop-group" aria-hidden="true"><a class="loop-tile" href="https://www.youtube.com/@universepre_official" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="YouTube (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-youtube" src="/assets/channels/youtube.webp" alt="" width="360" height="81" draggable="false"></a><a class="loop-tile" href="https://whatsapp.com/channel/0029VbBKG4SAojYveJl8MJ0T" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="WhatsApp Channels (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-whatsapp" src="/assets/channels/whatsapp.webp" alt="" width="360" height="336" draggable="false"></a><a class="loop-tile" href="https://www.tiktok.com/@universe_preuni" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="TikTok (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-tiktok" src="/assets/channels/tiktok.webp" alt="" width="319" height="360" draggable="false"></a><a class="loop-tile" href="https://linktr.ee/universetostudy" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Linktree (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-linktree" src="/assets/channels/linktree.webp" alt="" width="360" height="73" draggable="false"></a></div><div class="loop-group" aria-hidden="true"><a class="loop-tile" href="https://www.youtube.com/@universepre_official" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="YouTube (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-youtube" src="/assets/channels/youtube.webp" alt="" width="360" height="81" draggable="false"></a><a class="loop-tile" href="https://whatsapp.com/channel/0029VbBKG4SAojYveJl8MJ0T" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="WhatsApp Channels (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-whatsapp" src="/assets/channels/whatsapp.webp" alt="" width="360" height="336" draggable="false"></a><a class="loop-tile" href="https://www.tiktok.com/@universe_preuni" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="TikTok (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-tiktok" src="/assets/channels/tiktok.webp" alt="" width="319" height="360" draggable="false"></a><a class="loop-tile" href="https://linktr.ee/universetostudy" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Linktree (se abre en una pestaña nueva)"><img loading="lazy" decoding="async" class="lg-linktree" src="/assets/channels/linktree.webp" alt="" width="360" height="73" draggable="false"></a></div></div></nav>
+      <div class="foot-legal">
+        <span>© 2026 UNIverseToStudy · Aprende. Practica. Avanza.</span>
+        <nav aria-label="Legal">
+          <a href="/terminos">Términos</a>
+          <a href="/privacidad">Privacidad</a>
+        </nav>
+      </div>
+    </div>
+    <p class="foot-mark" aria-hidden="true">UNIverse</p>
+  </footer>
+
+  <button class="totop" type="button" aria-label="Volver arriba" tabindex="-1">
+    <svg class="totop-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg>
+    <svg class="totop-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11M5 9l5-5 5 5"/></svg>
+  </button>
+</body>
+</html>
