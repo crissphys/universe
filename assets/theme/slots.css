@@ -1,0 +1,6 @@
+/* anuncio: alto reservado, dentro del flujo; si Google no tiene anuncio, el espacio se cierra */
+.ad { margin-block: 48px; text-align: center; overflow: hidden; }
+.ad small { display: block; margin-bottom: 6px; font-size: 12px; line-height: 18px; color: var(--fg-3); }
+.ad ins { display: block; width: 100%; height: 280px; }
+.ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+@media (min-width: 900px) { .ad ins { height: 120px; } }

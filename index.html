@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/home/home.css?v=20261222b">
+<link rel="stylesheet" href="/assets/home/home.css?v=20261222c">
 <script>
 /* idioma y sesión antes del primer pintado: evita ver el texto o la cuenta equivocados un instante */
 (function(d){var L=['es','en','de','pt'],s=null;try{s=localStorage.getItem('universe_lang');var th=localStorage.getItem('universe_theme');d.dataset.theme=th==='light'?'light':'dark';if(localStorage.getItem('universe_auth_token'))d.dataset.auth='1'}catch(e){}
@@ -30,6 +30,7 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
 <script src="/assets/home/home.js?v=20261222b" defer></script>
 <script src="/assets/home/blackhole.js?v=20261201" defer></script>
   <script src="/planificador/focus.js?v=20261121c" defer></script>
+<link rel="stylesheet" href="/assets/theme/slots.css?v=20261222">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -148,7 +149,7 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
       </div>
     </section>
 
-    <aside class="ad" aria-label="Publicidad" data-i18n-aria="ad"><small data-i18n="ad">Publicidad</small><ins class="adsbygoogle" data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221" data-full-width-responsive="false"></ins></aside>
+    <aside class="ad" aria-label="Publicidad" data-i18n-aria="ad"><small data-i18n="ad">Publicidad</small><ins data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221" data-full-width-responsive="false"></ins></aside>
 
     <section class="sec" id="biblioteca" aria-labelledby="p-lib">
       <h2 class="sec-t" id="p-lib" data-i18n="lib.name">Biblioteca</h2>
@@ -162,7 +163,7 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
       </div>
     </section>
 
-    <aside class="ad" aria-label="Publicidad" data-i18n-aria="ad"><small data-i18n="ad">Publicidad</small><ins class="adsbygoogle" data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221" data-full-width-responsive="false"></ins></aside>
+    <aside class="ad" aria-label="Publicidad" data-i18n-aria="ad"><small data-i18n="ad">Publicidad</small><ins data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221" data-full-width-responsive="false"></ins></aside>
 
     <section class="sec sec-study" id="estudio" aria-labelledby="p-study">
       <div>
@@ -229,7 +230,6 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
   </div>
   <p class="foot-mark" aria-hidden="true">UNIverse</p>
 </footer>
-<script>/* anuncios solo en sus dos espacios fijos; AdSense se pide al acercarse al primero */
-new IntersectionObserver(function(e,o){if(!e.some(function(x){return x.isIntersecting}))return;o.disconnect();var s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1237378560312131';document.head.appendChild(s);for(var i=0;i<2;i++)(window.adsbygoogle=window.adsbygoogle||[]).push({})},{rootMargin:'600px 0px'}).observe(document.querySelector('.ad'))</script>
+<script src="/assets/theme/slots.js?v=20261222" defer></script>
 </body>
 </html>
