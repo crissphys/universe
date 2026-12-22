@@ -20,10 +20,10 @@
     pt: ['ENTRE NA', 'DOMINE A', 'CONQUISTE A', 'VIVA A']
   };
   var EXAMPLES = {
-    es: ['Álgebra Lumbreras', 'tu código CEPREUNI', 'Examen de admisión 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
-    en: ['Álgebra Lumbreras', 'your CEPREUNI code', 'Admission exam 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
-    de: ['Álgebra Lumbreras', 'deinen CEPREUNI-Code', 'Aufnahmeprüfung 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
-    pt: ['Álgebra Lumbreras', 'seu código CEPREUNI', 'Prova de admissão 2026-2', 'Primeros Resúmenes', 'Física Cuzcano']
+    es: ['Álgebra Lumbreras', 'tu código CEPREUNI', 'Examen UNI 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
+    en: ['Álgebra Lumbreras', 'your CEPREUNI code', 'UNI exam 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
+    de: ['Álgebra Lumbreras', 'deinen CEPREUNI-Code', 'UNI-Prüfung 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
+    pt: ['Álgebra Lumbreras', 'seu código CEPREUNI', 'Prova UNI 2026-2', 'Primeros Resúmenes', 'Física Cuzcano']
   };
   var T = {
     'skip': ['Saltar al contenido', 'Skip to content', 'Zum Inhalt springen', 'Pular para o conteúdo'],
@@ -51,18 +51,37 @@
     'cd.d': ['días', 'days', 'Tage', 'dias'],
     'cd.h': ['horas', 'hours', 'Stunden', 'horas'],
     'cd.m': ['min', 'min', 'Min.', 'min'],
+    'cepre.go': ['Ver el ciclo 2027-1', 'See the 2027-1 cycle', 'Zyklus 2027-1 ansehen', 'Ver o ciclo 2027-1'],
+    'cd.done': ['Ya se rindió', 'Already taken', 'Bereits geschrieben', 'Já foi realizada'],
+    'rk.label': ['Tu código o apellidos', 'Your code or surname', 'Dein Code oder Nachname', 'Seu código ou sobrenome'],
+    'rk.go': ['Ver mi puesto', 'See my rank', 'Meinen Rang ansehen', 'Ver minha posição'],
+    'rk.all': ['Ver todo el ranking', 'See the full ranking', 'Ganze Rangliste ansehen', 'Ver o ranking completo'],
+    'cut.t': ['¿Te alcanza para tu carrera?', 'Is your score enough for your major?', 'Reicht es für deinen Studiengang?', 'Sua nota dá para o seu curso?'],
+    'cut.c': ['Carrera', 'Major', 'Studiengang', 'Curso'],
+    'cut.v': ['Tu ponderado', 'Your weighted score', 'Dein gewichteter Schnitt', 'Sua média ponderada'],
+    'cut.lo': ['Último ingresante: {x}', 'Lowest admitted: {x}', 'Letzter Zugelassener: {x}', 'Último aprovado: {x}'],
+    'cut.hi': ['Primero: {x}', 'Highest: {x}', 'Erster: {x}', 'Primeiro: {x}'],
+    'cut.up': ['Con {v} habrías ingresado por CEPREUNI Lima en el {y}.', 'With {v} you would have been admitted through CEPREUNI Lima in {y}.', 'Mit {v} wärst du {y} über CEPREUNI Lima zugelassen worden.', 'Com {v} você teria entrado pelo CEPREUNI Lima em {y}.'],
+    'cut.dn': ['En el {y} te habrían faltado {d} puntos para ingresar por CEPREUNI Lima.', 'In {y} you would have been {d} points short of admission through CEPREUNI Lima.', '{y} hätten dir {d} Punkte für die Zulassung über CEPREUNI Lima gefehlt.', 'Em {y} faltariam {d} pontos para entrar pelo CEPREUNI Lima.'],
+    'cut.go': ['Calcular mi ponderado', 'Calculate my score', 'Meinen Schnitt berechnen', 'Calcular minha média'],
+    'prac.name': ['Práctica', 'Practice', 'Üben', 'Prática'],
+    'prac.line': ['Una pregunta real de admisión. Responde y mira cómo sale.', 'A real admission question. Answer it and see how it is solved.', 'Eine echte Aufnahmefrage. Antworte und sieh den Lösungsweg.', 'Uma questão real de admissão. Responda e veja a resolução.'],
+    'qz.next': ['Otra pregunta', 'Another question', 'Nächste Frage', 'Outra questão'],
+    'qz.ok': ['Correcto.', 'Correct.', 'Richtig.', 'Correto.'],
+    'qz.no': ['Era la {x}.', 'It was {x}.', 'Richtig war {x}.', 'Era a {x}.'],
+    'sim.s': ['El examen completo, con tiempo y clave', 'The full exam, timed and with answer key', 'Die ganze Prüfung, mit Zeit und Lösungen', 'A prova completa, com tempo e gabarito'],
+    'lib.courses': ['Cursos', 'Courses', 'Fächer', 'Matérias'],
+    'study.pick': ['Semana del ciclo', 'Week of the cycle', 'Woche des Zyklus', 'Semana do ciclo'],
+    'c.rm': ['R. Matemático', 'Math reasoning', 'Math. Denken', 'R. Matemático'], 'c.his': ['Historia', 'History', 'Geschichte', 'História'], 'c.lit': ['Literatura', 'Literature', 'Literatur', 'Literatura'], 'c.len': ['Lenguaje', 'Language', 'Sprache', 'Linguagem'],
     'cd.today': ['hoy, 9:00', 'today, 9:00', 'heute, 9:00', 'hoje, 9:00'],
     'lib.name': ['Biblioteca', 'Library', 'Bibliothek', 'Biblioteca'],
-    'lib.line': ['Libros y exámenes, por curso y editorial.', 'Books and exams, by course and publisher.', 'Bücher und Prüfungen nach Fach und Verlag.', 'Livros e provas, por matéria e editora.'],
+    'lib.line': ['Elige un curso y mira qué editoriales lo tienen.', 'Pick a course and see which publishers cover it.', 'Wähle ein Fach und sieh, welche Verlage es haben.', 'Escolha uma matéria e veja quais editoras a têm.'],
     'lib.count': ['{n} libros', '{n} books', '{n} Bücher', '{n} livros'],
-    'lib.shelf': ['Libros destacados', 'Featured books', 'Ausgewählte Bücher', 'Livros em destaque'],
-    'lib.years': ['Simulacros UNI', 'UNI mock exams', 'UNI-Probeprüfungen', 'Simulados UNI'],
+    'lib.shelf': ['Libros del curso', 'Books for this course', 'Bücher zu diesem Fach', 'Livros da matéria'],
     'lib.y.s1': ['1.er simulacro', '1st mock', '1. Probeprüfung', '1.º simulado'],
     'lib.y.s2': ['2.º simulacro', '2nd mock', '2. Probeprüfung', '2.º simulado'],
     'lib.all': ['Todas las editoriales', 'All publishers', 'Alle Verlage', 'Todas as editoras'],
     'lib.all.s': ['Lumbreras, Pamer, Cuzcano, Rodo y más', 'Lumbreras, Pamer, Cuzcano, Rodo and more', 'Lumbreras, Pamer, Cuzcano, Rodo und mehr', 'Lumbreras, Pamer, Cuzcano, Rodo e mais'],
-    'lib.fis5': ['Física · 5tas PCs', 'Physics · 5th tests', 'Physik · 5. Prüfungen', 'Física · 5as provas'],
-    'lib.fis5.s': ['Por temas, del 2006-1 al 2026-2', 'By topic, 2006-1 to 2026-2', 'Nach Themen, 2006-1 bis 2026-2', 'Por temas, de 2006-1 a 2026-2'],
     'lib.sum': ['Resúmenes', 'Summaries', 'Zusammenfassungen', 'Resumos'],
     'lib.sum.s': ['Apuntes, formularios y mapas por tema', 'Notes, formula sheets and maps by topic', 'Notizen, Formelsammlungen und Mindmaps', 'Apontamentos, formulários e mapas por tema'],
     'lib.uniexams': ['Exámenes UNI e IEN', 'UNI and IEN exams', 'UNI- und IEN-Prüfungen', 'Provas UNI e IEN'],
@@ -75,10 +94,9 @@
     'lib.univ': ['Libros universitarios', 'University books', 'Universitätsbücher', 'Livros universitários'],
     'lib.univ.s': ['Para después del ingreso', 'For after admission', 'Für die Zeit nach der Zulassung', 'Para depois da aprovação'],
     'study.name': ['Estudio', 'Study', 'Lernen', 'Estudo'],
-    'study.line': ['Organiza la semana y avanza por temas.', 'Plan your week and move topic by topic.', 'Plane deine Woche, Thema für Thema.', 'Organize a semana e avance por temas.'],
+    'study.line': ['Desliza por el ciclo Pre y mira qué toca cada semana.', 'Slide through the Pre cycle and see each week’s topics.', 'Schiebe durch den Pre-Zyklus und sieh die Themen jeder Woche.', 'Deslize pelo ciclo Pre e veja os temas de cada semana.'],
     'study.week': ['Ver la semana completa', 'See the full week', 'Ganze Woche ansehen', 'Ver a semana completa'],
     'study.wk': ['Semana {n}', 'Week {n}', 'Woche {n}', 'Semana {n}'],
-    'study.of': ['de 20 · Ciclo Pre', 'of 20 · Pre cycle', 'von 20 · Pre-Zyklus', 'de 20 · Ciclo Pre'],
     'study.plan': ['Planificador', 'Planner', 'Planer', 'Planejador'],
     'study.plan.s': ['CEPREUNI, admisión o tu academia', 'CEPREUNI, admission or your academy', 'CEPREUNI, Zulassung oder deine Akademie', 'CEPREUNI, admissão ou sua academia'],
     'plan.next': ['Siguiente: {c}, {d} {h}', 'Next: {c}, {d} {h}', 'Als Nächstes: {c}, {d} {h}', 'Próximo: {c}, {d} {h}'],
@@ -393,8 +411,8 @@
     return '<a class="r-item" id="r-' + i + '" role="option" aria-selected="false" href="' + esc(current[i].href) + '" tabindex="-1">' + ico + '<span><span class="r-t">' + title + '</span><span class="r-s">' + sub + '</span></span></a>';
   }
   function move(d) {
-    var opts = $('.r-item', list); if (!opts.length) return;
-    if (d > 0 && sel + d >= opts.length && rest.length) { list.insertAdjacentHTML('beforeend', bookItems(40)); opts = $('.r-item', list); }
+    var opts = $$('.r-item', list); if (!opts.length) return;
+    if (d > 0 && sel + d >= opts.length && rest.length) { list.insertAdjacentHTML('beforeend', bookItems(40)); opts = $$('.r-item', list); }
     sel = (sel + d + opts.length) % opts.length;
     opts.forEach(function (o, i) { o.setAttribute('aria-selected', String(i === sel)); });
     opts[sel].scrollIntoView({ block: 'nearest' });
@@ -450,62 +468,139 @@
   var short = function (e) { return e[0] === 'p' ? 'PC' + e[1] : e[0] === 'x' ? 'P' + e[1] : 'Final'; };
   var pad = function (n) { return n < 10 ? '0' + n : String(n); };
   var index = null, weeks = null, silabo = null;
-  // portadas reales del estante: [editorial, curso]
-  var SHELF = [['universe', 'historia'], ['lumbreras', 'algebra'], ['cuzcano', 'fisica'], ['pamer', 'quimica'], ['rodo', 'geometria'], ['universe', 'literatura'], ['lumbreras', 'trigonometria']];
-
   function setNum(el, v) {
     if (el.textContent === v) return;
     el.textContent = v;
     if (el.animate) el.animate([{ transform: 'translateY(-30%)', opacity: 0, filter: 'blur(4px)' }, { transform: 'none', opacity: 1, filter: 'none' }], { duration: 420, easing: 'cubic-bezier(.23,1,.32,1)' });
   }
+  var pick = null; // evaluación elegida en la línea; null = la siguiente
   function countdown() {
     var now = Date.now(), nextI = -1;
     CALENDAR.some(function (e, i) { if (at9(e[2]) + 3 * 3600000 > now) { nextI = i; return true; } return false; });
-    var mod = $('#mod-cepre');
-    if (nextI < 0) { mod.hidden = true; return; }
-    var e = CALENDAR[nextI], left = Math.max(0, at9(e[2]) - now);
+    var over = nextI < 0; if (over) nextI = CALENDAR.length;
+    var cur = pick == null ? Math.min(nextI, CALENDAR.length - 1) : pick;
+    var e = CALENDAR[cur], left = Math.max(0, at9(e[2]) - now), done = cur < nextI;
     $('#cd-name').textContent = t('ev.' + e[0], { n: e[1] });
-    $('#cd-date').textContent = left === 0 ? t('cd.today') : new Date(at9(e[2])).toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Lima' }) + ' · 9:00';
+    $('#cd-date').textContent = left === 0 && !done ? t('cd.today') : new Date(at9(e[2])).toLocaleDateString(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Lima' }) + ', 9:00';
+    $('#cd-time').hidden = done; $('#cd-done').hidden = !done;
     setNum($('#cd-d'), pad(Math.floor(left / 86400000)));
     setNum($('#cd-h'), pad(Math.floor(left / 3600000) % 24));
     setNum($('#cd-m'), pad(Math.floor(left / 60000) % 60));
-    var ol = $('#tl-list');
-    if (ol.dataset.next !== String(nextI) || ol.dataset.lang !== lang) {
-      ol.innerHTML = CALENDAR.map(function (c, i) { return '<li class="' + (i < nextI ? 'past' : i === nextI ? 'next' : '') + '" style="--i:' + i + '" title="' + esc(t('ev.' + c[0], { n: c[1] })) + '"><i></i><span>' + short(c) + '</span></li>'; }).join('');
-      ol.dataset.next = nextI; ol.dataset.lang = lang;
+    var ol = $('#tl-list'), key = nextI + lang;
+    if (ol.dataset.key !== key) {
+      ol.innerHTML = CALENDAR.map(function (c, i) { return '<li class="' + (i < nextI ? 'past' : i === nextI ? 'next' : '') + '"><button type="button" data-i="' + i + '" aria-label="' + esc(t('ev.' + c[0], { n: c[1] })) + '"><i></i><span>' + short(c) + '</span></button></li>'; }).join('');
+      ol.dataset.key = key;
     }
+    $$('button', ol).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === cur)); });
     // la línea avanza entre la evaluación anterior y la siguiente
-    var prev = nextI > 0 ? at9(CALENDAR[nextI - 1][2]) : at9('2026-08-31'), f = Math.min(1, Math.max(0, (now - prev) / (at9(e[2]) - prev)));
-    $('#tl-fill').style.setProperty('--p', ((Math.max(0, nextI - 1) + (nextI > 0 ? f : 0)) / (CALENDAR.length - 1)).toFixed(4));
-    mod.hidden = false;
+    var prev = nextI > 0 ? at9(CALENDAR[nextI - 1][2]) : 0, f = nextI > 0 && !over ? (now - prev) / (at9(CALENDAR[nextI][2]) - prev) : 0;
+    $('#tl-fill').style.setProperty('--p', Math.min(1, Math.max(0, nextI - 1 + f) / (CALENDAR.length - 1)).toFixed(4));
   }
+  $('#tl-list').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (b) { pick = +b.dataset.i; countdown(); }
+  });
+
+  // corte por carrera: mismos datos que la calculadora ([último, primer] ingresante por ciclo)
+  var cuts = null, cutSel = $('#cut-c'), cutV = $('#cut-v');
+  var dec = function (n, d) { return n.toLocaleString(LOCALE[lang], { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  function career() {
+    var v = +cutV.value; $('#cut-o').textContent = dec(v, 1); cutV.setAttribute('aria-valuetext', dec(v, 1));
+    if (!cuts) return;
+    var y = Object.keys(cuts.cuts.Lima).sort().pop(), all = cuts.cuts.Lima[y];
+    if (!cutSel.value || !all[cutSel.value]) {
+      cutSel.innerHTML = cuts.careers.filter(function (c) { return all[c[0]]; }).map(function (c) { return '<option value="' + esc(c[0]) + '">' + esc(c[1]) + '</option>'; }).join('');
+      cutSel.value = all.C1 ? 'C1' : cutSel.options[0].value;
+    }
+    var r = all[cutSel.value], b = $('#cut-b');
+    b.style.setProperty('--a', r[0] / 20); b.style.setProperty('--w', (r[1] - r[0]) / 20);
+    $('#cut-lo').textContent = t('cut.lo', { x: dec(r[0], 3) }); $('#cut-hi').textContent = t('cut.hi', { x: dec(r[1], 3) });
+    $('#cut-r').textContent = v >= r[0] ? t('cut.up', { v: dec(v, 1), y: y }) : t('cut.dn', { d: dec(r[0] - v, 3), y: y });
+  }
+  cutSel.addEventListener('change', career); cutV.addEventListener('input', career);
+
+  // preguntas de la admisión UNI 2026-2 (de /simulacrosuni/data/uni-2026-2): [curso, enunciado, alternativas, clave, cómo sale]
+  var QUIZ = [
+    ['Razonamiento matemático', 'En una progresión geométrica de números naturales, el segundo término es 6 y el cuarto es 54, calcule el sexto término de dicha progresión.', ['460', '476', '486', '490', '500'], 2, 'Del 2.º al 4.º término se multiplica por 54 ÷ 6 = 9. Del 4.º al 6.º, otra vez por 9: 54 × 9 = 486.'],
+    ['Física', 'Una máquina térmica, que desarrolla un ciclo de Carnot, tiene una eficiencia de 0,6. Si la temperatura del foco frío es 275 °C, calcule la temperatura (en °C) del foco caliente.', ['697', '797', '897', '997', '1097'], 4, 'En kelvin, el foco frío está a 548 K. Como 1 − 0,6 = 0,4, el caliente está a 548 ÷ 0,4 = 1370 K, que son 1097 °C.'],
+    ['Comunicación y lengua', 'Marque la alternativa que presenta verbo transitivo.', ['Te entregaron la carta.', 'El niño ingresó al jardín.', 'Carmela descansa allí.', 'Ellas regresaron ayer.', 'Marcelo salió de viaje.'], 0, '«La carta» es el objeto directo: te la entregaron. Los otros verbos no llevan objeto directo.'],
+    ['Geometría', 'Un poliedro convexo está formado por 4 regiones triangulares y 5 regiones cuadrangulares. Calcule el número de diagonales de este poliedro.', ['9', '10', '12', '13', '14'], 1, 'Tiene 16 aristas y 9 vértices, o sea 36 pares de vértices. Quita 16 aristas y 10 diagonales de cara: quedan 10.'],
+    ['Filosofía', '¿Cómo se denomina a los maestros que enseñaron artes oratorias y cuestionaron el conocimiento de la verdad absoluta?', ['Los peripatéticos', 'Los platónicos', 'Los estoicos', 'Los epicúreos', 'Los sofistas'], 4, 'Los sofistas, como Protágoras y Gorgias, enseñaban retórica y defendían que la verdad es relativa.'],
+    ['Psicología', '¿Qué tipo de pensamiento es el que busca soluciones nuevas a un problema que plantea respuestas originales y multidireccionales?', ['Coherente', 'Lógico', 'Convergente', 'Divergente', 'No lógico'], 3, 'El divergente abre muchas respuestas posibles; el convergente busca una sola.']
+  ];
+  var qi = 0, answered = -1;
+  function quiz() {
+    var q = QUIZ[qi], done = answered >= 0;
+    $('#qz-c').textContent = q[0]; $('#qz-n').textContent = 'UNI 2026-2'; $('#qz-q').textContent = q[1];
+    $('#qz-o').innerHTML = q[2].map(function (o, i) {
+      return '<button type="button" data-i="' + i + '"' + (done ? ' disabled' : '') + ' class="' + (done && i === q[3] ? 'ok' : i === answered ? 'no' : '') + '"><b>' + 'ABCDE'[i] + '</b><span>' + esc(o) + '</span></button>';
+    }).join('');
+    $('#qz-r').innerHTML = done ? '<b>' + (answered === q[3] ? t('qz.ok') : t('qz.no', { x: 'ABCDE'[q[3]] })) + '</b> <span lang="es">' + esc(q[4]) + '</span>' : '';
+  }
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+  function anim(el, frames, ms, delay) { if (el && el.animate && !still.matches) el.animate(frames, { duration: ms, delay: delay || 0, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); }
+  $('#qz-o').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || answered >= 0) return;
+    answered = +b.dataset.i; quiz();
+    anim($('.qz-o .no'), [{ transform: 'translateX(-6px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }], 320);
+    anim($('.qz-o .ok b'), [{ transform: 'scale(.7)' }, { transform: 'none' }], 300);
+    anim($('#qz-r'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 280, 80);
+    $('#qz-next').focus({ preventScroll: true }); // el botón pulsado queda deshabilitado
+  });
+  $('#qz-next').addEventListener('click', function () {
+    qi = (qi + 1) % QUIZ.length; answered = -1; quiz();
+    [$('#qz-q')].concat($$('#qz-o button')).forEach(function (el, i) { anim(el, [{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], 260, i * 35); });
+  });
+
+  // biblioteca: un curso, una portada por editorial
+  var COURSES = [['algebra', 'c.alg'], ['fisica', 'c.fis'], ['quimica', 'c.qui'], ['geometria', 'c.geo'], ['aritmetica', 'c.ari'], ['trigonometria', 'c.tri'], ['razonamiento-matematico', 'c.rm'], ['historia', 'c.his'], ['literatura', 'c.lit'], ['lenguaje', 'c.len']];
+  var course = 'algebra';
   function library() {
-    if (!index) return;
+    $('#lib-tabs').innerHTML = COURSES.map(function (c) { return '<button type="button" data-c="' + c[0] + '" aria-pressed="' + (c[0] === course) + '">' + t(c[1]) + '</button>'; }).join('');
+    var shelf = $('#shelf');
+    if (!index) { shelf.innerHTML = Array(8).join('<span class="cv sk" aria-hidden="true"></span>'); return; }
     var total = index.pubs.concat(index.sets || [], index.authors || []).reduce(function (a, p) { return a + (+p.n || 0); }, 0);
-    $('#lib-count').textContent = '· ' + t('lib.count', { n: total.toLocaleString(LOCALE[lang]) });
-    var shelf = $('#shelf'); if (shelf.childElementCount) return;
-    var pubs = {}; index.pubs.forEach(function (p) { pubs[p.folder] = p; });
-    shelf.innerHTML = SHELF.map(function (s, i) {
-      var p = pubs[s[0]], m = p && p.mc && (p.mc[s[1]] || p.mc[Object.keys(p.mc)[0]]); if (!m) return '';
-      var rot = ((i - (SHELF.length - 1) / 2) * 2.2).toFixed(1);
-      return '<a class="cv" href="/biblioteca/' + s[0] + '/?curso=' + s[1] + '" style="--i:' + i + ';--z:' + (i + 1) + ';--rot:' + rot + 'deg;--c:' + esc(m.c || '#18181c') + '" aria-label="' + esc(p.name) + '"><img alt="" loading="lazy" decoding="async" src="/biblioteca/' + s[0] + '/covers/' + encodeURI(m.t) + '-240.webp"></a>';
+    $('#lib-count').textContent = t('lib.count', { n: total.toLocaleString(LOCALE[lang]) });
+    shelf.innerHTML = index.pubs.map(function (p) {
+      var m = p.mc && p.mc[course]; if (!m) return '';
+      return '<a class="cv" href="/biblioteca/' + p.folder + '/?curso=' + course + '"' + (/^#[\da-f]{3,8}$/i.test(m.c) ? ' style="--c:' + m.c + '"' : '') + '><img alt="" loading="lazy" decoding="async" src="/biblioteca/' + p.folder + '/covers/' + encodeURI(m.t) + '-240.webp">' + esc(p.name) + '</a>';
     }).join('');
   }
+  $('#lib-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.dataset.c === course) return;
+    course = b.dataset.c;
+    if (!index) { library(); return; }
+    var x = this.scrollLeft; library(); this.scrollLeft = x;
+    var on = $('[aria-pressed="true"]', this); on.focus({ preventScroll: true });
+    $('#shelf').scrollLeft = 0;
+    $$('.cv', $('#shelf')).slice(0, 9).forEach(function (el, i) { anim(el, [{ opacity: 0, transform: 'translateX(' + (24 + i * 10) + 'px) rotate(2deg)' }, { opacity: 1, transform: 'none' }], 420, i * 35); });
+  });
+
+  // estudio: semana actual (o la siguiente, si hay vacaciones) y barra para recorrer el ciclo
+  var wkNow = 0, wkV = $('#wk-v');
   function study() {
     if (!weeks || !silabo) return;
-    var today = limaDay(Date.now()), wk = -1;
-    weeks.forEach(function (w, i) { if (today >= w[0] && dayNum(today) <= dayNum(w[1]) + 1) wk = i + 1; });
-    var mod = $('#mod-study'); if (wk < 1) { mod.hidden = true; return; }
+    if (!wkNow) {
+      var today = dayNum(limaDay(Date.now()));
+      wkNow = weeks.length;
+      weeks.some(function (w, i) { if (today <= dayNum(w[1]) + 1) { wkNow = i + 1; return true; } return false; });
+      wkV.max = weeks.length; wkV.value = wkNow;
+      $('#wk-bar').innerHTML = weeks.map(function (w, i) { return '<li' + (i + 1 < wkNow ? ' class="past"' : '') + '></li>'; }).join('');
+    }
+    week(); $('#mod-study').hidden = false;
+  }
+  function week() {
+    var wk = +wkV.value, w = weeks[wk - 1], day = function (iso) { return new Date(at9(iso)).toLocaleDateString(LOCALE[lang], { day: 'numeric', month: 'short', timeZone: 'America/Lima' }); };
     $('#wk-n').textContent = t('study.wk', { n: wk });
-    $('#wk-of').textContent = t('study.of');
-    $('#wk-bar').innerHTML = weeks.map(function (w, i) { return '<li class="' + (i + 1 < wk ? 'past' : i + 1 === wk ? 'now' : '') + '" style="--i:' + i + '"></li>'; }).join('');
+    $('#wk-of').textContent = day(w[0]) + ' - ' + day(w[1]);
+    wkV.setAttribute('aria-valuetext', $('#wk-n').textContent + ', ' + $('#wk-of').textContent);
+    $$('#wk-bar li').forEach(function (li, i) { li.classList.toggle('on', i + 1 === wk); });
     $('#topics').innerHTML = ['alg', 'ari', 'geo', 'tri', 'fis', 'qui'].map(function (c) {
       var topics = (silabo[c] && silabo[c][wk - 1]) || []; if (!topics.length) return '';
-      return '<li><span class="tp-c">' + t('c.' + c) + '</span><span class="tp-t">' + esc(topics.join(' · ')) + '</span></li>';
+      return '<li><span class="tp-c">' + t('c.' + c) + '</span><span class="tp-t">' + esc(topics.join(', ')) + '</span></li>';
     }).join('');
     $('#wk-link').href = '/cepreuni?ciclo=pre&semana=' + wk;
-    mod.hidden = false;
   }
+  wkV.addEventListener('input', function () { if (weeks && silabo) { week(); anim($('#topics'), [{ opacity: .35 }, { opacity: 1 }], 180); } });
   // Si hay un plan guardado, el enlace al planificador muestra lo siguiente que toca.
   var COURSE = { aritmetica: 'c.ari', algebra: 'c.alg', geometria: 'c.geo', trigonometria: 'c.tri', fisica: 'c.fis', quimica: 'c.qui' };
   var COURSE_ES = { razonamientomatematico: 'R. Matemático', razonamientoverbal: 'R. Verbal', lenguaje: 'Lenguaje', literatura: 'Literatura', historia: 'Historia', geografia: 'Geografía', economia: 'Economía', filosofia: 'Filosofía', logica: 'Lógica', psicologia: 'Psicología', ingles: 'Inglés' };
@@ -529,11 +624,12 @@
     $('#plan-chip-t').textContent = txt;
     $('#plan-chip').hidden = false;
   }
-  function modules() { countdown(); library(); study(); planLink(); }
+  function modules() { countdown(); career(); quiz(); library(); study(); planLink(); }
   var asked = false;
   function loadModules() {
     if (asked) return; asked = true;
     fetch('/biblioteca/indice.json?v=20261104').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { index = d; library(); }).catch(function () {});
+    fetch('/cepreuni/calculadorapre/cortes.json?v=20261114').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { cuts = d; career(); }).catch(function () {});
     var s = document.createElement('script'); s.src = '/cepreuni/data/semanas.js?v=20261105'; s.async = true;
     s.onload = function () { try { var W = window.UNIVERSE_CEPREUNI_WEEKS; weeks = W.cycles.pre.weeks; silabo = W.silabo.pre; study(); } catch (e) {} };
     document.head.appendChild(s);
@@ -548,9 +644,13 @@
   }, { rootMargin: '0px 0px 60% 0px' }).observe($('#cepreuni'));
   setTimeout(loadModules, 3500);
   var reveal = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -15% 0px' });
-  $$('.pillar').forEach(function (p) { reveal.observe(p); });
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); reveal.unobserve(e.target); } });
+  }, { rootMargin: '99999px 0px -8% 0px' });
+  $$('.sec-t, .sec-l, .tile, .links li').forEach(function (el, i) {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    if (el.matches('.tile')) el.style.setProperty('--i', i % 2);
+    el.classList.add('pre'); reveal.observe(el);
+  });
   setInterval(countdown, 20000);
 
   apply();
