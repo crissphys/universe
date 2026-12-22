@@ -60,8 +60,7 @@ const pages=[
  {name:'Correcciones',desc:'Reporta una fórmula incorrecta, una nota mal registrada, una fuente dudosa o un error visual.',url:'/correcciones',keys:'error reporte corregir'},
  {name:'Contacto',desc:'Pide ayuda, reporta problemas técnicos o envía observaciones sobre el contenido.',url:'/contacto',keys:'ayuda soporte whatsapp'},
  {name:'Metodología editorial',desc:'Cómo Universe crea, revisa y corrige sus guías, calculadoras y recursos.',url:'/metodologia-editorial',keys:'editorial revision fuentes'},
- {name:'Quiénes somos',desc:'Criss Vásquez, fundador y director, y el equipo de Universe to Study.',url:'/quienessomos',keys:'autor creador equipo criss vasquez fundador nosotros'},
- {name:'Luhana Belén',desc:'Colaboradora editorial.',url:'/autores/luhana-belen',keys:'autora equipo'},
+ {name:'Quiénes somos',desc:'Criss Vásquez, fundador y director, y el equipo de Universe to Study.',url:'/quienessomos',keys:'autor creador equipo criss vasquez luhana belen autora fundador nosotros'},
  {name:'Términos y condiciones',desc:'Reglas claras para usar las herramientas, materiales y espacios comunitarios de Universe to Study.',url:'/terminos',keys:'legal reglas uso'},
  {name:'Política de privacidad',desc:'Qué información utiliza Universe to Study, para qué se usa y qué controles conserva cada usuario.',url:'/privacidad',keys:'legal datos cuenta'}
 ];
