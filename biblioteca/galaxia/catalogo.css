@@ -255,6 +255,34 @@ mark { background: color-mix(in oklab, var(--accent) 28%, transparent); color: v
 .fail p { margin: 0; color: var(--fg-2); }
 .fail button { height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); background: none; }
 
+/* ---------- Edición especial: panel propio a todo lo ancho, con los colores del orbital ---------- */
+.grid > .li-special { grid-column: 1 / -1; }
+.book.is-special {
+  --sp-violet: #7b16c9; --sp-orange: #ff7a12; --sp-gold: #ffd36a;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr); align-items: center; gap: clamp(16px, 4vw, 56px);
+  padding: clamp(16px, 4vw, 44px); border-radius: 22px; overflow: hidden; isolation: isolate; color: #fff;
+  border: 1.5px solid transparent;
+  background:
+    radial-gradient(60% 90% at 22% 50%, rgba(123, 22, 201, .42), transparent 70%) padding-box,
+    radial-gradient(45% 60% at 92% 8%, rgba(255, 122, 18, .2), transparent 70%) padding-box,
+    linear-gradient(#000, #000) padding-box,
+    conic-gradient(from var(--sp-turn, 0deg), var(--sp-violet), var(--sp-orange), var(--sp-gold), var(--sp-orange), var(--sp-violet), #2a0a47, var(--sp-violet)) border-box;
+  box-shadow: 0 30px 70px -30px rgba(123, 22, 201, .75);
+}
+@property --sp-turn { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.book.is-special.is-in { animation: sp-turn 9s linear infinite; }
+@keyframes sp-turn { to { --sp-turn: 360deg; } }
+.book.is-special .cover { border-radius: 12px; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 0 46px -6px rgba(255, 122, 18, .5); width: 100%; max-width: 340px; justify-self: center; aspect-ratio: 900 / 1273; }
+.book.is-special .book-meta { gap: 8px; justify-items: start; }
+.book.is-special .book-title { order: 0; font-size: clamp(28px, 6vw, 64px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+.book.is-special .book-series { white-space: normal; color: rgba(255, 255, 255, .72); font-size: clamp(12.5px, 1.6vw, 16px); }
+.book.is-special .book-col { color: rgba(255, 255, 255, .55); }
+.sp-badge { order: -2; padding: 5px 10px; border-radius: 999px; font: 500 10.5px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #1a0630; background: linear-gradient(90deg, #ffd36a, #ff7a12); }
+.sp-cta { display: inline-flex; gap: 8px; margin-top: 10px; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; color: #000; background: #fff; white-space: nowrap; }
+.book.is-special .flag { top: 12px; right: 12px; color: #ffd36a; background: rgba(255, 255, 255, .12); }
+.sheet-panel.is-special { box-shadow: 0 0 0 1.5px #ff7a12, 0 0 80px -10px #7b16c9; }
+@media (prefers-reduced-motion: reduce) { .book.is-special.is-in { animation: none; } }
+
 /* ---------- Page skeleton ---------- */
 .sk-col { padding-top: 72px; }
 .sk-line, .sk-tabs i, .skeleton .grid i, .skeleton .grid b { display: block; border-radius: 8px; background: linear-gradient(105deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%) 0 0 / 250% 100%; animation: shimmer 1.3s linear infinite; }

@@ -101,6 +101,7 @@
       const book = {
         n: books.length, id, title: b.title, series: b.series, driveUrl: b.url,
         image: did ? `https://drive.google.com/thumbnail?id=${did}&sz=w480` : b.image, fallback: did ? b.image : '',
+        special: !!b.special,
         alt: `Portada de ${b.title}`, author: b.author || '', col, group: grp, type, course: course || null, thumb: covers[b.image] || (did && covers[did]) || null,
         key: norm([b.title, b.series, gname, col.name, b.author || '', type === 'sol' ? 'solucionario' : ''].join(' '))
       };
@@ -209,7 +210,8 @@
   let eagerLeft = 4;
   function bookCard(b, opts = {}) {
     const li = el('li');
-    const btn = el('button', 'book');
+    const btn = el('button', b.special ? 'book is-special' : 'book');
+    if (b.special) li.className = 'li-special';
     btn.type = 'button';
     btn.dataset.id = b.id;
     btn.setAttribute('aria-label', `${b.title}, ${b.series}`);
@@ -218,8 +220,9 @@
     btn.innerHTML =
       `<span class="cover"${tint(b)}><img ${coverSrc(b, 'card')} alt="${esc([b.alt, b.series].filter(Boolean).join(', '))}" width="300" height="400" ${eager ? (eagerLeft === 3 ? 'fetchpriority="high"' : '') : 'loading="lazy"'} decoding="async"></span>` +
       (saved.has(b.id) ? `<span class="flag" aria-hidden="true">${ICON.star}</span>` : '') +
-      `<span class="book-meta"><span class="book-series">${highlight(b.series, nd)}</span><span class="book-title">${highlight(b.title, nd)}</span>` +
-      (opts.showCol ? `<span class="book-col">${b.col.number} · ${esc(b.col.name)}</span>` : '') + `</span>`;
+      `<span class="book-meta">` + (b.special ? '<span class="sp-badge">Edición especial</span>' : '') + `<span class="book-series">${highlight(b.series, nd)}</span><span class="book-title">${highlight(b.title, nd)}</span>` +
+      (opts.showCol ? `<span class="book-col">${b.col.number} · ${esc(b.col.name)}</span>` : '') +
+      (b.special ? '<span class="sp-cta">Abrir edición<span aria-hidden="true">→</span></span>' : '') + `</span>`;
     const img = btn.querySelector('img');
     const ok = () => img.parentNode.classList.add('is-ready');
     if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok, { once: true });
@@ -480,6 +483,7 @@
 
   function fillSheet(b, dir = 0) {
     current = b;
+    panel.classList.toggle('is-special', b.special);
     const i = ctxList.indexOf(b);
     const im = $('.sheet-cover img');
     const base = b.thumb && BASE + 'covers/' + encodeURI(b.thumb.t);

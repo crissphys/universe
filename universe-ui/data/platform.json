@@ -9505,6 +9505,19 @@
     "universe": [
       {
         "catalog": "PRIMEROS RESÚMENES",
+        "section": "EDICIÓN ESPECIAL",
+        "title": "Química",
+        "url": "https://drive.google.com/file/d/13S8yg4EyLQv4ZK4Oe77u4AjQOFY5RwLE/view?usp=drivesdk",
+        "image": "/biblioteca/universe/assets/primeros-resumenes-quimica-especial.webp",
+        "series": "Primeros Resúmenes · Edición especial",
+        "author": "Editorial Universe",
+        "upcoming": false,
+        "drivePreview": false,
+        "special": true,
+        "sourceTitle": "👽 PRIMEROS RESUMENES DE QUÍMICA - UNIVERSETOSTUDY.pdf"
+      },
+      {
+        "catalog": "PRIMEROS RESÚMENES",
         "section": "4TA EDICIÓN",
         "title": "Literatura",
         "url": "https://drive.google.com/file/d/19rJIvablCUoK0ofyI4WdPpOWJU-tDG2O/view?usp=drive_link",
