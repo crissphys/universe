@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261224-sx60';
+import {EXAMS, worth, round2, grade, nota, searchText, deskText, norm} from '/simulacrosuni/exams.js?v=20261224-sx61';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
 const VERSION = '20261224-sx60';
@@ -172,10 +172,10 @@ function cover(f) {
     <span class="sx-cv-tag">${f.tag}</span><span class="sx-cv-big">${f.big}</span>${f.cycle ? `<span class="sx-cv-cycle">${f.cycle}</span>` : ''}<span class="sx-cv-chip">${f.chip}</span></span>`;
 }
 // open: {href} para un enlace (continuar / resultados) o {attrs} para un botón (empezar). La portada entera es el control.
-function card(f, {title, meta, status, state, open, label, i, id}) {
+function card(f, {title, meta, status, state, open, label, i, id, ref, text}) {
   const aria = `aria-label="${label}: ${title.replace(/"/g, '')}"`;
   const ctl = open.href ? `<a class="sx-cv-link" href="${open.href}" ${aria}>` : `<button type="button" class="sx-cv-link" ${open.attrs} ${aria}>`;
-  return `<li class="sx-test sx-card" data-state="${state}" style="--i:${i}"${id ? ` id="${id}"` : ''}>${ctl}${cover(f)}${open.href ? '</a>' : '</button>'}
+  return `<li class="sx-test sx-card" data-state="${state}" data-ref="${ref}" data-text="${esc(norm(text))}" style="--i:${i}"${id ? ` id="${id}"` : ''}>${ctl}${cover(f)}${open.href ? '</a>' : '</button>'}
     <div class="sx-card-info"><h3>${title}</h3><p class="sx-meta">${meta}${status}</p></div></li>`;
 }
 function testRow(e, t, i, single) {
@@ -190,7 +190,7 @@ function testRow(e, t, i, single) {
     status = `<span class="sx-state is-done" data-score="${e.id}/${t.id}">Calificando…</span>`;
   }
   // Un simulacro es una sola prueba: la tarjeta lleva el nombre del simulacro, sin repetirlo.
-  return card(face(e, t), {title: single ? e.title : t.name, meta, status, state, open, label, i, id: single ? `g-${e.id}` : ''});
+  return card(face(e, t), {title: single ? e.title : t.name, meta, status, state, open, label, i, id: single ? `g-${e.id}` : '', ref: `${e.id}/${t.id}`, text: searchText(e, t)});
 }
 // Examen de desarrollo: sin clave ni límite de tiempo; lo corrige una IA sobre 20.
 function deskRow(x, i) {
@@ -201,8 +201,26 @@ function deskRow(x, i) {
     state = 'done'; label = 'Ver resultados'; open = {href: `#${Desk.GROUP.id}/${x.id}`};
     status = `<span class="sx-state is-done">${r.result?.complete ? `<b>${num(r.result.total)}</b>&nbsp;/ 20` : 'Por corregir'}</span>`;
   }
-  return card({type: 'desk', tag: 'Examen final', big: x.course.split(' · ')[0], cycle: x.id, chip: x.date}, {title: x.title, meta, status, state, open, label, i});
+  return card({type: 'desk', tag: 'Examen final', big: x.course.split(' · ')[0], cycle: x.id, chip: x.date}, {title: x.title, meta, status, state, open, label, i, ref: `${Desk.GROUP.id}/${x.id}`, text: deskText(Desk.GROUP, x)});
 }
+// Buscador: filtra las tarjetas de la lista; el texto se conserva al volver de una prueba.
+const form = document.querySelector('.sx-search'), box = $('input', form);
+function search() {
+  const words = norm(box.value).split(/\s+/).filter(Boolean);
+  let found = 0;
+  for (const g of $$('.sx-group:not([data-week])')) {
+    let any = 0;
+    for (const c of $$('.sx-test', g)) { const ok = words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; any += ok; }
+    g.hidden = !any; found += any;
+  }
+  root.classList.toggle('is-searching', !!words.length);
+  $('.search-count', form).textContent = words.length ? found : '';
+  $('.search-clear', form).hidden = !box.value;
+  const none = $('.sx-none'); if (none) none.hidden = !!found;
+}
+box.addEventListener('input', () => { root.classList.add('is-still'); search(); });
+form.addEventListener('submit', ev => { ev.preventDefault(); box.blur(); });
+$('.search-clear', form).addEventListener('click', () => { box.value = ''; search(); box.focus(); });
 function home() {
   document.title = 'Simulacros UNI con tiempo y clave · UNIverse to Study';
   let i = 0;
@@ -228,7 +246,8 @@ function home() {
   }).join('') + (sims.length ? `<section class="sx-group sx-group--sims" aria-labelledby="g-sims">
       <header class="sx-group-head"><span class="sx-kind">Práctica</span><h2 id="g-sims">Simulacros</h2></header>
       <ol class="sx-tests">${sims.map(e => testRow(e, e.tests[0], i++, true)).join('')}</ol></section>` : '') + desk + years;
-  root.innerHTML = `${resume}<div class="sx-groups"><section class="sx-group sx-week" data-week aria-label="Mejores de la semana" hidden></section>${groups}</div>`;
+  root.innerHTML = `${resume}<div class="sx-groups"><section class="sx-group sx-week" data-week aria-label="Mejores de la semana" hidden></section>${groups}</div><p class="sx-none" role="status" hidden>Sin resultados.</p>`;
+  search();
   week();
   // Puntajes: calificar necesita la clave (un módulo grande por prueba). Se guarda el resultado en el registro y se
   // reutiliza mientras no cambie la versión del simulador, así volver a la lista no vuelve a cargar los datos.
@@ -434,7 +453,15 @@ async function results(e, t, d) {
       <div class="sx-list">${d.questions.map((_, i) => `<article class="sx-card sx-card--review is-${stateOf(i)}" id="sx-q${i + 1}" data-state="${stateOf(i)}">${questionHTML(d, e, t, i, r.answers[i], true)}</article>`).join('')}</div>
     </section>
     <div class="sx-again"><a class="sx-btn sx-btn--primary" href="#">Volver a los simulacros</a><button type="button" class="sx-btn" data-act="retake" data-exam="${e.id}" data-test="${t.id}">Volver a rendir</button></div>`;
-  typeset(root); fitMath(root); fitOptions(root); fitFigures(root);
+  // Por partes: componer las fórmulas de 100 preguntas de una vez congelaba la página.
+  (async () => {
+    let t0 = performance.now();
+    for (const c of $$('.sx-card--review')) {
+      if (!c.isConnected) return;
+      typeset(c); fitMath(c); fitOptions(c); fitFigures(c);
+      if (performance.now() - t0 > 12) { await new Promise(ok => setTimeout(ok)); t0 = performance.now(); }
+    }
+  })();
   countUp($('[data-count-to]'), g.score);
   goal(e, t, g);
   sync(e, t).then(s => {
@@ -619,8 +646,9 @@ async function route() {
   document.body.classList.toggle('sx-focus', !!r);
   if (!r) {
     home();
-    // Desde los botones del inicio (#id del examen): lleva a su tarjeta y la resalta un momento.
-    const target = e && !t && document.getElementById('g-' + e.id);
+    // Desde el inicio (#id del examen o #examen/prueba): lleva a su tarjeta y la resalta un momento.
+    const target = tid ? $(`[data-ref="${CSS.escape(eid)}/${CSS.escape(tid)}"]`) : e && document.getElementById('g-' + e.id);
+    if (target?.hidden) { box.value = ''; search(); }
     if (target) { const card = target.closest('.sx-test, .sx-group') || target; card.scrollIntoView({block: 'center', behavior: reduced.matches ? 'auto' : 'smooth'}); card.classList.add('is-target'); setTimeout(() => card.classList.remove('is-target'), 1800); }
     return;
   }

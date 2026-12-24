@@ -127,6 +127,7 @@
     'r.pages': ['Páginas', 'Pages', 'Seiten', 'Páginas'],
     'r.books': ['Libros', 'Books', 'Bücher', 'Livros'],
     'r.exams': ['Exámenes CEPREUNI', 'CEPREUNI exams', 'CEPREUNI-Prüfungen', 'Exames CEPREUNI'],
+    'r.sims': ['Simulacros', 'Mock exams', 'Probeprüfungen', 'Simulados'],
     'r.rank': ['Ranking CEPREUNI', 'CEPREUNI ranking', 'CEPREUNI-Rangliste', 'Ranking CEPREUNI'],
     'r.code': ['Ver el puesto de {x}', 'See the rank of {x}', 'Rang von {x} ansehen', 'Ver a posição de {x}'],
     'r.name': ['Buscar «{x}» en el ranking', 'Find “{x}” in the ranking', '„{x}“ in der Rangliste suchen', 'Buscar “{x}” no ranking'],
@@ -337,6 +338,22 @@
       .catch(function () { examsLoading = null; });
     return examsLoading;
   }
+  // simulacros uno por uno: la misma lista y el mismo texto de búsqueda que /simulacrosuni
+  var sims = [], simsLoading = null;
+  function loadSims() {
+    if (!simsLoading) simsLoading = Promise.all([import('/simulacrosuni/exams.js?v=20261224-sx61'), import('/simulacrosuni/data/calculo-fc/index.js?v=20261218-sx53')])
+      .then(function (m) {
+        m[0].EXAMS.forEach(function (e) { e.tests.forEach(function (x) {
+          var one = e.tests.length === 1;
+          sims.push({ id: e.id + '/' + x.id, t: one ? e.title : x.name, s: (one || e.byYear ? e.kind : e.title) + ' · ' + x.count + ' preguntas', h: norm(m[0].searchText(e, x)) });
+        }); });
+        var g = m[1].GROUP;
+        m[1].FINALS.forEach(function (x) { sims.push({ id: g.id + '/' + x.id, t: x.title, s: g.kind, h: norm(m[0].deskText(g, x)) }); });
+        if (input.value.trim()) render();
+      })
+      .catch(function () { sims = []; simsLoading = null; });
+    return simsLoading;
+  }
   function isCode(q) { return /^\d{6,8}[a-z]?$/i.test(q); }
   function hl(text, words) {
     var w = words.filter(function (x) { return x.length > 1; })[0], n = norm(text), i = w ? n.indexOf(w) : -1;
@@ -365,6 +382,9 @@
     if (pages.length) html += '<div class="r-group">' + t('r.pages') + '</div>';
     pages.forEach(function (p) { current.push({ href: p[0] }); html += item(current.length - 1, pageIcon(p), hl(pageTitle(p), words), esc(t(p[2]))); });
     if (nq.length > 1) {
+      var tests = sims.filter(function (x) { return words.every(function (w) { return x.h.indexOf(w) >= 0; }); });
+      if (tests.length) html += '<div class="r-group">' + t('r.sims') + ' · ' + tests.length + '</div>';
+      tests.forEach(function (x) { current.push({ href: '/simulacrosuni#' + x.id }); html += item(current.length - 1, pageIcon([0, 0, 0, 'exam']), hl(x.t, words), esc(x.s)); });
       var hits = exams.filter(function (x) { return words.every(function (w) { return x.h.indexOf(w) >= 0; }); });
       if (hits.length) html += '<div class="r-group">' + t('r.exams') + ' · ' + hits.length + '</div>';
       hits.slice(0, 8).forEach(function (x) {
@@ -420,11 +440,11 @@
     input.setAttribute('aria-activedescendant', opts[sel].id);
   }
   input.addEventListener('focus', function () {
-    loadBooks(); loadExams(); render();
+    loadBooks(); loadExams(); loadSims(); render();
     // en teléfono el buscador sube bajo la cabecera para que los resultados (que abren hacia abajo) no queden tapados
     if (innerWidth < 1000) setTimeout(function () { form.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
   });
-  input.addEventListener('input', function () { loadBooks(); loadExams(); renderSoon(); });
+  input.addEventListener('input', function () { loadBooks(); loadExams(); loadSims(); renderSoon(); });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(); move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }

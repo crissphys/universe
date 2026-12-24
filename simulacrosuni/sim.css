@@ -23,6 +23,12 @@ body.sx-focus .sx-hero, body.sx-focus .foot, body.sx-focus .top { display: none;
 .sx { outline: none; }
 .sx-loading { color: var(--fg-2); padding: 40px 0; }
 
+/* ---------- Buscador ---------- */
+.sx-search { display: block; max-width: 560px; margin-top: 24px; }
+.sx-none { margin: 0; padding: 8px 0 40px; color: var(--fg-2); }
+.is-searching .sx-week, .is-searching .sx-resume { display: none; }
+.is-still .sx-test { animation: none; }
+
 /* ---------- Continuar ---------- */
 .sx-resume {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 14px;

@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="/biblioteca/galaxia/catalogo.css?v=20261122c">
-  <link rel="stylesheet" href="/simulacrosuni/sim.css?v=20261224-sx60">
+  <link rel="stylesheet" href="/simulacrosuni/sim.css?v=20261224-sx61">
   <script>document.documentElement.classList.add('js')</script>
-  <script type="module" src="/simulacrosuni/sim.js?v=20261224-sx60"></script>
+  <script type="module" src="/simulacrosuni/sim.js?v=20261224-sx61"></script>
 <link rel="stylesheet" href="/assets/theme/theme.css?v=20261122d">
 <script src="/assets/theme/theme.js?v=20261122"></script>
 </head>
@@ -39,6 +39,15 @@
       <a class="crumb" href="/admision">Admisión</a>
       <h1 id="hero-title"><span class="w">Simulacros</span> <em class="w">UNI</em></h1>
       <p class="sx-count" data-count hidden><b data-count-n>0</b> <span data-count-label></span></p>
+      <form class="search sx-search" role="search" autocomplete="off">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg>
+          <label class="sr-only" for="q">Buscar simulacro por examen, ciclo o curso</label>
+          <input id="q" type="search" placeholder="Buscar simulacro" enterkeyhint="search" spellcheck="false">
+          <output class="search-count" for="q"></output>
+          <button class="search-clear" type="button" aria-label="Borrar búsqueda" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg></button>
+        </div>
+      </form>
     </section>
 
     <div class="wrap sx-wrap">
