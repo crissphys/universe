@@ -126,16 +126,16 @@ export const EXAMS = [
 ];
 
 // ─── Buscador ───
-// Texto por el que se encuentra cada prueba (en /simulacrosuni y en el buscador del inicio), con las formas en que se suele escribir.
+// Se busca por inicio de palabra (" " + palabra; "ien" no debe dar "razonamiento"). Texto de cada prueba (en /simulacrosuni y en el buscador del inicio), con las formas en que se suele escribir.
 const ALIAS = [
   [/CEPRE/, 'cepreuni'], [/^1\.ª pr|^1\.er/, '1pc pc1 1ra 1er primera primer pc'], [/^2\.ª pr|^2\.º/, '2pc pc2 2da 2do segunda segundo pc'],
   [/^5\.ª PC/, '5pc pc5 5ta quinta pc'], [/^IEN/, 'examen'], [/^Aptitud/, 'razonamiento matematico verbal']
 ];
 export const searchText = (e, t) => {
   const s = [e.kind, e.title, e.short, e.tag, t.name, t.order].filter(Boolean).join(' ');
-  return `simulacro ${s} ${ALIAS.filter(([re]) => re.test(t.name) || re.test(s)).map(a => a[1]).join(' ')}`;
+  return ` simulacro ${s} ${ALIAS.filter(([re]) => re.test(t.name) || re.test(s)).map(a => a[1]).join(' ')}`;
 };
-export const deskText = (g, x) => `simulacro ${g.kind} ${g.title} ${x.title} ${x.course} ${x.date} final desarrollo`;
+export const deskText = (g, x) => ` simulacro ${g.kind} ${g.title} ${x.title} ${x.course} ${x.date} final desarrollo`;
 export const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 // ─── Calificación ───

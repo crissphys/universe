@@ -2,7 +2,7 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota, searchText, deskText, norm} from '/simulacrosuni/exams.js?v=20261224-sx61';
+import {EXAMS, worth, round2, grade, nota, searchText, deskText, norm} from '/simulacrosuni/exams.js?v=20261224-sx62';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
 const VERSION = '20261224-sx60';
@@ -210,7 +210,7 @@ function search() {
   let found = 0;
   for (const g of $$('.sx-group:not([data-week])')) {
     let any = 0;
-    for (const c of $$('.sx-test', g)) { const ok = words.every(w => c.dataset.text.includes(w)); c.hidden = !ok; any += ok; }
+    for (const c of $$('.sx-test', g)) { const ok = words.every(w => c.dataset.text.includes(' ' + w)); c.hidden = !ok; any += ok; }
     g.hidden = !any; found += any;
   }
   root.classList.toggle('is-searching', !!words.length);
