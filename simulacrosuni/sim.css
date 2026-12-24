@@ -186,6 +186,7 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 .sx-table { border-collapse: collapse; margin: 14px auto; font-size: 16px; font-variant-numeric: tabular-nums; }
 .sx-table th, .sx-table td { border: 1px solid var(--line-2); padding: 6px 18px; text-align: center; }
 .sx-table th { font-weight: 600; background: rgba(var(--ink), .04); }
+@media (max-width: 480px) { .sx-tablewrap .sx-table { font-size: 14.5px; } .sx-tablewrap .sx-table :is(td, th) { padding: 7px 8px; } }
 
 /* figuras SVG sobre el papel blanco del cuadernillo, en ambos temas */
 .sx-fig { margin: 16px auto; width: fit-content; max-width: 100%; padding: 12px; border-radius: 14px; background: var(--paper); }

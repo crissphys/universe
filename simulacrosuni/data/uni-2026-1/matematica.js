@@ -197,7 +197,7 @@ export default {
     {
       q: R`Determine el conjunto solución \((x;y)\in\mathbb{R}^2\), con \(x\gt 1\), tal que verifiquen el siguiente sistema de ecuaciones
         \[\begin{aligned}(\ln(x))\cdot\operatorname{sen}(y)&=-1\\ (\ln(x))\cdot\cos(y)&=0\end{aligned}\]`,
-      o: [R`\(\left\{x=ke+1,\ k\in\mathbb{Z}\ \wedge\ y=\dfrac{3\pi}{2}\right\}\)`, R`\(\left\{x=2ke,\ k\in\mathbb{Z}\ \wedge\ y=\dfrac{11\pi}{2}\right\}\)`, R`\(\left\{x=ke,\ k\in\mathbb{Z}\ \wedge\ y\in\left\{\dfrac{11\pi}{2};\dfrac{15\pi}{2}\right\}\right\}\)`, R`\(\left\{x=e\ \wedge\ y=(8k-5)\dfrac{\pi}{2},\ k\in\mathbb{Z}\right\}\)`, R`\(\left\{x=e\ \wedge\ y=(4k-1)\dfrac{\pi}{2},\ k\in\mathbb{Z}\right\}\)`],
+      o: [R`\(\left\{x=ke+1,\ k\in\mathbb{Z}\wedge y=\dfrac{3\pi}{2}\right\}\)`, R`\(\left\{x=2ke,\ k\in\mathbb{Z}\wedge y=\dfrac{11\pi}{2}\right\}\)`, R`\(\left\{x=ke,\ k\in\mathbb{Z}\wedge y\in\left\{\tfrac{11\pi}{2};\tfrac{15\pi}{2}\right\}\right\}\)`, R`\(\left\{x=e\wedge y=(8k-5)\dfrac{\pi}{2},\ k\in\mathbb{Z}\right\}\)`, R`\(\left\{x=e\wedge y=(4k-1)\dfrac{\pi}{2},\ k\in\mathbb{Z}\right\}\)`],
       cols: 1
     },
     {

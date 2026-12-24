@@ -33,7 +33,7 @@ export default {
       q: R`Existe una fracción \(\dfrac{a}{b}\), tal que satisface
         \[\frac{a}{b}=0{,}\overgroup{bcdefa}\]
         donde \(a,b,c,d,e\) y \(f\) son números naturales de una cifra.<br>Si
-        \[M=a+\cfrac{1}{b+\cfrac{1}{c}}\quad\text{y}\quad N=d+\cfrac{1}{e+\cfrac{1}{f}}\]
+        \[M=a+\cfrac{1}{b+\cfrac{1}{c}}\ \text{ y }\ N=d+\cfrac{1}{e+\cfrac{1}{f}}\]
         determine \((8M+17N)\).`,
       o: ['57', '87', '97', '107', '117']
     },
@@ -104,7 +104,7 @@ export default {
     },
     {
       q: R`Se tiene la ecuación matricial
-        \[A^{-1}XA^{-1}=I,\quad I\ \text{matriz identidad;}\]
+        \[A^{-1}XA^{-1}=I,\ \ I\text{ matriz identidad;}\]
         \[A=\begin{bmatrix}1&2\\0&3\end{bmatrix}\]
         Halle \(X+9X^{-1}\).<br>Dé como respuesta la suma de sus elementos.`,
       o: ['15', '16', '18', '19', '20']

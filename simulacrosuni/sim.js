@@ -2,10 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261223-sx56';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261223-sx57';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
-const VERSION = '20261223-sx56';
+const VERSION = '20261223-sx57';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -82,14 +82,26 @@ function typeset(el) {
     host.classList.add('sx-nobr'); host.append(punct); next.data = next.data.slice(punct.length);
   }
 }
-// Una fórmula en bloque más ancha que la pantalla se reduce hasta 80 %; si aún no cabe, se desplaza (CSS).
+// En la primera visita las fuentes de KaTeX llegan después de componer: se vuelve a medir cuando están listas.
+function fitWithFonts(fit) {
+  fit();
+  if (document.fonts.status === 'loading') document.fonts.ready.then(fit);
+}
+// Una fórmula en bloque más ancha que la pantalla se reduce hasta 66 % (unos 13 px); si aún no cabe, se desplaza (CSS).
 function fitMath(scope) {
-  for (const k of $$('.katex-display', scope)) if (k.scrollWidth > k.clientWidth + 2) k.style.fontSize = Math.max(.8, k.clientWidth / k.scrollWidth) + 'em';
+  fitWithFonts(() => {
+    for (const k of $$('.katex-display', scope)) {
+      k.style.fontSize = '';
+      if (k.scrollWidth > k.clientWidth) k.style.fontSize = Math.max(.66, k.clientWidth / k.scrollWidth * .99) + 'em';
+    }
+  });
 }
 // Las fórmulas de las alternativas no se parten (CSS). Si una no cabe en su columna, el grupo pasa a lista;
 // si ni así cabe, todo el grupo se reduce por igual (hasta 80 %); si aún falta, esa fórmula se parte donde KaTeX lo permite y, en último caso, se desplaza.
-function fitOptions(scope) {
+function fitOptions(scope) { fitWithFonts(() => fitOptionsNow(scope)); }
+function fitOptionsNow(scope) {
   const over = b => b.scrollWidth > b.clientWidth + 2;
+  for (const t of $$('.sx-otext', scope)) { t.style.fontSize = ''; t.classList.remove('sx-otext--wrap'); }
   for (const box of $$('.sx-opts--cols', scope)) if ($$('.sx-opt', box).some(over)) box.classList.replace('sx-opts--cols', 'sx-opts--list');
   for (const box of $$('.sx-opts', scope)) {
     const opts = $$('.sx-opt', box).filter(b => $('.sx-otext', b));
