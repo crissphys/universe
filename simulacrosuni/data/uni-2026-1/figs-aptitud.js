@@ -7,14 +7,14 @@ const quarter = (x, y, v) => circle(x, y, 44) + thin(`M${x - 44} ${y}h88M${x} ${
 const quarters = [[50, 50, [3, 8, 6, 18]], [152, 50, ['a', 10, 7, 13]], [254, 50, ['b', 6, 12, 18]], [101, 148, [6, 'c', 14, 16]], [203, 148, ['d', 3, 9, 12]]];
 const phones = [['Samsung', 75, 50], ['OPPO', 25, 50], ['Xiaomi', 50, 25], ['iPhone', 50, 75]];
 const rooms = [['A', 20, 10], ['B', 15, 15], ['C', 10, 20], ['Total', 45, 45]];
-const wheel = [r => `M${-r * .7} ${-r * .7}L${r * .7} ${r * .7}M${r * .7} ${-r * .7}L${-r * .7} ${r * .7}`, r => `M${-r * .96} ${r * .28}L${r * .42} ${-r * .9}M${-r * .42} ${r * .9}L${r * .96} ${-r * .28}`, r => `M${-r} 0H${r}M0 ${-r}V${r}`, r => `M${r * .96} ${r * .28}L${-r * .42} ${-r * .9}M${r * .42} ${r * .9}L${-r * .96} ${-r * .28}`, r => `M${-r * .7} ${r * .7}L${r * .7} ${-r * .7}`];
+const wheel = [r => `M${-r * .7} ${-r * .7}L${r * .7} ${r * .7}M${r * .7} ${-r * .7}L${-r * .7} ${r * .7}`, r => `M${-r} ${-r * .05}L${r * .57} ${-r * .82}M${-r * .8} ${r * .6}L${r * .99} ${-r * .15}`, r => `M${-r} 0H${r}M0 ${-r}V${r}`, r => `M${-r * .61} ${-r * .79}L${r} ${-r * .05}M${-r * .98} ${-r * .18}L${r * .8} ${r * .6}`, r => `M${-r * .7} ${r * .7}L${r * .7} ${-r * .7}`];
 const board = [[{ 1: 'O', 3: 'X' }, { 1: 'O', 3: 'O' }, { 1: 'O', 3: 'X' }], [{ 0: 'O', 6: 'X' }, { 0: 'X', 6: 'X' }, { 0: 'X', 6: 'O' }], [null, { 2: 'O', 4: 'X' }, { 2: 'O', 4: 'X' }]];
 const uni = [{ 1: 'O', 3: 'O' }, { 0: 'X', 6: 'O' }, { 2: 'X', 4: 'O' }, { 2: 'X', 4: 'X' }, { 2: 'O', 4: 'O' }];
 const faces = [{ 0: 'O', 1: ':)', 3: 'X' }, { 3: 'O', 4: 'X', 5: ':)' }, { 5: 'X', 6: 'O', 7: ':)' }, { 4: 'X', 5: ':)', 7: 'O' }, { 1: ':)', 3: 'X', 8: 'O' }];
 const faceOpts = [{ 4: 'X', 5: ':)', 7: 'O' }, { 2: 'O', 3: 'X', 5: ':)' }, { 4: 'X', 5: ':)' }, { 4: 'X', 5: 'O', 8: ':)' }, { 4: 'X', 5: ':)', 8: 'O' }];
 
 export default {
-  h02: svg(220, 160, 'Pentágono con un círculo blanco en el vértice superior izquierdo y un círculo negro en el vértice inferior.', poly(pent) + circle(80, 35, 8) + dot(110, 131, 8), 240),
+  h02: svg(220, 160, 'Pentágono con un círculo blanco en el vértice superior izquierdo y un círculo negro en el vértice inferior.', poly(pent) + circle(85, 43, 11) + dot(110, 120, 10.5), 240),
   h03: svg(330, 236, 'Cuatro arreglos de casillas: 4 sobre 7 da 33; 2 sobre 5 da 21; 2 sobre 9 da x; 3 sobre 6 da 27.', boxes.map(([a, b, c], i) => {
     const x = 10 + (i % 2) * 170, y = 8 + Math.floor(i / 2) * 118;
     return rect(x, y, 66, 96) + path(`M${x} ${y + 48}h66`) + rect(x + 66, y + 20, 56, 56) + text(x + 33, y + 31, a, { o: 20 }) + text(x + 33, y + 79, b, { o: 20 }) + (c === 'x' ? it : text)(x + 94, y + 55, c, { o: 20 });

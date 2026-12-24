@@ -1,6 +1,6 @@
 // Admisión UNI 2025-2 · Tercera prueba: Física y Química.
 // Transcripción pregunta por pregunta del cuadernillo del examen, en su orden, cotejada con otras cuatro versiones. Las figuras se dibujan en SVG (figs-fisica-quimica.js).
-import FIGS from './figs-fisica-quimica.js?v=2';
+import FIGS from './figs-fisica-quimica.js?v=3';
 const R = String.raw;
 const seq = 'Marque la alternativa que contenga la secuencia correcta.';
 

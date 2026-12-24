@@ -16,7 +16,7 @@ export default {
     it(30, 57, 'Q', { o: 19 }) + it(366, 57, 'P', { o: 19 }) + text(34, 80, '800 W', { o: 17 }) + text(368, 80, '50 W', { o: 17 }) + heat(115) + heat(259) + text(120, 129, 'Pérdidas', { o: 17 }) + text(264, 129, 'Pérdidas', { o: 17 })),
   f03: svg(400, 190, 'Lente bicóncava sobre un eje horizontal. Del punto C, a la izquierda, sale un radio de 14 cm hasta una cara; del punto C′, a la derecha, un radio de 9 cm hasta la otra.',
     `<path d="M168 14H232Q208 95 232 176H168Q192 95 168 14Z" fill="${GRAY}" fill-opacity=".6"/>` + path('M168 14H232Q208 95 232 176H168Q192 95 168 14Z') + thin('M10 95H390') + dot(34, 95) + dot(342, 95) +
-    path('M34 95L177 54M342 95L223 138', 'stroke-width="1.6"') + text(98, 62, '14 cm') + text(292, 136, '9 cm') + it(34, 115, 'C') + it(346, 84, 'C′')),
+    path('M34 95L177 54M342 95L226 153', 'stroke-width="1.6"') + text(98, 62, '14 cm') + text(304, 146, '9 cm') + it(34, 115, 'C') + it(350, 116, 'C′')),
   f08: svg(370, 236, 'Gráfica de posición x en metros contra tiempo t en segundos. El móvil 2 describe una parábola que sale de x = 4, llega al máximo x = 8 en t = 4 y corta al eje t. El móvil 1 es una recta que sale de x = 4 y corta al eje t en el mismo punto.',
     axes(46, 200, 360, 14) + path('M46 120Q180.4 -73.1 314.9 200') + path('M46 120L314.9 200L340 207.5') + dash('M46 40H157.4V200') +
     text(34, 45, 8) + text(34, 125, 4) + text(157, 218, 4) + text(66, 20, '<tspan font-style="italic">x</tspan> (m)', { a: 'start' }) + text(352, 190, '<tspan font-style="italic">t</tspan> (s)') + num(110, 157, 1) + num(256, 74, 2)),
@@ -29,7 +29,7 @@ export default {
     ground(20, 320, 236) + path('M20 236L300 25') + arc(20, 236, 48, 0, 37) + text(86, 228, '37°') +
     `<g transform="translate(150 138) rotate(-37)"><rect x="-26" y="-40" width="52" height="40" fill="${GRAY}" stroke="currentColor"/>${it(0, -14, 'm', { o: 19 })}${arrow(26, -20, 88, -20, 2)}</g>` + vec(196, 52, 'F') + arrow(52, 34, 52, 92) + vec(70, 68, 'g')),
   f19: svg(360, 190, 'Bloque apoyado en una superficie horizontal; en su lado derecho actúa la fuerza F, dirigida hacia arriba y a la derecha. Se indican los ejes X e Y.',
-    ground(16, 340, 160) + rect(130, 112, 80, 48, `style="fill:${GRAY}"`) + arrow(210, 136, 210, 20, 1.3) + arrow(210, 136, 336, 136, 1.3) + arrow(210, 136, 258, 40, 2.2) + vec(278, 48, 'F') +
+    ground(16, 340, 160) + rect(130, 112, 80, 48, `style="fill:${GRAY}"`) + arrow(210, 136, 210, 20, 1.3) + path('M210 136H336', 'stroke-width="1.3"') + arrow(210, 136, 308, 102, 2.2) + vec(326, 98, 'F') +
     arrow(36, 90, 36, 48, 1.5) + arrow(36, 90, 78, 90, 1.5) + it(36, 40, 'Y', { o: 15 }) + it(89, 95, 'X', { o: 15 })),
   f20: svg(370, 220, 'Proyectil 1 lanzado desde el origen con rapidez v0 y ángulo θ; proyectil 2 lanzado horizontalmente desde lo alto del eje y con la misma rapidez. Ambos llegan al punto P del eje x.',
     axes(44, 184, 360, 14) + path('M44 184Q176 52 308 184M44 52Q176 52 308 184') + dot(44, 184, 4) + dot(44, 52, 4) + dot(308, 184, 4) + arrow(44, 184, 92, 136, 2.2) + arrow(44, 52, 112, 52, 2.2) + square([44, 52], [44, 184], [300, 52], 10) +
