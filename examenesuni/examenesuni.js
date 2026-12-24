@@ -17,7 +17,7 @@
   const ARROW = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>';
   const PREV = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>';
 
-  const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
+  const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}-rj${w < 600 ? "-l70" : ""}`;
   const view = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/view`;
   const pubRank = p => { const i = PUB_ORDER.indexOf(p); return i < 0 ? 99 : i; };
   const kindRank = t => { const i = KIND_ORDER.indexOf(t); return i < 0 ? 50 : i; };

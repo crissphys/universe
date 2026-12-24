@@ -28,7 +28,7 @@
   const drive = it => (it.f ? `https://drive.google.com/drive/folders/${it.i}` : `https://drive.google.com/file/d/${it.i}/view`);
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
   const wide = it => it.k === 'video' || it.k === 'clase'; // diapositivas y videos son 16:9; lo demás, hojas verticales
-  const thumbOf = it => (it.k === 'video' ? `https://i.ytimg.com/vi/${it.i}/mqdefault.jpg` : it.f ? '' : `https://drive.google.com/thumbnail?id=${it.i}&sz=w${wide(it) ? 400 : 320}`);
+  const thumbOf = it => (it.k === 'video' ? `https://i.ytimg.com/vi/${it.i}/mqdefault.jpg` : it.f ? '' : `https://drive.google.com/thumbnail?id=${it.i}&sz=w${wide(it) ? 400 : 320}-rj-l70`);
   const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
   const long = s => { const h = Math.floor(s / 3600), m = Math.round(s / 60) % 60; return h ? `${h} h ${m} min` : `${Math.max(1, Math.round(s / 60))} min`; };
   const weekText = it => (it.w ? `Semana ${it.w}${it.p ? (it.k === 'video' ? ` · Parte ${it.p}` : `.${it.p}`) : ''}` : '');

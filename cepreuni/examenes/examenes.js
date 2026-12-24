@@ -27,7 +27,7 @@
   const CHEV = d => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${d}"/></svg>`;
   const PREV = CHEV('M12.5 4.5 7 10l5.5 5.5'), NEXT = CHEV('M7.5 4.5 13 10l-5.5 5.5');
 
-  const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
+  const thumb = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}-rj${w < 600 ? "-l70" : ""}`;
   const roman = s => s.replace(/(\d{4})-(II|I)\b/gi, (_, y, r) => `${y}-${r.length}`);
 
   // "2023-1 (MÁS SOLUCIONARIO)" → { cycle:'2023-1', key:20231, tags:['Solucionario'] }

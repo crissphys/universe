@@ -44,7 +44,7 @@ html.is-locked { overflow: hidden; }
 .x-nav svg { width: 16px; height: 16px; }
 
 .x-railbox { margin-inline: calc(var(--gutter) * -1); }
-.x-rail { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; padding: 4px var(--gutter) 8px; }
+.x-rail { content-visibility: auto; contain-intrinsic-size: auto 320px; display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: none; padding: 4px var(--gutter) 8px; }
 .x-rail::-webkit-scrollbar { display: none; }
 .x-rail li { flex: none; width: clamp(138px, 38vw, 184px); scroll-snap-align: start; }
 .x-grid { display: grid; gap: 28px 16px; grid-template-columns: repeat(auto-fill, minmax(min(46%, 168px), 1fr)); padding-top: 4px; }
