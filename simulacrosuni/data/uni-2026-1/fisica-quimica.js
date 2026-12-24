@@ -1,6 +1,6 @@
 // Admisión UNI 2026-1 · Tercera prueba: Física y Química.
 // Transcripción pregunta por pregunta del cuadernillo del examen, cotejada con otras cuatro versiones. Las figuras se dibujan en SVG (figs-fisica-quimica.js).
-import FIGS from './figs-fisica-quimica.js?v=1';
+import FIGS from './figs-fisica-quimica.js?v=2';
 const R = String.raw;
 const vf = 'Marque la alternativa que contenga la secuencia correcta.';
 const right = 'Marque la alternativa que contenga las proposiciones correctas.';

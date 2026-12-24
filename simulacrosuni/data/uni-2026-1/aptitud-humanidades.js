@@ -1,6 +1,6 @@
 // Admisión UNI 2026-1 · Primera prueba: Aptitud Académica y Humanidades.
 // Transcripción pregunta por pregunta del cuadernillo del examen, en su orden, cotejada con otras cuatro versiones. Las figuras se dibujan en SVG (figs-aptitud.js).
-import FIGS from './figs-aptitud.js?v=1';
+import FIGS from './figs-aptitud.js?v=2';
 const R = String.raw;
 const vf = 'Marque la alternativa que contenga la secuencia correcta.';
 const suf = ['la información I por sí sola es suficiente.', 'la información II por sí sola es suficiente.', 'se requieren ambas informaciones.', 'cada información por sí sola es suficiente.', 'las informaciones dadas son insuficientes.'];

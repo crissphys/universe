@@ -2,39 +2,40 @@
 import { GRAY, svg, path, thin, dash, poly, circle, dot, text, it, sub, arrow, axes, arc, at, square } from '../figkit.js?v=1';
 
 const m = p => p.map(v => v.toFixed(1)).join(' '), L = (...p) => `M${p.map(m).join('L')}`;
-// Pregunta 12: y = 6x − x² entre (0; 0) y (3; 9), 42 px por unidad en x y 18 px en y.
-const plot = (x0, k) => { const X = x => x0 + 42 * x, Y = y => 212 - 18 * y; return axes(x0, 212, x0 + 158, 16) + path(`M${X(0)} ${Y(0)}Q${X(1.5)} ${Y(9)} ${X(3)} ${Y(9)}`) + path(`M${X(0)} ${Y(0)}L${X(3)} ${Y(9)}`, 'stroke-width="1.6"') + dot(X(3), Y(9), 3) + k(X, Y) +
-  text(X(3) - 4, Y(9) - 9, '(3; 9)', { o: 14 }) + it(X(0) + 4, 10, 'y', { o: 15 }) + it(x0 + 156, 228, 'x', { o: 15 }); };
+// Pregunta 12: y = 6x − x² entre (0; 0) y (3; 9), 46 px por unidad en x y 19 px en y.
+const plot = (x0, k) => { const X = x => x0 + 46 * x, Y = y => 226 - 19 * y; return axes(x0, 226, x0 + 180, 8) + path(`M${X(0)} ${Y(0)}Q${X(1.5)} ${Y(9)} ${X(3)} ${Y(9)}`, 'stroke-width="2"') + path(`M${X(0)} ${Y(0)}L${X(3)} ${Y(9)}`, 'stroke-width="2"') + dot(X(3), Y(9)) +
+  text(X(3) + 7, Y(9) + 6, '(3; 9)', { a: 'start', o: 19 }) + it(x0 + 8, Y(10) - 2, 'y = 6x − x²', { a: 'start', o: 19 }) + arrow(X(.62), Y(9.6), X(.93) - 3, Y(5.1), 1.2, 6) + it(x0 - 14, 20, 'Y', { o: 19 }) + it(x0 + 176, 247, 'X', { o: 19 }) + k(X, Y); };
 // Pregunta 20: círculos en el triángulo equilátero; cada nuevo círculo mide un tercio del anterior.
 const s = 280, H = s * Math.sqrt(3) / 2, r0 = H / 3, V = [[16, 266], [16 + s, 266], [16 + s / 2, 266 - H]], I = [16 + s / 2, 266 - r0];
 const chain = V.flatMap(v => [1, 2, 3].map(k => { const f = 1 - 3 ** -k; return [I[0] + (v[0] - I[0]) * f, I[1] + (v[1] - I[1]) * f, r0 / 3 ** k]; }));
 const O = [24, 176], ray = 27, ring = (r, a) => `M${m(at(...O, r, ray))}A${r} ${r} 0 0 1 ${m(at(...O, r, -ray))}`;
+const frac = (x, d) => it(x, 170, 'L', { o: 18 }) + thin(`M${x - 9} 176h18`) + text(x, 193, d, { o: 18 });
 // Pregunta 24: P y Q puntos de tangencia; las rectas PN y QM se cortan en X.
-const K = [104, 118], R0 = 88, P = at(...K, R0, 44), Q = at(...K, R0, -98), N = at(...K, R0, -10), M = at(...K, R0, -50);
+const K = [104, 118], R0 = 88, P = at(...K, R0, 48), Q = at(...K, R0, -100), N = at(...K, R0, -10), M = at(...K, R0, -50);
 const meet = (a, b, c, d) => { const D = (a[0] - b[0]) * (c[1] - d[1]) - (a[1] - b[1]) * (c[0] - d[0]), u = a[0] * b[1] - a[1] * b[0], w = c[0] * d[1] - c[1] * d[0]; return [(u * (c[0] - d[0]) - (a[0] - b[0]) * w) / D, (u * (c[1] - d[1]) - (a[1] - b[1]) * w) / D]; };
 const go = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const T = at(...K, R0 / Math.cos(71 * Math.PI / 180), -27), X = meet(P, N, Q, M), ang = (p, t) => Math.atan2(p[1] - t[1], t[0] - p[0]) * 180 / Math.PI;
+const T = at(...K, R0 / Math.cos(74 * Math.PI / 180), -26), X = meet(P, N, Q, M), ang = (p, t) => Math.atan2(p[1] - t[1], t[0] - p[0]) * 180 / Math.PI;
 // Pregunta 40: cubo con aristas de fuga hacia atrás a la derecha.
 const c = { A: [62, 226], B: [62, 78], C: [210, 78], D: [210, 226], O: [122, 190], b: [122, 42], c: [270, 42], d: [270, 190] }, mid = [240, 208];
 
 export default {
-  m12: svg(420, 234, 'Dos gráficas de la parábola y = 6x − x² y la recta que une el origen con (3; 9). A la izquierda, h es la distancia vertical entre ambas en x. A la derecha, ℓ es la distancia horizontal entre ambas a la altura y.',
-    plot(26, (X, Y) => path(`M${X(1.5)} ${Y(6.75)}V${Y(4.5)}`, 'stroke-width="2.6"') + dash(`M${X(1.5)} ${Y(4.5)}V212`) + it(X(1.5) + 33, Y(4.2), 'h', { o: 18 }) + arrow(X(1.5) + 25, Y(4.5), X(1.5) + 3, Y(5.6), 1.2, 6) + it(X(1.5), 228, 'x', { o: 15 }) + text(X(.85), Y(8.6), 'y = 6x − x²', { o: 14, i: 1 })) +
-    plot(240, (X, Y) => path(`M${X(3 - Math.sqrt(3))} ${Y(6)}H${X(2)}`, 'stroke-width="2.6"') + dash(`M${X(0)} ${Y(6)}H${X(1.27)}`) + it(X(1.64), Y(6) - 5, 'ℓ', { o: 18 }) + it(X(0) - 10, Y(6) + 5, 'y', { o: 15 }) + text(X(.85), Y(8.6), 'y = 6x − x²', { o: 14, i: 1 }))),
+  m12: svg(460, 252, 'Dos gráficas de la parábola y = 6x − x² y la recta que une el origen con (3; 9). A la izquierda, h es la distancia vertical entre ambas en x. A la derecha, ℓ es la distancia horizontal entre ambas a la altura y.',
+    plot(26, (X, Y) => path(`M${X(1.5)} ${Y(6.75)}V${Y(4.5)}`, 'stroke-width="2.6"') + dash(`M${X(1.5)} ${Y(4.5)}V226`) + it(X(1.5) + 42, Y(3.6), 'h', { o: 19 }) + arrow(X(1.5) + 33, Y(4.1), X(1.5) + 3, Y(5.5), 1.2, 7) + it(X(1.5), 246, 'x', { o: 20 })) +
+    plot(262, (X, Y) => path(`M${X(3 - Math.sqrt(3))} ${Y(6)}H${X(2)}`, 'stroke-width="2.6"') + dash(`M${X(0)} ${Y(6)}H${X(1.27)}`) + it(X(1.7), Y(6) - 6, 'ℓ', { o: 19 }) + it(X(0) - 12, Y(6) + 5, 'y', { o: 20 }))),
   m17: svg(300, 220, 'Región triangular sombreada con vértices en el origen, (3; 0) y (0; 2).',
     `<path d="M50 180V60L230 180Z" fill="${GRAY}"/>` + axes(50, 180, 284, 18) + path('M29 46L251 194') + thin('M110 175v10M170 175v10M45 120h10') + text(36, 66, 2) + text(228, 202, 3) + text(38, 197, 0) + it(66, 24, 'Y') + it(290, 172, 'X')),
   m20: svg(350, 290, 'Triángulo equilátero de lado 1 con un círculo inscrito y, hacia cada vértice, círculos cada vez más pequeños, tangentes entre sí y a los lados.',
     poly(V) + [[...I, r0], ...chain].map(([x, y, r]) => circle(x, y, r, `style="fill:${GRAY}" stroke-width="1.5"`)).join('') + thin(`M${V[2][0] + 14} ${V[2][1] - 8}L${V[1][0] + 14} ${V[1][1] - 8}M${V[2][0] + 8} ${V[2][1] - 4.5}l12 -7M${V[1][0] + 8} ${V[1][1] - 4.5}l12 -7`) + text(16 + s * .75 + 28, 266 - H / 2 - 10, 1, { o: 18 })),
   m23: svg(410, 370, 'Sector de centro O con arcos concéntricos: AB de longitud L, A1B1 de longitud L/2, A2B2 de longitud L/4, y así hasta AnBn de longitud L/2ⁿ. El radio del último es r y el mayor es R.',
     path(L(O, at(...O, 330, ray)) + L(O, at(...O, 330, -ray))) + path([330, 240, 165, 78].map(r => ring(r)).join('')) +
-    it(12, 182, 'O', { o: 18 }) + [['A', ''], ['A', 1], ['A', 2], ['A', 'n']].map(([l, k], i) => { const p = at(...O, [330, 240, 165, 78][i], ray); return it(p[0] - 6, p[1] - 8, k ? sub(l, k) : l); }).join('') +
-    ['', 1, 2, 'n'].map((k, i) => { const p = at(...O, [330, 240, 165, 78][i], -ray); return it(p[0] - 4, p[1] + 19, k ? sub('B', k) : 'B'); }).join('') +
-    it(371, 182, 'L', { o: 19 }) + text(281, 182, '<tspan font-style="italic">L</tspan>/2') + text(206, 182, '<tspan font-style="italic">L</tspan>/4') + text(164, 181, '…') + text(125, 182, '<tspan font-style="italic">L</tspan>/2<tspan font-size="68%" dy="-6" font-style="italic">n</tspan>') +
-    `<g transform="translate(${O[0]} ${O[1]}) rotate(-27)">${thin('M0 -36H78M0 -42v12M78 -42v12')}</g><g transform="translate(${O[0]} ${O[1]}) rotate(27)">${thin('M0 38H330M0 32v12M330 32v12')}</g>` + it(37, 116, 'r', { o: 18 }) + it(146, 300, 'R', { o: 18 })),
-  m24: svg(380, 310, 'Circunferencia de centro O. Desde R salen dos tangentes, en P y Q, que forman el ángulo x. Las rectas PN y QM, con M y N en la circunferencia, se cortan fuera de ella y forman un ángulo de 100°.',
+    it(12, 182, 'O', { o: 18 }) + [['A', ''], ['A', 1], ['A', 2], ['A', 'n']].map(([l, k], i) => { const p = at(...O, [330, 240, 165, 78][i], ray); return it(p[0] - 6, p[1] - 8, k ? sub(l, k) : l, { o: 18 }); }).join('') +
+    ['', 1, 2, 'n'].map((k, i) => { const p = at(...O, [330, 240, 165, 78][i], -ray); return it(p[0] - 5, p[1] + 21, k ? sub('B', k) : 'B', { o: 18 }); }).join('') +
+    it(371, 182, 'L', { o: 21 }) + frac(282, 2) + frac(207, 4) + text(158, 181, '…', { o: 19 }) + frac(123, '2<tspan font-size="68%" dy="-6" font-style="italic">n</tspan>') +
+    `<g transform="translate(${O[0]} ${O[1]}) rotate(-27)">${thin('M0 -36H78M0 -42v12M78 -42v12')}</g><g transform="translate(${O[0]} ${O[1]}) rotate(27)">${thin('M0 44H330M0 38v12M330 38v12')}</g>` + it(37, 116, 'r', { o: 18 }) + it(142, 310, 'R', { o: 19 })),
+  m24: svg(420, 310, 'Circunferencia de centro O. Desde R salen dos tangentes, en P y Q, que forman el ángulo x. Las rectas PN y QM, con M y N en la circunferencia, se cortan fuera de ella y forman un ángulo de 100°.',
     circle(...K, R0) + path(L(go(P, T, -.32), T) + L(go(Q, T, -.4), T)) + path(L(P, go(P, X, 1.28)) + L(Q, go(Q, X, 1.32)), 'stroke-width="1.6"') + [P, Q, N, M, K].map(p => dot(...p, 3)).join('') +
-    arc(...X, 20, ang(Q, X), ang(X, P)) + text(X[0] + 36, X[1] - 14, '100°', { o: 15 }) + arc(...T, 34, ang(T, Q), ang(T, P)) + it(T[0] - 45, T[1] - 7, 'x', { o: 18 }) +
-    it(K[0] - 12, K[1] - 2, 'O') + it(P[0] + 11, P[1] - 5, 'P') + it(Q[0] - 4, Q[1] + 20, 'Q') + it(N[0] - 13, N[1] + 3, 'N') + it(M[0] - 7, M[1] - 9, 'M') + it(T[0] + 14, T[1] + 8, 'R')),
+    arc(...X, 20, ang(Q, X), ang(X, P)) + text(X[0] + 19, X[1] - 15, '100°', { o: 18, a: 'start' }) + arc(...T, 46, ang(T, Q), ang(T, P)) + it(T[0] - 59, T[1] - 23, 'x', { o: 20 }) +
+    it(K[0] - 13, K[1] - 2, 'O', { o: 19 }) + it(P[0] + 13, P[1] - 5, 'P', { o: 19 }) + it(Q[0] - 4, Q[1] + 22, 'Q', { o: 19 }) + it(N[0] - 14, N[1] + 3, 'N', { o: 19 }) + it(M[0] - 8, M[1] - 9, 'M', { o: 19 }) + it(T[0] + 15, T[1] + 8, 'R', { o: 19 })),
   m34: svg(350, 280, 'Circunferencia trigonométrica de centro O. Triángulo sombreado de vértices en un punto de la tangente x = 1, en un punto de la tangente y = −1 y en un punto del eje X. La recta que une los dos primeros pasa por O; la prolongación del lado derecho pasa por el punto (0; −1).',
     `<path d="M255 57L35.4 240L209.6 140Z" fill="${GRAY}"/>` + arrow(26, 140, 320, 140) + arrow(155, 256, 155, 14) + circle(155, 140, 100) + poly([[255, 57], [35.4, 240], [209.6, 140]], 'stroke-width="1.8"') + dash('M209.6 140L155 240H35.4M255 57V140') + square([255, 140], [320, 140], [255, 57]) + square([155, 240], [35, 240], [155, 256]) + it(145, 134, 'O') + it(170, 22, 'Y') + it(328, 134, 'X')),
   m40: svg(350, 280, 'Cubo ABCD-OB′C′D′ con O en el origen, A en el eje X, D′ en el eje Y y B′ en el eje Z. M es el punto medio de DD′ y θ es el ángulo BMC′.',

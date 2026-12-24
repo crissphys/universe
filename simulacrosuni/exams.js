@@ -24,23 +24,23 @@ export const EXAMS = [
         stats: {src: '/admission-2026-2-exam3-summary.js', global: 'UNIVERSE_ADMISSION_2026_2_EXAM3'}}
     ]
   },
-  // Sin carátula verificada no hay puntaje: solo la 1.ª prueba del 2025-2 la tiene (+6; −1,20; 600); las demás cuentan correctas.
+  // 600 por prueba (reglamento R. R. 1993-2025-UNI, arts. 54 y 57): +6 y −1,20 en Aptitud; +15 y −3 en Matemática y en Física y Química.
   {
     id: 'uni-2026-1', kind: 'Examen de admisión', title: 'Admisión UNI 2026-1', short: 'UNI 2026-1', date: '',
-    data: '/simulacrosuni/data/uni-2026-1/',
+    data: '/simulacrosuni/data/uni-2026-1/', total: 1800,
     tests: [
-      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3},
-      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3},
-      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3}
+      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {max: 600, by: [[100, 6]]}},
+      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]}},
+      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]}}
     ]
   },
   {
     id: 'uni-2025-2', kind: 'Examen de admisión', title: 'Admisión UNI 2025-2', short: 'UNI 2025-2', date: '',
-    data: '/simulacrosuni/data/uni-2025-2/',
+    data: '/simulacrosuni/data/uni-2025-2/', total: 1800,
     tests: [
       {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {max: 600, by: [[100, 6]]}},
-      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3},
-      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3}
+      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]}},
+      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]}}
     ]
   },
   {

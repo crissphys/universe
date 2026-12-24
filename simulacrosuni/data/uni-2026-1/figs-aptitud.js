@@ -22,16 +22,16 @@ export default {
   h08: svg(300, 290, 'Diagrama circular de gastos: Alimentos 108°, Ahorros sin dato, Otros 72°, Ropa 36° y Salud con ángulo recto.',
     pie(150, 145, 135, [[30, ['Alimentos', '108°'], .6], [15, ['Ahorros'], .66], [20, ['Otros', '72°'], .66], [10, ['Ropa', '36°'], .72], [25, ['Salud']]], { o: 17 }) + square([150, 145], [150, 0], [0, 145], 13)),
   h10: svg(410, 270, 'Barras de personas en miles. Varones y mujeres: Samsung 75 y 50; OPPO 25 y 50; Xiaomi 50 y 25; iPhone 50 y 75.',
-    axes(50, 230, 402, 28) + [25, 50, 75].map(v => dash(`M50 ${230 - v * 2.3}H390`) + text(40, 235 - v * 2.3, v, { a: 'end' })).join('') +
-    phones.map(([s, a, b], i) => { const x = 68 + i * 82; return `<rect x="${x}" y="${230 - Math.max(a, b) * 2.3}" width="52" height="0"/>` + rect(x, 230 - a * 2.3, 26, a * 2.3, 'style="fill:#fff"') + hatched(x, 230 - a * 2.3, 26, a * 2.3) + rect(x + 26, 230 - b * 2.3, 26, b * 2.3, 'stroke-width="1.6" style="fill:#fff"') + text(x + 26, 249, s, { o: 15 }); }).join('') +
-    hatched(130, 6, 16, 14, 5) + text(152, 19, 'Varones', { a: 'start', o: 15 }) + rect(232, 6, 16, 14, 'stroke-width="1.6"') + text(254, 19, 'Mujeres', { a: 'start', o: 15 })),
+    axes(50, 230, 402, 28) + [25, 50, 75].map(v => dash(`M50 ${230 - v * 2.3}H390`) + text(40, 235 - v * 2.3, v, { a: 'end', o: 17 })).join('') +
+    phones.map(([s, a, b], i) => { const x = 68 + i * 82; return rect(x, 230 - a * 2.3, 26, a * 2.3, 'style="fill:#fff"') + hatched(x, 230 - a * 2.3, 26, a * 2.3) + rect(x + 26, 230 - b * 2.3, 26, b * 2.3, 'stroke-width="1.6" style="fill:#fff"') + text(x + 26, 250, s, { o: 17 }); }).join('') +
+    hatched(130, 6, 16, 14, 5) + text(152, 19, 'Varones', { a: 'start', o: 17 }) + rect(240, 6, 16, 14, 'stroke-width="1.6"') + text(262, 19, 'Mujeres', { a: 'start', o: 17 })),
   h13: svg(304, 200, 'Cinco círculos divididos en cuatro partes: 3, 8, 6, 18; a, 10, 7, 13; b, 6, 12, 18; 6, c, 14, 16; d, 3, 9, 12.', quarters.map(q => quarter(...q)).join(''), 330),
-  h15: svg(420, 306, 'Estudiantes por sección. Mujeres y varones: A 20 y 10; B 15 y 15; C 10 y 20; total 45 y 45.',
-    text(230, 17, 'Estudiantes por sección', { b: 1 }) + path('M58 30V250H410') + [10, 15, 20, 45].map(v => dash(`M58 ${250 - v * 4.3}H404`)).join('') +
-    [0, 10, 15, 20, 30, 40, 45, 50].map(v => thin(`M54 ${250 - v * 4.3}h4`) + text(49, 254.5 - v * 4.3, v, { a: 'end', o: 13 })).join('') +
-    rooms.map(([s, a, b], i) => { const x = 74 + i * 84; return `<rect x="${x}" y="${250 - a * 4.3}" width="29" height="${a * 4.3}" fill="currentColor"/>` + rect(x + 29, 250 - b * 4.3, 29, b * 4.3, 'style="fill:#fff"') + hatched(x + 29, 250 - b * 4.3, 29, b * 4.3) + text(x + 29, 267, s, { o: 15 }); }).join('') +
-    `<g transform="rotate(-90 14 142)">${text(14, 142, 'Número de estudiantes', { o: 14 })}</g>` + text(232, 284, 'Secciones', { o: 15 }) +
-    `<rect x="128" y="291" width="26" height="12" fill="currentColor"/>` + text(160, 302, 'Mujeres', { a: 'start', o: 15 }) + hatched(240, 291, 26, 12, 5) + text(272, 302, 'Varones', { a: 'start', o: 15 })),
+  h15: svg(420, 314, 'Estudiantes por sección. Mujeres y varones: A 20 y 10; B 15 y 15; C 10 y 20; total 45 y 45.',
+    text(230, 17, 'Estudiantes por sección', { b: 1, o: 17 }) + path('M58 30V250H410') + [10, 15, 20, 45, 50].map(v => dash(`M58 ${250 - v * 4.3}H404`)).join('') +
+    [0, 10, 15, 20, 30, 40, 45, 50].map(v => thin(`M54 ${250 - v * 4.3}h4`) + text(49, 254.5 - v * 4.3 + .8, v, { a: 'end', o: 16 })).join('') +
+    rooms.map(([s, a, b], i) => { const x = 74 + i * 84; return `<rect x="${x}" y="${250 - a * 4.3}" width="29" height="${a * 4.3}" fill="currentColor"/>` + rect(x + 29, 250 - b * 4.3, 29, b * 4.3, 'style="fill:#fff"') + hatched(x + 29, 250 - b * 4.3, 29, b * 4.3) + text(x + 29, 267, s, { o: 17 }); }).join('') +
+    `<g transform="rotate(-90 14 142)">${text(14, 142, 'Número de estudiantes', { o: 16 })}</g>` + text(232, 285, 'Secciones', { o: 17 }) +
+    `<rect x="128" y="298" width="26" height="12" fill="currentColor"/>` + text(160, 310, 'Mujeres', { a: 'start', o: 17 }) + hatched(240, 298, 26, 12, 5) + text(272, 310, 'Varones', { a: 'start', o: 17 })),
   h16: svg(320, 230, 'Rectángulo dividido en cuatro rectángulos iguales; un rombo une los puntos medios de los lados y de cada esquina sale un segmento hasta el punto medio del lado del rombo.',
     rect(10, 10, 300, 210) + path('M160 10V220M10 115H310M160 10L310 115L160 220L10 115ZM10 10L85 62.5M310 10L235 62.5M10 220L85 167.5M310 220L235 167.5')),
   h24: options(74, 74, 'Círculos con segmentos interiores. A: dos diámetros en aspa. B: dos cuerdas paralelas inclinadas. C: dos diámetros en cruz. D: dos cuerdas paralelas inclinadas al otro lado. E: un solo diámetro inclinado.',
@@ -41,11 +41,11 @@ export default {
   h29o: options(99, 99, 'Alternativas en tableros de tres en raya. A: O arriba al centro y O a la izquierda. B: X arriba a la izquierda y O abajo a la izquierda. C: X arriba a la derecha y O al centro. D: X arriba a la derecha y X al centro. E: O arriba a la derecha y O al centro.',
     (i, x, y) => grid3(x, y, 33, uni[i])),
   h30q: svg(390, 284, 'Seis figuras de tres en raya con un círculo, una X y una cara; la figura 6 es la incógnita.',
-    faces.map((c, i) => grid3(10 + (i % 3) * 132, 8 + Math.floor(i / 3) * 142, 35, c) + text(62 + (i % 3) * 132, 131 + Math.floor(i / 3) * 142, `Figura N.° ${i + 1}`, { o: 15 })).join('') + rect(274, 150, 105, 105) + text(326, 222, '?', { o: 56, b: 1 }) + text(326, 273, 'Figura N.° 6', { o: 15 })),
+    faces.map((c, i) => grid3(10 + (i % 3) * 132, 8 + Math.floor(i / 3) * 142, 35, c) + text(62 + (i % 3) * 132, 131 + Math.floor(i / 3) * 142, `Figura N.° ${i + 1}`, { o: 17 })).join('') + rect(274, 150, 105, 105) + text(326, 222, '?', { o: 56, b: 1 }) + text(326, 273, 'Figura N.° 6', { o: 17 })),
   h30o: options(99, 99, 'Alternativas en tableros de tres en raya. A: X al centro, cara a la derecha y O abajo al centro. B: O arriba a la derecha, X a la izquierda y cara a la derecha. C: X al centro y cara a la derecha. D: X al centro, O a la derecha y cara abajo a la derecha. E: X al centro, cara a la derecha y O abajo a la derecha.',
     (i, x, y) => grid3(x, y, 33, faceOpts[i])),
-  h31: svg(400, 400, 'Tres diagramas circulares. Productos: aceite 10 %, leche 30 %, azúcar 20 %, arroz 40 %. Arroz: A 10 %, B 60 %, C 30 %. Azúcar: A 15 %, B 50 %, C 35 %.',
-    text(98, 16, 'PRODUCTOS', { o: 15 }) + pie(98, 110, 86, [[10, ['Aceite', '10 %'], .74], [30, ['Leche', '30 %']], [20, ['Azúcar', '20 %'], .7], [40, ['Arroz', '40 %'], .58]], { o: 13 }) +
-    text(300, 16, 'ARROZ', { o: 15 }) + pie(300, 110, 86, [[10, ['A', '10 %'], .74], [60, ['B', '60 %'], .5], [30, ['C', '30 %']]], { o: 13 }) +
-    text(199, 216, 'AZÚCAR', { o: 15 }) + pie(199, 310, 86, [[15, ['A', '15 %'], .66], [50, ['B', '50 %'], .5], [35, ['C', '35 %'], .56]], { o: 13, a0: 82 }))
+  h31: svg(430, 458, 'Tres diagramas circulares. Productos: aceite 10 %, leche 30 %, azúcar 20 %, arroz 40 %. Arroz: A 10 %, B 60 %, C 30 %. Azúcar: A 15 %, B 50 %, C 35 %.',
+    text(106, 15, 'PRODUCTOS', { b: 1, o: 17 }) + pie(106, 124, 100, [[10, ['Aceite', '10 %'], .78], [30, ['Leche', '30 %']], [20, ['Azúcar', '20 %'], .7], [40, ['Arroz', '40 %'], .58]], { o: 16 }) +
+    text(324, 15, 'ARROZ', { b: 1, o: 17 }) + pie(324, 124, 100, [[10, ['A', '10 %'], .8], [60, ['B', '60 %'], .5], [30, ['C', '30 %']]], { o: 16 }) +
+    text(215, 243, 'AZÚCAR', { b: 1, o: 17 }) + pie(215, 352, 100, [[15, ['A', '15 %'], .66], [50, ['B', '50 %'], .5], [35, ['C', '35 %'], .56]], { o: 16, a0: 82 }))
 };
