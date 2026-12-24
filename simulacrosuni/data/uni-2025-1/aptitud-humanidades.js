@@ -1,6 +1,6 @@
 // Admisión UNI 2025-1 · Primera prueba: Aptitud Académica y Humanidades.
 // Transcripción pregunta por pregunta del cuadernillo del examen, en su orden, cotejada con otras tres versiones. Las figuras se dibujan en SVG (figs-aptitud.js).
-import FIGS from './figs-aptitud.js?v=1';
+import FIGS from './figs-aptitud.js?v=2';
 const R = String.raw;
 const romans = ['I', 'II', 'III', 'IV', 'V'];
 const suf = ['la información I es suficiente.', 'la información II es suficiente.', 'es necesario usar ambas informaciones.', 'cada una de las informaciones por separado es suficiente.', 'las informaciones dadas son insuficientes.'];

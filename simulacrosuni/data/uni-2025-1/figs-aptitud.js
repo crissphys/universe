@@ -1,16 +1,16 @@
 // Figuras de Aptitud Académica (Admisión UNI 2025-1), dibujadas en SVG con los datos del cuadernillo.
 import { svg, path, thin, dash, poly, circle, rect, dot, text, it, arrow, axes, at, pie, options } from '../figkit.js?v=1';
 
-// Rótulo fuera del diagrama circular, unido a su sector por una línea corta.
-const tag = (cx, cy, r, ang, s, a, k = 14) => { const p = at(cx, cy, r - 12, ang), q = at(cx, cy, r + k, ang); return thin(`M${p.map(Math.round).join(' ')}L${q.map(Math.round).join(' ')}`) + text(q[0] + (a === 'start' ? 4 : a === 'end' ? -4 : 0), q[1] + (a === 'middle' ? -5 : 5), s, { o: 15, a }); };
+// Pregunta 1: radios (en grados) y rótulos en las posiciones del cuadernillo.
+const wheel = (cx, cy, r, rays, labels) => circle(cx, cy, r) + rays.map(a => path(`M${cx} ${cy}L${at(cx, cy, r, a).map(v => v.toFixed(1)).join(' ')}`, 'stroke-width="1.6"')).join('') + labels.map(([x, y, s, o = 16]) => text(x, y, s, { o })).join('');
+const lead = (d, x, y) => path(d, 'stroke-width="1.6"') + dot(x, y, 2.8);
 // Pregunta 11: polígonos con números en los vértices.
 const hex = [[1, 2, 3, 4, 4, 5, 286], [1, 2, 3, 4, 5, 6, 400], [1, 3, 4, 4, 4, 5, 408], [1, 2, 3, 4, 4, 6, 365], [1, 2, 3, 4, 4, 4, 288]];
 const nums = (list, x, y) => list.map(([a, b, s]) => text(x + a, y + b, s)).join('');
-// Pregunta 16: s = círculo pequeño, n = negro, g = grande; posiciones: esquinas TL, TR, BL, BR, centro alto M y centro bajo L.
-const spot = { TL: [11, 12], TR: [41, 12], BL: [11, 90], BR: [41, 90], M: [26, 45], L: [26, 71] };
-const card = (x, y, list) => rect(x, y, 52, 102, 'stroke-width="1.6"') + list.map(([k, p]) => { const X = x + spot[p][0], Y = y + spot[p][1]; return k === 'n' ? dot(X, Y, 7) : circle(X, Y, k === 'g' ? 13 : 7, 'stroke-width="1.7"'); }).join('');
-const cards = [[['s', 'TL'], ['n', 'M'], ['s', 'L']], [['s', 'TR'], ['g', 'M'], ['n', 'L']], [['n', 'M'], ['s', 'L'], ['s', 'BR']], [['g', 'M'], ['n', 'L'], ['s', 'BL']], [['s', 'TL'], ['n', 'M'], ['s', 'L']]];
-const cardOf = [[['g', 'M'], ['n', 'L'], ['s', 'BR']], [['s', 'TR'], ['g', 'M'], ['s', 'L']], [['g', 'M'], ['n', 'L'], ['s', 'BR']], [['s', 'TR'], ['g', 'M'], ['n', 'L']], [['s', 'TR'], ['g', 'M'], ['n', 'BL']]];
+// Pregunta 16: s = círculo pequeño, n = negro, g = grande; posiciones medidas en el cuadernillo.
+const card = (x, y, list) => rect(x, y, 52, 102, 'stroke-width="1.6"') + list.map(([k, a, b]) => (k === 'n' ? dot(x + a, y + b, 6.8) : circle(x + a, y + b, k === 'g' ? 13 : 7, 'stroke-width="1.7"'))).join('');
+const cards = [[['s', 11.5, 11], ['n', 27.7, 50], ['s', 26, 77.4]], [['s', 39.5, 10.5], ['g', 26.3, 47.7], ['n', 27, 78]], [['n', 25.4, 49.7], ['s', 22, 70.8], ['s', 37.5, 87]], [['g', 14.7, 45.4], ['n', 17.3, 68.8], ['s', 9.5, 87.2]], [['s', 10, 11], ['n', 17.6, 48.5], ['s', 14.4, 72]]];
+const cardOf = [[['g', 24.5, 38.6], ['n', 22, 64.3], ['s', 40.2, 90]], [['s', 41.5, 10], ['g', 24.5, 38.6], ['s', 22.4, 66]], [['g', 24.5, 38.6], ['n', 21.5, 64.3], ['s', 41, 91]], [['s', 41.5, 10], ['g', 24.5, 39], ['n', 22.8, 66]], [['s', 41.5, 10], ['g', 24.5, 39], ['n', 10.6, 91.7]]];
 // Pregunta 20: figura exterior e interior (c = círculo, q = cuadrado), dirección de la línea, rombo en la punta o en el centro, y esquina del punto.
 const rhomb = (x, y) => `<path d="M${x} ${y - 7}l5.5 7l-5.5 7l-5.5 -7Z" transform="rotate(45 ${x} ${y})" fill="currentColor" stroke="none"/>`;
 const target = (x, y, [out, inn, dx, dy, end, px, py]) => {
@@ -36,16 +36,15 @@ const quad = (x, y, list) => rect(x, y, 92, 92, 'stroke-width="1.7"') + path(`M$
 }).join('');
 
 export default {
-  h01a: svg(380, 262, 'Alumnos por facultad: Ciencias 10 %, Civil 25 %, Arquitectura 15 %, Sistemas 20 %, Petróleo 5 %, Minas 5 % e Industrial 20 %.',
-    pie(190, 132, 100, [[10, ['10%'], .72], [25, ['25%', 'Civil']], [15, ['15%'], .66], [20, ['20%', 'Sistemas'], .66], [5, ['5%'], .74], [5, ['5%'], .74], [20, ['20%']]], { o: 15, a0: 108 }) +
-    text(190, 22, 'Ciencias', { o: 15 }) + text(272, 212, 'Arquitectura', { o: 15, a: 'start' }) + text(92, 194, 'Petróleo', { o: 15, a: 'end' }) + text(84, 154, 'Minas', { o: 15, a: 'end' }) + text(102, 68, 'Industrial', { o: 15, a: 'end' })),
-  h01b: svg(380, 258, 'Provincianos de Ingeniería Civil: Huancayo 79, Arequipa 21, Trujillo 6, Ica 2 y Tacna 4.',
-    text(290, 26, 'Civil', { o: 18 }) + pie(200, 144, 100, [[79 / 1.12, ['79', 'Huancayo'], .5], [21 / 1.12, ['21', 'Arequipa'], .62], [6 / 1.12, [' ']], [2 / 1.12, [' ']], [4 / 1.12, [' ']]], { o: 15 }) +
-    tag(200, 144, 100, 128.9, 'Trujillo 6', 'end') + tag(200, 144, 100, 116.1, 'Ica 2', 'end', 22) + tag(200, 144, 100, 100, 'Tacna 4', 'middle', 16)),
+  h01a: svg(334, 308, 'Alumnos por facultad: Ciencias 10 %, Civil 25 %, Arquitectura 15 %, Sistemas 20 %, Petróleo 5 %, Minas 5 % e Industrial 20 %.',
+    wheel(155.8, 163.2, 115, [0, 65.7, 115, 194, 215, 239.5, 319.4], [[158, 102.5, '10%'], [218.2, 113.5, '25%'], [211.2, 149.6, 'Civil'], [229.7, 198.4, '15%'], [169.8, 244.6, '20%'], [77.4, 204.2, '5%', 15], [88.9, 236.7, '5%', 15], [98.6, 136.4, '20%'], [175.6, 23.3, 'Ciencias'], [60.3, 49.3, 'Industrial'], [39.2, 267.5, 'Minas'], [51.5, 299.2, 'Petróleo'], [167.6, 303.6, 'Sistemas'], [286, 267.5, 'Arquitectura']]) +
+    lead('M141.7 32.6L146.1 69.5', 146.1, 69.5) + lead('M27.7 57.2L27.7 119.2L68.6 119.2', 68.6, 119.2) + lead('M29 245.5L29 216.5L69.5 216.5', 69.5, 216.5) + lead('M83.6 280.7L93.7 245.5', 93.7, 245.5) + lead('M284.2 249L284.2 213.8L242.9 213.8', 242.9, 213.8)),
+  h01b: svg(286, 304, 'Provincianos de Ingeniería Civil: Huancayo 79, Arequipa 21, Trujillo 6, Ica 2 y Tacna 4.',
+    wheel(161.9, 184.8, 115, [90, 115, 129, 160.5, 217.7], [[165.4, 28.6, 'Civil', 20], [152.2, 59.8, 'Tacna'], [93.7, 77.4, 'Ica'], [42.2, 102.1, 'Trujillo'], [144.3, 105.6, '4'], [110.9, 109.1, '2'], [88.9, 139.9, '6'], [71.7, 180.4, '21'], [93.7, 203.7, 'Arequipa', 15], [211.2, 207.7, '79', 18], [184.8, 236.7, 'Huancayo']])),
   h02: svg(360, 270, 'La temperatura crece en línea recta de 26 °C a las 6 h hasta 42 °C a las 14 h.',
     axes(64, 236, 348, 44) + path('M64 190L262 80') + dash('M64 80H262V236') + text(54, 85, 42, { a: 'end' }) + text(54, 195, 26, { a: 'end' }) + text(74, 258, '6 h') + text(262, 258, '14 h') + text(330, 224, 'hora') + text(64, 18, 'Temperatura') + text(64, 36, '(°C)')),
   h04: svg(330, 254, 'Negro 25 %, castaño 30 %, gris 20 %, rubio 15 % y pelirrojo 10 %.',
-    pie(190, 138, 104, [[25, ['25%', 'Negro']], [30, ['30%', 'Castaño']], [20, ['20%', 'Gris']], [15, ['15%', 'Rubio']], [10, ['10%'], .72]], { o: 15 }) + text(74, 24, 'Pelirrojo', { o: 15 }) + arrow(108, 26, 155, 46, 1.3, 7)),
+    pie(190, 138, 104, [[25, ['25%', 'Negro']], [30, ['30%', 'Castaño']], [20, ['20%', 'Gris']], [15, ['15%', 'Rubio']], [10, ['10%'], .72]], { o: 15 }) + text(74, 24, 'Pelirrojo', { o: 15 }) + path('M108 28C130 28 144 38 157 60', 'stroke-width="1.5"')),
   h08: svg(320, 236, 'Rectángulo ADEC de base AC = 8 μ; B está sobre el lado superior DE y forma con A y C el triángulo ABC.',
     rect(46, 34, 228, 144) + path('M46 178L182 34L274 178') + [[46, 34], [264, 34], [46, 168], [264, 168]].map(([x, y]) => `<rect x="${x}" y="${y}" width="10" height="10" fill="currentColor" stroke="none"/>`).join('') +
     it(32, 32, 'D') + it(182, 24, 'B') + it(288, 32, 'E') + it(30, 190, 'A') + it(290, 190, 'C') + arrow(150, 208, 46, 208, 1.4, 8) + arrow(170, 208, 274, 208, 1.4, 8) + thin('M46 199v18M274 199v18') + text(160, 200, '8<tspan font-style="italic">μ</tspan>')),
@@ -57,7 +56,7 @@ export default {
   h15a: svg(300, 60, 'x dentro de un cuadrado equivale a x al cubo; y dentro de un círculo equivale a 1 entre y.',
     rect(16, 14, 32, 32) + it(32, 36, 'x', { o: 19 }) + text(62, 37, '=', { o: 20 }) + text(76, 37, '<tspan font-style="italic">x</tspan><tspan font-size="70%" dy="-7">3</tspan>', { o: 20, a: 'start' }) + circle(190, 30, 17) + it(190, 34, 'y', { o: 19 }) + text(222, 37, '=', { o: 20 }) + text(250, 23, 1, { o: 19 }) + path('M238 30h24', 'stroke-width="1.6"') + it(250, 48, 'y', { o: 19 })),
   h15b: svg(100, 92, 'El número 5 dentro de un cuadrado, dentro de un círculo, dentro de otro cuadrado.', rect(8, 4, 84, 84) + circle(50, 46, 34) + rect(32, 28, 36, 36) + text(50, 53, 5, { o: 20 })),
-  h16q: svg(400, 110, 'Cinco tarjetas. 1: círculo pequeño arriba a la izquierda, bola negra, círculo pequeño. 2: círculo pequeño arriba a la derecha, círculo grande, bola negra. 3: bola negra, círculo pequeño, círculo pequeño abajo a la derecha. 4: círculo grande, bola negra, círculo pequeño abajo a la izquierda. 5: igual a la primera.', cards.map((c, i) => card(10 + i * 82, 4, c)).join('')),
+  h16q: svg(400, 110, 'Cinco tarjetas. 1: círculo pequeño arriba a la izquierda, bola negra, círculo pequeño. 2: círculo pequeño arriba a la derecha, círculo grande, bola negra. 3: bola negra, círculo pequeño, círculo pequeño abajo a la derecha. 4: círculo grande pegado a la izquierda, bola negra, círculo pequeño abajo a la izquierda. 5: como la primera, con la bola negra y el círculo de abajo hacia la izquierda.', cards.map((c, i) => card(10 + i * 82, 4, c)).join('')),
   h16o: options(52, 102, 'Alternativas. A y C: círculo grande, bola negra y círculo pequeño abajo a la derecha. B: círculo pequeño arriba a la derecha, círculo grande y círculo pequeño. D: círculo pequeño arriba a la derecha, círculo grande y bola negra. E: círculo pequeño arriba a la derecha, círculo grande y bola negra abajo a la izquierda.', (i, x, y) => card(x, y, cardOf[i]), { gap: 54 }),
   h20q: svg(380, 122, 'Tres casillas. 1: cuadrado con círculo dentro, línea con rombo hacia arriba a la derecha y punto abajo a la izquierda. 2: círculo con cuadrado dentro, línea con rombo hacia abajo a la izquierda y punto arriba a la izquierda. 3: cuadrado con círculo dentro, línea con rombo hacia arriba a la izquierda y punto arriba a la derecha.', aims.map((a, i) => target(10 + i * 120, 4, a) + text(70 + i * 120, 115, `(${i + 1})`, { b: 1 })).join('')),
   h20o: options(120, 90, 'Alternativas. A: cuadrado con círculo, rombo hacia abajo a la izquierda, punto arriba a la derecha. B: círculo con círculo, rombo en el centro, línea hacia arriba a la derecha, punto arriba a la izquierda. C: círculo con cuadrado, rombo hacia abajo a la derecha, punto abajo a la derecha. D: cuadrado con círculo, rombo en el centro, línea hacia abajo a la izquierda, punto arriba a la izquierda. E: cuadrado con círculo, rombo en el centro, línea hacia arriba a la derecha, punto abajo a la derecha.', (i, x, y) => target(x, y, aimOf[i]), { cols: 2, gap: 50 }),
