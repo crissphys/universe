@@ -2,10 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261223-sx57';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261224-sx58';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
-const VERSION = '20261223-sx57';
+const VERSION = '20261224-sx58';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -155,7 +155,7 @@ const COVERS = {
 const INT_SHORT = {pc1: '1.ª PC', par: 'Parcial', pc2: '2.ª PC', fin: 'Final'};
 function face(e, t) {
   switch (e.id) {
-    case 'uni-2026-2': case 'uni-2026-1': case 'uni-2025-2': return {type: 'uni', tag: 'Examen de admisión', big: t.name, cycle: e.id.slice(4), chip: t.order};
+    case 'uni-2026-2': case 'uni-2026-1': case 'uni-2025-2': case 'uni-2025-1': case 'uni-2024-2': return {type: 'uni', tag: 'Examen de admisión', big: t.name, cycle: e.id.slice(4), chip: t.order};
     case 'uni-2026-2-s1': case 'uni-2026-2-s2': return {type: 'sim', tag: 'Simulacro UNI', big: e.id.endsWith('s1') ? 'Simulacro 1' : 'Simulacro 2', cycle: '2026-2', chip: 'Presencial'};
     case 'ien-2027': return {type: 'ien', tag: 'Simulacro IEN', big: 'Admisión', cycle: '2027', chip: e.date};
     case 'cepreuni-2026-2': return {type: 'cepre', tag: 'Simulacro', big: 'CEPRE-UNI', cycle: '2026-2', chip: 'Prueba única'};

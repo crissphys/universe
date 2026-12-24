@@ -43,6 +43,25 @@ export const EXAMS = [
       {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]}}
     ]
   },
+  // Hasta 2025-1 el total era 1845 (la UNI publicó 1630,200 = 17,671): Aptitud 75 × 8 y Humanidades 25 × 5,8; Matemática 40 × 15; Física 20 × 16 y Química 20 × 9; incorrecta −1/5.
+  {
+    id: 'uni-2025-1', kind: 'Examen de admisión', title: 'Admisión UNI 2025-1', short: 'UNI 2025-1', date: '',
+    data: '/simulacrosuni/data/uni-2025-1/', total: 1845,
+    tests: [
+      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {max: 745, by: [[75, 8], [100, 5.8]]}},
+      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]}},
+      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {max: 500, by: [[20, 16], [40, 9]]}}
+    ]
+  },
+  {
+    id: 'uni-2024-2', kind: 'Examen de admisión', title: 'Admisión UNI 2024-2', short: 'UNI 2024-2', date: '',
+    data: '/simulacrosuni/data/uni-2024-2/', total: 1845,
+    tests: [
+      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {max: 745, by: [[75, 8], [100, 5.8]]}},
+      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3, scoring: {max: 600, by: [[40, 15]]}},
+      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3, scoring: {max: 500, by: [[20, 16], [40, 9]]}}
+    ]
+  },
   {
     id: 'uni-2026-2-s1', kind: 'Simulacro UNI', tag: 'UNI · presencial', title: '1.er simulacro UNI 2026-2', short: '1.er simulacro 2026-2', date: '',
     data: '/simulacrosuni/data/uni-2026-2-s1/',
