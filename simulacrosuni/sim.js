@@ -2,10 +2,10 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261221-sx54';
+import {EXAMS, worth, round2, grade, nota} from '/simulacrosuni/exams.js?v=20261223-sx55';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
-const VERSION = '20261221-sx54';
+const VERSION = '20261223-sx55';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
@@ -67,7 +67,7 @@ function ensureKatex() {
 // Química: las fórmulas \ce{…} necesitan la extensión mhchem; solo se carga en las pruebas que la usan.
 let chemReady;
 function ensureChem(d) {
-  if (!d.questions.some(q => (q.q + q.o.join('')).includes('\\ce{'))) return null;
+  if (!d.questions.some(q => (q.q + (q.o || []).join('')).includes('\\ce{'))) return null;
   return chemReady ||= ensureKatex().then(() => window.katex && addScript(KATEX + 'contrib/mhchem.min.js')).catch(() => null);
 }
 function typeset(el) {
@@ -143,7 +143,7 @@ const COVERS = {
 const INT_SHORT = {pc1: '1.ª PC', par: 'Parcial', pc2: '2.ª PC', fin: 'Final'};
 function face(e, t) {
   switch (e.id) {
-    case 'uni-2026-2': return {type: 'uni', tag: 'Examen de admisión', big: t.name, cycle: '2026-2', chip: t.order};
+    case 'uni-2026-2': case 'uni-2026-1': case 'uni-2025-2': return {type: 'uni', tag: 'Examen de admisión', big: t.name, cycle: e.id.slice(4), chip: t.order};
     case 'uni-2026-2-s1': case 'uni-2026-2-s2': return {type: 'sim', tag: 'Simulacro UNI', big: e.id.endsWith('s1') ? 'Simulacro 1' : 'Simulacro 2', cycle: '2026-2', chip: 'Presencial'};
     case 'ien-2027': return {type: 'ien', tag: 'Simulacro IEN', big: 'Admisión', cycle: '2027', chip: e.date};
     case 'cepreuni-2026-2': return {type: 'cepre', tag: 'Simulacro', big: 'CEPRE-UNI', cycle: '2026-2', chip: 'Prueba única'};

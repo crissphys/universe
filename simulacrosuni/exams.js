@@ -24,6 +24,25 @@ export const EXAMS = [
         stats: {src: '/admission-2026-2-exam3-summary.js', global: 'UNIVERSE_ADMISSION_2026_2_EXAM3'}}
     ]
   },
+  // Sin carátula verificada no hay puntaje: solo la 1.ª prueba del 2025-2 la tiene (+6; −1,20; 600); las demás cuentan correctas.
+  {
+    id: 'uni-2026-1', kind: 'Examen de admisión', title: 'Admisión UNI 2026-1', short: 'UNI 2026-1', date: '',
+    data: '/simulacrosuni/data/uni-2026-1/',
+    tests: [
+      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3},
+      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3},
+      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3}
+    ]
+  },
+  {
+    id: 'uni-2025-2', kind: 'Examen de admisión', title: 'Admisión UNI 2025-2', short: 'UNI 2025-2', date: '',
+    data: '/simulacrosuni/data/uni-2025-2/',
+    tests: [
+      {id: 'aptitud-humanidades', name: 'Aptitud Académica y Humanidades', order: '1.ª prueba', count: 100, minutes: H3, scoring: {max: 600, by: [[100, 6]]}},
+      {id: 'matematica', name: 'Matemática', order: '2.ª prueba', count: 40, minutes: H3},
+      {id: 'fisica-quimica', name: 'Física y Química', order: '3.ª prueba', count: 40, minutes: H3}
+    ]
+  },
   {
     id: 'uni-2026-2-s1', kind: 'Simulacro UNI', tag: 'UNI · presencial', title: '1.er simulacro UNI 2026-2', short: '1.er simulacro 2026-2', date: '',
     data: '/simulacrosuni/data/uni-2026-2-s1/',
