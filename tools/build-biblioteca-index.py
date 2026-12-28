@@ -88,11 +88,11 @@ def source(folder, key, name, books):
     cols, by_name, picked, extra, n = [], {}, [], [], 0
     mix, rows, seen, cv = {}, [], set(), {}
     for b in books or []:
-        if not b or not b.get('url') or b.get('upcoming'):
+        if not b or ((not b.get('url') or b.get('upcoming')) and not b.get('referenceOnly')):
             continue
         # book id exactly as catalogo.js builds it, so /biblioteca/<folder>/?libro=<id> opens the book
         m = re.search(r'/d/([\w-]+)', b['url']) or re.search(r'[?&]id=([\w-]+)', b['url'])
-        bid = (m.group(1) if m else str(n))[:10]
+        bid = b.get('referenceId') or (m.group(1) if m else str(n))[:10]
         if bid in seen:
             bid += '-' + str(n)
         seen.add(bid)
@@ -165,7 +165,7 @@ def main():
     for folder, key, _ in PUBS + SETS:
         page = ROOT / 'biblioteca' / folder / 'index.html'
         if page.exists() and 'data-src="/biblioteca/' + folder + '/libros.json"' in page.read_text(encoding='utf-8'):
-            keep = ('catalog', 'section', 'title', 'url', 'image', 'drivePreview', 'series', 'author', 'upcoming')
+            keep = ('catalog', 'section', 'title', 'url', 'image', 'drivePreview', 'series', 'author', 'upcoming', 'referenceOnly', 'referenceId', 'availabilityLabel')
             own = [{k: b[k] for k in keep if b.get(k) not in (None, '', False)} for b in data['catalogs'].get(key, []) if b]
             lp = ROOT / 'biblioteca' / folder / 'libros.json'
             lp.write_text(json.dumps(own, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
@@ -191,7 +191,7 @@ def image_sitemap(cat):
         covers = json.loads(man_path.read_text(encoding='utf-8')).get('covers', {}) if man_path.exists() else {}
         locs = []
         for b in cat.get(key) or []:
-            if not b or not b.get('url') or b.get('upcoming'):
+            if not b or ((not b.get('url') or b.get('upcoming')) and not b.get('referenceOnly')):
                 continue
             image = b.get('image') or ''
             local = ROOT / image.lstrip('/') if image.startswith('/') else None

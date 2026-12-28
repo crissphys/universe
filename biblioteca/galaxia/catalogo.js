@@ -81,7 +81,7 @@
     const collections = [];
     const colByName = new Map();
     list.forEach(b => {
-      if (!b || !b.url || b.upcoming) return;
+      if (!b || ((!b.url || b.upcoming) && !b.referenceOnly)) return;
       let col = colByName.get(b.catalog);
       if (!col) {
         const m = meta[b.catalog] || {};
@@ -96,12 +96,12 @@
       const course = COURSES.find(x => k.includes(' ' + x.k));
       // PDFs without a cover file show Drive's first-page thumbnail; the placeholder stays as fallback
       const did = (b.drivePreview || /\.svg$|drive\.google\.com\/thumbnail/.test(b.image)) && (b.url.match(/\/d\/([\w-]+)/) || [])[1];
-      let id = ((b.url.match(/\/d\/([\w-]+)/) || b.url.match(/[?&]id=([\w-]+)/) || [, String(books.length)])[1]).slice(0, 10);
+      let id = b.referenceId || ((b.url.match(/\/d\/([\w-]+)/) || b.url.match(/[?&]id=([\w-]+)/) || [, String(books.length)])[1]).slice(0, 10);
       if (books.some(x => x.id === id)) id += '-' + books.length;
       const book = {
         n: books.length, id, title: b.title, series: b.series, driveUrl: b.url,
         image: did ? `https://drive.google.com/thumbnail?id=${did}&sz=w480` : b.image, fallback: did ? b.image : '',
-        special: !!b.special,
+        special: !!b.special, referenceOnly: !!b.referenceOnly, availabilityLabel: b.availabilityLabel || '',
         alt: `Portada de ${b.title}`, author: b.author || '', col, group: grp, type, course: course || null, thumb: covers[b.image] || (did && covers[did]) || null,
         key: norm([b.title, b.series, gname, col.name, b.author || '', type === 'sol' ? 'solucionario' : ''].join(' '))
       };
@@ -210,17 +210,17 @@
   let eagerLeft = 4;
   function bookCard(b, opts = {}) {
     const li = el('li');
-    const btn = el('button', b.special ? 'book is-special' : 'book');
+    const btn = el('button', b.special ? 'book is-special' : b.referenceOnly ? 'book is-reference' : 'book');
     if (b.special) li.className = 'li-special';
     btn.type = 'button';
     btn.dataset.id = b.id;
-    btn.setAttribute('aria-label', `${b.title}, ${b.series}`);
+    btn.setAttribute('aria-label', `${b.title}, ${b.series}${b.referenceOnly ? ', ' + b.availabilityLabel : ''}`);
     const eager = eagerLeft > 0; if (eager) eagerLeft--;
     const nd = opts.needles || [];
     btn.innerHTML =
       `<span class="cover"${tint(b)}><img ${coverSrc(b, 'card')} alt="${esc([b.alt, b.series].filter(Boolean).join(', '))}" width="300" height="400" ${eager ? (eagerLeft === 3 ? 'fetchpriority="high"' : '') : 'loading="lazy"'} decoding="async"></span>` +
       (saved.has(b.id) ? `<span class="flag" aria-hidden="true">${ICON.star}</span>` : '') +
-      `<span class="book-meta">` + (b.special ? '<span class="sp-badge">Edición especial</span>' : '') + `<span class="book-series">${highlight(b.series, nd)}</span><span class="book-title">${highlight(b.title, nd)}</span>` +
+      `<span class="book-meta">` + (b.special ? '<span class="sp-badge">Edición especial</span>' : '') + `<span class="book-series">${highlight(b.series, nd)}</span><span class="book-title">${highlight(b.title, nd)}</span>${b.referenceOnly ? `<span class="book-availability">${esc(b.availabilityLabel)}</span>` : ''}` +
       (opts.showCol ? `<span class="book-col">${b.col.number} · ${esc(b.col.name)}</span>` : '') +
       (b.special ? '<span class="sp-cta">Abrir edición<span aria-hidden="true">→</span></span>' : '') + `</span>`;
     const img = btn.querySelector('img');
@@ -499,8 +499,12 @@
     const rows = [['Sección', b.group.name], ['Autor', b.author], ['Curso', b.course && b.course.label], ['Tipo', TYPES.find(t => t[0] === b.type)[1]]];
     $('.specs').innerHTML = rows.filter(r => r[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     const drive = $('.drive');
-    drive.href = b.driveUrl;
-    drive.setAttribute('aria-label', `Abrir ${b.title} en Google Drive (nueva pestaña)`);
+    drive.hidden = b.referenceOnly;
+    drive.closest('.actions').classList.toggle('no-drive', b.referenceOnly);
+    if (b.referenceOnly) drive.removeAttribute('href');
+    else { drive.href = b.driveUrl; drive.setAttribute('aria-label', `Abrir ${b.title} en Google Drive (nueva pestaña)`); }
+    const availability = $('.sheet-availability');
+    if (availability) { availability.hidden = !b.referenceOnly; availability.textContent = b.referenceOnly ? b.availabilityLabel : ''; }
     syncSaveBtn();
     $('.sheet-pos').textContent = ctxList.length > 1 ? `${pad2(i + 1)} / ${pad2(ctxList.length)}` : '';
     $('[data-move="-1"]').disabled = i <= 0;
