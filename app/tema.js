@@ -1,0 +1,2 @@
+// Va en el <head>: pone el tema guardado antes de pintar la primera pantalla.
+{ let t; try { t = localStorage.getItem('universe_theme'); } catch { /* sin guardado */ } document.documentElement.dataset.theme = t === 'light' ? t : 'dark'; addEventListener('storage', e => { if (e.key === 'universe_theme' && /^(light|dark)$/.test(e.newValue)) document.documentElement.dataset.theme = e.newValue; }); }

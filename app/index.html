@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es-419" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>UNIverse</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="/app/icono.svg" type="image/svg+xml">
+<link rel="manifest" href="/app/app.webmanifest">
+<script src="/app/tema.js"></script>
+<link rel="stylesheet" href="/app/base.css">
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/rendir.css">
+<link rel="stylesheet" href="/app/planificador.css">
+<script type="module" src="/app/app.js"></script>
+</head>
+<body>
+<header class="top solid"><div class="wrap top-inner">
+  <a class="hb" id="menu" href="#opciones" aria-label="Opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></a><button class="hb" id="back" type="button" aria-label="Volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+  <a class="brand" href="#" aria-label="UNIverse, inicio"><svg class="mark" viewBox="0 0 89.5 99" aria-hidden="true"><path d="M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z"/></svg><span>UNIverse</span></a>
+  <a class="hb" id="who" href="#cuenta" aria-label="Cuenta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="3.700"/><path d="M4.800 20c.9-3.700 3.700-5.600 7.200-5.600s6.300 1.900 7.200 5.600"/></svg></a>
+</div></header>
+<main>
+  <section class="view wrap" id="v-inicio" aria-labelledby="h-inicio" hidden>
+    <a class="hero0" href="#cronograma"><p id="n-ciclo"></p><h1 id="h-inicio" tabindex="-1"><b id="n-dias"></b> <span id="n-u"></span></h1><p class="kt" id="n-que"></p><ol class="wkbar" id="n-wk" aria-hidden="true"></ol><p class="split"><span id="n-sem"></span><span id="n-est"></span></p></a>
+    <article class="tile" id="pick" hidden><h2>¿En qué ciclo estás?</h2><div class="seg" id="pk-c" role="group" aria-label="Mi ciclo"></div></article>
+    <nav class="main4" aria-label="Lo principal">
+      <a class="c-coral w2" href="#simulacros"><h2>Simulacros</h2><p id="t-sim"></p><span class="cta" id="t-go"></span></a>
+      <a class="c-blue" href="#ranking"><h2>Ranking</h2><p id="t-rk"></p><span class="mini" id="t-hist" aria-hidden="true"></span></a>
+      <a class="c-pink" href="#examenes"><h2>Exámenes</h2><p>UNI, IEN y CEPREUNI</p><span class="cta">Abrir</span></a>
+      <a class="c-amber w2 pl0" href="#planificador"><h2>Planificador</h2><p id="t-pl"></p><span class="cta" id="t-pg"></span></a>
+    </nav>
+    <div class="sub-r"><h2 class="sub" id="t-mat"></h2><a href="#materiales">Ver todo</a></div><nav class="els" id="h-els" aria-label="Cursos"></nav>
+    <div id="launch"></div>
+  </section>
+
+  <section class="view wrap" id="v-cronograma" aria-labelledby="h-cronograma" hidden>
+    <h1 class="sec-t" id="h-cronograma" tabindex="-1">Cronograma</h1>
+    <div class="tabs" id="cr-c" role="group" aria-label="Ciclo"></div>
+    <article class="tile gal" id="cr-now"></article>
+    <article class="tile orange wkgo" id="cr-nx" hidden></article>
+    <div class="seg" id="cr-f" role="group" aria-label="Mostrar"></div>
+    <ol class="tl2" id="cr"></ol>
+  </section>
+  <section class="view wrap" id="v-materiales" aria-labelledby="h-materiales" hidden>
+    <h1 class="sec-t" id="h-materiales" tabindex="-1">Materiales</h1>
+    <div class="tabs" id="ma-c" role="group" aria-label="Programa"></div>
+    <div class="yr" id="ma-yy"><p class="lbl2" id="l-yr">Ciclo</p><div class="seg" id="ma-y" role="group" aria-labelledby="l-yr"></div></div>
+    <form class="find" id="ma-f" role="search"><label class="sr" for="ma-q">Buscar material</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="ma-q" type="search" placeholder="Buscar tema o curso" maxlength="60" autocomplete="off" enterkeyhint="search"></form>
+    <nav class="els" id="ma-e" aria-label="Cursos"></nav>
+    <div id="ma" aria-live="polite"></div>
+  </section>
+  <section class="view wrap" id="v-examenes" aria-labelledby="h-examenes" hidden>
+    <h1 class="sec-t" id="h-examenes" tabindex="-1">Exámenes</h1>
+    <div class="tabs" id="xa-t" role="group" aria-label="Grupo"></div>
+    <form class="find" id="xa-f" role="search"><label class="sr" for="xa-q">Buscar examen</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="xa-q" type="search" placeholder="Año, ciclo o curso" maxlength="60" autocomplete="off" enterkeyhint="search"></form>
+    <div class="tabs" id="xa-c" role="group" aria-label="Ir a"></div>
+    <div id="xa" class="xa" aria-live="polite"></div>
+  </section>
+  <section class="view wrap" id="v-simulacros" aria-labelledby="h-simulacros" hidden>
+    <h1 class="sec-t" id="h-simulacros" tabindex="-1">Simulacros</h1>
+    <div class="tabs" id="si-t" role="group" aria-label="Grupo"></div>
+    <article class="tile gal" id="si-g"></article>
+    <article class="tile orange" id="resume" hidden></article>
+    <div id="si"></div>
+    <article class="tile" id="si-w" hidden><h2>Mejores de la semana</h2><ol class="rows in"></ol></article>
+  </section>
+  <section class="view wrap" id="v-ranking" aria-labelledby="h-ranking" hidden>
+    <h1 class="sec-t" id="h-ranking" tabindex="-1">Ranking</h1>
+    <div class="tabs" id="rk-tabs" role="group" aria-label="Ciclo"></div>
+    <article class="tile gal"><div class="gal-t"><p class="big"><b id="rk-n"></b></p><p id="rk-of"></p></div><ol class="pod" id="rk-pod" aria-label="Primeros puestos"></ol><div class="sc" id="rk-sc" hidden></div><div class="acts" id="rk-a" hidden><button class="btn" type="button" id="rk-sh">Compartir</button><button class="btn ghost" type="button" id="rk-ch">Buscar otro código</button><span id="rk-sr" role="status"></span></div></article>
+    <article class="tile orange" id="rk-find"><form class="rk" id="rk-form"><label for="rk-q">Tu código o apellidos</label><span class="rk-f"><input id="rk-q" type="text" maxlength="80" spellcheck="false" autocomplete="off" autocapitalize="characters" enterkeyhint="search" required></span><button class="btn" type="submit">Ver mi puesto</button></form><div class="hits" id="rk-hits" aria-live="polite"></div></article>
+    <div class="seg" id="rk-v" role="group" aria-label="Sección del ranking"></div>
+    <div class="grp" id="rk-res">
+      <dl class="stats" id="rk-s"></dl>
+      <article class="tile" id="rk-if" hidden><h2 id="if-t"></h2><label class="if-l" for="if-r">Mueve la nota que esperas<b id="if-v"></b></label><input id="if-r" type="range" min="0"><dl class="stats in two" id="if-o" aria-live="polite"></dl><p class="hint" id="if-c"></p></article>
+      <article class="tile" id="rk-ev"></article>
+      <article class="tile" id="rk-vs" hidden><h2>Compárate</h2><form class="rk" id="vs-form"><label for="vs-q">Código o apellidos de otra persona</label><span class="rk-f"><input id="vs-q" type="text" maxlength="80" spellcheck="false" autocomplete="off" autocapitalize="characters" enterkeyhint="search" required></span><button class="btn" type="submit">Comparar</button></form><div class="hits" id="vs-hits" aria-live="polite"></div><div id="vs-o"></div></article>
+    </div>
+    <div class="grp" id="rk-not"><article class="tile" id="rk-ex"></article><article class="tile" id="rk-di"></article></div>
+    <div class="grp" id="rk-tab"><div class="seg" id="rk-l" role="group" aria-label="Mostrar"></div><form class="find" id="rk-ff" role="search"><label class="sr" for="rk-fq">Buscar en la tabla por código o apellidos</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="rk-fq" type="search" placeholder="Código o apellidos" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="search"></form><ol class="rk-t" id="rk-rows"></ol><button class="btn ghost" type="button" id="rk-more">Ver más</button></div>
+    <dialog class="ps" id="rk-p" aria-labelledby="ps-h"></dialog>
+  </section>
+  <section class="view wrap" id="v-carrera" aria-labelledby="h-carrera" hidden>
+    <h1 class="sec-t" id="h-carrera" tabindex="-1">Mi carrera</h1>
+    <article class="tile gal"><div class="gal-t" id="ca-n" data-w hidden></div><div class="cut-in"><label for="ca-c">Carrera</label><span class="sel"><select id="ca-c"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span></div>
+      <div class="cut-in"><p class="lbl"><span>Tu ponderado</span><b id="ca-v"></b></p><div class="scale"><i class="band" id="ca-b"></i><i class="dot" id="ca-d"></i></div><p class="cut-k"><span id="ca-lo"></span><span id="ca-hi"></span></p></div>
+      <p class="cut-r" id="ca-r" aria-live="polite"></p><a class="btn" id="ca-go" href="#ranking">Buscar mi puesto</a></article>
+    <article class="tile" id="ca-h" hidden></article>
+    <nav class="tile rows ic c-blue"><a href="#calculadora" data-i="calc"><span>Calculadora PRE</span></a><a href="#admision" data-i="bars"><span>Puntajes de admisión UNI</span></a></nav>
+  </section>
+  <section class="view wrap" id="v-admision" aria-labelledby="h-admision" hidden>
+    <h1 class="sec-t" id="h-admision" tabindex="-1">Admisión UNI</h1>
+    <article class="tile gal"><div class="gal-t" id="ad-n" data-w></div><div class="cut-in"><label for="ad-c">Carrera</label><span class="sel"><select id="ad-c"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span></div><dl class="stats in" id="ad-s"></dl></article>
+    <article class="tile" id="ad-p"></article>
+    <article class="tile" id="ad-v"></article>
+    <article class="tile" id="ad-d"></article>
+    <article class="tile"><h2>Temas que más vienen</h2><div class="cut-in"><label for="ad-t">Curso</label><span class="sel"><select id="ad-t"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></span></div><div id="ad-tt"></div></article>
+    <nav class="tile rows ic c-cyan"><a href="#vacantes" data-i="cap"><span>Vacantes, puntajes e ingresantes</span></a><a href="#rankinguni" data-i="cup"><span>Ranking UNI</span></a><a href="#temario" data-i="list"><span>Temario</span></a><a href="#fijasuni" data-i="target"><span>Fijas de admisión</span></a></nav>
+  </section>
+  <section class="view wrap" id="v-progreso" aria-labelledby="h-progreso" hidden>
+    <h1 class="sec-t" id="h-progreso" tabindex="-1">Mi progreso</h1>
+    <article class="tile gal"><div class="gal-t" id="pr-n"></div><dl class="stats two" id="pr-s"></dl></article>
+    <article class="tile"><h2>Tus últimas semanas</h2><ol class="cal" id="cal"></ol><p class="hint">Rendir, repasar, avanzar un tema o concentrarte cuenta como día. Puedes faltar uno por semana.</p></article>
+    <article class="tile" id="pr-h"></article>
+  </section>
+  <section class="view wrap" id="v-reto" aria-labelledby="h-reto" hidden>
+    <h1 class="sec-t" id="h-reto" tabindex="-1">Reto de <span class="m"></span></h1>
+    <article class="tile orange"><p class="big"><b id="re-n"></b> <span id="re-u"></span></p><p id="re-t"></p><a class="btn" id="re-go">Rendir el simulacro</a></article>
+    <article class="tile"><h2>Podio del mes</h2><ol class="pod free"><li class="p2"><span>Libre</span><div><b>2</b></div></li><li class="p1"><span>Libre</span><div><b>1</b></div></li><li class="p3"><span>Libre</span><div><b>3</b></div></li></ol></article>
+  </section>
+  <section class="view wrap" id="v-foco" aria-labelledby="h-foco" hidden>
+    <h1 class="sec-t" id="h-foco" tabindex="-1">Pomodoro</h1>
+    <dl class="stats two" id="fo-s"></dl><p class="hint" id="fo-r" role="status"></p>
+    <div class="fo-g" id="fo"></div>
+    <article class="tile mu" id="fo-m"></article>
+  </section>
+  <section class="view wrap" id="v-biblioteca" aria-labelledby="h-biblioteca" hidden>
+    <h1 class="sec-t" id="h-biblioteca" tabindex="-1">Libros UNIverse</h1>
+    <div class="tabs" id="lib-tabs" role="group" aria-label="Colecciones"></div>
+    <div class="books" id="books"></div>
+  </section>
+  <section class="view wrap" id="v-anuncios" aria-labelledby="h-anuncios" hidden>
+    <h1 class="sec-t" id="h-anuncios" tabindex="-1">Anuncios</h1>
+    <div id="an"></div>
+  </section>
+  <section class="view wrap" id="v-cuenta" aria-labelledby="h-cuenta" hidden>
+    <h1 class="sec-t" id="h-cuenta" tabindex="-1">Cuenta</h1>
+    <article class="tile orange" id="me"></article>
+    <nav class="tile rows ic c-blue"><a href="#perfil" data-i="user"><span>Mi perfil</span></a><a href="#progreso" data-i="flame" class="c-violet"><span>Mi progreso</span></a><a href="#ranking" data-i="bars"><span>Mi puesto</span></a><a href="#carrera" data-i="cap" class="c-mint"><span>Mi carrera</span></a></nav>
+  </section>
+  <section class="view wrap" id="v-opciones" aria-labelledby="h-opciones" hidden>
+    <h1 class="sec-t" id="h-opciones" tabindex="-1">Opciones</h1>
+    <nav class="tile rows ic c-coral"><a href="#cuenta" data-i="user"><span><b>Cuenta</b><small id="op-u"></small></span></a><a href="#progreso" data-i="flame" class="c-violet"><span>Mi progreso</span></a><a href="#anuncios" data-i="news" class="c-pink"><span>Anuncios</span></a></nav>
+    <h2 class="sub">Preferencias</h2>
+    <article class="tile"><p class="lbl2" id="l-tema">Tema</p><div class="seg" id="theme-btn" role="group" aria-labelledby="l-tema"></div><p class="lbl2" id="l-ciclo">Mi ciclo</p><div class="seg" id="op-c" role="group" aria-labelledby="l-ciclo"></div><p class="lbl2" id="l-tk">Teclado</p><div class="seg" id="op-t" role="group" aria-labelledby="l-tk"></div></article>
+    <article class="tile"><form class="rem" id="rem"><label for="rem-h">Recordatorio diario</label><input id="rem-h" type="time" value="19:00" required><button class="btn" type="submit">Ponerlo en mi calendario</button></form></article>
+    <h2 class="sub">Ayuda</h2>
+    <nav class="tile rows ic c-amber"><a href="#contacto" data-i="chat"><span>Contacto</span></a><a href="#correcciones" data-i="flag"><span>Reportar un error</span></a><a href="#reclamos" data-i="book"><span>Libro de reclamaciones</span></a></nav>
+    <h2 class="sub">Síguenos</h2>
+    <nav class="tile rows ic c-mint"><a href="https://whatsapp.com/channel/0029VbBKG4SAojYveJl8MJ0T" data-i="chat" target="_blank" rel="noopener"><span>WhatsApp</span></a><a href="https://www.youtube.com/@universepre_official" data-i="play" target="_blank" rel="noopener"><span>YouTube</span></a><a href="https://www.tiktok.com/@universe_preuni" data-i="note2" target="_blank" rel="noopener"><span>TikTok</span></a></nav>
+    <h2 class="sub">Sobre UNIverse</h2>
+    <nav class="tile rows ic c-blue"><a href="#nosotros" data-i="info"><span>Quiénes somos</span></a><a href="#metodologia" data-i="check"><span>Metodología editorial</span></a><a href="#terminos" data-i="doc"><span>Términos y condiciones</span></a><a href="#privacidad" data-i="lock"><span>Privacidad</span></a></nav>
+    <button class="btn ghost" type="button" id="out" hidden>Cerrar sesión</button>
+  </section>
+  <section class="view wrap" id="v-reclamos" aria-labelledby="h-reclamos" hidden>
+    <h1 class="sec-t" id="h-reclamos" tabindex="-1">Libro de reclamaciones</h1>
+    <article class="tile"><h2>Aún no recibe reclamos</h2><p class="hint">Faltan la razón social, el RUC y la dirección de UNIverse. Mientras tanto, escribe a <a href="#contacto">Contacto</a>.</p></article>
+    <form class="tile sheet"><fieldset disabled><legend class="sr">Hoja de reclamación</legend><label for="rc-n">Nombre completo</label><input id="rc-n" type="text" ><label for="rc-d">DNI o carné de extranjería</label><input id="rc-d" type="text" ><label for="rc-a">Domicilio</label><input id="rc-a" type="text" ><label for="rc-t">Teléfono</label><input id="rc-t" type="tel" ><label for="rc-e">Correo</label><input id="rc-e" type="email" ><label for="rc-p">Padre, madre o apoderado, si eres menor de edad</label><input id="rc-p" type="text" ><label for="rc-s">Servicio y monto reclamado</label><input id="rc-s" type="text" ><label for="rc-k">Tipo</label><select id="rc-k"><option>Reclamo: no estoy conforme con el servicio</option><option>Queja: no estoy conforme con la atención</option></select><label for="rc-x">Detalle</label><textarea id="rc-x" rows="4"></textarea><label for="rc-y">Pedido</label><textarea id="rc-y" rows="3"></textarea><button class="btn" type="submit">Enviar reclamo</button></fieldset></form>
+  </section>
+  <section class="view wrap" id="v-planificador" aria-labelledby="h-planificador" hidden></section>
+  <section class="view" id="v-rendir" aria-label="Preguntas" hidden><div id="ru"></div></section>
+</main>
+<nav class="dock" id="dock" aria-label="Principal"><a href="#cronograma"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></svg><span>Cronograma</span></a><a href="#materiales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700zM12 6.500v13"/></svg><span>Materiales</span></a><a class="u" href="#" aria-label="Inicio"><svg class="mark" viewBox="0 0 89.5 99" aria-hidden="true"><path d="M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z"/></svg></a><a href="#simulacros"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="m9 12.500 2 2 4-4.500"/></svg><span>Simulacros</span></a><a href="#ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span>Ranking</span></a></nav>
+</body>
+</html>

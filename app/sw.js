@@ -1,0 +1,9 @@
+// Sin internet: la app abre siempre y lo ya visto (pruebas, materiales, temarios) sigue disponible.
+// shortcut: primero la red y luego lo guardado; con señal muy mala espera a que la red falle, pasar a «lo guardado primero» si molesta
+const BOX = 'app-1', SHELL = ['./', 'app.css', 'app.js', 'app.webmanifest', 'base.css', 'buscar.js', 'calculo.js', 'cepre.js', 'cuenta.js', 'foco.js', 'graficas.js', 'icono.svg', 'lector.js', 'musica.js', 'notas.js', 'pizarra.js', 'plan.js', 'planificador.css', 'planificador.js', 'pregunta.js', 'progreso.js', 'rendir.css', 'rendir.js', 'retar.js', 'saber.js', 'sesion.js', 'teclado.js', 'tema.js', 'textos.js', 'uni.js', 'util.js', 'datos/ranking.js', 'datos/ciclos.js', 'datos/simulacros.js', 'lib/fuentes/gabarito-latin-ext-wght-normal.woff2', 'lib/fuentes/gabarito-latin-wght-normal.woff2', 'lib/katex/katex.min.css', 'lib/katex/katex.min.js', 'lib/katex/auto-render.min.js'];
+self.addEventListener('install', e => e.waitUntil(caches.open(BOX).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('app-') && k !== BOX).map(k => caches.delete(k)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !u.pathname.startsWith('/app/') || e.request.headers.has('range')) return;
+  e.respondWith(fetch(e.request).then(r => { if (r.status === 200) { const c = r.clone(); e.waitUntil(caches.open(BOX).then(b => b.put(e.request, c)).catch(() => {})); } return r; }).catch(async x => { const r = await caches.match(e.request, {ignoreSearch: true}) || (e.request.mode === 'navigate' && await caches.match(new URL('./', location).href)); if (r) return r; throw x; }));
+});
