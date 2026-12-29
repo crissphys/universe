@@ -26,9 +26,11 @@
   };
   const group = k => (k === 'adicional' ? 'libro' : k);
   const drive = it => (it.f ? `https://drive.google.com/drive/folders/${it.i}` : `https://drive.google.com/file/d/${it.i}/view`);
+  const driveVideo = it => it.source === 'drive';
+  const videoLink = it => driveVideo(it) ? drive(it) : `https://www.youtube.com/watch?v=${it.i}`;
   const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
   const wide = it => it.k === 'video' || it.k === 'clase'; // diapositivas y videos son 16:9; lo demás, hojas verticales
-  const thumbOf = it => (it.k === 'video' ? `https://i.ytimg.com/vi/${it.i}/mqdefault.jpg` : it.f ? '' : `https://drive.google.com/thumbnail?id=${it.i}&sz=w${wide(it) ? 400 : 320}-rj-l70`);
+  const thumbOf = it => (it.k === 'video' && !driveVideo(it) ? `https://i.ytimg.com/vi/${it.i}/mqdefault.jpg` : it.f ? '' : `https://drive.google.com/thumbnail?id=${it.i}&sz=w${wide(it) ? 400 : 320}-rj-l70`);
   const clock = s => { const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
   const long = s => { const h = Math.floor(s / 3600), m = Math.round(s / 60) % 60; return h ? `${h} h ${m} min` : `${Math.max(1, Math.round(s / 60))} min`; };
   const weekText = it => (it.w ? `Semana ${it.w}${it.p ? (it.k === 'video' ? ` · Parte ${it.p}` : `.${it.p}`) : ''}` : '');
@@ -69,11 +71,11 @@
   }
 
   function card(it, flat) {
-    const meta = [flat && it.c !== 'General' ? `<b>${esc(it.c)}</b>` : '', it.k === 'video' ? long(it.s) : weekText(it) || LABEL[it.k],
+    const meta = [flat && it.c !== 'General' ? `<b>${esc(it.c)}</b>` : '', it.k === 'video' ? (it.s ? long(it.s) : 'Presentación grabada') : weekText(it) || LABEL[it.k],
       it.n ? plural(it.n, 'imagen', 'imágenes') : it.x && it.x !== 'folder' ? EXT[it.x] : ''].filter(Boolean).join(' · ');
     const src = thumbOf(it);
     const href = it.k === 'video' ? watchHref(it.i) : drive(it);
-    const extra = it.k === 'video' ? `<i class="m-dur">${clock(it.s)}</i><span class="m-play" aria-hidden="true">${ICON.play}</span>` : '';
+    const extra = it.k === 'video' ? `${it.s ? `<i class="m-dur">${clock(it.s)}</i>` : ''}<span class="m-play" aria-hidden="true">${ICON.play}</span>` : '';
     return `<li class="${wide(it) ? '' : 'is-doc'}"><a class="m-card" style="${style(it.c)}" href="${href}"${it.k === 'video' ? ` data-video="${it.i}"` : ' target="_blank" rel="noopener"'}>`
       + `<span class="m-thumb"><em aria-hidden="true">${big(it)}</em>${src ? `<img src="${src}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="">` : ''}<b>${badge(it)}</b>${extra}</span>`
       + `<strong>${esc(it.t)}</strong><small>${meta}</small></a></li>`;
@@ -145,7 +147,7 @@
 
   function nextRow(x, current) {
     return `<li><a class="w-nx${current ? ' is-on' : ''}" href="${watchHref(x.i)}" data-video="${x.i}"${current ? ' aria-current="true"' : ''}>`
-      + `<span class="w-nx-thumb"><img src="https://i.ytimg.com/vi/${x.i}/mqdefault.jpg" loading="lazy" alt=""><i>${current ? 'Reproduciendo' : clock(x.s)}</i></span>`
+      + `<span class="w-nx-thumb"><img src="${thumbOf(x)}" loading="lazy" alt=""><i>${current ? 'Reproduciendo' : x.s ? clock(x.s) : 'Ver video'}</i></span>`
       + `<span class="w-nx-txt"><strong>${esc(x.t)}</strong><small>${weekText(x)}</small></span></a></li>`;
   }
 
@@ -160,16 +162,16 @@
     watch.innerHTML = `<div class="wrap w-grid" style="${style(v.c)}">
       <div class="w-main">
         <a class="w-back" href="?${libQuery()}" data-close>${ICON.back}<span>Materiales ${esc(state.cycle)}</span></a>
-        <div class="w-player"><iframe src="https://www.youtube-nocookie.com/embed/${v.i}?autoplay=1&rel=0&playsinline=1" title="${esc(v.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <div class="w-player"><iframe src="${driveVideo(v) ? `https://drive.google.com/file/d/${v.i}/preview` : `https://www.youtube-nocookie.com/embed/${v.i}?autoplay=1&rel=0&playsinline=1`}" title="${esc(v.t)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
         <h1 class="w-title">${esc(v.t)}</h1>
         <div class="w-meta">
           <span class="w-course"><i></i>${esc(v.c)}</span>
           ${v.w ? `<span>${weekText(v)}</span>` : ''}
-          <span>${long(v.s)}</span>
+          ${v.s ? `<span>${long(v.s)}</span>` : ''}
           <button type="button" data-share>${ICON.share}<span>Compartir</span></button>
-          <a href="https://www.youtube.com/watch?v=${v.i}" target="_blank" rel="noopener">YouTube ${ICON.ext}</a>
+          <a href="${videoLink(v)}" target="_blank" rel="noopener">${driveVideo(v) ? 'Google Drive' : 'YouTube'} ${ICON.ext}</a>
         </div>
-        <section class="w-comments" aria-labelledby="w-cm-h"><h2 id="w-cm-h">Comentarios<span>0</span></h2><div class="w-cm-form"></div><ol class="w-cm-list"></ol></section>
+        ${driveVideo(v) ? '' : '<section class="w-comments" aria-labelledby="w-cm-h"><h2 id="w-cm-h">Comentarios<span>0</span></h2><div class="w-cm-form"></div><ol class="w-cm-list"></ol></section>'}
       </div>
       <aside class="w-side">
         <div class="w-doc" hidden></div>
@@ -186,7 +188,7 @@
     try { if (how === 'push') { history.pushState({ v: id }, '', url); pushed = true; } else history.replaceState({ v: id }, '', url); } catch { /* file:// */ }
     scrollTo({ top: 0, behavior: 'instant' });
     watch.querySelector('.w-nx.is-on')?.scrollIntoView({ block: 'nearest' });
-    loadComments(id);
+    if (!driveVideo(v)) loadComments(id);
     return true;
   }
 
@@ -322,11 +324,11 @@
   addEventListener('scroll', onScroll, { passive: true });
   totop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
 
-  const prepare = list => list.map(it => ({ ...it, h: fold([it.t, it.c, TAG[it.k], KINDS.find(([k]) => k === group(it.k))?.[1] || '', it.e || '', EVENT[it.e] || '', it.w ? `semana ${it.w} sem s${it.w}` : '', EXT[it.x] || '', it.k === 'repaso' ? 'reforzamiento' : '', it.k === 'video' ? 'video clase youtube' : ''].join(' ')) }));
+  const prepare = list => list.map(it => ({ ...it, h: fold([it.t, it.c, TAG[it.k], KINDS.find(([k]) => k === group(it.k))?.[1] || '', it.e || '', EVENT[it.e] || '', it.w ? `semana ${it.w} sem s${it.w}` : '', EXT[it.x] || '', it.k === 'repaso' ? 'reforzamiento' : '', it.k === 'video' ? `video clase ${driveVideo(it) ? 'drive presentación grabada' : 'youtube'}` : ''].join(' ')) }));
   const getJSON = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const load = cyc => (cache[cyc] ||= Promise.all([
-    getJSON(`${base}/materiales-${cyc}.json?v=20261217`),
-    VIDEO_CYCLES.includes(cyc) ? getJSON(`${base}/videos-${cyc}.json?v=20261217`) : { items: [] },
+    getJSON(`${base}/materiales-${cyc}.json?v=${cyc === '2027-1' ? '20261229' : '20261217'}`),
+    VIDEO_CYCLES.includes(cyc) ? getJSON(`${base}/videos-${cyc}.json?v=${cyc === '2027-1' ? '20261229' : '20261217'}`) : { items: [] },
   ]).then(([d, v]) => ({ courses: d.courses, items: prepare([...v.items.map(x => ({ ...x, k: 'video' })), ...d.items]) })));
 
   function renderCycles() {

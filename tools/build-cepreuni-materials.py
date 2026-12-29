@@ -7,6 +7,7 @@
 Drive stays the source of truth: add/rename files there and re-run.
 Item keys: i=drive id, t=title, c=course, k=kind, w=week/session, p=part (3.2 -> 2), e=exam event,
 x=ext shown in the UI ('' = pdf), d=ISO date, f=1 folder link, n=pages inside the folder.
+Recorded presentations also rebuild videos-<cycle>.json, retaining previously measured durations.
 """
 import concurrent.futures as cf, html, json, re, sys, unicodedata, urllib.request
 from datetime import date
@@ -191,6 +192,27 @@ def pretty(folder_name):
     return re.sub(r'^[^\w(]+\|?\s*', '', folder_name).strip()
 
 
+def is_recording(node):
+    return bool(node['path']) and 'grabadas' in fold(node['path'][0]) and ext_of(node['name']) == 'mp4'
+
+
+def build_recordings(tree, previous):
+    durations = {it['i']: it['s'] for it in previous if it.get('source') == 'drive' and it.get('s')}
+    items = []
+    for node in tree:
+        if node['folder'] or not is_recording(node):
+            continue
+        course = course_of(node['name'], *node['path'][1:])
+        title = re.sub(r'^Semana\s+\d+\s*[-–]\s*', '', clean(node['name'], course), flags=re.I)
+        it = dict(i=node['id'], t=title, c=course, w=week_of(node['name']), source='drive')
+        if node['id'] in durations:
+            it['s'] = durations[node['id']]
+        items.append(it)
+    order = {c: n for n, c in enumerate(COURSES)}
+    items.sort(key=lambda it: (order[it['c']], it.get('w') or 99, it['t']))
+    return items
+
+
 def build(tree, cyc):
     intensivo = cyc.endswith('@intensivo')
     folders = {n['id']: n for n in tree if n['folder']}
@@ -200,7 +222,7 @@ def build(tree, cyc):
         groups.setdefault(tuple(path), []).append(meta)
 
     for n in tree:
-        if n['folder']:
+        if n['folder'] or is_recording(n):
             continue
         path, raw = n['path'], n['name']
         top, sub = fold(path[0]) if path else '', path[1:]
@@ -219,6 +241,9 @@ def build(tree, cyc):
                 items.append({**base, 'c': course, 'k': 'repaso', 't': repaso_title(raw, course), 'e': event_of(raw)})
             else:
                 items.append({**base, 'c': course, 'k': 'info', 't': clean(raw, course)})
+        elif 'grabadas' in top:  # the PDF index, not weekly slides
+            course = course_of(raw, *sub)
+            items.append({**base, 'c': course, 'k': 'info', 't': clean(raw, course)})
         elif 'ppts' in top or 'presentaciones' in top:
             course = course_of(sub[0] if sub else raw)
             k = 'solucionario' if 'solucionario' in low else 'repaso' if re.search(r'retroalimentaci|recopilaci', low) else 'clase'
@@ -357,6 +382,12 @@ def run(cyc, tree_path=None):
     dest.write_text(json.dumps({'cycle': name, 'built': date.today().isoformat(), 'courses': COURSES, 'items': items},
                                ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(cyc, len(items), 'items ->', dest.name)
+    video_dest = ROOT / page / f'videos-{name}.json'
+    previous = json.loads(video_dest.read_text(encoding='utf-8'))['items'] if video_dest.exists() else []
+    if any(is_recording(n) for n in tree) or any(it.get('source') == 'drive' for it in previous):
+        videos = [it for it in previous if it.get('source') != 'drive'] + build_recordings(tree, previous)
+        video_dest.write_text(json.dumps({'cycle': name, 'items': videos}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        print(cyc, len(videos), 'recordings ->', video_dest.name)
 
 
 if __name__ == '__main__':
