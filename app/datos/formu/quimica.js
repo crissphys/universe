@@ -31,22 +31,16 @@ e: ¿Por qué el hielo se vuelve agua y el agua vapor?
 1: Calentar es darles movimiento. Tiemblan cada vez más, pero siguen en su lugar.
 1: A $0$ °C se mueven tanto que se sueltan y resbalan unas sobre otras. Eso es un líquido.
 1: A $100$ °C vencen del todo la atracción y se van por separado. Eso es un gas.
-c: El hierro también se funde. Sus átomos se atraen mucho más que las moléculas de agua, por eso recién lo hace a $1538$ °C.
-r: El hielo seco, que es $\text{CO}_2$ sólido, pasa directo de sólido a gas a $-78$ °C. A $1$ atm nunca es líquido.
 e: ¿Por qué el agua que hierve no pasa de $100$ °C?
 1: Primero el calor hace que las moléculas del hielo tiemblen más. La temperatura sube.
 1: A $0$ °C todo el calor se gasta en soltarlas. La temperatura se queda quieta hasta que no haya hielo: $334$ J por cada gramo.
 1: Ya sueltas, el calor vuelve a darles velocidad. La temperatura sube otra vez.
 1: A $100$ °C el calor se gasta en separarlas. Cuesta casi siete veces más que derretir: $2257$ J por gramo.
-c: Un vaso con hielo y agua se queda en $0$ °C mientras haya hielo, aunque el día esté caliente.
-r: Una mezcla no se queda quieta. El agua con sal cambia de temperatura mientras hierve, porque se va el agua y la sal queda cada vez más concentrada.
 e: ¿Por qué el hielo flota?
 1: En el agua líquida las moléculas están muy juntas y se mueven.
 1: Al congelarse se acomodan en anillos de seis. En el centro queda un hueco vacío.
 1: Con la misma masa ocupan más espacio. Un gramo de hielo mide $1{,}09$ mL y uno de agua, $1{,}00$ mL.
 1: Tiene menos masa en cada mililitro: es menos denso. El agua lo empuja hacia arriba y queda fuera cerca del $8\%$.
-c: El aceite flota en el agua por lo mismo: en un mililitro de aceite hay menos masa.
-r: Casi todas las sustancias hacen lo contrario. El benceno sólido se hunde en benceno líquido, porque sus moléculas quedan más juntas al congelarse.
 f: Calor para cambiar la temperatura :: Q=m\,c\,\Delta T :: $c$: calor específico. El estado no cambia
 f: Calor para cambiar de estado :: Q=m\,L :: $L$: calor latente. La temperatura no cambia
 d: Qué parte del hielo se hunde :: Un cuerpo que flota hunde una fracción igual a $\frac{D_{\text{cuerpo}}}{D_{\text{líquido}}}$.
@@ -91,21 +85,15 @@ e: ¿Por qué un átomo se vuelve ion?
 1: Su último electrón está solo y lejos del núcleo. Es fácil de arrancar.
 1: Quedan $11$ cargas positivas y $10$ negativas. Sobra una positiva: $\text{Na}^+$.
 1: Al cloro le pasa lo contrario. Le falta uno para completar su capa, lo gana y queda $\text{Cl}^-$.
-c: El magnesio tiene dos electrones solos afuera. Los pierde los dos y queda $\text{Mg}^{2+}$.
-r: El neón ya tiene su capa llena. No le sobra ni le falta nada, por eso no forma iones con facilidad.
 e: ¿Cómo se supo que el átomo está casi vacío?
 1: Se dispararon partículas alfa, que son positivas, contra una lámina de oro muy delgada.
 1: Casi todas pasaron de frente. No chocaron con nada: el átomo es casi todo vacío.
 1: Unas pocas se desviaron. Pasaron cerca de algo positivo que las empujó.
 1: Poquísimas rebotaron. Chocaron con algo muy pequeño y muy pesado: el núcleo.
-c: Es como tirar canicas a oscuras. Si casi todas pasan y una rebota, lo que hay es pequeño y duro.
-r: El dibujo no está a escala. Si el átomo midiera $100$ m, el núcleo mediría cerca de $1$ mm.
 e: ¿Por qué la masa del cloro no es un número entero?
 1: No todos los átomos de cloro pesan igual. Algunos tienen dos neutrones más.
 1: De cada $100$ átomos, cerca de $76$ tienen masa $35$ y $24$ tienen masa $37$.
 1: La tabla muestra el promedio. Queda más cerca de $35$ porque esos abundan más.
-c: En el carbono casi todos son de masa $12$. Por eso su promedio es $12{,}01$, casi exacto.
-r: Un solo átomo de cloro nunca pesa $35{,}5$. Pesa $35$ o pesa $37$. El promedio solo sirve para muchos átomos.
 d: Hallar la abundancia de un isótopo :: El cloro tiene masa promedio $35{,}5$ y sus isótopos son $35$ y $37$. El $75\%$ es de $^{35}\text{Cl}$.
 1: De cada $100$ átomos, sean $x$ los de masa $35$. Los demás son $100-x$.
 1: El promedio es $\frac{35x+37(100-x)}{100}=35{,}5$.
@@ -144,15 +132,11 @@ e: ¿Por qué un átomo da luz?
 1: Si recibe justo $12{,}09$ eV, salta al nivel $3$.
 1: Arriba no se queda. Baja al nivel $2$ y la energía que le sobra sale como luz.
 1: Restamos los niveles: $-1{,}51-(-3{,}40)=1{,}89$ eV. Esa energía es luz roja.
-c: En un letrero de neón la electricidad sube los electrones. Al bajar dan su luz rojiza.
-r: Si la luz que llega no tiene la energía de un salto exacto, el átomo la deja pasar. La excepción es darle más de $13{,}6$ eV: el electrón se va del todo.
 e: ¿Por qué cada elemento da colores distintos?
 1: Caer del nivel $3$ al $2$ suelta poca energía. La luz es roja, de $656$ nm.
 1: Caer del $4$ al $2$ suelta más. La luz es azul verdosa, de $486$ nm.
 1: Caer desde más arriba da violeta. Las líneas se van juntando.
 1: Los escalones de cada elemento están a otras alturas, así que sus líneas son otras. Son su huella.
-c: Los fuegos artificiales usan esto: el sodio da amarillo y el cobre da verde azulado.
-r: Un foco común no da líneas sueltas. En un sólido caliente los átomos están muy juntos y salen todos los colores a la vez.
 f: Energía para arrancar el electrón :: E_{ion}=13{,}6\,\frac{Z^2}{n^2}\ \text{eV} :: Un solo electrón, desde el nivel $n$
 f: Energía de un fotón con su onda :: E=\frac{1240}{\lambda}\ \text{eV} :: $\lambda$ en nanómetros
 d: Color de la luz al caer del nivel 3 al 2 :: El hidrógeno emite luz roja de $656$ nm.
@@ -201,15 +185,11 @@ e: ¿Por qué el 4s se llena antes que el 3d?
 1: Para comparar se suma $n+\ell$. En $4s$ sale $4$ y en $3d$ sale $5$.
 1: Gana la suma menor. El $4s$ se llena con sus $2$ electrones.
 1: El siguiente entra al $3d$. En $3d$ y $4p$ la suma es $5$: con empate va primero el de menor $n$.
-c: El $5s$ se llena antes que el $4d$ por la misma cuenta: $5$ contra $6$.
-r: El cromo y el cobre se saltan la regla. Prefieren $4s^1\,3d^5$ y $4s^1\,3d^{10}$, porque el subnivel $d$ a la mitad o lleno es más estable.
 e: ¿Por qué los electrones ocupan primero orbitales vacíos?
 1: Los tres orbitales $2p$ cuestan la misma energía. El primer electrón entra en cualquiera.
 1: Los que siguen buscan un orbital vacío. Así quedan más lejos y se repelen menos.
 1: El cuarto ya no encuentra vacío. Se junta con otro, pero con el espín contrario.
 1: Quedan dos sin pareja. Cada uno actúa como un imán pequeño y un imán atrae al átomo: es paramagnético.
-c: Es como sentarse en un bus. Primero se ocupan los asientos dobles vacíos y recién después se comparten.
-r: Si todos tienen pareja, sus efectos se cancelan. El neón es así: un imán no lo atrae, es diamagnético.
 d: Configuración del hierro y de su ion :: El $\text{Fe}$ termina en $4s^2\,3d^6$ y el $\text{Fe}^{2+}$ en $3d^6$.
 1: El hierro tiene $Z=26$: hay que ubicar $26$ electrones.
 1: Seguimos el orden: $1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^6\ 4s^2$ suma $20$.
@@ -244,27 +224,22 @@ d: Ley de desintegración :: $m=m_0\left(\frac12\right)^{t/T}$.
 1: En un tiempo $t$ han pasado $n=\frac tT$ periodos. $n$ no tiene que ser entero.
 h: Henri Becquerel descubrió la radiactividad en 1896. Marie y Pierre Curie descubrieron el polonio y el radio en 1898. Willard Libby creó la datación con carbono 14, cuyo periodo es de unos $5730$ años.
 p: Aquí no cambian los electrones, cambia el núcleo, y por eso cambia el elemento. Para resolver basta con cuidar dos sumas: arriba la de $A$ y abajo la de $Z$.
+o: Calentar o usar un catalizador no cambia el tiempo de vida media.
 e: ¿Por qué el uranio se deshace solo?
 1: En el núcleo los protones están muy juntos y todos son positivos: se repelen.
 1: La fuerza que los pega solo alcanza a los vecinos. En un núcleo tan grande, la repulsión le gana.
 1: Para achicarse expulsa un paquete de $2$ protones y $2$ neutrones: una partícula alfa.
 1: Las sumas se conservan: $234+4=238$ y $90+2=92$. Ahora es torio, otro elemento.
-c: El radio y el polonio también son núcleos muy grandes y también expulsan partículas alfa.
-r: El hierro no lo hace. Es de los núcleos más estables que existen.
 e: ¿De dónde sale un electrón si en el núcleo no hay?
 1: El carbono 14 tiene $6$ protones y $8$ neutrones. Le sobran neutrones.
 1: Un neutrón se convierte en protón. Para que la carga siga igual tiene que aparecer una negativa.
 1: En ese instante nace un electrón y sale disparado. Es la radiación beta.
 1: Hay un protón más, así que $Z$ sube a $7$ y ahora es nitrógeno. $A$ sigue en $14$.
-c: El yodo 131, que se usa en medicina, también tiene neutrones de más y emite beta.
-r: Si lo que sobra son protones, pasa al revés: un protón se vuelve neutrón y sale un positrón, que es un electrón positivo.
 e: ¿Por qué siempre queda la mitad?
 1: Cada átomo tiene la misma probabilidad de cambiar. En un periodo $T$ cambia cerca de la mitad: de $64$ quedan $32$.
 1: En el siguiente cambia la mitad de los que quedan. Ya no son $32$: son $16$.
 1: Luego $8$. Cada vez cambian menos, porque quedan menos.
 1: En la gráfica la curva baja rápido al inicio y después lento. Se divide entre $2$ en cada periodo.
-c: Es como lanzar $64$ monedas y quitar las que salen cara. Queda cerca de la mitad en cada ronda.
-r: Con pocos átomos no se cumple exacto, porque es cuestión de azar. Calentar o usar un catalizador no cambia el periodo.
 d: Edad con carbono 14 :: Si queda el $25\%$ del carbono 14, pasaron $11\,460$ años.
 1: Un ser vivo renueva su carbono. Al morir deja de hacerlo y el carbono 14 empieza a bajar.
 1: Del $100\%$ pasa al $50\%$ en un periodo y al $25\%$ en otro. Son $2$ periodos.
@@ -309,21 +284,15 @@ e: ¿Por qué el flúor es más pequeño que el litio?
 1: El carbono usa el mismo nivel, pero tiene $6$ protones. Jala más fuerte y el nivel se encoge.
 1: El flúor tiene $9$. Jala todavía más.
 1: Tienen más partículas y son más pequeños. En un periodo el radio baja hacia la derecha.
-c: En el periodo siguiente pasa igual: el sodio mide $186$ pm y el cloro, $99$ pm.
-r: Al cambiar de fila la regla se corta. Después del neón viene el sodio, que abre un nivel nuevo y crece de golpe.
 e: ¿Por qué el potasio es más grande que el litio?
 1: El litio ocupa $2$ niveles.
 1: El sodio está debajo y ocupa $3$. El último electrón queda más lejos.
 1: El potasio ocupa $4$. Tiene más protones, pero los niveles de adentro tapan casi toda su atracción.
-c: Por eso el potasio reacciona con el agua con más violencia que el litio: pierde más fácil su último electrón.
-r: En los elementos de transición casi no se nota. El circonio y el hafnio están uno sobre otro y miden casi lo mismo.
 e: ¿Por qué el catión se encoge y el anión crece?
 1: El sodio pierde el único electrón de su último nivel.
 1: Ese nivel queda vacío y ya no cuenta. El radio baja de $186$ a $102$ pm.
 1: El cloro gana un electrón. Los de afuera se repelen más y se abren: de $99$ a $181$ pm.
 1: Lado a lado se ve: el catión es menor que su átomo y el anión es mayor.
-c: El magnesio pierde dos y se encoge todavía más que el sodio.
-r: No compares cualquier par. Un anión pequeño puede ser menor que un catión grande: el $\text{F}^-$ es menor que el $\text{Cs}^+$.
 d: Ubicar un elemento en la tabla :: El de $Z=17$ está en el periodo $3$, grupo VIIA.
 1: Configuración: $1s^2\ 2s^2\ 2p^6\ 3s^2\ 3p^5$.
 1: El mayor nivel es $3$: periodo $3$.
@@ -376,28 +345,20 @@ e: ¿Por qué el sodio y el cloro se pegan?
 1: El electrón pasa del sodio al cloro. Los dos quedan con su capa completa.
 1: Ahora uno es positivo y el otro negativo. Se atraen.
 1: Cada ion atrae a todos los que lo rodean. Se arma un cristal ordenado: la sal.
-c: En el $\text{MgO}$ pasan dos electrones. Las cargas son el doble y se pegan mucho más fuerte.
-r: No basta con que haya metal y no metal. El $\text{BeCl}_2$ es bastante covalente, porque el berilio no suelta fácil sus electrones.
 e: ¿Por qué dos hidrógenos quedan unidos?
 1: Cada hidrógeno tiene un electrón. Lejos uno del otro no se sienten.
 1: Al acercarse, cada núcleo empieza a atraer también el electrón del otro.
 1: Los dos electrones quedan entre los núcleos y jalan a ambos. Eso es el enlace covalente.
 1: La energía baja hasta un mínimo a $74$ pm. Más cerca, los núcleos se repelen. Separarlos cuesta $436$ kJ por mol.
-c: Dos cloros hacen lo mismo. Cada uno pone un electrón y comparten un par.
-r: Dos helios no se unen así. Ya tienen su nivel lleno y no ganan nada al compartir.
 e: ¿Por qué el agua es polar y el CO₂ no?
 1: El oxígeno jala más el par de electrones. Queda un poco negativo y el hidrógeno un poco positivo.
 1: En el $\text{CO}_2$ hay dos jalones iguales y opuestos. Se cancelan: apolar.
 1: En el agua los jalones forman un ángulo. No se cancelan y suman hacia el oxígeno: polar.
 1: El lado positivo de una molécula atrae al negativo de otra. Por eso el agua se mantiene junta.
-c: El $\text{CCl}_4$ tiene cuatro enlaces polares, pero tan parejos que se cancelan. Es apolar.
-r: Cambia un cloro por hidrógeno y ya no se cancelan. El $\text{CHCl}_3$ sí es polar.
 e: ¿Por qué el etanol hierve a 78 °C y el propano a −42 °C?
 1: Las cuatro moléculas pesan casi igual. En el propano la atracción es muy débil y hierve con poco calor.
 1: El éter y el etanal son polares. El lado positivo de una jala al negativo de otra: cuesta más separarlas.
 1: El etanol tiene un H unido a O. Forma puentes de hidrógeno, mucho más fuertes. Hay que calentar más.
-c: El agua hierve a $100$ °C y el $\text{H}_2\text{S}$, que pesa casi el doble, a $-60$ °C. Solo el agua forma puentes de hidrógeno.
-r: Si la molécula es muy grande, gana la dispersión. El octano es apolar y aun así hierve a más temperatura que el etanol.
 d: Estructura de Lewis del dióxido de carbono :: En el $\text{CO}_2$ hay dos enlaces dobles: $\text{O}=\text{C}=\text{O}$.
 1: Contamos electrones de valencia: $4$ del carbono y $6$ de cada oxígeno, $4+12=16$.
 1: Unimos con enlaces simples: $\text{O}{-}\text{C}{-}\text{O}$. Usamos $4$ y quedan $12$.
@@ -452,27 +413,22 @@ d: Estado de oxidación del azufre en el ácido sulfúrico :: En $\text{H}_2\tex
 1: Entonces $x=+6$. Es el mayor estado del azufre, por eso termina en ico: ácido sulfúrico.
 h: Guyton de Morveau, Lavoisier, Berthollet y Fourcroy publicaron en 1787 el primer sistema para nombrar sustancias según su composición.
 p: Una fórmula es una cuenta que debe dar cero: lo que unos ceden, otros lo reciben. Y el nombre es una etiqueta que te dice cuánto cedió el elemento.
+o: Los subíndices se simplifican, $\text{Ca}_2\text{O}_2$ es $\text{CaO}$, pero los peróxidos no: el agua oxigenada es $\text{H}_2\text{O}_2$.
 e: ¿Por qué se escribe Al₂O₃?
 1: El aluminio da $3$ electrones y el oxígeno recibe $2$. Con uno de cada uno sobra un electrón.
 1: Buscamos que nada sobre. $2$ aluminios dan $6$ y $3$ oxígenos reciben $6$.
 1: Todos los electrones encuentran lugar.
 1: Las cargas suman cero: $2(+3)+3(-2)=0$. Por eso los números quedan cruzados.
-c: Con calcio y cloro, $+2$ y $-1$, hacen falta dos cloros: $\text{CaCl}_2$.
-r: Si se puede simplificar, se simplifica: $\text{Ca}_2\text{O}_2$ se escribe $\text{CaO}$. Los peróxidos no se simplifican: el agua oxigenada es $\text{H}_2\text{O}_2$.
 e: ¿Cómo se llega del metal a la sal?
 1: Un metal con oxígeno da un óxido básico. El calcio da $\text{CaO}$, la cal viva.
 1: Ese óxido con agua da un hidróxido: $\text{Ca(OH)}_2$, la cal apagada.
 1: Con un no metal el camino es parecido. Su óxido con agua da un ácido: $\text{SO}_3$ da $\text{H}_2\text{SO}_4$.
 1: El ácido y el hidróxido se juntan. Queda una sal y sale agua.
-c: Con sodio: $\text{Na}_2\text{O}$, $\text{NaOH}$ y, con $\text{HCl}$, la sal $\text{NaCl}$.
-r: Hay óxidos que no siguen ningún camino. El $\text{CO}$ es neutro: con agua no da ni ácido ni base. El $\text{Al}_2\text{O}_3$ es anfótero, reacciona con ácidos y con bases.
 e: ¿Por qué un mismo elemento tiene cuatro nombres?
 1: En $\text{HClO}$ el cloro tiene $+1$, su menor estado: ácido hipocloroso.
 1: Con un oxígeno más sube a $+3$: ácido cloroso.
 1: Con otro más llega a $+5$: ácido clórico.
 1: Con cuatro oxígenos llega a $+7$, su máximo: ácido perclórico. Cada oxígeno le quita $2$ electrones más.
-c: Para la sal solo cambia el final: hipoclorito, clorito, clorato y perclorato.
-r: Sin oxígeno la regla es otra. El $\text{HCl}$ en agua es ácido clorhídrico y sus sales son cloruros.
 d: Estado de oxidación del cromo en el dicromato :: En $\text{Cr}_2\text{O}_7^{2-}$ el cromo tiene $+6$.
 1: Es un ion: la suma no da cero, da su carga, $-2$.
 1: Los oxígenos aportan $7(-2)=-14$.
@@ -509,14 +465,10 @@ e: ¿Por qué usamos el mol?
 1: Un mol de oxígeno tiene los mismos átomos, pero pesa $16$ g, porque cada uno pesa más.
 1: Para saber cuántos moles hay, vemos cuántas veces entra la masa de un mol. En $36$ g de agua: $\frac{36}{18}=2$.
 1: Cada molécula de agua tiene $3$ átomos. En $2$ moles de agua hay $6$ moles de átomos.
-c: En el banco cuentan monedas iguales pesándolas. Es la misma idea.
-r: Cuidado con de qué es el mol. Un mol de átomos de oxígeno pesa $16$ g y uno de moléculas $\text{O}_2$ pesa $32$ g.
 e: ¿Por qué todos los gases ocupan 22,4 litros?
 1: A $0$ °C y $1$ atm, un mol de hidrógeno, de oxígeno o de $\text{CO}_2$ llena $22{,}4$ L.
 1: En un gas las moléculas están muy lejos. Casi todo es espacio vacío, así que su tamaño no se nota.
 1: Si hace más calor se mueven más y piden más espacio. A $25$ °C son $24{,}5$ L.
-c: Por eso dos globos iguales tienen casi el mismo número de moléculas, aunque uno sea de helio y el otro de aire.
-r: No sirve para líquidos ni sólidos. Un mol de agua líquida ocupa solo $18$ mL.
 d: Cuántos átomos hay en 9 gramos de agua :: Hay $9{,}03\times10^{23}$ átomos.
 1: La masa molar del agua es $2(1)+16=18$ g/mol.
 1: Moles de agua: $\frac9{18}=0{,}5$.
@@ -561,27 +513,19 @@ e: ¿Por qué al apretar un gas sube la presión?
 1: Bajamos el émbolo. Hay las mismas moléculas en la mitad del espacio.
 1: Encuentran la pared el doble de veces. La presión pasa de $1$ a $2$ atm.
 1: Si el volumen se divide entre $2$, la presión se multiplica por $2$. El producto siempre es $4$.
-c: Al tapar una jeringa y empujar, sientes cada vez más resistencia.
-r: Solo vale si la temperatura no cambia. Al inflar rápido una llanta el aire se calienta, y la presión sube más de lo que dice la regla.
 e: ¿Por qué un gas caliente se expande?
 1: El gas está a $300$ K y el émbolo puede moverse.
 1: Al calentar, las moléculas van más rápido y chocan más fuerte. Empujan el émbolo.
 1: El émbolo sube hasta que los choques quedan tan repartidos que la presión vuelve a ser la misma.
 1: El doble de kelvin da el doble de volumen. La línea apunta al cero absoluto.
-c: Un globo aerostático usa esto. El aire caliente ocupa más, es menos denso y sube.
-r: Si el recipiente es rígido no puede crecer. Entonces lo que sube es la presión. Por eso no se calienta un aerosol.
 e: ¿Por qué el hidrógeno se escapa más rápido que el oxígeno?
 1: A la misma temperatura todas las moléculas tienen la misma energía de movimiento, en promedio.
 1: La energía depende de la masa y de la velocidad. Si la masa es poca, la velocidad tiene que ser mucha.
 1: El oxígeno pesa $16$ veces más. La velocidad va al cuadrado, así que el hidrógeno va $\sqrt{16}=4$ veces más rápido.
-c: Un globo de helio se desinfla antes que uno de aire. El helio es más ligero y se escapa por los poros.
-r: Es un promedio. Dentro de un mismo gas hay moléculas lentas y rápidas.
 e: ¿Por qué se suman las presiones de una mezcla?
 1: El gas $A$ solo en la caja da $1$ atm.
 1: El gas $B$ solo, con el doble de moléculas, da $2$ atm.
 1: Juntos en la misma caja no se estorban, porque casi todo es vacío. Cada uno choca igual que antes: $1+2=3$ atm.
-c: En el aire, $21$ de cada $100$ moléculas son oxígeno. De una presión de $1$ atm, $0{,}21$ son suyas.
-r: Falla si los gases reaccionan entre sí, como el $\text{NH}_3$ con el $\text{HCl}$, que forman un sólido y dejan de chocar.
 f: Avogadro :: \frac{V_1}{n_1}=\frac{V_2}{n_2} :: $P$ y $T$ constantes
 f: Velocidad cuadrática media :: v=\sqrt{\frac{3RT}{\overline M}} :: $R=8{,}314\ \frac{\text{J}}{\text{mol}\cdot\text{K}}$ y $\overline M$ en kg/mol
 f: Humedad relativa :: HR=\frac{P_{H_2O}}{P_v}\cdot100\% :: $P_v$: presión de vapor a esa temperatura
@@ -606,15 +550,11 @@ e: ¿Por qué un charco se seca sin hervir?
 1: Las más rápidas que llegan a la superficie vencen la atracción y se van al aire.
 1: Se fueron las de más energía. Las que quedan tienen menos en promedio: el líquido se enfría.
 1: Si se tapa, el vapor se junta y algunas regresan. Cuando salen tantas como vuelven, el nivel ya no baja.
-c: El sudor te enfría así. El alcohol en la piel se siente frío porque se evapora todavía más rápido.
-r: Si el aire ya está lleno de vapor, el charco casi no se seca. Por eso en días muy húmedos el sudor no refresca.
 e: ¿Por qué el agua hierve antes en la altura?
 1: Al calentar, más moléculas se escapan y el vapor empuja más.
 1: Hierve cuando el vapor empuja igual que el aire. Al nivel del mar son $760$ mmHg y pasa a $100$ °C.
 1: En Cerro de Pasco, a más de $4300$ m, hay menos aire encima. El vapor lo iguala cerca de $86$ °C.
 1: En la olla a presión pasa lo contrario. La presión es mayor y el agua llega a unos $120$ °C.
-c: Con una bomba de vacío el agua puede hervir a temperatura ambiente.
-r: Hervir no es lo que cocina, es la temperatura. En la altura el agua hierve antes, pero la papa demora más, porque el agua está menos caliente.
 f: Celda cúbica simple :: a=2r :: $1$ átomo por celda. $a$: arista, $r$: radio
 f: Celda cúbica centrada en el cuerpo :: a=\frac{4r}{\sqrt3} :: $2$ átomos por celda. La diagonal del cubo mide $\sqrt3\,a=4r$
 f: Celda cúbica centrada en las caras :: a=2\sqrt2\,r :: $4$ átomos por celda
@@ -684,20 +624,14 @@ e: ¿Por qué hay que balancear?
 1: Un átomo no puede desaparecer. Traemos otra molécula de $\text{H}_2$ para usarlo.
 1: Con $2\,\text{H}_2$ y $1\,\text{O}_2$ salen $2\,\text{H}_2\text{O}$. No sobra ni falta ninguno.
 1: Como son los mismos átomos en otro orden, la masa es la misma: $4+32=36$ g.
-c: En $\text{N}_2+3\,\text{H}_2\to2\,\text{NH}_3$ entran $4$ moléculas y salen $2$. Los átomos siguen siendo $8$.
-r: Se conservan los átomos, no las moléculas ni el volumen. Y nunca se cambian los números pequeños: $\text{H}_2\text{O}_2$ ya no es agua.
 e: ¿Por qué un reactivo se acaba antes?
 1: Hay $4\,\text{H}_2$ y $3\,\text{O}_2$. La receta pide $2$ de hidrógeno por cada $1$ de oxígeno.
 1: Con $4\,\text{H}_2$ se usan solo $2\,\text{O}_2$. Se acaba el hidrógeno y sobra un $\text{O}_2$.
 1: El que se acaba decide cuánto producto sale. Es el reactivo limitante.
-c: Con $10$ panes y $3$ quesos salen $3$ sándwiches de queso. Los quesos mandan, aunque sobren panes.
-r: Si las cantidades están justo en la proporción de la receta, se acaban juntos y no hay limitante.
 e: ¿Por qué comparo moles y no gramos?
 1: Tengo $10$ g de hidrógeno y $10$ g de oxígeno. Parece lo mismo.
 1: Pero una molécula de $\text{H}_2$ pesa $16$ veces menos. En $10$ g hay $5$ moles de hidrógeno y solo $0{,}31$ de oxígeno.
 1: Divido cada uno entre su coeficiente. Sale $2{,}5$ y $0{,}31$. El menor se acaba primero: el oxígeno.
-c: Un kilo de pernos y un kilo de tuercas no traen la misma cantidad de piezas.
-r: Con gases a igual presión y temperatura puedo comparar volúmenes directamente, porque van igual que los moles.
 d: De gramos a gramos :: Con $8$ g de hidrógeno y oxígeno de sobra se forman $72$ g de agua.
 1: Balanceamos: $2\,\text{H}_2+\text{O}_2\to2\,\text{H}_2\text{O}$.
 1: Pasamos a moles: $\frac82=4$ mol de $\text{H}_2$.
@@ -741,20 +675,14 @@ e: ¿Por qué la sal desaparece en el agua?
 1: La molécula de agua tiene un lado negativo y otro positivo. Acerca el negativo al $\text{Na}^+$ y el positivo al $\text{Cl}^-$.
 1: Entre varias jalan un ion, lo arrancan y lo rodean.
 1: Los iones quedan separados y repartidos. No desaparecieron: son demasiado pequeños para verlos.
-c: El azúcar también se disuelve, pero no se rompe en iones. El agua separa moléculas enteras.
-r: El aceite no se disuelve. No tiene cargas que el agua pueda jalar, y el agua prefiere seguir unida al agua. Lo semejante disuelve a lo semejante.
 e: ¿Por qué al agregar agua baja la concentración?
 1: Hay $12$ partes de soluto en $1$ litro.
 1: Echamos otro litro de agua. No entra ni sale soluto: siguen siendo $12$.
 1: Ahora están repartidas en $2$ litros. A cada litro le tocan $6$: la mitad.
-c: Un refresco muy dulce se arregla con agua. El azúcar es la misma, el sabor es más suave.
-r: Si lo que agregas también trae soluto, ya no vale. Hay que sumar los dos solutos.
 e: ¿Por qué no se promedian las concentraciones?
 1: Un vaso tiene $12$ partes en $1$ litro. Otro tiene $3$ partes en $2$ litros.
 1: Al juntarlos el soluto se suma: $12+3=15$.
 1: El volumen también: $1+2=3$ litros. Quedan $\frac{15}3=5$ por litro.
-c: Con temperaturas pasa igual: un balde de agua fría con un vaso de agua caliente no queda a la mitad.
-r: Solo si los volúmenes son iguales el resultado es el promedio. Si un vaso es ácido y el otro es base, además reaccionan.
 f: Suma de fracciones molares :: x_{sto}+x_{ste}=1
 d: Dilución :: $M_1V_1=M_2V_2$.
 1: Al inicio hay $n=M_1V_1$ moles de soluto.
@@ -775,15 +703,11 @@ e: ¿Por qué la sal derrite el hielo?
 1: Con sal, parte de los sitios junto al hielo los ocupan los iones. Llegan menos moléculas de agua a pegarse.
 1: Se sueltan más de las que se pegan. El hielo se derrite, aunque siga a $0$ °C.
 1: Para volver al empate hay que enfriar más. La sal baja el doble que el azúcar, porque da dos partículas.
-c: El refrigerante de los autos hace lo mismo: evita que el agua se congele en el motor.
-r: Hay un límite. Por debajo de $-21$ °C la sal común ya no derrite el hielo.
 e: ¿Por qué el agua pasa sola hacia donde hay más soluto?
 1: Una membrana separa agua pura y una solución. Sus poros dejan pasar agua, pero no soluto.
 1: Del lado puro llegan más moléculas de agua a los poros. Del otro, el soluto ocupa sitio.
 1: Pasa más agua hacia la solución. Su nivel sube.
 1: Si se empuja con la presión justa, el paso se detiene. Esa es la presión osmótica $\pi$.
-c: Por eso los dedos no se secan, y una lechuga con sal suelta agua y se pone blanda.
-r: Si se empuja con más presión que $\pi$, el agua va al revés. Así se saca agua dulce del mar: es la ósmosis inversa.
 f: Descenso de la congelación :: \Delta T_f=i\,K_f\,m
 f: Aumento de la ebullición :: \Delta T_b=i\,K_b\,m
 f: Presión osmótica :: \pi=i\,M\,R\,T :: $T$ en kelvin
@@ -851,20 +775,14 @@ e: ¿Por qué no todos los choques sirven?
 1: Ahora chocan fuerte, pero oxígeno contra oxígeno. Tampoco sirve.
 1: El nitrógeno choca de frente contra un oxígeno del ozono. Se lo lleva: salen $\text{NO}_2$ y $\text{O}_2$.
 1: Si hay el doble de $A$, hay el doble de parejas que pueden chocar. Por eso la velocidad depende de la concentración.
-c: Un fósforo arde más rápido en oxígeno puro que en aire: hay más moléculas de oxígeno para chocar.
-r: No siempre el doble de reactivo da el doble de velocidad. Si la reacción va por pasos, manda el más lento. Por eso los exponentes se miden, no se adivinan.
 e: ¿Por qué un poco de calor acelera tanto?
 1: En un gas la mayoría de moléculas tiene energía media. Muy pocas tienen mucha.
 1: Solo reaccionan las que pasan la energía de activación $E_a$. Son la zona pintada.
 1: Al calentar la curva se corre hacia la derecha. La velocidad media sube poco, pero la zona pintada crece mucho.
-c: La refrigeradora usa lo contrario: con frío, menos moléculas pasan la barrera y la comida dura más.
-r: Las enzimas del cuerpo se rompen con mucho calor. Pasada cierta temperatura, la reacción se vuelve más lenta.
 e: ¿Qué hace un catalizador?
 1: Para pasar de reactivos a productos hay que subir un cerro. Sin energía suficiente se regresa.
 1: El catalizador abre otro camino, con un cerro más bajo. Ahora pasan muchas más.
 1: El inicio y el final están a la misma altura, así que $\Delta H$ no cambia. El camino es más fácil de ida y también de vuelta.
-c: En el escape de los autos, el platino ayuda a convertir gases tóxicos en otros menos dañinos y no se gasta.
-r: Un catalizador no hace posible lo imposible. Si la reacción no ocurre por sí sola, no la provoca.
 f: Orden cero :: [A]=[A]_0-k\,t\qquad t_{1/2}=\frac{[A]_0}{2k} :: Para $v=k$
 f: Segundo orden :: \frac1{[A]}=\frac1{[A]_0}+k\,t\qquad t_{1/2}=\frac1{k\,[A]_0} :: Para $v=k[A]^2$
 f: Arrhenius con dos temperaturas :: \ln\frac{k_2}{k_1}=\frac{E_a}R\left(\frac1{T_1}-\frac1{T_2}\right) :: $T$ en kelvin, $R=8{,}314\ \frac{\text{J}}{\text{mol}\cdot\text{K}}$
@@ -908,28 +826,22 @@ d: Relación entre $K_p$ y $K_c$ :: $K_p=K_c(RT)^{\Delta n}$.
 1: Abajo quedan $[A]^a[B]^b(RT)^{a+b}$.
 1: Dividimos: $K_p=K_c(RT)^{(c+d)-(a+b)}$.
 h: Cato Guldberg y Peter Waage enunciaron la ley de acción de masas en 1864. Henri Le Châtelier publicó su principio en 1884.
-o: Solo la temperatura cambia el valor de $K$. Los demás cambios mueven el equilibrio, pero $K$ sigue igual.
+o: Solo la temperatura cambia el valor de $K$. Los demás cambios mueven el equilibrio, pero $K$ sigue igual. Comprimir no lo mueve si hay igual número de moles de gas a cada lado.
 p: El equilibrio no es quietud. Es un empate entre dos reacciones que siguen ocurriendo. Si cambias algo, una gana por un rato hasta que vuelven a empatar.
 e: ¿Por qué una reacción parece detenerse?
 1: Al inicio solo hay $A$. Muchas se convierten en $B$: la ida es rápida.
 1: Queda menos $A$ y la ida se frena. Hay más $B$ y la vuelta crece.
 1: Llega un momento en que van a la misma velocidad. Unas cambian y otras vuelven, pero las cantidades ya no se mueven.
 1: En la gráfica las curvas se aplanan. No llegan a cero ni tienen que ser iguales.
-c: En una botella de gaseosa cerrada, el gas entra y sale del líquido al mismo ritmo. Parece quieta.
-r: Si abres la botella, el gas se va y no puede volver. Nunca hay empate: la reacción sigue en un solo sentido.
 e: ¿Por qué el equilibrio se mueve si agrego algo?
 1: En $\text{N}_2+3\,\text{H}_2\rightleftharpoons2\,\text{NH}_3$ las cantidades están quietas.
 1: Echamos más $\text{H}_2$. Hay más choques de ida que de vuelta: se rompe el empate.
 1: La ida gana por un rato. Se gastan $\text{H}_2$ y $\text{N}_2$ y sale más $\text{NH}_3$.
 1: Vuelve el empate con otras cantidades. No se gastó todo lo que se agregó, y $K$ sigue valiendo lo mismo.
-c: Si quitas el $\text{NH}_3$ a medida que se forma, la vuelta se queda sin material y la ida sigue ganando. Así se hace en la industria.
-r: Agregar un sólido no lo mueve. Su concentración es siempre la misma, no hay más choques por litro.
 e: ¿Por qué al comprimir se forma más amoníaco?
 1: De un lado hay $4$ moléculas de gas y del otro, $2$.
 1: Al comprimir, hay más choques y la presión sube.
 1: El sistema se alivia yendo hacia donde hay menos moléculas. Cuatro se vuelven dos y la presión baja un poco.
-c: En $2\,\text{SO}_2+\text{O}_2\rightleftharpoons2\,\text{SO}_3$ hay $3$ contra $2$. Comprimir también lleva a la derecha.
-r: En $\text{H}_2+\text{I}_2\rightleftharpoons2\,\text{HI}$ hay $2$ y $2$. Comprimir no lo mueve a ningún lado.
 f: Qué es el cociente de reacción :: Q=\frac{[C]^c[D]^d}{[A]^a[B]^b} :: Igual que $K_c$, pero con las concentraciones de cualquier momento
 d: Calcular las cantidades en el equilibrio :: En $\text{H}_2+\text{I}_2\rightleftharpoons2\,\text{HI}$, con $K_c=49$ y $1$ mol/L de cada reactivo, se forman $1{,}56$ mol/L de $\text{HI}$.
 1: Al inicio: $1$, $1$ y $0$.
@@ -974,34 +886,26 @@ d: Ácido débil :: $[H^+]\approx\sqrt{K_aC_0}$.
 1: Si el ácido es débil, $x$ es muy pequeño frente a $C_0$ y $C_0-x\approx C_0$. Queda $x^2\approx K_aC_0$.
 1: Sacamos la raíz. Si $x$ resulta mayor que el $5\%$ de $C_0$, hay que resolver la ecuación cuadrática.
 h: Søren Sørensen creó la escala de pH en 1909, cuando trabajaba en el laboratorio de la cervecería Carlsberg.
-o: Bajar una unidad de pH significa diez veces más $H^+$, no el doble.
+o: Bajar una unidad de pH significa diez veces más $H^+$, no el doble. Un ácido débil neutralizado con una base fuerte no queda en pH $7$, sino por encima.
 p: Un ácido regala $\text{H}^+$ y una base lo recibe. Para resolver cualquier problema pregúntate: ¿quién lo da?, ¿quién lo toma?, ¿lo da por completo o solo una parte?
 e: ¿Qué hace un ácido en el agua?
 1: El $\text{HCl}$ tiene un hidrógeno mal sujeto. El oxígeno del agua tiene electrones libres y se acerca.
 1: El hidrógeno pasa al agua y deja sus electrones en el cloro.
 1: Quedan $\text{H}_3\text{O}^+$ y $\text{Cl}^-$ sueltos. Ese $\text{H}_3\text{O}^+$ es lo que hace ácida a la solución.
-c: El amoníaco hace lo contrario. Le quita un $\text{H}^+$ al agua y deja $\text{OH}^-$: es una base.
-r: Sin agua no pasa. El $\text{HCl}$ gas y seco no se separa en iones.
 e: ¿Fuerte es lo mismo que concentrado?
 1: Dos vasos con la misma cantidad: uno de $\text{HCl}$ y otro de ácido acético, el del vinagre.
 1: El $\text{HCl}$ se separa todo. Del acético solo se separa cerca de $1$ de cada $100$.
 1: A la misma concentración, $0{,}1$ M, el pH es $1$ en uno y $2{,}87$ en el otro. Fuerte es cuánto se separa. Concentrado es cuánto pusiste.
-c: Con las bases es igual: la soda cáustica, $\text{NaOH}$, se separa toda y el amoníaco apenas.
-r: Un ácido fuerte muy diluido puede ser menos ácido que uno débil concentrado. $\text{HCl}$ $0{,}0001$ M tiene pH $4$.
 e: ¿Qué pasa al juntar un ácido con una base?
 1: El $\text{H}^+$ y el $\text{OH}^-$ se atraen y forman agua. Los dos desaparecen.
 1: Ponemos ácido y agregamos base gota a gota. Al inicio el pH sube poco, porque todavía sobra ácido.
 1: Cerca del empate casi no queda ácido. Una gota basta para que el pH salte.
 1: Después sobra base y la curva se vuelve a aplanar.
-c: Un antiácido hace esto en el estómago: gasta parte del ácido.
-r: El empate no siempre queda en pH $7$. Con un ácido débil y una base fuerte queda por encima de $7$, porque el anión que sobra toma $\text{H}^+$ del agua.
 e: ¿Por qué un amortiguador casi no cambia de pH?
 1: Tiene dos guardianes en igual cantidad: un ácido débil $\text{HA}$ y su base $\text{A}^-$.
 1: Si entra $\text{H}^+$, la base lo atrapa. El pH baja de $4{,}74$ a $4{,}65$. En agua sola caería hasta $1$.
 1: Si entra $\text{OH}^-$, el ácido lo gasta. El pH sube apenas a $4{,}83$.
 1: Si entra demasiado ácido, se acaba el $\text{A}^-$. Ya nadie atrapa el $\text{H}^+$ y el pH cae.
-c: La sangre se mantiene cerca de pH $7{,}4$ con ácido carbónico y bicarbonato.
-r: Un ácido fuerte con su sal no sirve. El $\text{Cl}^-$ no quiere recuperar el $\text{H}^+$, así que no protege.
 f: Base fuerte :: [OH^-]=N :: Ionización completa. $N$: normalidad
 t: Sales en agua :: Viene de :: Solución :: Ejemplo
 -: ácido fuerte y base fuerte :: neutra :: $\text{NaCl}$
@@ -1032,14 +936,10 @@ e: ¿Por qué dos líquidos claros forman un sólido?
 1: Al juntarlos, cada $\text{Pb}^{2+}$ atrae a dos $\text{I}^-$. Se pegan más fuerte entre sí que con el agua.
 1: El agua ya no puede separarlos. Se juntan muchos y caen: es el precipitado amarillo de $\text{PbI}_2$.
 1: Los iones $\text{K}^+$ y $\text{NO}_3^-$ siguen sueltos. No participan: son iones espectadores.
-c: El $\text{Ag}^+$ con $\text{Cl}^-$ forma un sólido blanco. Así se reconoce si un agua tiene cloruros.
-r: Si las soluciones están muy diluidas, los iones no se encuentran lo suficiente y no aparece sólido.
 e: ¿Por qué una sal se disuelve menos en agua con sal?
 1: El $\text{AgCl}$ del fondo suelta iones, y otros vuelven. Van al mismo ritmo.
 1: Agregamos $\text{NaCl}$. Ahora hay muchos más $\text{Cl}^-$ en el agua.
 1: Los $\text{Ag}^+$ encuentran un $\text{Cl}^-$ más seguido y vuelven al sólido. Queda menos disuelto.
-c: Con cualquier ion repetido pasa igual: el $\text{BaSO}_4$ se disuelve menos si el agua ya tiene sulfato.
-r: Si el ion agregado gasta al otro en vez de repetirlo, pasa lo contrario. Un ácido disuelve el $\text{Mg(OH)}_2$, porque se lleva los $\text{OH}^-$.
 f: Producto de solubilidad :: K_{ps}=[C^{n+}]^a[A^{m-}]^b :: Para $\text{C}_a\text{A}_b$ sólido en equilibrio con sus iones
 f: Sal de dos iones :: K_{ps}=s^2 :: Como $\text{AgCl}$
 f: Sal de tres iones :: K_{ps}=4s^3 :: Como $\text{CaF}_2$
@@ -1097,34 +997,26 @@ d: Primera ley de Faraday :: $m=\frac{Eq\cdot I\cdot t}{96\,500}$.
 1: Cada ion necesita $\theta$ electrones, así que se depositan $\frac1\theta\cdot\frac{It}{96\,500}$ moles de metal.
 1: Multiplicamos por la masa molar: $m=\frac{\overline M}\theta\cdot\frac{It}{96\,500}$. El primer factor es el equivalente.
 h: Alessandro Volta presentó su pila en 1800. Michael Faraday publicó las leyes de la electrólisis en 1834.
-o: En las dos celdas el ánodo es donde ocurre la oxidación. Lo que cambia es el signo.
+o: En las dos celdas el ánodo es donde ocurre la oxidación. Lo que cambia es el signo. Con sal disuelta en agua no sale sodio, sale hidrógeno.
 p: Sigue al electrón. El que lo pierde se oxida y el que lo gana se reduce, siempre a la vez. Una pila es solo un truco para que ese electrón pase por un cable antes de llegar.
 e: ¿Qué pasa cuando el zinc se oxida?
 1: Metemos una lámina de zinc en agua con iones de cobre, $\text{Cu}^{2+}$. Son los que la pintan de azul.
 1: Un átomo de zinc suelta $2$ electrones y se los deja a la lámina. Ahora es $\text{Zn}^{2+}$ y se va al agua. Eso es oxidarse.
 1: Un $\text{Cu}^{2+}$ toca la lámina y toma esos $2$ electrones. Ya es cobre metálico y se queda pegado. Eso es reducirse.
 1: Con el tiempo el zinc se gasta, el cobre rojizo lo cubre y el azul se aclara.
-c: Un clavo de hierro en la misma solución también se cubre de cobre. El hierro cede sus electrones igual.
-r: Al revés no pasa. Una lámina de cobre en iones $\text{Zn}^{2+}$ queda intacta: el cobre retiene sus electrones con más fuerza que el zinc.
 e: ¿Cómo sale electricidad de una pila?
 1: Separamos el zinc y el cobre en dos vasos. Ya no se tocan, así que el electrón no puede pasar directo.
 1: Los unimos con un cable. Los electrones que suelta el zinc viajan por ahí hasta el cobre. Eso es la corriente.
 1: En un vaso se juntan positivos y en el otro faltan. El puente salino manda iones que equilibran las cargas.
 1: El cobre atrae electrones con $0{,}34$ V y el zinc con $-0{,}76$ V. La diferencia es $1{,}10$ V.
-c: Un limón con un clavo galvanizado y una moneda de cobre hace lo mismo. El jugo reemplaza al puente.
-r: Sin el puente la corriente se corta casi al instante. Se acumulan cargas y ya ningún electrón quiere pasar.
 e: ¿Qué hace la electricidad en la electrólisis?
 1: La sal fundida tiene sus iones sueltos. Solos no harían nada.
 1: Una pila carga los electrodos. El $\text{Na}^+$ va al negativo y el $\text{Cl}^-$, al positivo.
 1: El $\text{Na}^+$ recibe un electrón y es sodio. El $\text{Cl}^-$ entrega uno y se une con otro: $\text{Cl}_2$. La pila obligó a que pase.
-c: Así se cubre un objeto con plata o cobre: se conecta al negativo y los iones se pegan a él.
-r: Con sal disuelta en agua no sale sodio. El agua se reduce más fácil y lo que sale es hidrógeno.
 e: ¿Por qué el zinc protege al hierro?
 1: Una gota de agua sobre el hierro. El hierro suelta electrones y se vuelve $\text{Fe}^{2+}$: empieza el óxido.
 1: Si hay zinc al lado, el zinc los suelta más fácil. Se gasta él y el hierro queda entero.
 1: Se oxida el de menor potencial. El zinc tiene $-0{,}76$ V, el hierro $-0{,}44$ V y el estaño $-0{,}14$ V.
-c: En los cascos de los barcos se ponen bloques de zinc. Se cambian cuando se gastan.
-r: Con estaño pasa lo contrario. En una lata rayada el hierro tiene menor potencial, así que se oxida él y más rápido.
 f: Constante de equilibrio :: \log K=\frac{n\,E^\circ}{0{,}0592} :: A $25$ °C
 f: Carga eléctrica :: q=I\,t=n_e\,F :: $n_e$: moles de electrones
 t: Pasos del ion-electrón en medio ácido :: Paso :: Qué se hace
@@ -1177,24 +1069,19 @@ d: Ley de Hess :: El calor de una reacción no depende de los pasos.
 1: Sumamos los calores: $-393{,}5+283{,}0=-110{,}5$ kJ.
 h: Germain Hess publicó su ley en 1840, antes de que se aceptara la conservación de la energía.
 p: Romper enlaces cuesta y formarlos paga. Haz la cuenta como con dinero: si te pagan más de lo que gastaste, la reacción suelta calor.
+o: Que una reacción ocurra por sí sola no significa que sea rápida. El diamante debería volverse grafito, pero demora tanto que nadie lo ve.
 e: ¿De dónde sale el calor de una reacción?
 1: Para que el $\text{H}_2$ y el $\text{Cl}_2$ reaccionen primero hay que romper sus enlaces. Eso cuesta $679$ kJ.
 1: Los átomos sueltos forman $\text{HCl}$. Al formarse enlaces nuevos se libera energía: $864$ kJ.
 1: Se liberó más de lo que se gastó: $679-864=-185$ kJ. Lo que sobra sale como calor.
-c: Al quemar gas pasa igual. Los enlaces del $\text{CO}_2$ y del agua son muy fuertes y al formarse pagan más de lo que costó romper.
-r: En $\text{N}_2+\text{O}_2\to2\,\text{NO}$ se gasta más de lo que se recupera. Absorbe calor: es endotérmica.
 e: ¿Por qué el hielo no se derrite en el congelador?
 1: Derretirse cuesta calor, pero da desorden. Con frío gana el costo: $\Delta G$ es positivo y no ocurre.
 1: Al calentar, el desorden pesa más, porque se multiplica por $T$. A $273$ K empatan. Más allá, gana el desorden.
 1: A $293$ K sale negativo: $6{,}01-293\cdot0{,}022\approx-0{,}44$ kJ. Se derrite solo.
-c: La piedra caliza necesita lo mismo, pero a más de $800$ °C. A temperatura ambiente no se descompone.
-r: Que ocurra por sí sola no significa que sea rápida. El diamante debería volverse grafito, pero demora tanto que nadie lo ve.
 e: ¿Por qué el agua demora en calentarse?
 1: Agua y hierro, $100$ g de cada uno, empiezan a $20$ °C.
 1: A los dos les damos el mismo calor: $4184$ J.
 1: El agua subió $10$ grados y el hierro, $93$. El agua necesita mucha más energía por cada grado.
-c: Por eso el mar cambia poco de temperatura y la arena quema al mediodía.
-r: Si cambia de estado, la cuenta no sirve. Al derretir hielo entra calor y la temperatura no sube.
 f: Calor en un calorímetro :: Q_{\text{ganado}}=-\,Q_{\text{perdido}} :: Sin pérdidas al ambiente. $Q=mc\,\Delta T$
 f: Primera ley de la termodinámica :: \Delta U=q+w\qquad w=-P\,\Delta V :: $w$: trabajo hecho sobre el sistema, a presión constante
 f: Entropía de reacción :: \Delta S^\circ=\sum n\,S^\circ(\text{prod})-\sum n\,S^\circ(\text{react})
@@ -1272,22 +1159,16 @@ e: ¿Por qué el carbono forma cuatro enlaces?
 1: Para estar completo necesita $8$. Perder o ganar $4$ cuesta demasiado: le conviene compartir.
 1: Cada hidrógeno pone un electrón y el carbono pone otro. Son $4$ pares: ya tiene $8$.
 1: Cada par es un enlace. Por eso siempre son cuatro.
-c: Con el mismo razonamiento, el nitrógeno forma $3$ enlaces y el oxígeno, $2$: es lo que le falta a cada uno.
-r: El $\text{CO}$ es una excepción. Ahí el carbono tiene un triple enlace y un par libre.
 e: ¿Por qué el doble enlace reacciona?
 1: En el eteno, uno de los dos enlaces es firme y el otro es flojo, porque sus electrones quedan arriba y abajo.
 1: Se acerca una molécula de bromo. Los electrones del enlace flojo son los más fáciles de alcanzar.
 1: Ese enlace se abre. Cada carbono usa el lugar que quedó para tomar un bromo.
 1: Quedan solo enlaces simples: $1{,}2$-dibromoetano. El color del bromo desaparece.
-c: Con hidrógeno y un catalizador pasa igual. Así se vuelven sólidos algunos aceites vegetales.
-r: El benceno no lo hace tan fácil. Sus electrones están repartidos en todo el anillo y eso lo vuelve estable.
 e: ¿Por qué la misma fórmula hierve a tres temperaturas?
 1: $\text{C}_5\text{H}_{12}$ puede ser una cadena recta: pentano.
 1: Movemos un carbono y sale una rama: $2$-metilbutano. Tiene los mismos átomos, unidos de otra forma.
 1: Con dos ramas queda casi una bola: $2{,}2$-dimetilpropano.
 1: Las cadenas rectas se tocan a lo largo y se atraen más. Las bolas apenas se tocan. Por eso hierven a $36$, $28$ y $9{,}5$ °C.
-c: El butano y el metilpropano también son isómeros. El recto hierve a mayor temperatura.
-r: Si cambia el tipo de átomo unido, la forma deja de mandar. El etanol y el metoximetano son $\text{C}_2\text{H}_6\text{O}$, y el etanol hierve $103$ grados más arriba por sus puentes de hidrógeno.
 t: Reacciones típicas :: Reacción :: Quién la da :: Qué sale
 -: sustitución :: alcanos con halógenos :: cambia un H por un halógeno
 -: adición :: alquenos y alquinos :: se abre el enlace múltiple

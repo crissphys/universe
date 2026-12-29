@@ -1,7 +1,7 @@
 // FormuVerse: los cursos y el lector de sus fichas. Cada curso es un archivo con texto (una marca por línea) y sus figuras.
 // ## grupo · # id :: título :: palabras · w: hipótesis · f: nombre :: fórmula :: condición · v: símbolo :: significado :: unidad
 // t: título :: columnas, -: fila · d: demostración :: enunciado, 1: paso · h: historia · o: ojo
-// e: pregunta que se explica con una escena animada, 1: paso, c: un caso parecido, r: cuándo cambia · p: por qué pensarlo así. Sus dibujos están en esc-<curso>.js
+// e: pregunta que se explica con una escena animada, 1: paso · p: por qué pensarlo así. Sus dibujos están en esc-<curso>.js
 export const CURSOS = [['aritmetica', 'Aritmética'], ['algebra', 'Álgebra'], ['geometria', 'Geometría'], ['trigonometria', 'Trigonometría'], ['fisica', 'Física'], ['quimica', 'Química'], ['economia', 'Economía'], ['razonamiento', 'Razonamiento Matemático']];
 // Un texto en renglones: cada idea en su línea y la igualdad que la cierra, en la suya. Devuelve [['t', texto] | ['f', fórmula]].
 export function renglones(s) {
@@ -22,10 +22,10 @@ export const curso = k => cache[k] ||= import(`./${k}.js`).then(m => ({k, n: CUR
 export function leer(texto) {
   const l = []; let g = '', x, tab, dem;
   for (const row of texto.split('\n')) {
-    if (!row.trim()) continue; const [, m, s] = row.match(/^(##|#|[wfvtdhoecrp1-]:)\s+(.*)$/) || []; if (!m) throw new Error('línea sin marca: ' + row); const c = s.split(' :: ').map(v => v.trim());
+    if (!row.trim()) continue; const [, m, s] = row.match(/^(##|#|[wfvtdhoep1-]:)\s+(.*)$/) || []; if (!m) throw new Error('línea sin marca: ' + row); const c = s.split(' :: ').map(v => v.trim());
     if (m === '##') g = s; else if (m === '#') l.push(x = {id: c[0], t: c[1], k: c[2] || '', g, f: [], v: [], tb: [], d: [], e: []});
     else if (m === 'w:') x.w = s; else if (m === 'h:') x.h = s; else if (m === 'o:') x.o = s; else if (m === 'p:') x.p = s; else if (m === 'f:') x.f.push(c); else if (m === 'v:') x.v.push(c);
-    else if (m === 't:') x.tb.push(tab = {t: c[0], c: c.slice(1), r: []}); else if (m === '-:') tab.r.push(c); else if (m === 'e:') x.e.push(dem = {t: s, s: []}); else if (m === 'c:') dem.c = s; else if (m === 'r:') dem.r = s; else if (m === 'd:') x.d.push(dem = {t: c[0], q: c[1], s: []}); else dem.s.push(s);
+    else if (m === 't:') x.tb.push(tab = {t: c[0], c: c.slice(1), r: []}); else if (m === '-:') tab.r.push(c); else if (m === 'e:') x.e.push(dem = {t: s, s: []}); else if (m === 'd:') x.d.push(dem = {t: c[0], q: c[1], s: []}); else dem.s.push(s);
   }
   return l;
 }

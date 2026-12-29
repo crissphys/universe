@@ -52,7 +52,7 @@ async function ficha({root, args: [k, id], alive, paint, go, did}) {
   };
   // Escena: un paso a la vez, y el dibujo de ese paso se mueve solo hasta terminar la idea y vuelve a empezar
   const vivo = (e, f, name) => anima(e, {s: ['Tiempo', 0, 4, calm.matches ? 4 : 0], f: t => f(t / 4)}, name, () => {}), ek = x.e.map(() => 0);
-  const escena = (d, j) => `<section class="tile fd fe" id="fo-e${j}" data-e="${j}"><h2>${rich(d.t)}</h2><div class="fd-f"></div><ol aria-live="polite">${d.s.map(t => `<li>${bloque(t)}</li>`).join('')}</ol><div class="fd-b"><button class="btn ghost" type="button" data-a="eprev">Atrás</button><span></span><button class="btn" type="button" data-a="enext"></button></div><h3>Un caso parecido</h3>${bloque(d.c)}<h3>Cuándo cambia</h3>${bloque(d.r)}</section>`;
+  const escena = (d, j) => `<section class="tile fd fe" id="fo-e${j}" data-e="${j}"><h2>${rich(d.t)}</h2><div class="fd-f"></div><ol aria-live="polite">${d.s.map(t => `<li>${bloque(t)}</li>`).join('')}</ol><div class="fd-b"><button class="btn ghost" type="button" data-a="eprev">Atrás</button><span></span><button class="btn" type="button" data-a="enext"></button></div></section>`;
   const estep = j => {
     const e = $('#fo-e' + j, root), d = x.e[j], n = ek[j]; $('.fd-b span', e).textContent = `${n + 1} de ${d.s.length}`; $('.fd-f', e).innerHTML = '<div></div>';
     vivo($('.fd-f div', e), u => c.esc[id][j](n, u), d.t);
