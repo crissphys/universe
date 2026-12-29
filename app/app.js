@@ -374,7 +374,7 @@ $('#rem').onsubmit = e => {
 /* ---------- pantallas propias que se cargan al abrirlas: [módulo, título, color] ---------- */
 const EXT = {duelo: ['retar', 'Retar', 'duelo'], elegir: ['retar', 'Elige una pregunta', 'duelo'], crear: ['retar', 'Crea tu pregunta', 'duelo'], comunidad: ['retar', 'Comunidad', 'duelo'], fijas: ['cepre', 'Fijas CEPREUNI', 'materiales'], calculadora: ['cepre', 'Calculadora', 'carrera'], informacion: ['textos', 'Información CEPREUNI', 'materiales'],
   vacantes: ['uni', 'Vacantes', 'admision'], rankinguni: ['uni', 'Ranking UNI', 'admision'], temario: ['uni', 'Temario de admisión', 'admision'], temariocepre: ['uni', 'Temario CEPREUNI', 'materiales'], fijasuni: ['uni', 'Fijas UNI', 'admision'],
-  resumenes: ['saber', 'Resúmenes', 'materiales'], tabla: ['saber', 'Tabla periódica', 'progreso'], libro: ['saber', 'Libro', 'materiales'],
+  formuverse: ['formu', 'FormuVerse', 'formuverse'], resumenes: ['saber', 'Resúmenes', 'materiales'], tabla: ['saber', 'Tabla periódica', 'progreso'], libro: ['saber', 'Libro', 'materiales'],
   perfil: ['cuenta', 'Mi perfil', 'cuenta'], contacto: ['cuenta', 'Contacto', 'opciones'], correcciones: ['cuenta', 'Reportar un error', 'opciones'],
   nosotros: ['textos', 'Quiénes somos', 'opciones'], metodologia: ['textos', 'Metodología editorial', 'opciones'], terminos: ['textos', 'Términos y condiciones', 'opciones'], privacidad: ['textos', 'Privacidad', 'opciones']};
 $('main').insertAdjacentHTML('beforeend', Object.entries(EXT).map(([k, [, t]]) => `<section class="view wrap" id="v-${k}" aria-labelledby="h-${k}" hidden><h1 class="sec-t" id="h-${k}" tabindex="-1">${t}</h1></section>`).join(''));

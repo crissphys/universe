@@ -26,7 +26,8 @@ const script = src => new Promise((ok, no) => { const s = document.createElement
 let tex, chem;
 export const math = () => tex ||= (() => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = KATEX + 'katex.min.css'; document.head.append(l); return script(KATEX + 'katex.min.js').then(() => script(KATEX + 'auto-render.min.js')).catch(() => { tex = null; }); })();
 const chemistry = d => d.questions.some(q => (q.q + (q.o || []).join('')).includes('\\ce{')) ? chem ||= math().then(() => window.katex && script(KATEX + 'mhchem.min.js')).catch(() => { chem = null; }) : null;
-const MACROS = {'\\sen': '\\operatorname{sen}', '\\differentialD': '\\mathrm{d}', '\\exponentialE': 'e', '\\imaginaryI': 'i'}; // las tres últimas las escribe MathLive
+const MACROS = {'\\sen': '\\operatorname{sen}', '\\arcsen': '\\operatorname{arcsen}', '\\arccot': '\\operatorname{arccot}', '\\differentialD': '\\mathrm{d}', '\\exponentialE': 'e', '\\imaginaryI': 'i'}; // las tres últimas las escribe MathLive
+export const latex = (x, displayMode = false) => window.katex ? window.katex.renderToString(x, {throwOnError: false, displayMode, strict: 'ignore', macros: {...MACROS}}) : esc(x);
 export const formula = (el, x) => math().then(() => window.katex ? window.katex.render(x, el, {throwOnError: false, macros: {...MACROS}}) : el.textContent = x);
 function typeset(el) {
   if (!window.renderMathInElement) return;
