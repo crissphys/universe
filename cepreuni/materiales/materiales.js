@@ -5,7 +5,7 @@
   const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const KINDS = [['video', 'Videos'], ['clase', 'Clases'], ['libro', 'Materiales'], ['repaso', 'Repasos'], ['pizarra', 'Pizarras'],
+  const KINDS = [['clase', 'Clases'], ['video', 'Videos'], ['libro', 'Materiales'], ['repaso', 'Repasos'], ['pizarra', 'Pizarras'],
     ['problemas', 'Problemas'], ['evaluacion', 'Evaluaciones'], ['solucionario', 'Solucionarios'], ['resultado', 'Resultados'], ['info', 'Información']];
   const TAG = { video: 'Video', clase: 'Clase', libro: 'Libro', adicional: 'Extra', repaso: 'Repaso', pizarra: 'Pizarra', problemas: 'Problemas', evaluacion: 'Evaluación', solucionario: 'Solución', resultado: 'Resultado', info: 'Info' };
   const LABEL = { video: 'Video', clase: 'Diapositivas', libro: 'Material de estudio', adicional: 'Material adicional', repaso: 'Repaso', pizarra: 'Pizarra', problemas: 'Problemas', evaluacion: 'Evaluación', solucionario: 'Solucionario', resultado: 'Resultados', info: 'Información' };
@@ -52,7 +52,7 @@
     return items.filter(it => (skip === 'kind' || group(it.k) === state.kind)
       && (skip === 'course' || !state.course || it.c === state.course) && match(it, words));
   };
-  const defaultKind = () => (items.some(it => it.k === 'video') ? 'video' : 'clase');
+  const defaultKind = () => KINDS.find(([kind]) => items.some(it => group(it.k) === kind))?.[0] || 'clase';
 
   // Lo que se lee grande en la portada mientras carga la vista previa (o si no hay una: carpetas de imágenes).
   function big(it) {
