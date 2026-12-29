@@ -17,7 +17,7 @@ export function renglones(s) {
   return out;
 }
 const cache = {};
-export const curso = k => cache[k] ||= import(`./${k}.js`).then(m => ({k, n: CURSOS.find(c => c[0] === k)[1], l: leer(m.texto), figs: m.figs})).catch(e => { delete cache[k]; throw e; });
+export const curso = k => cache[k] ||= import(`./${k}.js`).then(m => ({k, n: CURSOS.find(c => c[0] === k)[1], l: leer(m.texto), figs: m.figs, dib: m.dib || {}})).catch(e => { delete cache[k]; throw e; });
 export function leer(texto) {
   const l = []; let g = '', x, tab, dem;
   for (const row of texto.split('\n')) {

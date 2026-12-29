@@ -6,10 +6,10 @@ import {draw} from '../app/figura.js';
 const load = f => { const m = {exports: {}}; new Function('module', 'exports', 'require', readFileSync(new URL('../app/lib/katex/' + f, import.meta.url), 'utf8'))(m, m.exports, () => katex); return m.exports; };
 let katex; katex = load('katex.min.js'); load('mhchem.min.js');
 export const MACROS = {'\\sen': '\\operatorname{sen}', '\\arcsen': '\\operatorname{arcsen}', '\\arccot': '\\operatorname{arccot}'};
-let bad = 0, total = [0, 0, 0, 0, 0]; const err = (...a) => { bad++; console.log('ERROR', ...a); };
+let bad = 0, total = [0, 0, 0, 0, 0, 0]; const err = (...a) => { bad++; console.log('ERROR', ...a); };
 const only = process.argv.slice(2), ids = new Set();
 for (const [k] of CURSOS) {
-  if (only.length && !only.includes(k)) continue; const {texto, figs} = await import(`../app/datos/formu/${k}.js`), l = leer(texto), used = new Set();
+  if (only.length && !only.includes(k)) continue; const {texto, figs, dib = {}} = await import(`../app/datos/formu/${k}.js`), l = leer(texto), used = new Set();
   const tex = (x, at) => { try { katex.renderToString(x, {macros: {...MACROS}, strict: 'ignore'}); total[1]++; } catch (e) { err(at, e.message); } };
   const text = (s, at) => { if (/[–—]/.test(s)) err(at, 'raya', s); if ((s.match(/\$/g) || []).length % 2) err(at, '$ sin cerrar', s); s.split('$').forEach((q, i) => i % 2 ? tex(q, at) : /\\|\^|(?<![a-z])_/.test(q) && err(at, 'fórmula fuera de $', q)); if (/\d\.\d/.test(s.replace(/\d{1,3}(\.\d{3})+/g, ''))) err(at, 'punto decimal', s); };
   const fig = (id, spec, st, at) => { try { const s = draw(spec, st, at); total[2]++; if (/NaN|undefined|Infinity/.test(s)) err(at, 'NaN en figura'); return s; } catch (e) { err(at, e.message); } };
@@ -19,8 +19,10 @@ for (const [k] of CURSOS) {
     for (const [s, m, u] of x.v) { tex(s, at); text(m || (err(at, 'variable sin significado'), ''), at); if (u) text(u, at); } for (const b of x.tb) { b.r.forEach(r => { if (r.length !== b.c.length) err(at, 'columnas', r.join(' | ')); r.forEach(c => text(c, at)); }); }
     x.d.forEach((d, i) => { total[3]++; if (!d.q || d.s.length < 3) err(at, 'demostración corta', d.t); for (const s of [d.q || '', ...d.s]) for (const [k, t] of renglones(s)) if (!t.trim() || k === 't' && t.split('$').length % 2 === 0) err(at, 'renglón mal cortado', t); [d.t, d.q || '', ...d.s].forEach(s => text(s, at)); const F = figs[`${x.id}.${i + 1}`]; if (F) { used.add(`${x.id}.${i + 1}`); for (let s = 1; s <= d.s.length; s++) fig(0, F(), s, `${at}.${i + 1} paso ${s}`); for (const m of F().d.matchAll(/@(\d+)/g)) if (+m[1] > d.s.length) { if (+m[1] !== 9) err(at, 'paso inexistente @' + m[1]); } } });
     const F = figs[x.id]; if (F) { used.add(x.id); if (typeof F === 'function') fig(0, F(), 99, at); else { const [, a, b, v, , o] = F.s, st = Math.max(1, (b - a) / 40); if (v < a || v > b) err(at, 'valor inicial'); if (o && o.length !== b - a + 1) err(at, 'opciones'); for (let t = a; t <= b; t += b - a <= 40 ? (Number.isInteger(a) && Number.isInteger(b) ? 1 : (b - a) / 20) : st) { fig(0, F.f(t), 99, `${at} t=${t}`); F.out?.(t).forEach(q => { if (typeof q[1] === 'number' && !Number.isFinite(q[1])) err(at, 'valor', t, q); }); } } }
+    for (const j in dib[x.id] || {}) { if (!x.f[j]) err(at, 'dibujo sin fórmula', j); total[5]++; fig(0, dib[x.id][j], 99, `${at} fórmula ${j}`); } used.add('=' + x.id);
     if (x.f.length && !F && !figs[x.id + '.1'] && !x.tb.length) total[4]++;
   }
+  for (const f of Object.keys(dib)) if (!used.has('=' + f)) err(k, 'dibujo sin ficha', f);
   for (const f of Object.keys(figs)) if (!used.has(f)) err(k, 'figura sin ficha', f);
 }
-console.log(`${total[0]} fichas, ${total[1]} fórmulas, ${total[3]} demostraciones, ${total[2]} dibujos; ${total[4]} fichas sin figura ni tabla; ${bad} errores`); process.exitCode = bad ? 1 : 0;
+console.log(`${total[0]} fichas, ${total[1]} fórmulas, ${total[3]} demostraciones, ${total[2]} dibujos, ${total[5]} de una sola fórmula; ${total[4]} fichas sin figura ni tabla; ${bad} errores`); process.exitCode = bad ? 1 : 0;

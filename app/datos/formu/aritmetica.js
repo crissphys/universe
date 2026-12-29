@@ -1,3 +1,4 @@
+export {dib} from './dib-aritmetica.js';
 import {pol} from '../../figura.js';
 export const texto = String.raw`
 ## Razones y proporciones

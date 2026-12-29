@@ -1,3 +1,4 @@
+export {dib} from './dib-economia.js';
 export const texto = String.raw`
 ## Microeconomía
 # demanda :: Demanda, oferta y equilibrio :: ley de la demanda ley de la oferta precio cantidad equilibrio exceso escasez

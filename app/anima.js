@@ -14,7 +14,7 @@ function parse(html) {
     let k = e.tagName + '|' + (e.getAttribute('class') || '') + '|' + e.parentNode.getAttribute('class') + (e.tagName === 'text' ? '|' + e.textContent.replace(/[\d,.]+/g, '') : ''); seen[k] = (seen[k] || 0) + 1; k += '|' + seen[k];
     return {k, h: e.tagName === 'text' ? e.innerHTML : '', a: ATTR.filter(n => e.hasAttribute(n)).map(n => { const s = e.getAttribute(n); return [n, s.split(NUM), s.match(NUM)?.map(Number) || [], s]; })};
   });
-  return {html, l, m: new Map(l.map(x => [x.k, x])), H: +html.match(/viewBox="0 0 \d+ (\d+)"/)[1]};
+  return {html, l, m: new Map(l.map(x => [x.k, x]))};
 }
 // Las letras siguen a su trazo sin saltar cuando cambian de lado: se acercan a su sitio un poco en cada cuadro
 function glide(el, e, k, x, y) {
@@ -41,7 +41,7 @@ const ease = t => 1 - (1 - t) ** 3;
 // Devuelve {go: ir a una opción, toggle: pausar o seguir}. say(v) avisa el valor que se ve; run(on), si está en marcha.
 export function anima(el, F, title, say, run = () => {}) {
   const P = plan(F.s), {vals} = P, n = vals.length - 1, memo = [], K = i => memo[i] ||= parse(draw(F.f(vals[i]), 99, title)); let raf = 0, last = 0, seen = true, on = !P.tabs && !calm.matches, cur = '', paint;
-  const H = Math.max(...(n < 25 ? vals.map((_, i) => i) : [0, 1, 2, 3, 4].map(i => Math.round(n * i / 4))).map(i => K(i).H)); el.style.aspectRatio = `320 / ${H}`; // el alto no cambia mientras se mueve
+  const H = Math.max(...vals.map(v => draw(F.f(v), -1))); el.style.aspectRatio = `320 / ${H}`; // el alto no cambia mientras se mueve
   const pair = (i, j, u) => { const k = i + '-' + j; if (k !== cur) { el._html = memo[i]?.html === el._html ? el._html : ''; paint = mix(el, K(i), K(j)); cur = k; } paint(u); };
   const show = p => { const i = Math.min(n - 1, Math.floor(p)), u = p - i; pair(i, i + 1, u); say(P.steps ? vals[u < .5 ? i : i + 1] : vals[i] + (vals[i + 1] - vals[i]) * u); };
   let x = P.at, dir = 1, t = 0, from = x, to = x; // x: lugar en la lista de valores; t: tiempo del tramo
@@ -53,7 +53,8 @@ export function anima(el, F, title, say, run = () => {}) {
     else { t %= 2 * P.ms; show(n * (1 - Math.cos(Math.PI * t / P.ms)) / 2); }
     raf = requestAnimationFrame(loop);
   };
-  const wake = () => { if (on && seen && !raf) { last = 0; raf = requestAnimationFrame(loop); } };
+  let nx = 0; // antes de moverse calcula las posiciones, una por turno: así ningún cuadro se atrasa. El reloj, que tiene 360, calcula las demás al pasar
+  const wake = () => { if (!on || !seen || raf || !el.isConnected) return; if (nx <= Math.min(n, 72)) raf = setTimeout(() => { raf = 0; K(nx++); wake(); }); else { last = 0; raf = requestAnimationFrame(loop); } };
   if (P.tabs) { pair(x, x, 1); say(vals[x]); } else show(x);
   new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }).observe(el); run(on); wake();
   return {go(v) { from = to; to = vals.indexOf(v); t = 0; say(v); if (from === to) return; if (calm.matches) return pair(from, to, 1); on = true; wake(); }, toggle() { on = !on; run(on); wake(); }};

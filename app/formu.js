@@ -8,9 +8,9 @@ import {$, esc, tabs, plural, num, calm, icon, read, write, lead, search} from '
 
 const PLAY = '<path fill="currentColor" d="M8 5.500v13l10.500-6.500z"/>', PAUSE = '<path d="M9 5.500v13M15 5.500v13"/>';
 const SAVED = 'formu_saved', LAST = 'formu_last', q = {t: ''}; let ix;
-const rich = s => s.split(/(\$[^$]*\$[.,;:)]*)/).map((p, i) => { if (i % 2 === 0) return esc(p); const [, m, e] = p.split('$'); return e ? `<span class="nb">${tex(m)}${e}</span>` : tex(m); }).join(''); // el signo no se separa de su fórmula
+const rich = s => s.split(/(\$[^$]*\$[.,;:)]*)/).map((p, i) => { if (i % 2 === 0) return esc(p); const [, m, e] = p.split('$'); return tex(e ? `${m}\\text{${e}}` : m); }).join(''); // el signo no se separa de su fórmula
 const bloque = s => renglones(s).map(([k, t]) => k === 'f' ? `<div class="ecu">${tex(t, true)}</div>` : `<p>${rich(t)}</p>`).join('');
-const url = (k, x) => `#formuverse/${k}/${x.id}`, dec = v => typeof v !== 'number' ? esc(v) : String(v && Math.abs(v) < .1 ? +v.toPrecision(2) : +v.toFixed(2)).replace('.', ',').replace('-', '−');
+const url = (k, x) => `#formuverse/${k}/${x.id}`, dec = v => typeof v !== 'number' ? v : String(v && Math.abs(v) < .1 ? +v.toPrecision(2) : +v.toFixed(2)).replace('.', ',').replace('-', '−');
 const first = F => typeof F === 'function' ? F() : F.f(F.s[3]);
 // En los datos, \\qquad separa fórmulas hermanas: cada una va en su renglón. Las anchas pasan a otra línea en un signo; si un trozo aún no cabe, se achica.
 const fit = root => { for (const e of root.querySelectorAll('.ecu')) { e.style.fontSize = ''; e.classList.remove('wr'); if (!e.clientWidth || e.scrollWidth <= e.clientWidth) continue; e.classList.add('wr'); const r = e.clientWidth / e.scrollWidth; if (r < 1) { const k = getComputedStyle(e).fontSize; e.style.fontSize = Math.max(.7, r * .97) * parseFloat(k) + 'px'; } } };
@@ -52,21 +52,22 @@ async function ficha({root, args: [k, id], alive, paint, go, did}) {
     li.forEach((l, z) => l.classList.toggle('on', z === n - 1)); $('.fd-b span', e).textContent = `${n} de ${d.s.length}`; $('[data-a="prev"]', e).disabled = n === 1; $('[data-a="next"]', e).textContent = n === d.s.length ? 'Repetir' : 'Siguiente';
   };
   const near = d => c.l[i + d] ? `<a href="${url(k, c.l[i + d])}"><span><small>${d < 0 ? 'Anterior' : 'Siguiente'}</small><b>${esc(c.l[i + d].t)}</b></span></a>` : '';
+  const fila = ([n, l, cond], j) => `<div class="fr"><h3>${rich(n)}</h3>${c.dib[id]?.[j] ? draw(c.dib[id][j], 99, n.replace(/\$/g, '')) : ''}${l.split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('')}${cond ? `<p>${rich(cond)}</p>` : ''}</div>`;
   paint(`<article class="tile gal fh">${F ? `<div id="fo-f">${s ? '' : draw(F(), 99, x.t)}</div>${ctl}${F.out ? '<dl class="fo" id="fo-o" aria-live="off"></dl>' : ''}` : ''}<div class="acts">${x.d.length ? '<button class="btn" type="button" data-a="demo">Ver demostración</button>' : ''}<button class="btn ghost" type="button" data-a="save" aria-pressed="${saved().includes(me)}">${saved().includes(me) ? 'Guardada' : 'Guardar'}</button></div></article>
-    <article class="tile fs"><div class="fw">${bloque(x.w)}</div>${x.f.map(([n, l, cond]) => `<div class="fr"><h3>${rich(n)}</h3>${l.split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('')}${cond ? `<p>${rich(cond)}</p>` : ''}</div>`).join('')}</article>
-    ${x.v.length ? `<article class="tile"><h2>Qué es cada letra</h2><dl class="fv">${x.v.map(([a, b, u]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}${u ? ` <small>${rich(u)}</small>` : ''}</dd></div>`).join('')}</dl></article>` : ''}
-    ${x.tb.map(b => `<article class="tile"><h2>${rich(b.t)}</h2><div class="ft" tabindex="0" role="region" aria-label="${esc(b.t.replace(/\$/g, ''))}"><table><thead><tr>${b.c.map(t => `<th scope="col">${rich(t)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map(t => `<td>${rich(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>`).join('')}
-    ${x.d.map(demo).join('')}${x.o ? `<article class="tile fn"><h2>Ten cuidado</h2><p>${rich(x.o)}</p></article>` : ''}${x.h ? `<article class="tile"><h2>Historia</h2><p>${rich(x.h)}</p></article>` : ''}<nav class="tile rows" aria-label="Más de ${esc(c.n)}">${near(-1)}${near(1)}</nav>`, x.t);
+    <article class="tile fs"><div class="fw">${bloque(x.w)}</div>${x.f.slice(0, 3).map(fila).join('')}</article>`, x.t);
+  // Primero lo que se ve; lo demás entra por partes para que abrir un tema no congele un celular lento
+  const partes = [...x.f.slice(3).map((f, j) => () => $('.fs', root).insertAdjacentHTML('beforeend', fila(f, j + 3))), ...[() => x.v.length ? `<article class="tile"><h2>Qué es cada letra</h2><dl class="fv">${x.v.map(([a, b, u]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}${u ? ` <small>${rich(u)}</small>` : ''}</dd></div>`).join('')}</dl></article>` : '', ...x.tb.map(b => () => (`<article class="tile"><h2>${rich(b.t)}</h2><div class="ft" tabindex="0" role="region" aria-label="${esc(b.t.replace(/\$/g, ''))}"><table><thead><tr>${b.c.map(t => `<th scope="col">${rich(t)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map(t => `<td>${rich(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>`)), ...x.d.map((d, j) => () => demo(d, j)), () => `${x.o ? `<article class="tile fn"><h2>Ten cuidado</h2><p>${rich(x.o)}</p></article>` : ''}${x.h ? `<article class="tile"><h2>Historia</h2><p>${rich(x.h)}</p></article>` : ''}<nav class="tile rows" aria-label="Más de ${esc(c.n)}">${near(-1)}${near(1)}</nav>`].map((f, i) => () => { root.insertAdjacentHTML('beforeend', f()); const d = i - 1 - x.tb.length; if (x.d[d]) step(d); })];
   if (s && F.out) { const o = $('#fo-o', root); let h = 0; for (let i = 0; i <= 12; i++) { say(s[6]?.length ? s[6][i % s[6].length] : s[5] ? s[1] + i % (s[2] - s[1] + 1) : s[1] + (s[2] - s[1]) * i / 12); h = Math.max(h, o.offsetHeight); } o.style.minHeight = h + 'px'; } // alto fijo para que nada salte
-  if (s) A = anima($('#fo-f', root), F, x.t, say, on => { const b = $('[data-a="move"]', root); if (b) { b.innerHTML = icon(on ? PAUSE : PLAY); b.ariaLabel = on ? 'Pausar la figura' : 'Mover la figura'; } }); x.d.forEach((_, j) => step(j)); settle(root);
+  if (s) A = anima($('#fo-f', root), F, x.t, say, on => { const b = $('[data-a="move"]', root); if (b) { b.innerHTML = icon(on ? PAUSE : PLAY); b.ariaLabel = on ? 'Pausar la figura' : 'Mover la figura'; } }); fit(root);
   root.onclick = e => {
     const b = e.target.closest('button'), a = b?.dataset.a, j = +b?.closest('[data-d]')?.dataset.d; if (!b) return;
     if (b.dataset.k != null) { b.parentElement.querySelectorAll('button').forEach(t => t.setAttribute('aria-pressed', t === b)); return A.go(+b.dataset.k); }
     if (a === 'move') A.toggle();
-    if (a === 'demo') $('#fo-d0', root).scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'});
+    if (a === 'demo') listo.then(() => $('#fo-d0', root)?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));
     if (a === 'save') { const l = saved(), on = !l.includes(me); write(SAVED, on ? [me, ...l] : l.filter(y => y !== me)); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Guardada' : 'Guardar'; }
     if (a === 'prev') { at[j]--; step(j); }
     if (a === 'next') { at[j] = at[j] === x.d[j].s.length ? 1 : at[j] + 1; step(j); if (at[j] === x.d[j].s.length) did(); }
   };
+  const listo = (async () => { while (partes.length) { await new Promise(r => setTimeout(r)); if (!alive()) return; const t = performance.now(); do partes.shift()(); while (partes.length && performance.now() - t < 12); } settle(root); })(); await listo;
 }
 export const screens = {formuverse: x => { const [k, id] = x.args; return !CURSOS.some(c => c[0] === k) ? home(x) : id ? ficha(x) : lista(x); }};

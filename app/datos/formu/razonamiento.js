@@ -1,3 +1,4 @@
+export {dib} from './dib-razonamiento.js';
 import {pol} from '../../figura.js';
 export const texto = String.raw`
 ## Contar figuras y caminos
