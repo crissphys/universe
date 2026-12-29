@@ -38,8 +38,8 @@ function mix(el, A, B) {
   return u => { ops.forEach(f => f(u)); txt.forEach(f => f(u)); };
 }
 const ease = t => 1 - (1 - t) ** 3;
-// Devuelve {go: ir a una opción, toggle: pausar o seguir}. say(v) avisa el valor que se ve; run(on), si está en marcha.
-export function anima(el, F, title, say, run = () => {}) {
+// Devuelve {go: ir a una opción}. say(v) avisa el valor que se ve.
+export function anima(el, F, title, say) {
   const P = plan(F.s), {vals} = P, n = vals.length - 1, memo = [], K = i => memo[i] ||= parse(draw(F.f(vals[i]), 99, title).replace(/(viewBox="0 0 320 )\d+/, `$1${H}`)); let raf = 0, last = 0, seen = true, on = !P.tabs && !calm.matches, cur = '', paint;
   const H = Math.max(...(F.s[0] === 'Tiempo' && F.s[2] === 4 ? vals.slice(0, 1) : vals).map(v => draw(F.f(v), -1))); el.style.aspectRatio = `320 / ${H}`; // el alto y el lienzo no cambian mientras se mueve; las escenas ya lo tienen fijo
   const pair = (i, j, u) => { const k = i + '-' + j; if (k !== cur) { el._html = memo[i]?.html === el._html ? el._html : ''; paint = mix(el, K(i), K(j)); cur = k; } paint(u); };
@@ -56,6 +56,6 @@ export function anima(el, F, title, say, run = () => {}) {
   let nx = 0; // antes de moverse calcula las posiciones, una por turno: así ningún cuadro se atrasa. El reloj, que tiene 360, calcula las demás al pasar
   const wake = () => { if (!on || !seen || raf || !el.isConnected) return; if (nx <= Math.min(n, 72)) raf = setTimeout(() => { raf = 0; const q = performance.now(); do K(nx++); while (nx <= Math.min(n, 72) && performance.now() - q < 6); wake(); }); else { last = 0; raf = requestAnimationFrame(loop); } };
   if (P.tabs) { pair(x, x, 1); say(vals[x]); } else show(x);
-  new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }).observe(el); run(on); wake();
-  return {go(v) { from = to; to = vals.indexOf(v); t = 0; say(v); if (from === to) return; if (calm.matches) return pair(from, to, 1); on = true; wake(); }, toggle() { on = !on; run(on); wake(); }};
+  new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; wake(); }).observe(el); wake();
+  return {go(v) { from = to; to = vals.indexOf(v); t = 0; say(v); if (from === to) return; if (calm.matches) return pair(from, to, 1); on = true; wake(); }};
 }
