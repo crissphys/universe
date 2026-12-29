@@ -17,12 +17,13 @@ function rich(t) {
     const s = a ?? b, d = k === '_' ? 3.5 : k === '^' ? -5 : 0, runs = k || a != null ? [s] : [s];
     h += runs.map(x => `<tspan${d - back ? ` dy="${d - back}"` : ''}${k ? ' class="sb"' : ''}>${esc(x)}</tspan>`).join(''); back = d;
   }
-  return h.replace(/<\/tspan><tspan>/g, '').replace(/>([^<]+)</g, (_, s) => '>' + s.replace(/(&\w+;|(?<=[a-zé]{2} )[aeoy](?= )|(?<=\/)[a-z]\b|S(?=\/)|(?<=\d )[A-Za-z]\b|[A-Z](?= $))|(?!\b(?:mg|at|kx|ab|bc|ac|ad|ax|bx|bi|hf|mv)\b)([A-Za-zÁÉÍÓÚÑáéíóúñü]{2,})|(\b(?:mg|at|kx|ab|bc|ac|ad|ax|bx|bi|hf|mv)\b|[A-Za-zα-ωΔ]\u0304?)/g, (m, e, w, l) => e || (w ? `<tspan class="wd">${w}</tspan>` : /[Δ]/.test(l) ? l : `<tspan class="it">${l}</tspan>`)) + '<').replace(/′/g, '<tspan dx="2.5">′</tspan>');
+  return h.replace(/<\/tspan><tspan>/g, '').replace(/>([^<]+)</g, (_, s) => '>' + s.replace(/(&\w+;|[A-Za-z]\u2060|(?<=[a-zé]{2} )[aeoy](?= )|(?<=\/)[a-z]\b|S(?=\/)|(?<=\d )[A-Za-z]\b|[A-Z](?= $))|(?!\b(?:mg|at|kx|ab|bc|ac|ad|ax|bx|bi|hf|mv)\b)([A-Za-zÁÉÍÓÚÑáéíóúñü]{2,})|(\b(?:mg|at|kx|ab|bc|ac|ad|ax|bx|bi|hf|mv)\b|[A-Za-zα-ωΔ]\u0304?)/g, (m, e, w, l) => e || (w ? `<tspan class="wd">${w}</tspan>` : /[Δ]/.test(l) ? l : `<tspan class="it">${l}</tspan>`)) + '<').replace(/\u2060/g, '').replace(/′/g, '<tspan dx="2.5">′</tspan>');
 }
 const N = v => +v.toFixed(1);
 // Cada letrero busca el sitio libre más cercano: no tapa líneas, puntos ni otros letreros, no sale del dibujo y no cruza al otro lado de un trazo.
 // Cuenta también los trazos de los pasos que aún no se ven, así ningún letrero salta al avanzar.
 function place(s, W, H) {
+  if (!/<text(?![^>]*class="[^"]*fx)/.test(s)) return m => m.replace(/ data-w="[^"]*"/, ''); // todas las letras están fijas
   const pts = [], seg = [], line = q => { for (let i = 1; i < q.length; i++) { const [a, b] = [q[i - 1], q[i]], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.5)); seg.push([a, b]); for (let j = 0; j <= n; j++) pts.push([a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n]); } };
   const oval = (x, y, a, b, u = 0, v = 2 * Math.PI) => line(Array.from({length: 49}, (_, i) => [x + a * Math.cos(u + (v - u) * i / 48), y + b * Math.sin(u + (v - u) * i / 48)]));
   for (const [, c, d] of s.matchAll(/<path(?: class="([^"]*)")? d="([^"]*)"/g)) { if ((c || '').includes('fl')) continue; const e = d.match(/^M([-\d.]+) ([-\d.]+)A([-\d.]+) ([-\d.]+) 0 0 (\d) ([-\d.]+)/); if (e) { const [x, y, a, b, k] = e.slice(1).map(Number); oval(x + a, y, a, b, Math.PI, k ? 2 * Math.PI : 0); } else for (const m of d.split('M').slice(1)) { const q = m.replace('Z', '').split('L').map(t => t.trim().split(' ').map(Number)); line(/Z/.test(m) ? [...q, q[0]] : q); } }
@@ -32,6 +33,7 @@ function place(s, W, H) {
   let near; const cost = (x, y, w, h = 7) => { let c = 0; for (const [a, b] of near) if (Math.abs(a - x) < w + 1 && Math.abs(b - y) < h + 1) c += 8; for (const [a, b, v, k] of done) { const u = w + v + 1 - Math.abs(a - x), t = h + k + 1 - Math.abs(b - y); if (u > 0 && t > 0) c += 20 + u * t; } for (const [a, b, r] of balls) { const u = Math.max(0, Math.abs(a - x) - w), t = Math.max(0, Math.abs(b - y) - h); if (Math.hypot(u, t) < r + 1 && !(r > 5 && Math.hypot(a - x, b - y) < 3)) c += 25; } return c + (x - w < 2 || x + w > W - 2 || y - h < 1 || y + h > H - 1 ? 60 : 0); };
   for (const m of s.match(/<text[\s\S]*?<\/text>/g) || []) {
     if (map.has(m)) continue; const [, w, x, y, c] = m.match(/data-w="([^"]*)" x="([^"]*)" y="([^"]*)" class="([^"]*)"/).map((v, i) => i && i < 4 ? +v : v), Y = y - 4.5, z = /st/.test(c) ? w : /en/.test(c) ? -w : 0;
+    if (/^fx/.test(c.trim())) { done.push([x + z, Y, w, 7]); map.set(m, [x, y]); continue; } // «let»: letrero fijo, pegado a su átomo
     const X = x + z; near = free.filter(q => Math.abs(q[0] - X) < w + 36 && Math.abs(q[1] - Y) < 43); let best = [X, Y], k = cost(X, Y, w); if (k) for (const r of [2, 4, 6, 9, 12, 15, 19, 23, 28, 34]) { if (r >= k) break; for (let g = 0; g < 16; g++) { const a = X + r * Math.cos(g * Math.PI / 8), b = Y + r * Math.sin(g * Math.PI / 8); let v = cost(a, b, w) + r; if (v < k && (v += 14 * cross([X, Y], [a, b])) < k) { k = v; best = [a, b]; } } }
     done.push([...best, w, 7]); map.set(m, [best[0] - z, best[1] + 4.5]);
   }
@@ -57,7 +59,7 @@ export function draw(spec, step = 99, title = '') {
   if (step < 0) return Math.round(H); // solo el alto, sin dibujar
   const X = q => { const [x, y] = pt(q); return [ox + (x - x0) * kx, H - oy - (y - y0) * ky]; }, L = l => l.map((q, i) => `${i ? 'L' : 'M'}${N(q[0])} ${N(q[1])}`).join('');
   const main = Object.values(p).length ? Object.values(p) : all, C = X([main.reduce((s, q) => s + q[0], 0) / main.length, main.reduce((s, q) => s + q[1], 0) / main.length]);
-  const wide = t => { let w = 0; for (const [, k, a, b] of t.matchAll(/([_^])?(?:\{([^}]*)\}|([\s\S]))/g)) for (const c of a ?? b) w += (/[ijlt.,;:'′|()\s]/.test(c) ? 4.4 : /[mwMW]/.test(c) ? 12.5 : /[A-Z=+√ωΔΣ≈]/.test(c) ? 10.4 : 8.3) * (k ? .72 : 1); return w / 2; }, text = (x, y, t, c = '') => `<text data-w="${N(wide(t) + 1)}" x="${N(/st|en/.test(c) ? x : Math.max(wide(t) + 3, Math.min(W - 3 - wide(t), x)))}" y="${N(Math.max(10, Math.min(H - 8, y)) + 4.5)}" class="${c}">${rich(t)}</text>`;
+  const wide = t => { let w = 0; for (const [, k, a, b] of t.replace(/\u2060/g, '').matchAll(/([_^])?(?:\{([^}]*)\}|([\s\S]))/g)) for (const c of a ?? b) w += (/[ijlt.,;:'′|()\s]/.test(c) ? 4.4 : /[mwMW]/.test(c) ? 12.5 : /[A-Z=+√ωΔΣ≈]/.test(c) ? 10.4 : 8.3) * (k ? .72 : 1); return w / 2; }, text = (x, y, t, c = '') => `<text data-w="${N(wide(t) + 1)}" x="${N(/st|en/.test(c) ? x : Math.max(wide(t) + 3, Math.min(W - 3 - wide(t), x)))}" y="${N(Math.max(10, Math.min(H - 8, y)) + 4.5)}" class="${c}">${rich(t)}</text>`;
   const norm = (a, b, flip) => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; let n = [-(b[1] - a[1]) / d, (b[0] - a[0]) / d]; const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if ((m[0] - C[0]) * n[0] + (m[1] - C[1]) * n[1] < -.01 || (Math.abs((m[0] - C[0]) * n[0] + (m[1] - C[1]) * n[1]) <= .01 && n[1] > 0)) n = [-n[0], -n[1]]; return flip ? [-n[0], -n[1]] : n; };
   const beside = (a, b, t, flip, c) => { const n = norm(a, b, flip), w = 9 + Math.abs(n[0]) * Math.min(26, t.replace(/[_^{}]/g, '').length * 3.6); return text((a[0] + b[0]) / 2 + n[0] * w, (a[1] + b[1]) / 2 + n[1] * (w > 14 ? 12 : 13), t, c); };
   const head = (a, b, z = 8) => { const g = Math.atan2(b[1] - a[1], b[0] - a[0]), q = s => [b[0] - z * Math.cos(g + s), b[1] - z * Math.sin(g + s)]; return `<path class="hd" d="${L([b, q(.42), q(-.42)])}Z"/>`; };
@@ -73,6 +75,7 @@ export function draw(spec, step = 99, title = '') {
     dot: l => l.map(n => { const q = X(n); return `<circle class="dt" cx="${N(q[0])}" cy="${N(q[1])}" r="3.2"/>`; }).join(''),
     ball: ([a, r = 7]) => { const q = X(a); return `<circle class="fl sd" cx="${N(q[0])}" cy="${N(q[1])}" r="${r}"/>`; },
     txt: ([a, t, d = 'c']) => { const q = X(a), w = DIR[d], n = t.replace(/[_^{}]/g, '').length; return text(q[0] + w[0] + (w[0] && !w[1] ? Math.sign(w[0]) * Math.max(0, n - 2) * 3 : 0), q[1] + w[1], t); },
+    let: ([a, t, d = '']) => { const q = X(a); return text(q[0], q[1], t, 'fx ' + d); },
     circ: ([o, r]) => { const q = X(o); return `<ellipse cx="${N(q[0])}" cy="${N(q[1])}" rx="${N(r * kx)}" ry="${N(r * ky)}"/>`; },
     disc: ([o, r]) => { const q = X(o); return `<ellipse class="fl" cx="${N(q[0])}" cy="${N(q[1])}" rx="${N(r * kx)}" ry="${N(r * ky)}"/>`; },
     ell: ([o, a, b]) => { const q = X(o); return `<ellipse cx="${N(q[0])}" cy="${N(q[1])}" rx="${N(a * kx)}" ry="${N(b * ky)}"/>`; },
@@ -92,7 +95,7 @@ export function draw(spec, step = 99, title = '') {
     bat: ([a, b, t], o) => { const A = X(a), B = X(b), z = 3.5 / Math.hypot(B[0] - A[0], B[1] - A[1]); return path(L([A, along(A, B, .5 - z)]) + L([along(A, B, .5 + z), B]) + L([along(A, B, .5 - z, -6), along(A, B, .5 - z, 6)]) + L([along(A, B, .5 + z, -12), along(A, B, .5 + z, 12)])) + (t ? off(A, B, t, 24, o.flip) : ''); },
   };
   const off = (A, B, t, d, flip) => { const n = norm(A, B, flip); return text((A[0] + B[0]) / 2 + n[0] * d, (A[1] + B[1]) / 2 + n[1] * d, t); };
-  const body = orders.map(o => { if (!K[o.k]) throw new Error('orden ' + o.k); if (o.end < step) return ''; const tone = o.c.match(/k[abct]/)?.[0]; return `<g class="${(o.k + o.c + (o.at && o.at === step ? ' nw' : '')).trim()}">${tone ? K[o.k](o.a, o).replace(/(<text[^>]* class=")/g, `$1${tone} `) : K[o.k](o.a, o)}</g>`; }); // el letrero lleva el color de su trazo
+  const body = orders.map(o => { if (!K[o.k]) throw new Error('orden ' + o.k); if (o.end < step) return ''; const tone = o.c.match(/k[abct]/)?.[0]; return `<g class="${(o.k + o.c + (o.at && o.at === step ? ' nw' : '')).trim()}">${tone ? K[o.k](o.a, o).replace(/(<text[^>]* class="(?:fx )?)/g, `$1${tone} `) : K[o.k](o.a, o)}</g>`; }); // el letrero lleva el color de su trazo
   // primero las áreas, luego las líneas y encima los textos
   const put = place(body.join(''), W, H), s = body.filter((_, i) => orders[i].at <= step).join(''), texts = []; const lines = s.replace(/<text[\s\S]*?<\/text>/g, m => { texts.push(put(m)); return ''; });
   return `<svg class="fg" viewBox="0 0 ${W} ${Math.round(H)}" role="img" aria-label="${esc(title).replace(/"/g, '&quot;')}">${lines}<g class="tx ha">${texts.join('')}</g><g class="tx">${texts.join('')}</g></svg>`;
