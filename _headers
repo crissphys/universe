@@ -3,5 +3,8 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+/reuniones
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
 /api/*
   Cache-Control: no-store

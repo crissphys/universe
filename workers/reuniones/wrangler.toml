@@ -1,0 +1,20 @@
+# Sala en vivo de /reuniones. Va aparte de Pages porque Pages no puede definir Durable Objects.
+# Publicar (desde esta carpeta): npx wrangler deploy
+# Secretos, una sola vez:        npx wrangler secret put SFU_APP_ID   ·   npx wrangler secret put SFU_APP_SECRET
+name = "universe-reuniones"
+main = "index.js"
+compatibility_date = "2026-05-01"
+workers_dev = false
+routes = [{ pattern = "universetostudy.com/api/reuniones", zone_name = "universetostudy.com" }]
+
+[vars]
+AUTH_URL = "https://universe-7ig.pages.dev/api/auth/me"
+SFU_API = "https://rtc.live.cloudflare.com/v1"
+
+[[durable_objects.bindings]]
+name = "SALA"
+class_name = "Sala"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sala"]
