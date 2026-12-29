@@ -30,7 +30,6 @@ const tools=[
  {id:'planner',name:'Planificador',en:'Planner',desc:'Dale un espacio a tu objetivo. Organiza tu próximo paso.',descEn:'Make room for your goal. Organize your next step.',url:'/planificador',icon:'calendar',keys:'plan organizar semana horario tiempo rutina'},
  {id:'admissions',name:'Admisión',en:'Admissions',desc:'Encuentra orientación para tu siguiente etapa.',descEn:'Find guidance for your next stage.',url:'/admision',icon:'cap',keys:'ingresar uni postular universidad requisitos'},
  {id:'cepre',name:'CEPREUNI',en:'CEPREUNI',desc:'Tu ciclo, sus recursos y las fechas que importan.',descEn:'Your cycle, its resources and the dates that matter.',url:'/cepreuni',icon:'orbit',keys:'cepre uni ciclo pre basico ien fijas'},
- {id:'talk',name:'UNITALK',en:'UNITALK',desc:'Comparte ideas. Conecta con otras mentes curiosas.',descEn:'Share ideas. Connect with other curious minds.',url:'/unitalk',icon:'message',keys:'comunidad charla amigos conversar'},
  {id:'classrooms',name:'Guía de aulas',en:'Classroom guide',desc:'Consulta la guía de docentes y aulas CEPREUNI.',descEn:'Explore the CEPREUNI teacher and classroom guide.',url:'/docentes-cepreuni',icon:'users',keys:'aulas docentes profesor'},
  {id:'ranking',name:'Ranking',en:'Ranking',desc:'Accede a la consulta de promedios.',descEn:'Access the average score ranking.',url:'/ranking',icon:'list',keys:'notas promedios resultados puntaje'},
  {id:'applicants',name:'Cantidad de postulantes',en:'Applicant counts',desc:'Consulta las elecciones registradas para 2027-1.',descEn:'Explore registered 2027-1 career choices.',url:'/ranking?vista=postulantes',icon:'users',keys:'postulantes carreras encuesta cepreuni admision 2027-1'},
@@ -64,7 +63,7 @@ const pages=[
  {name:'Términos y condiciones',desc:'Reglas claras para usar las herramientas, materiales y espacios comunitarios de Universe to Study.',url:'/terminos',keys:'legal reglas uso'},
  {name:'Política de privacidad',desc:'Qué información utiliza Universe to Study, para qué se usa y qué controles conserva cada usuario.',url:'/privacidad',keys:'legal datos cuenta'}
 ];
-const modes={learn:['syllabus','classes','library','periodic'],practice:['mock','exams','calculator'],plan:['planner','admissions','cepre'],connect:['talk','classrooms','ranking']};
+const modes={learn:['syllabus','classes','library','periodic'],practice:['mock','exams','calculator'],plan:['planner','admissions','cepre'],connect:['classrooms','ranking']};
 const en=()=>prefs.lang==='en';
 const title=t=>en()?t.en:t.name;
 const desc=t=>en()?t.descEn:t.desc;

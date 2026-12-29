@@ -6,7 +6,7 @@
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var body = document.body;
   var tabs = $$('.tab'), saveBtn = $('[data-save-unified]'), next = $('#step-next'), back = $('#step-back'), later = $('#step-later');
-  var STEPS = ['perfil', 'academico', 'comunidad'];
+  var STEPS = ['perfil', 'academico', 'privacidad'];
   var mode = 'profile', step = 0, booted = false;
 
   function show(id, focusTab) {
@@ -56,7 +56,7 @@
       r.push(err('community-target', val('community-target') ? '' : 'Elige tu objetivo principal.'));
       return r.every(Boolean);
     },
-    comunidad: function () { return err('community-intent', val('community-intent') ? '' : 'Elige una opción.'); }
+    privacidad: function () { return true; }
   };
   document.addEventListener('input', function (e) { if (e.target.getAttribute && e.target.getAttribute('aria-invalid')) err(e.target.id, ''); });
   document.addEventListener('change', function (e) { if (e.target.getAttribute && e.target.getAttribute('aria-invalid')) err(e.target.id, ''); });
@@ -86,7 +86,7 @@
   later.addEventListener('click', function () { setMode('profile'); });
   // en el último paso valida antes de que account.js guarde (este listener corre antes que su onclick)
   saveBtn.addEventListener('click', function (e) {
-    var bad = mode === 'onb' ? !CHECK.comunidad() : !STEPS.every(function (s) { return CHECK[s](); });
+    var bad = mode === 'onb' ? !CHECK.privacidad() : !STEPS.every(function (s) { return CHECK[s](); });
     if (bad) {
       e.stopImmediatePropagation();
       if (mode === 'profile') { var tab = STEPS.filter(function (s) { return $('[data-panel="' + s + '"] [aria-invalid="true"]'); })[0]; if (tab) show(tab); }
@@ -94,9 +94,9 @@
     }
   }, true);
 
-  /* perfil completo: siete datos que hacen útil el perfil en UNITALK y en el ranking */
+  /* perfil completo: cinco datos que hacen útil el perfil en el ranking */
   function meter() {
-    var items = [val('community-display-name'), /^[a-z0-9]/i.test(val('community-username')), val('community-bio'), !!$('#community-avatar img'), val('academic-track'), val('community-target'), val('community-intent')];
+    var items = [val('community-display-name'), /^[a-z0-9]/i.test(val('community-username')), !!$('#community-avatar img'), val('academic-track'), val('community-target')];
     var pct = Math.round(items.filter(Boolean).length / items.length * 100);
     $('#meter-n').textContent = pct + '%';
     $('#meter-fill').style.transform = 'scaleX(' + pct / 100 + ')';

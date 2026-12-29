@@ -6,12 +6,6 @@
   var VERIFIED_CEPRE_CYCLE = '2026-2';
   var CEPRE_CYCLES = ['2027-2', '2027-1', '2026-2', '2026-1', '2025-2', '2025-1', '2024-2', '2024-1', '2023-2', '2023-1', '2022-2', '2022-1', '2021-2', '2021-1'];
   var ACADEMIES = ['Pitágoras', 'César Vallejo', 'ADUNI', 'Trilce', 'Pamer', 'Exclusiva UNI', 'ASEUNI', 'ADCUNI', 'Academia Ingeniería', 'Formación UNI', 'Aula 20', 'ACUNI', 'Grupo Ciencias', 'Vonex', 'Saco Oliveros', 'Savia', 'Integral Class', 'Academia Prisma', 'Academia Euclides', 'Academia Apolo', 'Academia Mendel', 'Otra academia'];
-  var INTENT_LABELS = {
-    offering: 'Dispuesto/a a apoyar',
-    seeking: 'Buscando material',
-    both: 'Apoya y busca material',
-    networking: 'Aquí para estudiar y conocer personas'
-  };
   var state = {
     user: null,
     profile: null,
@@ -21,7 +15,6 @@
     profileLoading: false,
     secureSessionRefreshed: false,
     public: {},
-    reports: [],
     comunicados: [],
     comImage: null,
     extraEvents: []
@@ -64,7 +57,7 @@
     } catch (error) {}
     var opt = { method: method || 'GET', cache: 'no-store', headers: headers };
     if (data !== undefined) opt.body = JSON.stringify(data);
-    return fetch('/api/unitalk' + route, opt).then(async function (r) {
+    return fetch('/api/profile' + route, opt).then(async function (r) {
       var payload = await r.json().catch(function () { return {}; });
       if (!r.ok) {
         var error = new Error(payload.error || 'request_failed');
@@ -172,7 +165,6 @@
     if ($('account-display-name')) $('account-display-name').textContent = displayName || 'Tu nombre';
     if ($('account-display-handle')) $('account-display-handle').textContent = username ? '@' + username : '@usuario';
     if ($('account-academic-summary')) $('account-academic-summary').textContent = academicSummary();
-    if ($('account-intent-summary')) $('account-intent-summary').textContent = INTENT_LABELS[$('community-intent') && $('community-intent').value] || 'Indica qué buscas en la comunidad';
   }
   function fillProfile() {
     var u = state.user, p = state.profile || {};
@@ -216,14 +208,9 @@
     // Primera vez: el usuario se propone a partir del nombre de Google (nunca del correo).
     $('community-username').value = p.username || (fallbackName ? fallbackName.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24) : '');
     $('community-display-name').value = p.displayName || fallbackName;
-    $('community-target').value = p.target || state.profile && state.profile.target || '';
-    $('community-intent').value = p.intent || state.profile && state.profile.communityIntent || '';
+    $('community-target').value = state.profile && state.profile.target || '';
     $('community-visibility').value = p.profileVisibility || 'public';
-    $('community-bio').value = p.bio || '';
     $('community-show-avatar').checked = p.showAvatar !== false;
-    $('community-show-academy').checked = p.showAcademy !== false;
-    $('community-show-cycle').checked = p.showCycle !== false;
-    $('community-show-target').checked = p.showTarget !== false;
     state.communityAvatar = p.avatar || state.user && state.user.avatar || '';
     var avatar = $('community-avatar');
     avatar.innerHTML = state.communityAvatar ? '<img alt="" src="' + safe(state.communityAvatar) + '">' : safe((fallbackName || 'U').charAt(0).toUpperCase());
@@ -234,14 +221,9 @@
       username: $('community-username').value.trim().toLowerCase(),
       displayName: $('community-display-name').value.trim(),
       target: $('community-target').value,
-      intent: $('community-intent').value,
-      bio: $('community-bio').value.trim(),
       avatar: state.communityAvatar || '',
       profileVisibility: $('community-visibility').value,
-      showAvatar: $('community-show-avatar').checked,
-      showAcademy: $('community-show-academy').checked,
-      showCycle: $('community-show-cycle').checked,
-      showTarget: $('community-show-target').checked
+      showAvatar: $('community-show-avatar').checked
     };
   }
   function communityError(error) {
@@ -255,7 +237,6 @@
       cepre_program_required: 'Selecciona tu modalidad CEPREUNI.',
       uni_career_required: 'Escribe tu carrera UNI.',
       uni_cycle_required: 'Selecciona tu ciclo universitario.',
-      community_intent_required: 'Indica qué buscas o cómo quieres apoyar en la comunidad.',
       target_required: 'Selecciona a dónde estás postulando.'
     }[String(error && error.message || '')] || 'No se pudo guardar el perfil. Inténtalo nuevamente.';
   }
@@ -304,7 +285,6 @@
       uniCycle: track === 'uni-student' ? $('uni-cycle').value : '',
       cepreCycles: track === 'cepreuni' ? $('cepre-cycles').value : '',
       university: track === 'other-university' ? $('university-name').value.trim() : '',
-      communityIntent: $('community-intent').value,
       target: $('community-target').value,
       animationsEnabled: $('universe-animations-enabled') ? $('universe-animations-enabled').checked : true,
       onboardingComplete: true,
@@ -325,7 +305,6 @@
     if (academicData.academicTrack === 'uni-student' && !academicData.uniCycle) return 'Selecciona tu ciclo universitario.';
     if (academicData.academicTrack === 'other-university' && !academicData.university) return 'Escribe el nombre de tu universidad.';
     if (!academicData.target) return 'Selecciona tu objetivo principal.';
-    if (!publicData.intent) return 'Indica si quieres apoyar, buscas material o ambas cosas.';
     return '';
   }
   async function prepareCepreCode(academicData) {
@@ -366,7 +345,7 @@
       state.communityDirty = false;
       fillProfile();
       fillCommunity(true);
-      unifiedStatus('Perfil actualizado. Los cambios ya se usan también en UNITalk.', 'good');
+      unifiedStatus('Perfil actualizado.', 'good');
       document.dispatchEvent(new CustomEvent('account:saved'));
     } catch (error) {
       var message = {
@@ -381,13 +360,7 @@
     }
   }
   async function loadAdmin() {
-    var adminData = await Promise.all([
-      api('/public', 'GET').catch(function () { return null; }),
-      communityApi('/moderation/reports', 'GET').catch(function () { return null; })
-    ]);
-    state.public = adminData[0] || {};
-    state.reports = adminData[1] && adminData[1].reports || [];
-    renderReports();
+    state.public = await api('/public', 'GET').catch(function () { return null; }) || {};
     var s = state.public.schedule || {}, c = s.countdowns || {};
     loadComunicados();
     $('final-title').value = (c.final && c.final.title) || 'Examen final CEPREUNI';
@@ -398,28 +371,6 @@
     $('adm-label').value = (c.admision && c.admision.label) || 'Lun. 10 ago - 9:00 AM';
     state.extraEvents = Array.isArray(s.extraEvents) ? s.extraEvents : [];
     renderEvents();
-  }
-  function renderReports() {
-    var root = $('unitalk-report-list');
-    if (!root) return;
-    var reports = state.reports.filter(function (report) { return report.status === 'open'; });
-    root.innerHTML = reports.length ? reports.map(function (report) {
-      return '<div class="admin-event" data-report-id="' + safe(report.id) + '"><div><strong>' + safe(report.targetType || 'Contenido') + ' · ' + safe(report.targetId) + '</strong><br><small>' + safe(report.reason || 'Sin detalle') + ' · ' + new Date(report.createdAt || 0).toLocaleString('es-PE') + '</small></div><div class="account-actions"><button class="account-btn secondary" type="button" data-report-action="reviewed">Atendido</button><button class="account-btn danger" type="button" data-report-action="dismissed">Descartar</button></div></div>';
-    }).join('') : '<div class="account-status good">No hay reportes pendientes.</div>';
-    root.querySelectorAll('[data-report-action]').forEach(function (button) {
-      button.onclick = async function () {
-        var row = button.closest('[data-report-id]');
-        try {
-          await communityApi('/moderation/reports/' + encodeURIComponent(row.dataset.reportId), 'PATCH', { status: button.dataset.reportAction });
-          state.reports = state.reports.map(function (report) {
-            if (report.id === row.dataset.reportId) report.status = button.dataset.reportAction;
-            return report;
-          });
-          renderReports();
-          status('unitalk-report-status', 'Reporte actualizado.', 'good');
-        } catch (error) { status('unitalk-report-status', 'No se pudo actualizar el reporte.', 'bad'); }
-      };
-    });
   }
   function renderEvents() {
     var root = $('event-list');
@@ -718,7 +669,7 @@
         });
       });
     }
-    ['academic-track', 'academy-name', 'academy-cycle', 'cepre-cycle', 'cepre-cycles', 'cepre-program', 'uni-career', 'uni-cycle', 'university-name', 'community-intent', 'community-target'].forEach(function (id) {
+    ['academic-track', 'academy-name', 'academy-cycle', 'cepre-cycle', 'cepre-cycles', 'cepre-program', 'uni-career', 'uni-cycle', 'university-name', 'community-target'].forEach(function (id) {
       if ($(id)) $(id).addEventListener('change', toggleAcademicFields);
     });
     bindComunicados();
@@ -733,9 +684,7 @@
       'community-username',
       'community-display-name',
       'community-target',
-      'community-intent',
       'community-visibility',
-      'community-bio',
       'profile-first',
       'profile-last',
       'profile-age',
@@ -749,10 +698,7 @@
       'uni-cycle',
       'cepre-cycles',
       'university-name',
-      'community-show-avatar',
-      'community-show-academy',
-      'community-show-cycle',
-      'community-show-target'
+      'community-show-avatar'
     ].forEach(function (id) {
       if (!$(id)) return;
       $(id).addEventListener('input', function () { state.communityDirty = true; updateOverview(); });

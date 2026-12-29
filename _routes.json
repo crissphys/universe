@@ -3,7 +3,6 @@
   "include": [
     "/api/*",
     "/aprender/*",
-    "/unitalk/*",
     "/experimentos/tablaperiodica/elemento/*",
     "/biblioteca/*",
     "/resumenes",

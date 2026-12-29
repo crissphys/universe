@@ -32,10 +32,10 @@ async function token(sub) {
   return payload + '.' + Buffer.from(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(payload))).toString('base64url');
 }
 let ip = 0;
-async function call(path, { method = 'GET', body, user } = {}) {
+async function call(path, { method = 'GET', body, user, base = '/api/site' } = {}) {
   const headers = { 'Content-Type': 'application/json', 'CF-Connecting-IP': 'ip' + ip++ };
   if (user) headers.Authorization = 'Bearer ' + await token(user);
-  const res = await onRequest({ request: new Request('https://site.test/api/site' + path, { method, headers, body: body && JSON.stringify(body) }), env });
+  const res = await onRequest({ request: new Request('https://site.test' + base + path, { method, headers, body: body && JSON.stringify(body) }), env });
   return { status: res.status, body: await res.json() };
 }
 
@@ -83,4 +83,12 @@ for (const id of ['pc1-p', 'pc1-q']) {
   r = await send({}, now - 14400000);
   assert.equal(r.status, 200); assert.equal(r.body.attempt.score, 18.2); assert.equal(r.body.attempt.blank, 52);
 }
+// Public profile (/api/profile): the wizard creates the @username that the ranking needs; old community routes are gone.
+const save = body => call('/onboarding', { base: '/api/profile', method: 'POST', user: 'cid', body: { username: 'cid_1', displayName: 'Cid', academicTrack: 'independent', target: 'UNI', ...body } });
+r = await save({ target: '' }); assert.equal(r.body.error, 'target_required');
+r = await save({ username: 'ana' }); assert.equal(r.status, 200); // no reservation exists for the fixture 'ana'
+r = await call('/me', { base: '/api/profile', user: 'cid' }); assert.equal(r.body.profile.username, 'ana'); assert.equal(r.body.academic.onboardingComplete, true);
+r = await call('/onboarding', { base: '/api/profile', method: 'POST', user: 'dan', body: { username: 'ana', displayName: 'Dan', academicTrack: 'independent', target: 'UNI' } }); assert.equal(r.body.error, 'username_taken');
+r = await send('cid', all, true, now - 9000000); assert.equal(r.status, 200, 'with a @username the attempt can be public');
+for (const path of ['/feed', '/me', '/media/x']) { r = await call(path, { base: '/api/unitalk', user: 'cid' }); assert.equal(r.status, 404); }
 console.log('ok');

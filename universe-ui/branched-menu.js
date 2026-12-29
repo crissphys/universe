@@ -18,8 +18,7 @@ const defaults = [
     { value: '/simulacrosuni', label: 'Simulacros UNI', icon: 'layers' }
   ] },
   { label: 'Avanza', children: [
-    { value: '/planificador', label: 'Planificador', icon: 'calendar' },
-    { value: '/unitalk', label: 'UNITALK', icon: 'users' }
+    { value: '/planificador', label: 'Planificador', icon: 'calendar' }
   ] }
 ];
 

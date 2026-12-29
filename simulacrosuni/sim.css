@@ -404,7 +404,6 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 .sx-who b, .sx-who small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sx-who b { font-weight: 600; font-size: 15px; }
 .sx-who small { color: var(--fg-2); font-size: 13px; }
-a.sx-who:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .sx-pts { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 15px; }
 .sx-pts small { color: var(--fg-2); font-weight: 400; }
 .sx-rankfoot { margin: 10px 0 0; font-size: 13.5px; color: var(--fg-2); font-variant-numeric: tabular-nums; }

@@ -42,14 +42,10 @@ const naturalOverrides = {
   'Soporte por WhatsApp': 'WhatsApp Support',
   'Contactar por WhatsApp': 'Contact us on WhatsApp',
   'Comunidad en vivo': 'Live community',
-  'UNITALK': 'UNITALK',
   'mini': 'mini',
-  'Conectado a UNITALK': 'Connected to UNITALK',
-  'Abrir UNITALK': 'Open UNITALK',
   'Últimos mensajes': 'Latest messages',
   'Visible para toda la comunidad': 'Visible to the whole community',
   'Actualizar mensajes': 'Refresh messages',
-  'Escribe un mensaje para UNITALK': 'Write a message for UNITALK',
   'Escribe algo para la comunidad…': 'Share something with the community…',
   'Publicar': 'Post',
   'Necesitas una cuenta de Google registrada para publicar.': 'You need a registered Google account to post.',
@@ -215,7 +211,6 @@ const naturalOverrides = {
   'Temarios UNI, San Marcos y CEPREUNI': 'UNI, San Marcos & CEPREUNI syllabi',
   'Pon a prueba tu avance': 'Put your progress to the test',
   'Calculadora y referencias CEPREUNI': 'CEPREUNI score tools & benchmarks',
-  'Publica, pregunta y comparte en UNITALK': 'Post, ask and share on UNITALK',
   'Convocatoria y vacantes': 'Admissions calendar & seats',
   'Web oficial': 'Official website',
   'Clases y repasos': 'Classes & review sessions',
@@ -239,7 +234,6 @@ const naturalOverrides = {
   'Elegir una clase': 'Pick a class',
   'Explorar biblioteca': 'Browse the library',
   'Comenzar práctica': 'Start practicing',
-  'Entrar a UNITALK': 'Join UNITALK',
   'DATOS OFICIALES · PROCESO 2026-2': 'OFFICIAL DATA · 2026-2 ADMISSIONS',
   'Analizar puntajes': 'Analyze scores',
   'TOTAL APROBADO': 'TOTAL SEATS',
@@ -465,14 +459,11 @@ const naturalOverrides = {
   ,'Tu nombre': 'Your name'
   ,'Completa tu situación académica': 'Complete your academic information'
   ,'Indica qué buscas en la comunidad': 'Tell the community what you need'
-  ,'Esta misma identidad se usa en tu cuenta, en UNITalk y en los demás espacios de Universe.': 'This same identity is used across your account, UNITalk and every other Universe space.'
-  ,'Ver mi perfil en UNITalk': 'View my UNITalk profile'
   ,'Configuración única': 'One profile setup'
   ,'Información de tu perfil': 'Your profile information'
   ,'Completa solo lo que corresponde a tu situación. El correo y el teléfono siempre serán privados.': 'Complete only the fields that apply to you. Your email address and phone number always remain private.'
   ,'Un solo perfil · Un solo guardado': 'One profile · One save button'
   ,'Identidad': 'Identity'
-  ,'Así aparecerás en Universe y UNITalk.': 'This is how you will appear on Universe and UNITalk.'
   ,'Nombre visible': 'Display name'
   ,'Usuario público': 'Public username'
   ,'Teléfono privado': 'Private phone number'
@@ -507,7 +498,6 @@ const naturalOverrides = {
   ,'Estudia en una academia': 'Attends a prep academy'
   ,'Apoya y busca material': 'Helps others and looks for materials'
   ,'Privacidad': 'Privacy'
-  ,'Controla qué información académica aparece en UNITalk.': 'Choose which academic details appear on UNITalk.'
   ,'Quién puede ver mi perfil': 'Who can view my profile'
   ,'Mantener datos académicos privados': 'Keep academic details private'
   ,'Mostrar ciclo, modalidad o carrera': 'Show my term, program or major'

@@ -520,7 +520,7 @@ const SAVED = {
   net: 'No se pudo guardar en tu perfil; se reintenta al volver a abrir este resultado'
 };
 const avatar = x => x.avatar ? `<img class="sx-av" src="${esc(x.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="sx-av" aria-hidden="true">${esc((x.displayName || '?').trim()[0] || '?').toUpperCase()}</span>`;
-const who = (x, more = '') => x.username ? `<a class="sx-who" href="/unitalk/perfil/${encodeURIComponent(x.username)}"><b>${esc(x.displayName)}</b><small>@${esc(x.username)}${more && ' · ' + esc(more)}</small></a>` : `<span class="sx-who"><b>${esc(x.displayName)}</b>${more && `<small>${esc(more)}</small>`}</span>`;
+const who = (x, more = '') => x.username ? `<span class="sx-who"><b>${esc(x.displayName)}</b><small>@${esc(x.username)}${more && ' · ' + esc(more)}</small></span>` : `<span class="sx-who"><b>${esc(x.displayName)}</b>${more && `<small>${esc(more)}</small>`}</span>`;
 const pts = (x, scored) => `<span>${scored ? `${num(x.score)}<small> / ${num(x.max)}</small>` : `${x.right}<small> / ${x.valid}</small>`}</span>`;
 async function board(e, t) {
   const box = $('[data-board]');

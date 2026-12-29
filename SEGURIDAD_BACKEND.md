@@ -13,13 +13,6 @@ Variables privadas que debes configurar en Cloudflare, nunca en archivos públic
 - `SIMULACRO_EMAIL_FROM`: remitente de un dominio verificado, por ejemplo `UNIverse to Study <resultados@universetostudy.com>`.
 - `PUBLIC_SITE_URL`: URL pública usada en los botones de los correos, normalmente `https://universetostudy.com`.
 
-Para archivos de UNITalk, configura un bucket R2 como binding privado con el nombre
-`UNITALK_MEDIA`. Los archivos se cargan por partes y las publicaciones solo guardan
-la referencia del objeto; el contenido binario no se almacena en Firebase ni en el
-JavaScript público. R2 incluye una cuota gratuita, pero Cloudflare puede cobrar el
-uso que la supere; activa la suscripción y sus límites de gasto antes de agregar el
-binding.
-
 Los correos del Simulacro Final se envían únicamente al publicar un examen ya
 finalizado. El backend registra cada envío por participante para evitar duplicados.
 La clave de Resend nunca debe guardarse en GitHub.

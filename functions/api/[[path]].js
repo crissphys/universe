@@ -23,10 +23,6 @@ function cleanId(value) {
   return String(value || '').replace(/[^a-zA-Z0-9_-]/g, '');
 }
 
-function cleanSlug(value) {
-  return String(value || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 80);
-}
-
 function cleanText(value, max = 8000) {
   return String(value == null ? '' : value)
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '')
@@ -43,7 +39,6 @@ const ACADEMIES = [
 ];
 const ACADEMIC_TRACKS = ['cepreuni', 'uni-student', 'san-marcos', 'other-university', 'academy', 'independent'];
 const TARGETS = ['UNI', 'San Marcos', 'Otra universidad', 'Aún no lo decido'];
-const COMMUNITY_INTENTS = ['offering', 'seeking', 'both', 'networking'];
 const UNI_SURVEY_FACULTIES = {
   FAUA: ['Arquitectura', 'Urbanismo'],
   FC: ['Física', 'Matemática', 'Química', 'Ingeniería Física', 'Ciencia de la Computación'],
@@ -57,7 +52,8 @@ const UNI_SURVEY_FACULTIES = {
   FIP: ['Ingeniería de Petróleo y Gas Natural', 'Ingeniería Petroquímica'],
   FIQT: ['Ingeniería Química', 'Ingeniería Textil']
 };
-const UNIT_ROOT = '/community/unitalkV1';
+// Public profiles and @usernames (account, simulacros ranking, resúmenes). The path keeps its old name so no data has to move.
+const PROFILE_ROOT = '/community/unitalkV1';
 const SITE_ROOT = '/site/universeV1';
 const AUTH_ROOT = '/private/universeAuthV1';
 const SITE_PRESENCE_WINDOW_MS = 90000;
@@ -122,18 +118,6 @@ function safeAvatar(value) {
   return '';
 }
 
-const UNIT_ATTACHMENT_RULES = {
-  image: { types: ['image/jpeg', 'image/png', 'image/webp'], legacyMax: 1200000 },
-  video: { types: ['video/mp4', 'video/webm'], legacyMax: 6000000 },
-  pdf: { types: ['application/pdf'], legacyMax: 3000000 }
-};
-const UNIT_UPLOAD_PART_BYTES = 8 * 1024 * 1024;
-const UNIT_UPLOAD_MAX_PARTS = 10000;
-
-function cleanFileName(value) {
-  return cleanText(value, 90).replace(/[\\/:*?"<>|]/g, '_').replace(/\s{2,}/g, ' ') || 'archivo';
-}
-
 function decodeBase64(value) {
   var binary = atob(value);
   var bytes = new Uint8Array(binary.length);
@@ -141,203 +125,17 @@ function decodeBase64(value) {
   return bytes;
 }
 
-function validAttachmentSignature(kind, mime, bytes) {
-  if (!bytes || !bytes.length) return false;
-  if (kind === 'pdf') return bytes.length > 4 && bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
-  if (mime === 'image/jpeg') return bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-  if (mime === 'image/png') return bytes.length > 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47;
-  if (mime === 'image/webp') return bytes.length > 12 && String.fromCharCode(...bytes.slice(0, 4)) === 'RIFF' && String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP';
-  if (mime === 'video/mp4') return bytes.length > 12 && String.fromCharCode(...bytes.slice(4, 8)) === 'ftyp';
-  if (mime === 'video/webm') return bytes.length > 4 && bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3;
-  return false;
-}
-
-function sanitizeNewAttachment(value) {
-  if (!value) return { attachment: null, bytes: null, data: '' };
-  if (typeof value !== 'object') return { error: 'attachment_invalid' };
-  var kind = cleanText(value.kind, 10).toLowerCase();
-  var mime = cleanText(value.mime, 40).toLowerCase();
-  var rule = UNIT_ATTACHMENT_RULES[kind];
-  if (!rule || !rule.types.includes(mime)) return { error: 'attachment_invalid' };
-  var source = String(value.dataUrl || '');
-  var match = source.match(/^data:([a-z0-9.+/-]+);base64,([a-z0-9+/=]+)$/i);
-  if (!match || match[1].toLowerCase() !== mime) return { error: 'attachment_invalid' };
-  var estimatedSize = Math.max(0, Math.floor(match[2].length * 3 / 4) - (match[2].endsWith('==') ? 2 : match[2].endsWith('=') ? 1 : 0));
-  if (!estimatedSize || estimatedSize > rule.legacyMax) return { error: 'attachment_too_large' };
-  var bytes;
-  try { bytes = decodeBase64(match[2]); } catch (error) { return { error: 'attachment_invalid' }; }
-  if (bytes.length !== estimatedSize || !validAttachmentSignature(kind, mime, bytes)) return { error: 'attachment_invalid' };
-  return {
-    attachment: { kind, mime, name: cleanFileName(value.name), size: bytes.length },
-    bytes,
-    data: match[2]
-  };
-}
-
-function publicAttachment(value) {
-  value = value && typeof value === 'object' ? value : {};
-  var id = cleanId(value.id);
-  var kind = cleanText(value.kind, 10).toLowerCase();
-  var mime = cleanText(value.mime, 40).toLowerCase();
-  var rule = UNIT_ATTACHMENT_RULES[kind];
-  if (!id || !rule || !rule.types.includes(mime)) return null;
-  return {
-    id,
-    kind,
-    mime,
-    name: cleanFileName(value.name),
-    size: Math.max(0, Math.min(Number.MAX_SAFE_INTEGER, Number(value.size) || 0)),
-    url: '/api/unitalk/media/' + encodeURIComponent(id)
-  };
-}
-
-function uploadAttachmentReference(value) {
-  if (!value || typeof value !== 'object') return '';
-  return cleanId(value.uploadId || value.id);
-}
-
-function parseMediaRange(value, total) {
-  var match = String(value || '').match(/^bytes=(\d*)-(\d*)$/);
-  if (!match || !total) return null;
-  var start;
-  var end;
-  if (!match[1] && match[2]) {
-    var suffix = Math.max(1, Math.min(total, Number(match[2]) || 0));
-    start = total - suffix;
-    end = total - 1;
-  } else {
-    start = Math.max(0, Number(match[1]) || 0);
-    end = match[2] ? Math.min(total - 1, Number(match[2]) || 0) : total - 1;
-  }
-  if (start >= total || start > end) return { invalid: true };
-  return { start, end, length: end - start + 1 };
-}
-
-function r2MediaResponse(storedObject, media, request, requestedRange) {
-  var total = Math.max(0, Number(media.size) || Number(storedObject.size) || 0);
-  var status = requestedRange ? 206 : 200;
-  var start = requestedRange ? requestedRange.start : 0;
-  var end = requestedRange ? requestedRange.end : Math.max(0, total - 1);
-  var fileName = cleanFileName(media.name).replace(/[^\x20-\x7e]/g, '_');
-  var headers = {
-    'Content-Type': media.mime,
-    'Content-Length': String(requestedRange ? requestedRange.length : total),
-    'Content-Disposition': 'inline; filename="' + fileName.replace(/"/g, '_') + '"',
-    'Accept-Ranges': 'bytes',
-    'Cache-Control': 'private, max-age=300',
-    'X-Content-Type-Options': 'nosniff',
-    'Content-Security-Policy': "default-src 'none'; sandbox"
-  };
-  if (status === 206) headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + total;
-  return new Response(storedObject.body, { status, headers });
-}
-
-function mediaResponse(bytes, media, request) {
-  var total = bytes.length;
-  var start = 0;
-  var end = Math.max(0, total - 1);
-  var status = 200;
-  var range = request.headers.get('Range') || '';
-  var match = range.match(/^bytes=(\d*)-(\d*)$/);
-  if (match && total) {
-    start = match[1] ? Math.min(total - 1, Number(match[1])) : 0;
-    end = match[2] ? Math.min(total - 1, Number(match[2])) : end;
-    if (start > end) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + total } });
-    status = 206;
-  }
-  var fileName = cleanFileName(media.name).replace(/[^\x20-\x7e]/g, '_');
-  var headers = {
-    'Content-Type': media.mime,
-    'Content-Length': String(end - start + 1),
-    'Content-Disposition': 'inline; filename="' + fileName.replace(/"/g, '_') + '"',
-    'Accept-Ranges': 'bytes',
-    'Cache-Control': 'private, max-age=300',
-    'X-Content-Type-Options': 'nosniff',
-    'Content-Security-Policy': "default-src 'none'; sandbox"
-  };
-  if (status === 206) headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + total;
-  return new Response(bytes.slice(start, end + 1), { status, headers });
-}
-
-function normalizeHashtag(value) {
-  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/[^a-z0-9_]/g, '').replace(/_+/g, '_').replace(/^_|_$/g, '').slice(0, 30);
-}
-
-function extractHashtags(value) {
-  var tags = [];
-  String(value || '').replace(/(^|\s)#([\p{L}\p{N}_]{2,30})/gu, function (_, prefix, tag) {
-    tag = normalizeHashtag(tag);
-    if (tag.length >= 2 && !tags.includes(tag) && tags.length < 8) tags.push(tag);
-    return _;
-  });
-  return tags;
-}
-
-function sanitizeNewPoll(value) {
-  if (!value) return { poll: null };
-  if (typeof value !== 'object' || !Array.isArray(value.options) || value.options.length < 2 || value.options.length > 4) return { error: 'poll_invalid' };
-  var options = [];
-  var seen = new Set();
-  for (var i = 0; i < value.options.length; i += 1) {
-    var moderated = moderateText(value.options[i], 80);
-    if (!moderated.allowed || /https?:\/\/|www\./i.test(moderated.text)) return { error: 'poll_invalid' };
-    var comparable = moderated.text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    if (seen.has(comparable)) return { error: 'poll_invalid' };
-    seen.add(comparable);
-    options.push({ id: 'o' + (i + 1), text: moderated.text, votes: 0 });
-  }
-  return { poll: { options, totalVotes: 0 } };
-}
-
-function publicPoll(value, myVote) {
-  value = value && typeof value === 'object' ? value : {};
-  if (!Array.isArray(value.options) || value.options.length < 2 || value.options.length > 4) return null;
-  var options = value.options.map(function (option, index) {
-    return {
-      id: cleanId(option && option.id) || 'o' + (index + 1),
-      text: censorText(cleanText(option && option.text, 80)),
-      votes: Math.max(0, Number(option && option.votes) || 0)
-    };
-  }).filter(function (option) { return option.text; });
-  if (options.length < 2) return null;
-  var validIds = options.map(function (option) { return option.id; });
-  return {
-    options,
-    totalVotes: options.reduce(function (sum, option) { return sum + option.votes; }, 0),
-    myVote: validIds.includes(cleanId(myVote)) ? cleanId(myVote) : ''
-  };
-}
-
 function publicProfile(profile, viewer) {
   profile = profile && typeof profile === 'object' ? profile : {};
   var visibility = ['public', 'members', 'private'].includes(profile.profileVisibility) ? profile.profileVisibility : 'public';
   var isOwner = !!(viewer && viewer.id === profile.userId);
   var canSee = isOwner || visibility === 'public' || (visibility === 'members' && !!viewer);
-  var result = {
+  return {
     username: cleanUsername(profile.username),
     displayName: censorText(cleanText(profile.displayName || 'Estudiante Universe', 40)),
-    bio: canSee ? censorText(cleanText(profile.bio, 160)) : '',
     avatar: canSee && profile.showAvatar !== false ? safeAvatar(profile.avatar) : '',
-    profileVisibility: visibility,
-    joinedAt: Number(profile.joinedAt) || 0
+    profileVisibility: visibility
   };
-  if (canSee && profile.showAcademy !== false) {
-    result.academy = cleanText(profile.academy, 60);
-    result.academicTrack = ACADEMIC_TRACKS.includes(profile.academicTrack) ? profile.academicTrack : '';
-  }
-  if (canSee && profile.showCycle !== false) {
-    result.cycle = cleanText(profile.cycle, 30);
-    result.program = cleanText(profile.program, 40);
-    result.career = cleanText(profile.career, 80);
-    result.universityCycle = cleanText(profile.universityCycle, 30);
-  }
-  if (canSee && profile.showTarget !== false) {
-    result.target = cleanText(profile.target, 40);
-    result.intent = COMMUNITY_INTENTS.includes(profile.intent) ? profile.intent : '';
-  }
-  if (!canSee) result.private = true;
-  return result;
 }
 
 function sanitizeAcademicProfile(data, existing, auth) {
@@ -367,7 +165,6 @@ function sanitizeAcademicProfile(data, existing, auth) {
     uniCycle: track === 'uni-student' ? cleanText(data.uniCycle !== undefined ? data.uniCycle : existing.uniCycle, 30) : '',
     cepreCycles: track === 'cepreuni' ? cleanText(data.cepreCycles !== undefined ? data.cepreCycles : existing.cepreCycles, 10) : '',
     university: track === 'other-university' ? cleanText(data.university !== undefined ? data.university : existing.university, 80) : '',
-    communityIntent: COMMUNITY_INTENTS.includes(data.communityIntent) ? data.communityIntent : existing.communityIntent || '',
     target: TARGETS.includes(data.target) ? data.target : existing.target || '',
     animationsEnabled: cleanBoolean(data.animationsEnabled, existing.animationsEnabled !== false),
     onboardingComplete: cleanBoolean(data.onboardingComplete, existing.onboardingComplete === true),
@@ -688,38 +485,6 @@ async function firebaseReserve(env, path, data) {
       'If-Match': current.headers.get('ETag') || 'null_etag'
     },
     body: JSON.stringify(data)
-  });
-  if (saved.status === 412) return false;
-  if (!saved.ok) throw new Error('Firebase HTTP ' + saved.status);
-  return true;
-}
-
-async function claimUnitalkUpload(env, mediaId, authorId, postId) {
-  if (!env.FIREBASE_DATABASE_URL || !env.FIREBASE_DATABASE_SECRET) throw new Error('Firebase backend secrets missing');
-  var path = UNIT_ROOT + '/uploads/' + cleanId(mediaId);
-  var url = new URL(env.FIREBASE_DATABASE_URL.replace(/\/+$/, '') + path + '.json');
-  url.searchParams.set('auth', env.FIREBASE_DATABASE_SECRET);
-  var current = await fetch(url.toString(), {
-    headers: { 'X-Firebase-ETag': 'true' },
-    cache: 'no-store'
-  });
-  if (!current.ok) throw new Error('Firebase HTTP ' + current.status);
-  var value = await current.json();
-  if (!value || value.authorId !== authorId || value.status !== 'ready' || value.usedAt) return false;
-  var claimedAt = Date.now();
-  var claimed = Object.assign({}, value, {
-    status: 'claimed',
-    postId: cleanId(postId),
-    claimedAt,
-    updatedAt: claimedAt
-  });
-  var saved = await fetch(url.toString(), {
-    method: 'PUT',
-    headers: {
-      'Content-Type': 'application/json',
-      'If-Match': current.headers.get('ETag') || 'null_etag'
-    },
-    body: JSON.stringify(claimed)
   });
   if (saved.status === 412) return false;
   if (!saved.ok) throw new Error('Firebase HTTP ' + saved.status);
@@ -1776,26 +1541,12 @@ async function handleSupport(request, env, subpath) {
 }
 
 
-function newCommunityId(prefix) {
-  var random = crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 14) : Math.random().toString(36).slice(2, 16);
-  return prefix + '_' + Date.now().toString(36) + '_' + random;
-}
-
 async function communityProfileById(env, userId) {
-  return await firebase(env, UNIT_ROOT + '/profiles/' + cleanId(userId), 'GET') || null;
+  return await firebase(env, PROFILE_ROOT + '/profiles/' + cleanId(userId), 'GET') || null;
 }
 
-async function communityProfileByUsername(env, username) {
-  username = cleanUsername(username);
-  if (!validUsername(username)) return null;
-  var owner = await firebase(env, UNIT_ROOT + '/usernames/' + username, 'GET');
-  if (!owner || !owner.userId) return null;
-  return communityProfileById(env, owner.userId);
-}
-
-async function saveCommunityProfile(env, auth, data, academic) {
+async function saveCommunityProfile(env, auth, data) {
   data = data && typeof data === 'object' ? data : {};
-  academic = academic && typeof academic === 'object' ? academic : {};
   var existing = await communityProfileById(env, auth.id) || {};
   var username = cleanUsername(data.username || existing.username);
   if (!validUsername(username)) return { error: 'invalid_username', status: 400 };
@@ -1803,12 +1554,12 @@ async function saveCommunityProfile(env, auth, data, academic) {
     var lastChange = Number(existing.usernameChangedAt) || Number(existing.joinedAt) || 0;
     if (lastChange && Date.now() - lastChange < 30 * 86400000) return { error: 'username_change_wait', status: 409 };
   }
-  var owner = await firebase(env, UNIT_ROOT + '/usernames/' + username, 'GET');
+  var owner = await firebase(env, PROFILE_ROOT + '/usernames/' + username, 'GET');
   if (owner && owner.userId && owner.userId !== auth.id) return { error: 'username_taken', status: 409 };
   if (!owner) {
-    var reserved = await firebaseReserve(env, UNIT_ROOT + '/usernames/' + username, { userId: auth.id, createdAt: Date.now() });
+    var reserved = await firebaseReserve(env, PROFILE_ROOT + '/usernames/' + username, { userId: auth.id, createdAt: Date.now() });
     if (!reserved) {
-      owner = await firebase(env, UNIT_ROOT + '/usernames/' + username, 'GET');
+      owner = await firebase(env, PROFILE_ROOT + '/usernames/' + username, 'GET');
       if (!owner || owner.userId !== auth.id) return { error: 'username_taken', status: 409 };
     }
   }
@@ -1817,96 +1568,31 @@ async function saveCommunityProfile(env, auth, data, academic) {
     userId: auth.id,
     username,
     displayName: cleanText(data.displayName || existing.displayName || auth.name || 'Estudiante Universe', 40),
-    bio: cleanText(data.bio !== undefined ? data.bio : existing.bio, 160),
     avatar: safeAvatar(data.avatar !== undefined ? data.avatar : existing.avatar || auth.avatar),
-    academy: academic.academicTrack === 'academy' ? cleanText(academic.academyName, 60) :
-      academic.academicTrack === 'cepreuni' ? 'CEPREUNI' :
-      academic.academicTrack === 'uni-student' ? 'Universidad Nacional de Ingeniería' :
-      academic.academicTrack === 'san-marcos' ? 'Postulante San Marcos' :
-      academic.academicTrack === 'other-university' ? cleanText(academic.university, 60) || 'Otra universidad' :
-      academic.academicTrack === 'independent' ? 'Estudiante independiente' : cleanText(existing.academy, 60),
-    cycle: cleanText(academic.academicTrack === 'cepreuni' ? academic.cepreCycle : academic.academicTrack === 'academy' ? academic.academyCycle : '', 30),
-    academicTrack: ACADEMIC_TRACKS.includes(academic.academicTrack) ? academic.academicTrack : existing.academicTrack || '',
-    program: cleanText(academic.academicTrack === 'cepreuni' ? academic.cepreProgram : academic.academicTrack === 'academy' ? academic.academyCycle : '', 40),
-    career: cleanText(academic.academicTrack === 'uni-student' ? academic.uniCareer : '', 80),
-    universityCycle: cleanText(academic.academicTrack === 'uni-student' ? academic.uniCycle : '', 30),
-    intent: COMMUNITY_INTENTS.includes(data.intent) ? data.intent : COMMUNITY_INTENTS.includes(academic.communityIntent) ? academic.communityIntent : existing.intent || '',
-    target: TARGETS.includes(data.target) ? data.target : academic.target || existing.target || '',
     profileVisibility: visibility,
     showAvatar: cleanBoolean(data.showAvatar, existing.showAvatar !== false),
-    showAcademy: cleanBoolean(data.showAcademy, existing.showAcademy !== false),
-    showCycle: cleanBoolean(data.showCycle, existing.showCycle !== false),
-    showTarget: cleanBoolean(data.showTarget, existing.showTarget !== false),
     joinedAt: Number(existing.joinedAt) || Date.now(),
     usernameChangedAt: existing.username === username ? Number(existing.usernameChangedAt) || 0 : Date.now(),
     updatedAt: Date.now()
   };
   if (!profile.displayName) return { error: 'display_name_required', status: 400 };
-  await firebase(env, UNIT_ROOT + '/profiles/' + auth.id, 'PUT', profile);
+  await firebase(env, PROFILE_ROOT + '/profiles/' + auth.id, 'PUT', profile);
   if (existing.username && existing.username !== username) {
-    var oldOwner = await firebase(env, UNIT_ROOT + '/usernames/' + cleanUsername(existing.username), 'GET');
-    if (oldOwner && oldOwner.userId === auth.id) await firebase(env, UNIT_ROOT + '/usernames/' + cleanUsername(existing.username), 'DELETE');
+    var oldOwner = await firebase(env, PROFILE_ROOT + '/usernames/' + cleanUsername(existing.username), 'GET');
+    if (oldOwner && oldOwner.userId === auth.id) await firebase(env, PROFILE_ROOT + '/usernames/' + cleanUsername(existing.username), 'DELETE');
   }
   return { profile };
 }
 
-async function requireCommunityMember(env, auth) {
-  if (!auth) return { error: 'login_required', status: 401 };
-  var academic = await firebase(env, '/site/universeV1/profiles/' + auth.id, 'GET') || {};
-  var profile = await communityProfileById(env, auth.id);
-  if (!academic.onboardingComplete || !profile || !profile.username) return { error: 'profile_required', status: 403 };
-  return { academic, profile };
-}
-
-async function postView(env, post, viewer, profileCache) {
-  profileCache = profileCache || {};
-  var authorId = cleanId(post.authorId);
-  if (!profileCache[authorId]) profileCache[authorId] = await communityProfileById(env, authorId) || {};
-  var myReaction = viewer ? await firebase(env, UNIT_ROOT + '/reactions/' + cleanId(post.id) + '/' + viewer.id, 'GET') : null;
-  var myPollVote = viewer && post.poll ? await firebase(env, UNIT_ROOT + '/pollVotes/' + cleanId(post.id) + '/' + viewer.id, 'GET') : null;
-  return {
-    id: cleanId(post.id),
-    text: censorText(cleanText(post.text, 400)),
-    discussion: post.discussion === true,
-    hashtags: Array.isArray(post.hashtags) ? post.hashtags.map(cleanSlug).filter(Boolean).slice(0, 8) : extractHashtags(post.text),
-    attachment: publicAttachment(post.attachment),
-    poll: publicPoll(post.poll, myPollVote && myPollVote.optionId),
-    createdAt: Number(post.createdAt) || 0,
-    updatedAt: Number(post.updatedAt) || 0,
-    likes: Math.max(0, Number(post.likes) || 0),
-    dislikes: Math.max(0, Number(post.dislikes) || 0),
-    comments: Math.max(0, Number(post.comments) || 0),
-    author: publicProfile(profileCache[authorId], viewer),
-    myReaction: myReaction && ['like', 'dislike'].includes(myReaction.type) ? myReaction.type : '',
-    canDelete: !!(viewer && (viewer.admin || viewer.id === authorId))
-  };
-}
-
-async function commentView(env, comment, viewer, profileCache) {
-  profileCache = profileCache || {};
-  var authorId = cleanId(comment.authorId);
-  if (!profileCache[authorId]) profileCache[authorId] = await communityProfileById(env, authorId) || {};
-  return {
-    id: cleanId(comment.id),
-    text: censorText(cleanText(comment.text, 250)),
-    createdAt: Number(comment.createdAt) || 0,
-    author: publicProfile(profileCache[authorId], viewer),
-    canDelete: !!(viewer && (viewer.admin || viewer.id === authorId))
-  };
-}
-
-async function handleUnitalk(request, env, subpath) {
+async function handleProfile(request, env, subpath) {
   var auth = await verifySession(request, env);
   var method = request.method.toUpperCase();
   var path = '/' + subpath.replace(/^\/+/, '').replace(/\.json$/i, '');
-  var rawUploadPart = method === 'PUT' && /^\/uploads\/[a-zA-Z0-9_-]+\/parts\/\d+$/.test(path);
-  var body = method === 'GET' || method === 'DELETE' || rawUploadPart
-    ? {}
-    : await request.json().catch(function () { return {}; });
+  var body = method === 'GET' || method === 'DELETE' ? {} : await request.json().catch(function () { return {}; });
 
   if (path === '/onboarding' && method === 'POST') {
     if (!auth) return json({ error: 'login_required' }, 401);
-    if (!rateLimit(request, 'unitalk-onboarding-' + auth.id, 8, 60000)) return json({ error: 'rate_limited' }, 429);
+    if (!rateLimit(request, 'profile-onboarding-' + auth.id, 8, 60000)) return json({ error: 'rate_limited' }, 429);
     var existingAcademic = await firebase(env, '/site/universeV1/profiles/' + auth.id, 'GET') || {};
     body.cepreCode = existingAcademic.cepreCode || '';
     var academic = sanitizeAcademicProfile(body, existingAcademic, auth);
@@ -1916,11 +1602,10 @@ async function handleUnitalk(request, env, subpath) {
     if (academic.academicTrack === 'cepreuni' && !academic.cepreProgram) return json({ error: 'cepre_program_required' }, 400);
     if (academic.academicTrack === 'uni-student' && !academic.uniCareer) return json({ error: 'uni_career_required' }, 400);
     if (academic.academicTrack === 'uni-student' && !academic.uniCycle) return json({ error: 'uni_cycle_required' }, 400);
-    if (!COMMUNITY_INTENTS.includes(body.intent)) return json({ error: 'community_intent_required' }, 400);
     academic.target = TARGETS.includes(body.target) ? body.target : existingAcademic.target || '';
     if (!academic.target) return json({ error: 'target_required' }, 400);
     academic.onboardingComplete = true;
-    var community = await saveCommunityProfile(env, auth, body, academic);
+    var community = await saveCommunityProfile(env, auth, body);
     if (community.error) return json({ error: community.error }, community.status);
     await firebase(env, '/site/universeV1/profiles/' + auth.id, 'PUT', academic);
     return json({ ok: true, profile: publicProfile(community.profile, auth), academic: {
@@ -1933,7 +1618,6 @@ async function handleUnitalk(request, env, subpath) {
       uniCycle: academic.uniCycle,
       cepreCycles: academic.cepreCycles,
       university: academic.university,
-      communityIntent: academic.communityIntent,
       target: academic.target,
       animationsEnabled: academic.animationsEnabled,
       onboardingComplete: true
@@ -1948,493 +1632,9 @@ async function handleUnitalk(request, env, subpath) {
       return json({ profile: ownProfile || null, academic: ownAcademic });
     }
     if (method !== 'PUT' && method !== 'PATCH') return json({ error: 'method_not_allowed' }, 405);
-    var savedProfile = await saveCommunityProfile(env, auth, body, ownAcademic);
+    var savedProfile = await saveCommunityProfile(env, auth, body);
     if (savedProfile.error) return json({ error: savedProfile.error }, savedProfile.status);
     return json({ ok: true, profile: savedProfile.profile });
-  }
-
-  var profileMatch = path.match(/^\/profile\/([a-zA-Z0-9_-]+)$/);
-  if (profileMatch && method === 'GET') {
-    var foundProfile = await communityProfileByUsername(env, profileMatch[1]);
-    if (!foundProfile) return json({ error: 'profile_not_found' }, 404);
-    return json({ profile: publicProfile(foundProfile, auth) });
-  }
-
-  if (path === '/uploads/start' && method === 'POST') {
-    if (!rateLimit(request, 'unitalk-upload-start', 8, 60000)) return json({ error: 'rate_limited' }, 429);
-    var uploadingMember = await requireCommunityMember(env, auth);
-    if (uploadingMember.error) return json({ error: uploadingMember.error }, uploadingMember.status);
-    if (!env.UNITALK_MEDIA || typeof env.UNITALK_MEDIA.createMultipartUpload !== 'function') {
-      return json({ error: 'media_storage_unavailable' }, 503);
-    }
-    var uploadKind = cleanText(body.kind, 10).toLowerCase();
-    var uploadMime = cleanText(body.mime, 40).toLowerCase();
-    var uploadRule = UNIT_ATTACHMENT_RULES[uploadKind];
-    var uploadSize = Math.floor(Number(body.size) || 0);
-    if (!uploadRule || !uploadRule.types.includes(uploadMime) || uploadSize < 1 || !Number.isSafeInteger(uploadSize)) {
-      return json({ error: 'attachment_invalid' }, 400);
-    }
-    var expectedParts = Math.ceil(uploadSize / UNIT_UPLOAD_PART_BYTES);
-    if (expectedParts < 1 || expectedParts > UNIT_UPLOAD_MAX_PARTS) return json({ error: 'attachment_too_large' }, 413);
-    var uploadMediaId = newCommunityId('m');
-    var multipartUpload = await env.UNITALK_MEDIA.createMultipartUpload(uploadMediaId, {
-      httpMetadata: { contentType: uploadMime },
-      customMetadata: {
-        authorId: auth.id,
-        kind: uploadKind,
-        originalName: cleanFileName(body.name)
-      }
-    });
-    var uploadRecord = {
-      id: uploadMediaId,
-      authorId: auth.id,
-      uploadId: multipartUpload.uploadId,
-      kind: uploadKind,
-      mime: uploadMime,
-      name: cleanFileName(body.name),
-      size: uploadSize,
-      partSize: UNIT_UPLOAD_PART_BYTES,
-      expectedParts,
-      status: 'uploading',
-      createdAt: Date.now(),
-      updatedAt: Date.now()
-    };
-    try {
-      await firebase(env, UNIT_ROOT + '/uploads/' + uploadMediaId, 'PUT', uploadRecord);
-    } catch (error) {
-      await multipartUpload.abort().catch(function () {});
-      throw error;
-    }
-    return json({
-      id: uploadMediaId,
-      partSize: UNIT_UPLOAD_PART_BYTES,
-      expectedParts
-    }, 201);
-  }
-
-  var uploadPartMatch = path.match(/^\/uploads\/([a-zA-Z0-9_-]+)\/parts\/(\d+)$/);
-  if (uploadPartMatch && method === 'PUT') {
-    if (!auth) return json({ error: 'login_required' }, 401);
-    if (!rateLimit(request, 'unitalk-upload-part-' + auth.id, 180, 60000)) return json({ error: 'rate_limited' }, 429);
-    if (!env.UNITALK_MEDIA || typeof env.UNITALK_MEDIA.resumeMultipartUpload !== 'function') {
-      return json({ error: 'media_storage_unavailable' }, 503);
-    }
-    var partMediaId = cleanId(uploadPartMatch[1]);
-    var partNumber = Number(uploadPartMatch[2]);
-    var partRecord = await firebase(env, UNIT_ROOT + '/uploads/' + partMediaId, 'GET');
-    if (!partRecord || partRecord.authorId !== auth.id || partRecord.status !== 'uploading') {
-      return json({ error: 'upload_not_found' }, 404);
-    }
-    if (!Number.isInteger(partNumber) || partNumber < 1 || partNumber > Number(partRecord.expectedParts)) {
-      return json({ error: 'upload_part_invalid' }, 400);
-    }
-    var contentLength = Number(request.headers.get('Content-Length')) || 0;
-    if (!request.body || contentLength < 1 || contentLength > UNIT_UPLOAD_PART_BYTES) {
-      return json({ error: 'upload_part_invalid' }, 400);
-    }
-    var expectedLength = partNumber < Number(partRecord.expectedParts)
-      ? UNIT_UPLOAD_PART_BYTES
-      : Number(partRecord.size) - UNIT_UPLOAD_PART_BYTES * (Number(partRecord.expectedParts) - 1);
-    if (contentLength !== expectedLength) return json({ error: 'upload_part_invalid' }, 400);
-    var resumedUpload = env.UNITALK_MEDIA.resumeMultipartUpload(partMediaId, cleanText(partRecord.uploadId, 256));
-    var uploadedPart = await resumedUpload.uploadPart(partNumber, request.body);
-    return json({ partNumber: uploadedPart.partNumber, etag: uploadedPart.etag });
-  }
-
-  var uploadCompleteMatch = path.match(/^\/uploads\/([a-zA-Z0-9_-]+)\/complete$/);
-  if (uploadCompleteMatch && method === 'POST') {
-    if (!auth) return json({ error: 'login_required' }, 401);
-    if (!rateLimit(request, 'unitalk-upload-complete-' + auth.id, 12, 60000)) return json({ error: 'rate_limited' }, 429);
-    if (!env.UNITALK_MEDIA || typeof env.UNITALK_MEDIA.resumeMultipartUpload !== 'function') {
-      return json({ error: 'media_storage_unavailable' }, 503);
-    }
-    var completedMediaId = cleanId(uploadCompleteMatch[1]);
-    var completedRecord = await firebase(env, UNIT_ROOT + '/uploads/' + completedMediaId, 'GET');
-    if (!completedRecord || completedRecord.authorId !== auth.id || completedRecord.status !== 'uploading') {
-      return json({ error: 'upload_not_found' }, 404);
-    }
-    var completedParts = Array.isArray(body.parts) ? body.parts.map(function (part) {
-      return {
-        partNumber: Math.floor(Number(part && part.partNumber) || 0),
-        etag: cleanText(part && part.etag, 160)
-      };
-    }).sort(function (a, b) { return a.partNumber - b.partNumber; }) : [];
-    if (completedParts.length !== Number(completedRecord.expectedParts) || completedParts.some(function (part, index) {
-      return part.partNumber !== index + 1 || !part.etag;
-    })) return json({ error: 'upload_incomplete' }, 400);
-    var completingUpload = env.UNITALK_MEDIA.resumeMultipartUpload(completedMediaId, cleanText(completedRecord.uploadId, 256));
-    var completedObject = await completingUpload.complete(completedParts);
-    if (Number(completedObject.size) !== Number(completedRecord.size)) {
-      await env.UNITALK_MEDIA.delete(completedMediaId).catch(function () {});
-      await firebase(env, UNIT_ROOT + '/uploads/' + completedMediaId, 'PATCH', { status: 'invalid', updatedAt: Date.now() });
-      return json({ error: 'upload_size_mismatch' }, 400);
-    }
-    var signatureObject = await env.UNITALK_MEDIA.get(completedMediaId, { range: { offset: 0, length: 16 } });
-    var signatureBytes = signatureObject ? new Uint8Array(await signatureObject.arrayBuffer()) : null;
-    if (!validAttachmentSignature(completedRecord.kind, completedRecord.mime, signatureBytes)) {
-      await env.UNITALK_MEDIA.delete(completedMediaId).catch(function () {});
-      await firebase(env, UNIT_ROOT + '/uploads/' + completedMediaId, 'PATCH', { status: 'invalid', updatedAt: Date.now() });
-      return json({ error: 'attachment_invalid' }, 400);
-    }
-    var readyAt = Date.now();
-    var completedMedia = {
-      id: completedMediaId,
-      postId: '',
-      authorId: auth.id,
-      kind: completedRecord.kind,
-      mime: completedRecord.mime,
-      name: completedRecord.name,
-      size: Number(completedRecord.size),
-      storage: 'r2',
-      status: 'ready',
-      createdAt: Number(completedRecord.createdAt) || readyAt,
-      updatedAt: readyAt
-    };
-    await Promise.all([
-      firebase(env, UNIT_ROOT + '/media/' + completedMediaId, 'PUT', completedMedia),
-      firebase(env, UNIT_ROOT + '/uploads/' + completedMediaId, 'PATCH', { status: 'ready', readyAt, updatedAt: readyAt })
-    ]);
-    return json({
-      ok: true,
-      attachment: publicAttachment(completedMedia)
-    });
-  }
-
-  var uploadDeleteMatch = path.match(/^\/uploads\/([a-zA-Z0-9_-]+)$/);
-  if (uploadDeleteMatch && method === 'DELETE') {
-    if (!auth) return json({ error: 'login_required' }, 401);
-    var abandonedMediaId = cleanId(uploadDeleteMatch[1]);
-    var abandonedRecord = await firebase(env, UNIT_ROOT + '/uploads/' + abandonedMediaId, 'GET');
-    if (!abandonedRecord || abandonedRecord.authorId !== auth.id) return json({ error: 'upload_not_found' }, 404);
-    if (abandonedRecord.status === 'claimed' || abandonedRecord.status === 'used') {
-      return json({ error: 'upload_already_used' }, 409);
-    }
-    if (abandonedRecord.status === 'uploading' && env.UNITALK_MEDIA && typeof env.UNITALK_MEDIA.resumeMultipartUpload === 'function') {
-      var abandonedUpload = env.UNITALK_MEDIA.resumeMultipartUpload(abandonedMediaId, cleanText(abandonedRecord.uploadId, 256));
-      await abandonedUpload.abort().catch(function () {});
-    }
-    if (env.UNITALK_MEDIA && typeof env.UNITALK_MEDIA.delete === 'function') await env.UNITALK_MEDIA.delete(abandonedMediaId).catch(function () {});
-    await Promise.all([
-      firebase(env, UNIT_ROOT + '/uploads/' + abandonedMediaId, 'DELETE').catch(function () {}),
-      firebase(env, UNIT_ROOT + '/media/' + abandonedMediaId, 'DELETE').catch(function () {})
-    ]);
-    return json({ ok: true });
-  }
-
-  var mediaMatch = path.match(/^\/media\/([a-zA-Z0-9_-]+)$/);
-  if (mediaMatch && method === 'GET') {
-    if (!rateLimit(request, 'unitalk-media', 160, 60000)) return json({ error: 'rate_limited' }, 429);
-    var mediaId = cleanId(mediaMatch[1]);
-    var media = await firebase(env, UNIT_ROOT + '/media/' + mediaId, 'GET');
-    if (!media || media.status === 'removed') return json({ error: 'media_not_found' }, 404);
-    var mediaPost = await firebase(env, UNIT_ROOT + '/posts/' + cleanId(media.postId), 'GET');
-    if (!mediaPost || mediaPost.status === 'removed') return json({ error: 'media_not_found' }, 404);
-    var mediaInfo = publicAttachment({ id: mediaId, kind: media.kind, mime: media.mime, name: media.name, size: media.size });
-    if (!mediaInfo) return json({ error: 'media_not_found' }, 404);
-    if (media.storage === 'r2' && env.UNITALK_MEDIA && typeof env.UNITALK_MEDIA.get === 'function') {
-      var requestedRange = parseMediaRange(request.headers.get('Range'), Number(media.size) || 0);
-      if (requestedRange && requestedRange.invalid) {
-        return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + (Number(media.size) || 0) } });
-      }
-      var storedObject = await env.UNITALK_MEDIA.get(mediaId, requestedRange ? {
-        range: { offset: requestedRange.start, length: requestedRange.length }
-      } : undefined);
-      if (!storedObject) return json({ error: 'media_not_found' }, 404);
-      return r2MediaResponse(storedObject, mediaInfo, request, requestedRange);
-    }
-    var mediaBytes;
-    try { mediaBytes = decodeBase64(String(media.data || '')); }
-    catch (error) { return json({ error: 'media_not_found' }, 404); }
-    if (!validAttachmentSignature(mediaInfo.kind, mediaInfo.mime, mediaBytes)) return json({ error: 'media_not_found' }, 404);
-    return mediaResponse(mediaBytes, mediaInfo, request);
-  }
-
-  if (path === '/feed' && method === 'GET') {
-    if (!rateLimit(request, 'unitalk-feed', 100, 60000)) return json({ error: 'rate_limited' }, 429);
-    var url = new URL(request.url);
-    var limit = Math.max(5, Math.min(30, Number(url.searchParams.get('limit')) || 20));
-    var postsObject = await firebaseQuery(env, UNIT_ROOT + '/posts', { orderBy: '"$key"', limitToLast: String(limit + 10) }) || {};
-    var posts = Object.keys(postsObject).map(function (id) {
-      var post = postsObject[id] || {};
-      post.id = cleanId(post.id || id);
-      return post;
-    }).filter(function (post) { return post.status !== 'removed' && (post.text || post.attachment); })
-      .sort(function (a, b) { return Number(b.createdAt) - Number(a.createdAt); }).slice(0, limit);
-    var cache = {};
-    var output = [];
-    for (var i = 0; i < posts.length; i += 1) output.push(await postView(env, posts[i], auth, cache));
-    return json({ posts: output });
-  }
-
-  if (path === '/posts' && method === 'POST') {
-    if (!rateLimit(request, 'unitalk-post', 6, 60000)) return json({ error: 'rate_limited' }, 429);
-    var member = await requireCommunityMember(env, auth);
-    if (member.error) return json({ error: member.error }, member.status);
-    var referencedUploadId = uploadAttachmentReference(body.attachment);
-    var referencedUpload = null;
-    var preparedAttachment;
-    if (referencedUploadId) {
-      referencedUpload = await firebase(env, UNIT_ROOT + '/uploads/' + referencedUploadId, 'GET');
-      var referencedMedia = await firebase(env, UNIT_ROOT + '/media/' + referencedUploadId, 'GET');
-      if (!referencedUpload || !referencedMedia || referencedUpload.authorId !== auth.id ||
-          referencedUpload.status !== 'ready' || referencedUpload.usedAt || referencedMedia.status !== 'ready') {
-        return json({ error: 'upload_not_found' }, 404);
-      }
-      preparedAttachment = {
-        attachment: {
-          kind: referencedMedia.kind,
-          mime: referencedMedia.mime,
-          name: referencedMedia.name,
-          size: Number(referencedMedia.size) || 0
-        },
-        bytes: null,
-        data: ''
-      };
-    } else {
-      preparedAttachment = sanitizeNewAttachment(body.attachment);
-    }
-    if (preparedAttachment.error) return json({ error: preparedAttachment.error }, 400);
-    var preparedPoll = sanitizeNewPoll(body.poll);
-    if (preparedPoll.error) return json({ error: preparedPoll.error }, 400);
-    var moderated = moderateText(body.text, 400);
-    if (!moderated.allowed && !(moderated.reason === 'contenido_vacio' && preparedAttachment.attachment)) return json({ error: moderated.reason }, 400);
-    if (preparedPoll.poll && !moderated.allowed) return json({ error: 'contenido_vacio' }, 400);
-    var postId = newCommunityId('p');
-    var referencedUploadClaimed = false;
-    if (referencedUploadId) {
-      referencedUploadClaimed = await claimUnitalkUpload(env, referencedUploadId, auth.id, postId);
-      if (!referencedUploadClaimed) return json({ error: 'upload_not_found' }, 409);
-    }
-    var post = {
-      id: postId,
-      authorId: auth.id,
-      text: moderated.allowed ? moderated.text : '',
-      discussion: body.discussion === true,
-      hashtags: moderated.allowed ? extractHashtags(moderated.text) : [],
-      likes: 0,
-      dislikes: 0,
-      comments: 0,
-      status: 'visible',
-      createdAt: Date.now(),
-      updatedAt: Date.now()
-    };
-    if (preparedPoll.poll) post.poll = preparedPoll.poll;
-    var savedMediaId = '';
-    var legacyMediaCreated = false;
-    if (preparedAttachment.attachment) {
-      savedMediaId = referencedUploadId || newCommunityId('m');
-      post.attachment = { id: savedMediaId, ...preparedAttachment.attachment };
-      if (!referencedUploadId) {
-        legacyMediaCreated = true;
-        var mediaRecord = {
-          id: savedMediaId,
-          postId,
-          authorId: auth.id,
-          ...preparedAttachment.attachment,
-          status: 'visible',
-          createdAt: Date.now()
-        };
-        if (env.UNITALK_MEDIA && typeof env.UNITALK_MEDIA.put === 'function') {
-          await env.UNITALK_MEDIA.put(savedMediaId, preparedAttachment.bytes, {
-            httpMetadata: { contentType: preparedAttachment.attachment.mime }
-          });
-          mediaRecord.storage = 'r2';
-        } else {
-          mediaRecord.storage = 'firebase';
-          mediaRecord.data = preparedAttachment.data;
-        }
-        try {
-          await firebase(env, UNIT_ROOT + '/media/' + savedMediaId, 'PUT', mediaRecord);
-        } catch (error) {
-          if (mediaRecord.storage === 'r2' && env.UNITALK_MEDIA && typeof env.UNITALK_MEDIA.delete === 'function') await env.UNITALK_MEDIA.delete(savedMediaId).catch(function () {});
-          throw error;
-        }
-      }
-    }
-    try {
-      await firebase(env, UNIT_ROOT + '/posts/' + postId, 'PUT', post);
-    } catch (error) {
-      if (referencedUploadClaimed) {
-        await firebase(env, UNIT_ROOT + '/uploads/' + referencedUploadId, 'PATCH', {
-          status: 'ready',
-          postId: '',
-          claimedAt: 0,
-          updatedAt: Date.now()
-        }).catch(function () {});
-      }
-      if (savedMediaId && legacyMediaCreated) {
-        await firebase(env, UNIT_ROOT + '/media/' + savedMediaId, 'DELETE').catch(function () {});
-        if (env.UNITALK_MEDIA && typeof env.UNITALK_MEDIA.delete === 'function') await env.UNITALK_MEDIA.delete(savedMediaId).catch(function () {});
-      }
-      throw error;
-    }
-    if (referencedUploadId) {
-      var usedAt = Date.now();
-      await Promise.all([
-        firebase(env, UNIT_ROOT + '/media/' + referencedUploadId, 'PATCH', { postId, status: 'visible', updatedAt: usedAt }),
-        firebase(env, UNIT_ROOT + '/uploads/' + referencedUploadId, 'PATCH', { postId, status: 'used', usedAt, updatedAt: usedAt })
-      ]);
-    }
-    return json({ ok: true, post: await postView(env, post, auth, { [auth.id]: member.profile }) }, 201);
-  }
-
-  var postMatch = path.match(/^\/posts\/([a-zA-Z0-9_-]+)$/);
-  if (postMatch && method === 'DELETE') {
-    if (!auth) return json({ error: 'login_required' }, 401);
-    var deletePost = await firebase(env, UNIT_ROOT + '/posts/' + cleanId(postMatch[1]), 'GET');
-    if (!deletePost) return json({ error: 'post_not_found' }, 404);
-    if (!auth.admin && deletePost.authorId !== auth.id) return json({ error: 'forbidden' }, 403);
-    await firebase(env, UNIT_ROOT + '/posts/' + cleanId(postMatch[1]), 'PATCH', { status: 'removed', removedAt: Date.now(), removedBy: auth.id });
-    var deletedAttachment = publicAttachment(deletePost.attachment);
-    if (deletedAttachment) {
-      await firebase(env, UNIT_ROOT + '/media/' + deletedAttachment.id, 'DELETE').catch(function () {});
-      if (env.UNITALK_MEDIA && typeof env.UNITALK_MEDIA.delete === 'function') await env.UNITALK_MEDIA.delete(deletedAttachment.id).catch(function () {});
-    }
-    if (deletePost.poll) await firebase(env, UNIT_ROOT + '/pollVotes/' + cleanId(postMatch[1]), 'DELETE').catch(function () {});
-    return json({ ok: true });
-  }
-
-  var reactionMatch = path.match(/^\/posts\/([a-zA-Z0-9_-]+)\/reaction$/);
-  if (reactionMatch && method === 'PUT') {
-    if (!rateLimit(request, 'unitalk-reaction', 40, 60000)) return json({ error: 'rate_limited' }, 429);
-    var reactingMember = await requireCommunityMember(env, auth);
-    if (reactingMember.error) return json({ error: reactingMember.error }, reactingMember.status);
-    var reactionPostId = cleanId(reactionMatch[1]);
-    var reactionPost = await firebase(env, UNIT_ROOT + '/posts/' + reactionPostId, 'GET');
-    if (!reactionPost || reactionPost.status === 'removed') return json({ error: 'post_not_found' }, 404);
-    var type = ['like', 'dislike'].includes(body.type) ? body.type : '';
-    var reactionPath = UNIT_ROOT + '/reactions/' + reactionPostId + '/' + auth.id;
-    var previousReaction = await firebase(env, reactionPath, 'GET');
-    if (!type || (previousReaction && previousReaction.type === type)) await firebase(env, reactionPath, 'DELETE');
-    else await firebase(env, reactionPath, 'PUT', { type, updatedAt: Date.now() });
-    var reactionRows = await firebase(env, UNIT_ROOT + '/reactions/' + reactionPostId, 'GET') || {};
-    var counts = { like: 0, dislike: 0 };
-    Object.keys(reactionRows).forEach(function (id) {
-      var currentType = reactionRows[id] && reactionRows[id].type;
-      if (currentType === 'like' || currentType === 'dislike') counts[currentType] += 1;
-    });
-    await firebase(env, UNIT_ROOT + '/posts/' + reactionPostId, 'PATCH', { likes: counts.like, dislikes: counts.dislike, updatedAt: Date.now() });
-    var activeReaction = await firebase(env, reactionPath, 'GET');
-    return json({ ok: true, likes: counts.like, dislikes: counts.dislike, myReaction: activeReaction && activeReaction.type || '' });
-  }
-
-  var pollVoteMatch = path.match(/^\/posts\/([a-zA-Z0-9_-]+)\/poll-vote$/);
-  if (pollVoteMatch && method === 'PUT') {
-    if (!rateLimit(request, 'unitalk-poll-vote', 30, 60000)) return json({ error: 'rate_limited' }, 429);
-    var votingMember = await requireCommunityMember(env, auth);
-    if (votingMember.error) return json({ error: votingMember.error }, votingMember.status);
-    var pollPostId = cleanId(pollVoteMatch[1]);
-    var pollPost = await firebase(env, UNIT_ROOT + '/posts/' + pollPostId, 'GET');
-    if (!pollPost || pollPost.status === 'removed' || !pollPost.poll) return json({ error: 'poll_not_found' }, 404);
-    var currentPoll = publicPoll(pollPost.poll, '');
-    if (!currentPoll) return json({ error: 'poll_not_found' }, 404);
-    var optionId = cleanId(body.optionId);
-    if (!currentPoll.options.some(function (option) { return option.id === optionId; })) return json({ error: 'poll_option_invalid' }, 400);
-    await firebase(env, UNIT_ROOT + '/pollVotes/' + pollPostId + '/' + auth.id, 'PUT', { optionId, updatedAt: Date.now() });
-    var voteRows = await firebase(env, UNIT_ROOT + '/pollVotes/' + pollPostId, 'GET') || {};
-    var voteCounts = {};
-    currentPoll.options.forEach(function (option) { voteCounts[option.id] = 0; });
-    Object.keys(voteRows).forEach(function (userId) {
-      var votedOption = cleanId(voteRows[userId] && voteRows[userId].optionId);
-      if (Object.prototype.hasOwnProperty.call(voteCounts, votedOption)) voteCounts[votedOption] += 1;
-    });
-    var updatedPoll = {
-      options: currentPoll.options.map(function (option) { return { id: option.id, text: option.text, votes: voteCounts[option.id] || 0 }; }),
-      totalVotes: Object.keys(voteCounts).reduce(function (sum, id) { return sum + voteCounts[id]; }, 0)
-    };
-    await firebase(env, UNIT_ROOT + '/posts/' + pollPostId, 'PATCH', { poll: updatedPoll, updatedAt: Date.now() });
-    return json({ ok: true, poll: publicPoll(updatedPoll, optionId) });
-  }
-
-  var commentsMatch = path.match(/^\/posts\/([a-zA-Z0-9_-]+)\/comments$/);
-  if (commentsMatch && method === 'GET') {
-    var commentsPostId = cleanId(commentsMatch[1]);
-    var commentsObject = await firebaseQuery(env, UNIT_ROOT + '/comments/' + commentsPostId, { orderBy: '"$key"', limitToLast: '80' }) || {};
-    var comments = Object.keys(commentsObject).map(function (id) {
-      var comment = commentsObject[id] || {};
-      comment.id = cleanId(comment.id || id);
-      return comment;
-    }).filter(function (comment) { return comment.status !== 'removed' && comment.text; })
-      .sort(function (a, b) { return Number(a.createdAt) - Number(b.createdAt); });
-    var commentCache = {};
-    var commentOutput = [];
-    for (var j = 0; j < comments.length; j += 1) commentOutput.push(await commentView(env, comments[j], auth, commentCache));
-    return json({ comments: commentOutput });
-  }
-
-  if (commentsMatch && method === 'POST') {
-    if (!rateLimit(request, 'unitalk-comment', 12, 60000)) return json({ error: 'rate_limited' }, 429);
-    var commentingMember = await requireCommunityMember(env, auth);
-    if (commentingMember.error) return json({ error: commentingMember.error }, commentingMember.status);
-    var commentPostId = cleanId(commentsMatch[1]);
-    var parentPost = await firebase(env, UNIT_ROOT + '/posts/' + commentPostId, 'GET');
-    if (!parentPost || parentPost.status === 'removed') return json({ error: 'post_not_found' }, 404);
-    var commentText = moderateText(body.text, 250, Infinity);
-    if (!commentText.allowed) return json({ error: commentText.reason }, 400);
-    var commentId = newCommunityId('c');
-    var newComment = { id: commentId, authorId: auth.id, text: commentText.text, status: 'visible', createdAt: Date.now() };
-    await firebase(env, UNIT_ROOT + '/comments/' + commentPostId + '/' + commentId, 'PUT', newComment);
-    var allComments = await firebase(env, UNIT_ROOT + '/comments/' + commentPostId, 'GET') || {};
-    var commentCount = Object.keys(allComments).filter(function (id) { return allComments[id] && allComments[id].status !== 'removed'; }).length;
-    await firebase(env, UNIT_ROOT + '/posts/' + commentPostId, 'PATCH', { comments: commentCount, updatedAt: Date.now() });
-    return json({ ok: true, comment: await commentView(env, newComment, auth, { [auth.id]: commentingMember.profile }), comments: commentCount }, 201);
-  }
-
-  var deleteCommentMatch = path.match(/^\/posts\/([a-zA-Z0-9_-]+)\/comments\/([a-zA-Z0-9_-]+)$/);
-  if (deleteCommentMatch && method === 'DELETE') {
-    if (!auth) return json({ error: 'login_required' }, 401);
-    var dcPost = cleanId(deleteCommentMatch[1]);
-    var dcId = cleanId(deleteCommentMatch[2]);
-    var deleteComment = await firebase(env, UNIT_ROOT + '/comments/' + dcPost + '/' + dcId, 'GET');
-    if (!deleteComment) return json({ error: 'comment_not_found' }, 404);
-    if (!auth.admin && deleteComment.authorId !== auth.id) return json({ error: 'forbidden' }, 403);
-    await firebase(env, UNIT_ROOT + '/comments/' + dcPost + '/' + dcId, 'PATCH', { status: 'removed', removedAt: Date.now(), removedBy: auth.id });
-    return json({ ok: true });
-  }
-
-  if (path === '/reports' && method === 'POST') {
-    if (!auth) return json({ error: 'login_required' }, 401);
-    if (!rateLimit(request, 'unitalk-report', 8, 60000)) return json({ error: 'rate_limited' }, 429);
-    var reportId = newCommunityId('r');
-    await firebase(env, UNIT_ROOT + '/reports/' + reportId, 'PUT', {
-      id: reportId,
-      reporterId: auth.id,
-      targetType: ['post', 'comment', 'profile'].includes(body.targetType) ? body.targetType : 'post',
-      targetId: cleanId(body.targetId),
-      reason: cleanText(body.reason, 160),
-      status: 'open',
-      createdAt: Date.now()
-    });
-    return json({ ok: true }, 201);
-  }
-
-  if (path === '/moderation/reports' && method === 'GET') {
-    if (!auth || !auth.admin) return json({ error: 'admin_required' }, 403);
-    var reportsObject = await firebaseQuery(env, UNIT_ROOT + '/reports', { orderBy: '"$key"', limitToLast: '100' }) || {};
-    var reports = Object.keys(reportsObject).map(function (id) {
-      var report = reportsObject[id] || {};
-      return {
-        id: cleanId(report.id || id),
-        targetType: cleanText(report.targetType, 20),
-        targetId: cleanId(report.targetId),
-        reason: cleanText(report.reason, 160),
-        status: cleanText(report.status || 'open', 20),
-        createdAt: Number(report.createdAt) || 0
-      };
-    }).sort(function (a, b) { return b.createdAt - a.createdAt; });
-    return json({ reports });
-  }
-
-  var reportMatch = path.match(/^\/moderation\/reports\/([a-zA-Z0-9_-]+)$/);
-  if (reportMatch && method === 'PATCH') {
-    if (!auth || !auth.admin) return json({ error: 'admin_required' }, 403);
-    var reportStatus = ['open', 'reviewed', 'dismissed'].includes(body.status) ? body.status : 'reviewed';
-    await firebase(env, UNIT_ROOT + '/reports/' + cleanId(reportMatch[1]), 'PATCH', {
-      status: reportStatus,
-      reviewedAt: Date.now(),
-      reviewedBy: auth.id
-    });
-    return json({ ok: true });
   }
 
   return json({ error: 'not_found' }, 404);
@@ -3739,8 +2939,8 @@ function resPublicUpload(row) {
 }
 
 async function resOwnerIdentity(env, auth) {
-  // Public name for the uploader: their UNITALK @username when they have one, else their Google name.
-  var profile = await firebase(env, UNIT_ROOT + '/profiles/' + cleanId(auth.id), 'GET').catch(function () { return null; }) || {};
+  // Public name for the uploader: their @username when they have one, else their Google name.
+  var profile = await firebase(env, PROFILE_ROOT + '/profiles/' + cleanId(auth.id), 'GET').catch(function () { return null; }) || {};
   var username = cleanUsername(profile.username);
   return {
     ownerKey: (await sha256HexText('resumenes:' + auth.id)).slice(0, 16),
@@ -4082,7 +3282,7 @@ export async function onRequest(context) {
     if (apiPath.startsWith('site/')) return handleSite(request, context.env, apiPath.slice(5));
     if (apiPath.startsWith('support/')) return handleSupport(request, context.env, apiPath.slice(8));
     if (apiPath.startsWith('exam/')) return handleExam(request, context.env, apiPath.slice(5));
-    if (apiPath.startsWith('unitalk/')) return handleUnitalk(request, context.env, apiPath.slice(8));
+    if (apiPath.startsWith('profile/')) return handleProfile(request, context.env, apiPath.slice(8));
     if (apiPath.startsWith('resumenes/')) return handleResumenes(request, context.env, apiPath.slice(10));
     if (apiPath === 'planner/horario') return handlePlannerSchedule(request, context.env);
     if (apiPath === 'ai/study' || apiPath === 'ai/support') return handleAiStudy(request, context.env);
