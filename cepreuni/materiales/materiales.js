@@ -327,8 +327,8 @@
   const prepare = list => list.map(it => ({ ...it, h: fold([it.t, it.c, TAG[it.k], KINDS.find(([k]) => k === group(it.k))?.[1] || '', it.e || '', EVENT[it.e] || '', it.w ? `semana ${it.w} sem s${it.w}` : '', EXT[it.x] || '', it.k === 'repaso' ? 'reforzamiento' : '', it.k === 'video' ? `video clase ${driveVideo(it) ? 'drive presentación grabada' : 'youtube'}` : ''].join(' ')) }));
   const getJSON = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const load = cyc => (cache[cyc] ||= Promise.all([
-    getJSON(`${base}/materiales-${cyc}.json?v=${cyc === '2027-1' ? '20261229' : '20261217'}`),
-    VIDEO_CYCLES.includes(cyc) ? getJSON(`${base}/videos-${cyc}.json?v=${cyc === '2027-1' ? '20261229' : '20261217'}`) : { items: [] },
+    getJSON(`${base}/materiales-${cyc}.json?v=${cyc === '2027' ? '20261229c' : cyc === '2027-1' ? '20261229' : '20261217'}`),
+    VIDEO_CYCLES.includes(cyc) ? getJSON(`${base}/videos-${cyc}.json?v=${cyc === '2027' ? '20261229c' : cyc === '2027-1' ? '20261229' : '20261217'}`) : { items: [] },
   ]).then(([d, v]) => ({ courses: d.courses, items: prepare([...v.items.map(x => ({ ...x, k: 'video' })), ...d.items]) })));
 
   function renderCycles() {

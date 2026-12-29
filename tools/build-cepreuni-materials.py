@@ -216,6 +216,8 @@ def build_recordings(tree, previous):
 def build(tree, cyc):
     intensivo = cyc.endswith('@intensivo')
     folders = {n['id']: n for n in tree if n['folder']}
+    pdf_copies = {(tuple(n['path']), fold(re.sub(r'\.pdf$', '', n['name'], flags=re.I)))
+                  for n in tree if not n['folder'] and ext_of(n['name']) == 'pdf'}
     items, groups = [], {}
 
     def group(path, **meta):
@@ -228,6 +230,14 @@ def build(tree, cyc):
         top, sub = fold(path[0]) if path else '', path[1:]
         ext = ext_of(raw)
         low = fold(raw)
+        if cyc == '2027':
+            years = re.findall(r'(?<!\d)(20\d{2})(?!\d)', raw)
+            if years and '2027' not in years:
+                continue
+            if re.search(r'(?<!\w)pre(?:universitario)?(?!\w)', low) and not re.search(r'(?<!\w)ien(?!\w)', low):
+                continue
+            if ext in ('docx', 'doc', 'pptx', 'ppt') and (tuple(path), fold(raw.rsplit('.', 1)[0])) in pdf_copies:
+                continue
         base = dict(i=n['id'], d=iso(n['mod']), x=ext if ext in SHOWN_EXT else '')
 
         if intensivo and not path:
