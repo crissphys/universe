@@ -451,9 +451,7 @@
     list.addEventListener('click', function (e) { if (e.target.closest('.pz-link')) load(true); });
     addEventListener('universe-postulacion', function (e) { me = e.detail; openCareer = me.careers[0]; view = me.route === 'admission' || me.cepreTrack === 'basic' ? 'ord' : 'pre'; load(true); });
     addEventListener('universe-google-auth', function () { load(false); });
-    var timer = setInterval(function () { if (!document.hidden) load(true); }, 60000);
     load(false);
-    return { refresh: function () { return load(true); }, stop: function () { clearInterval(timer); } };
   }
 
   window.UniversePostulacion = { open: open, summary: summary, mine: mine, mountBoard: mountBoard, mountMine: mountMine, faculties: FACULTIES, careers: CAREERS };

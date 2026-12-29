@@ -641,14 +641,21 @@ async function authMe(request, env) {
 var rankingSurveyCodeCache;
 const MANUAL_PRE_KEYS = ['pc1', 'pc2', 'ep1', 'pc3', 'pc4', 'ep2', 'pc5', 'pc6', 'pc7', 'ef'];
 const MANUAL_BASIC_KEYS = ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9'];
-var rankingSurveySummaryCache;
+// Each summary reads every submission (~480 KB from Firebase), so one copy per Cloudflare data center is shared for 15 minutes.
+const SURVEY_SUMMARY_SECONDS = 900;
 
-async function handleRankingSurveySummary(env) {
+function surveySummaryKey(request) {
+  return new Request(new URL('/api/site/ranking-survey-2027-1/summary', request.url).toString());
+}
+
+async function handleRankingSurveySummary(request, env) {
+  var edge = typeof caches !== 'undefined' ? caches.default : null;
+  var hit = edge && await edge.match(surveySummaryKey(request));
+  if (hit) return json(await hit.json());
   var now = Date.now();
-  if (rankingSurveySummaryCache && now - rankingSurveySummaryCache.at < 30000) return json(rankingSurveySummaryCache.data);
   var submissions = await firebase(env, SITE_ROOT + '/rankingSurvey2027_1/submissions', 'GET') || {};
   var data = buildRankingSurveySummary(submissions, now);
-  rankingSurveySummaryCache = { at: now, data: data };
+  if (edge) await edge.put(surveySummaryKey(request), json(data, 200, { 'Cache-Control': 'public, max-age=' + SURVEY_SUMMARY_SECONDS })).catch(function () {});
   return json(data);
 }
 
@@ -824,7 +831,7 @@ async function handleRankingSurvey(request, env, auth, method, data) {
     var previousOwner = await firebase(env, previousOwnerPath, 'GET').catch(function () { return null; });
     if (previousOwner && previousOwner.userId === auth.id) await firebase(env, previousOwnerPath, 'DELETE').catch(function () {});
   }
-  rankingSurveySummaryCache = null;
+  if (typeof caches !== 'undefined') await caches.default.delete(surveySummaryKey(request)).catch(function () {});
   return json({ ok: true, survey: publicRankingSurvey(survey) });
 }
 
@@ -1354,7 +1361,7 @@ async function handleSite(request, env, subpath) {
   var path = '/' + subpath.replace(/^\/+/, '').replace(/\.json$/i, '');
   var data = method === 'GET' || method === 'DELETE' ? undefined : await request.json().catch(function () { return {}; });
 
-  if (path === '/ranking-survey-2027-1/summary' && method === 'GET') return handleRankingSurveySummary(env);
+  if (path === '/ranking-survey-2027-1/summary' && method === 'GET') return handleRankingSurveySummary(request, env);
   if (path === '/notify/unsubscribe' && method === 'GET') return handleNotifyUnsubscribe(request, env);
   if (path === '/notify/run' && method === 'POST') return handleNotifyRun(request, env, data);
   if (path === '/ranking-survey-2027-1') return handleRankingSurvey(request, env, auth, method, data);
