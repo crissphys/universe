@@ -44,12 +44,15 @@ const nameOf = (e, t) => e.tests.length > 1 ? `${t.name} · ${e.short}` : e.titl
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 
 // ─── Recursos ───
+// «a<b» dentro de una fórmula no es una etiqueta: sin escapar el <, el navegador borra el resto del texto.
+const safeMath = v => typeof v === 'string' ? v.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, m => m.replace(/</g, '&lt;')) : Array.isArray(v) ? v.map(safeMath) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, safeMath(x)])) : v;
 const cache = new Map();
 function loadTest(e, t) {
   const k = e.id + '/' + t.id;
   if (!cache.has(k)) cache.set(k, import(`${e.data}${t.id}.js?v=${VERSION}`).then(m => {
     const d = m.default;
     d.answers = [...atob(d.key)].reverse();
+    d.questions = d.questions.map(safeMath);
     d.sectionOf = i => d.sections.find(s => i + 1 >= s[1] && i + 1 <= s[2]);
     return d;
   }));
