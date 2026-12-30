@@ -13,14 +13,14 @@ export const gol = () => { [523, 659, 784, 1047].forEach((f, i) => son(f, .18, '
 // Azar repetible para armar niveles iguales en todos los celulares
 export const azar = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 // Lienzo de w unidades de ancho; el alto sale de la caja. Se detiene al salir de la pantalla y espera un toque si la app pasó a segundo plano
-export function lienzo(box, {w, max = 1e4, paso, pinta, baja, mueve, sube, mide}) {
-  const c = document.createElement('canvas'), x = c.getContext('2d'); c.className = 'jl'; box.append(c); const L = {c, x, w, h: 0, alto: false}; let k = 1, last = 0;
-  const fit = () => { const b = box.getBoundingClientRect(); if (!b.width) return; let W = b.width, H = b.height; k = W / w; if (H / k > max) H = max * k; L.h = H / k; const d = Math.min(3, devicePixelRatio || 1); c.width = W * d; c.height = H * d; c.style.width = W + 'px'; c.style.height = H + 'px'; x.setTransform(k * d, 0, 0, k * d, 0, 0); mide?.(L); pinta(x, L); };
+export function lienzo(box, {w, max = 1e4, nit = 3, paso, pinta, baja, mueve, sube, mide}) {
+  const c = document.createElement('canvas'), x = c.getContext('2d'); c.className = 'jl'; box.append(c); const L = {c, x, w, h: 0, alto: false}; let k = 1, last = 0, lento = 0;
+  const fit = () => { let W = box.clientWidth, H = box.clientHeight; if (!W) return; /* sin getBoundingClientRect: hay juegos girados */ k = W / w; if (H / k > max) H = max * k; L.h = H / k; const d = Math.min(nit, devicePixelRatio || 1); c.width = W * d; c.height = H * d; c.style.width = W + 'px'; c.style.height = H + 'px'; x.setTransform(k * d, 0, 0, k * d, 0, 0); mide?.(L); pinta(x, L); };
   const pt = e => { const b = c.getBoundingClientRect(); return [(e.clientX - b.left) / k, (e.clientY - b.top) / k]; }; let id = null;
   c.onpointerdown = e => { if (id != null) return; if (L.alto === 'fondo') { L.alto = false; velo.hidden = true; return; } id = e.pointerId; try { c.setPointerCapture(id); } catch { /* toque ya terminado */ } baja?.(...pt(e), e); }; c.onpointermove = e => { if (e.pointerId === id) mueve?.(...pt(e), e); }; c.onpointerup = c.onpointercancel = e => { if (e.pointerId !== id) return; id = null; sube?.(...pt(e), e); };
   const velo = document.createElement('p'); velo.className = 'jp'; velo.hidden = true; velo.textContent = 'Toca para seguir'; box.append(velo);
   const oculto = () => { if (document.hidden && !L.alto) { L.alto = 'fondo'; velo.hidden = false; } }; const ro = new ResizeObserver(fit); ro.observe(box); document.addEventListener('visibilitychange', oculto);
-  const f = t => { if (!c.isConnected) { ro.disconnect(); document.removeEventListener('visibilitychange', oculto); return; } const dt = Math.min(.034, (t - last) / 1000 || 0); last = t; if (!L.alto && dt) paso?.(dt, t / 1000); pinta(x, L, t / 1000); requestAnimationFrame(f); }; fit(); requestAnimationFrame(f); return L;
+  const f = t => { if (!c.isConnected) { ro.disconnect(); document.removeEventListener('visibilitychange', oculto); return; } const real = t - last, dt = Math.min(.034, real / 1000 || 0); last = t; /* celular lento: si un segundo entero va a menos de 40 cuadros, baja la nitidez */ if (real < 500) { lento = lento * .97 + real * .03; if (lento > 25 && nit > 1) { nit = nit > 1.5 ? 1.5 : 1; lento = 0; fit(); } } if (!L.alto && dt) paso?.(dt, t / 1000); pinta(x, L, t / 1000); requestAnimationFrame(f); }; fit(); requestAnimationFrame(f); return L;
 }
 // Bola con su seña: anillo, franja, cráteres, media luna, cruz o punto
 export function bola(x, X, Y, r, c, a = 0) {
