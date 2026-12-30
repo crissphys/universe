@@ -10,15 +10,15 @@ export const TYPES = [['Anual', 'anual'], ['Semestral', 'sem'], ['Semianual', 's
 const ACADS = 'César Vallejo:int,semi,anual|Trilce:rep,ver,sem,anual,sem|Pitágoras:rep,ver|Logical:anual|Savia:sem,sem,sem'.split('|').map(x => x.split(':')).reduce((o, [n, k]) => ({...o, [n]: k.split(',')}), {});
 const paceOf = c => (ACADS[c.acad] || TYPES.map(t => t[1]))[c.acadCycle] || 'sem';
 const span = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
-export const defaults = today => ({track: 'cepre', cycle: 'pre', goal: 'exams', goalDate: '', admDate: ADM, startMode: 'today', start: today, acad: 'Otra academia', acadCycle: 3, rows: [{d: [1, 2, 3, 4, 5, 6], s: '08:00', e: '14:00', c: ''}], acadGoal: ADM, days: [1, 2, 3, 4, 5, 6], from: '15:00', hours: 3, prio: []});
-export const courses = (T, c) => c.track === 'cepre' ? T.cepre[c.cycle].courses.map(x => ({id: x.id, name: x.name, s: x.s})) : T.admision.flatMap(s => s.courses.map(x => ({id: x.id, name: x.name, s: s.id})));
+export const defaults = today => ({track: 'cepre', cycle: 'pre', goal: 'exams', goalDate: '', admDate: ADM, startMode: 'today', start: today, acad: 'Otra academia', acadCycle: 3, rows: [{d: [1, 2, 3, 4, 5, 6], s: '08:00', e: '14:00', c: ''}], acadGoal: ADM, days: [1, 2, 3, 4, 5, 6], from: '15:00', hours: 3, prio: [], fin: addD(today, 112), clases: [], temas: {}});
+export const courses = (T, c) => c.track === 'uni' ? [...new Set(c.clases.map(r => r.c))].map((n, i) => ({id: n, name: n, h: (i * 67 + 25) % 360})) : c.track === 'cepre' ? T.cepre[c.cycle].courses.map(x => ({id: x.id, name: x.name, s: x.s})) : T.admision.flatMap(s => s.courses.map(x => ({id: x.id, name: x.name, s: s.id})));
 const cepre = (T, cy, id, ws) => { const c = T.cepre[cy].courses.find(x => x.id === id); return ws.flatMap(w => (c.w[w - 1] || []).map(t => ({t}))); };
 const adm = (T, id, order) => { const l = T.admision.flatMap(s => s.courses).find(x => x.id === id).topics.map((t, i) => ({t: t.t, f: t.f || 0, i})); return order === 'freq' ? l.sort((a, b) => b.f - a.f || a.i - b.i) : l; };
 // shortcut: las clases de una academia se muestran todas las semanas; usar las fechas de ACAD de plan.js si un plan hecho en la página debe ocultarlas fuera de su ciclo.
-export const classes = (c, d) => c.track !== 'academia' ? [] : c.rows.filter(r => r.d.includes(dow(d))).map(r => ({d, s: r.s, e: r.e, t: r.c || 'Clases', k: 'aca'}));
+export const classes = (c, d) => c.track === 'uni' ? c.clases.filter(r => r.d.includes(dow(d))).map(r => ({d, s: r.s, e: r.e, c: r.c, t: 'Clase', k: 'aca'})) : c.track !== 'academia' ? [] : c.rows.filter(r => r.d.includes(dow(d))).map(r => ({d, s: r.s, e: r.e, t: r.c || 'Clases', k: 'aca'}));
 export function slotsFor(c, d, count, taken = []) {
-  const busy = classes(c, d).map(r => [tm(r.s), tm(r.e)]).concat(taken), out = []; let m = tm(c.from), g = 0;
-  while (out.length < count && m + BLOCK <= 1439 && g++ < 60) { const hit = busy.find(([a, b]) => m < b && m + BLOCK > a); if (hit) { m = hit[1] + 10; continue; } out.push([ts(m), ts(m + BLOCK)]); m += 60; }
+  const u = c.track === 'uni', busy = classes(c, d).map(r => [tm(r.s), tm(r.e)]).concat(taken), out = []; let m = tm(c.from), g = 0; // en la UNI: hasta las 11 p. m. y media hora de descanso cada dos bloques
+  while (out.length < count && m + BLOCK <= (u ? 1380 : 1439) && g++ < 60) { const hit = busy.find(([a, b]) => m < b && m + BLOCK > a); if (hit) { m = hit[1] + 10; continue; } out.push([ts(m), ts(m + BLOCK)]); m += u && out.length % 2 === 0 ? 80 : 60; }
   return out;
 }
 function slotRange(c, from, to, skip, now) { const out = []; for (let d = from; d <= to; d = addD(d, 1)) if (c.days.includes(dow(d)) && !skip.has(d)) slotsFor(c, d, c.hours).forEach(([s, e]) => { if (d !== now.d || tm(s) > now.m) out.push({d, s, e}); }); return out; }
@@ -37,8 +37,8 @@ function allocate(slots, streams, theory, all1) {
   for (let i = 1; i < all.length; i++) if (all[i].c === all[i - 1].c && slots[i].d === slots[i - 1].d) { const j = all.findIndex((b, x) => x > i && b.c !== all[i].c); if (j > 0) [all[i], all[j]] = [all[j], all[i]]; } // el mismo curso no va dos veces seguidas en un día
   return all.map((b, i) => ({id: uid(), d: slots[i].d, s: slots[i].s, e: slots[i].e, c: b.c, t: b.t, k: b.k}));
 }
-export const goalOf = (T, c) => c.track === 'cepre' ? c.goal === 'date' && c.goalDate ? c.goalDate : T.cepre[c.cycle].evals.at(-1).d : (c.track === 'admision' ? c.admDate : c.acadGoal) || ADM;
-export const events = (T, c) => c.track === 'cepre' ? T.cepre[c.cycle].evals.map(e => ({d: e.d, n: e.n, r: e.r})) : c.track === 'academia' && c.acad === 'Savia' ? [{d: goalOf(T, c), n: 'Examen de admisión'}] : [[0, 'Aptitud y Humanidades'], [2, 'Matemática'], [4, 'Física y Química']].map(([n, x]) => ({d: addD(goalOf(T, c), n), n: x}));
+export const goalOf = (T, c) => c.track === 'uni' ? c.fin : c.track === 'cepre' ? c.goal === 'date' && c.goalDate ? c.goalDate : T.cepre[c.cycle].evals.at(-1).d : (c.track === 'admision' ? c.admDate : c.acadGoal) || ADM;
+export const events = (T, c) => c.track === 'uni' ? [{d: c.fin, n: 'terminar el ciclo', fin: 1}] : c.track === 'cepre' ? T.cepre[c.cycle].evals.map(e => ({d: e.d, n: e.n, r: e.r})) : c.track === 'academia' && c.acad === 'Savia' ? [{d: goalOf(T, c), n: 'Examen de admisión'}] : [[0, 'Aptitud y Humanidades'], [2, 'Matemática'], [4, 'Física y Química']].map(([n, x]) => ({d: addD(goalOf(T, c), n), n: x}));
 export function generate(T, c, now, done = new Set(), from) {
   const start = from || c.start || now.d, cs = courses(T, c), w = id => c.prio.includes(id) ? 2 : 1, strip = (id, l) => l.filter(x => !done.has(id + '|' + x.t)), skip = new Set(events(T, c).map(e => e.d)), out = [];
   const put = (sl, items, th, k) => out.push(...allocate(sl, cs.map(x => ({id: x.id, w: w(x.id), items: items(x.id)})), th, k));
@@ -61,4 +61,36 @@ export function reschedule(T, c, blocks, now) {
   const q = late(blocks, now), n = q.length, end = addD(goalOf(T, c), 13); let d = now.d;
   for (; q.length && d <= end; d = addD(d, 1)) { if (!c.days.includes(dow(d))) continue; const own = blocks.filter(b => b.d === d && !q.includes(b)), taken = own.map(b => [tm(b.s), tm(b.e)]); if (d === now.d) taken.push([0, now.m + 5]); slotsFor(c, d, Math.max(0, c.hours + 1 - own.length), taken).forEach(([s, e]) => { const b = q.shift(); if (b) Object.assign(b, {d, s, e}); }); }
   return n - q.length;
+}
+
+/* ---------- ya estudias en la UNI: tus clases mandan y el estudio llena lo que queda ---------- */
+const mins = l => l.reduce((a, r) => a + tm(r.e) - tm(r.s), 0);
+export const cap = (c, d) => { const m = mins(classes(c, d)); return Math.min(c.hours, m >= 360 ? 1 : m >= 240 ? 2 : 10); }; // con muchas horas de clase, menos bloques
+export const desde = c => { if (!c.clases.length) return c.from; const a = Math.min(...c.clases.map(r => tm(r.s))), z = Math.max(...c.clases.map(r => tm(r.e))); return ts(z <= 1230 ? a : Math.max(420, a - 240)); }; // si sales de noche, se estudia antes de clase
+export const cruce = (rows, c) => { for (const [i, r] of rows.entries()) for (const x of rows.slice(i + 1).concat(c)) if (r.d.some(d => x.d.includes(d)) && tm(r.s) < tm(x.e) && tm(r.e) > tm(x.s)) return x; };
+const PASOS = ['teo', 'pra', 'rep'];
+export function uni(c, keep, now) {
+  const cs = courses(null, c), out = [], n = {}, q = {}, w = id => c.prio.includes(id) ? 2 : 1;
+  for (const {id} of cs) { n[id] = 0; q[id] = (c.temas[id] || []).filter(t => !t.ok).flatMap(t => { const k = keep.filter(b => b.done && b.c === id && b.t === t.t).length; return (k < 3 ? PASOS.slice(k) : ['pra']).map(p => ({t: t.t, k: p})); }); }
+  if (cs.length) for (let d = now.d; d < c.fin; d = addD(d, 1)) {
+    if (!c.days.includes(dow(d))) continue; const own = keep.filter(b => b.d === d), today = classes(c, d), next = classes(c, addD(d, 1)), used = new Set(own.map(b => b.c)); let prev = '';
+    const taken = own.map(b => [tm(b.s), tm(b.e)]); if (d === now.d) taken.push([0, now.m]);
+    for (const [s, e] of slotsFor(c, d, Math.max(0, cap(c, d) - own.length), taken)) {
+      const vio = id => today.some(r => r.c === id && tm(r.e) <= tm(s)), toca = id => next.concat(today.filter(r => tm(r.s) >= tm(e))).some(r => r.c === id);
+      const pts = id => n[id] / w(id) + (used.has(id) ? 0 : vio(id) ? -3 : toca(id) ? -2 : 0) + (id === prev ? 5 : 0), id = cs.map(x => x.id).reduce((a, b) => pts(b) < pts(a) ? b : a);
+      const it = q[id].shift() || (vio(id) && !used.has(id) ? {t: 'Repasa los apuntes de la clase', k: 'rep'} : toca(id) ? {t: 'Ejercicios para llegar listo a clase', k: 'pra'} : {t: 'Ejercicios sin mirar la solución', k: 'pra'});
+      out.push({id: uid(), d, s, e, c: id, ...it}); n[id]++; used.add(id); prev = id;
+    }
+  }
+  return out;
+}
+export function consejo(c, d, study) {
+  const l = classes(c, d).sort((a, b) => tm(a.s) - tm(b.s)), h = Math.round(mins(l) / 60); if (!l.length) return study ? 'Sin clases este día: repasa lo que viste en la semana.' : 'Día libre: descansa sin culpa.';
+  if (h >= 4) return `Tienes ${h} horas de clase, así que el estudio va corto.`; const i = l.findIndex((r, i) => i && tm(r.s) - tm(l[i - 1].e) >= 60); if (i > 0) return `Aprovecha tu hueco de ${l[i - 1].e} a ${l[i].s}.`;
+  return tm(l.at(-1).e) >= 1260 ? 'Sales tarde: después de clase, a dormir.' : 'Repasa la clase el mismo día y la recordarás mejor.';
+}
+// Lo que se dice al terminar un tema. Los números son los de la persona; lo de los cachimbos es una broma que crece con ellos.
+export function logro(c, id, t, d) {
+  const all = Object.values(c.temas).flat(), hoy = all.filter(x => x.ok === d).length, l = c.temas[id] || [], left = l.filter(x => !x.ok).length;
+  return {n: hoy, t: left ? 'Siéntete orgulloso' : `Terminaste ${id}`, b: `Hoy rendiste como ${hoy * 50} cachimbos juntos.`, p: `${t} ya está. ${hoy > 1 ? `A este ritmo serían ${hoy * 7} temas en una semana.` : left ? `Te ${left > 1 ? `faltan ${left} temas` : 'falta un tema'} de ${id}.` : 'Completaste todos sus temas.'}`};
 }
