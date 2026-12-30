@@ -1,4 +1,5 @@
 export {dib} from './dib-fisica.js';
+export {pru} from './pru-fisica.js';
 import {pol, lerp} from '../../figura.js';
 const {sin, cos, sqrt, PI, tan, asin} = Math, R = PI / 180;
 export const texto = String.raw`
