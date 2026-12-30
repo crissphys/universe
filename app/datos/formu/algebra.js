@@ -1,4 +1,5 @@
 export {dib} from './dib-algebra.js';
+export {pru} from './pru-algebra.js';
 import {pol} from '../../figura.js';
 const E = Math.exp, R = Math.PI / 180;
 export const texto = String.raw`
