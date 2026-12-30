@@ -23,7 +23,7 @@ export async function api(url, body, method = body ? 'POST' : 'GET') {
   if (!r.ok) throw Object.assign(new Error(j.error || 'error'), {status: r.status, data: j}); return j;
 }
 export const LENS = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg>', DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
-export const search = (id, ph, v = '') => `<form class="find" role="search"><label class="sr" for="${id}">${ph}</label>${LENS}<input id="${id}" type="search" placeholder="${ph}" value="${esc(v)}" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="search"></form>`;
+export const search = (id, ph, v = '') => `<form class="find" role="search"><label class="sr" for="${id}">${ph}</label>${LENS}<input id="${id}" type="search" inputmode="none" placeholder="${ph}" value="${esc(v)}" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="search"></form>`;
 // opts: [[valor, texto]]
 export const select = (id, label, opts, on) => `<div class="cut-in"><label for="${id}">${label}</label><span class="sel"><select id="${id}">${opts.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(on) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>${DOWN}</span></div>`;
 // Fila que se desliza a los lados y, con «Ver todo», se abre en cuadrícula.

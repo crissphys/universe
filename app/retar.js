@@ -143,7 +143,7 @@ export const ser = el => [...el.childNodes].map(n => { if (n.nodeType === 3) ret
 const chip = x => `<span class="fx" contenteditable="false" role="button" aria-label="Fórmula, toca para cambiarla" data-x="${esc(x)}"></span>`;
 const des = s => String(s || '').split(/\\\(([\s\S]*?)\\\)/).map((x, i) => i % 2 ? chip(x) + '\u200b' : esc(x).replace(/\[(\/?)([biu])\]/g, '<$1$2>').replace(/\n/g, '<br>')).join('');
 const BLOCK = {p: 'Texto', l: 'I, II, III', t: 'Tabla', g: 'Gráfico', f: 'Foto'};
-const ed = (p, v, l, ph = '') => `<div class="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${l}" data-p="${p}" data-ph="${ph}">${des(v)}</div>`;
+const ed = (p, v, l, ph = '') => `<div class="ed" contenteditable="true" inputmode="none" role="textbox" aria-multiline="true" aria-label="${l}" data-p="${p}" data-ph="${ph}">${des(v)}</div>`;
 function block(b, i, n) {
   const top = `<header><b>${b.t === 'g' && !b.d ? 'Foto' : BLOCK[b.t]}</b>${i ? `<button type="button" data-a="up" data-i="${i}" aria-label="Subir">${icon(I.up)}</button>` : ''}${n > 1 ? `<button type="button" data-a="del" data-i="${i}" aria-label="Quitar">${icon(I.bin)}</button>` : ''}</header>`, more = (a, t, off) => `<button type="button" data-a="${a}" data-i="${i}"${off ? ' disabled' : ''}>${t}</button>`;
   const body = b.t === 'p' ? ed(`b.${i}.x`, b.x, 'Texto', i ? 'Escribe aquí' : 'Escribe el enunciado')
