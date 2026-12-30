@@ -1,5 +1,5 @@
 // Figuras de Aptitud Académica (Admisión UNI 2025-1), dibujadas en SVG con los datos del cuadernillo.
-import { svg, path, thin, dash, poly, circle, rect, dot, text, it, arrow, axes, at, pie, options } from '../figkit.js?v=1';
+import { svg, path, thin, dash, poly, circle, rect, dot, text, it, arrow, axes, at, pie, options } from '../figkit.js?v=2';
 
 // Pregunta 1: radios (en grados) y rótulos en las posiciones del cuadernillo.
 const wheel = (cx, cy, r, rays, labels) => circle(cx, cy, r) + rays.map(a => path(`M${cx} ${cy}L${at(cx, cy, r, a).map(v => v.toFixed(1)).join(' ')}`, 'stroke-width="1.6"')).join('') + labels.map(([x, y, s, o = 16]) => text(x, y, s, { o })).join('');

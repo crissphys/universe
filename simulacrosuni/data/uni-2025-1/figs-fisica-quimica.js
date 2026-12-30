@@ -1,5 +1,5 @@
 // Figuras de Física y Química (Admisión UNI 2025-1), dibujadas en SVG con los datos del cuadernillo.
-import { GRAY, svg, path, thin, dash, circle, rect, dot, text, it, sub, arrow, axes, square, hatched } from '../figkit.js?v=1';
+import { GRAY, svg, path, thin, dash, circle, rect, dot, text, it, sub, arrow, axes, square, hatched } from '../figkit.js?v=2';
 
 const b = 'stroke-width="1.8"';
 // Núcleo común de las penicilinas: NH, anillo de cuatro átomos con C=O, anillo con S y grupo COOH; (x, y) es el N del grupo NH.
@@ -14,7 +14,7 @@ const ring = (x, y) => path(`M${x} ${y}l16 -24h32l16 24l-16 24h-32Z`, b) + path(
 const chain = (x, y, s) => text(x, y + 6, '~') + [...s].map((k, i) => (i ? path(`M${x - 1 + i * 34} ${y}h16`, 'stroke-width="1.5"') : '') + text(x + 24 + i * 34, y + 6, k, { o: 17 })).join('') + path(`M${x + 6} ${y}h9M${x + 305} ${y}h9`, 'stroke-width="1.5"') + text(x + 320, y + 6, '~');
 
 export default {
-  f02: svg(330, 220, 'Fuerza F contra tiempo t: curva en forma de campana, con el área bajo ella sombreada, que dura un intervalo Δt.',
+  f02: svg(330, '0 -4 330 224', 'Fuerza F contra tiempo t: curva en forma de campana, con el área bajo ella sombreada, que dura un intervalo Δt.',
     `<path d="M50 160C74 138 78 96 108 74C132 54 152 48 172 60C204 78 212 132 240 160Z" fill="${GRAY}" stroke="currentColor"/>` + arrow(50, 160, 50, 22) + arrow(50, 160, 304, 160) + it(50, 14, 'F', { o: 18 }) + it(316, 165, 't', { o: 18 }) + thin('M50 172v24M240 172v24') + arrow(128, 184, 51, 184, 1.4, 8) + arrow(162, 184, 239, 184, 1.4, 8) + text(145, 190, 'Δ<tspan font-style="italic">t</tspan>', { o: 17 })),
   f07: svg(330, 224, 'Temperatura contra espesor: recta que baja de 500 °C en x = 0 a 150 °C en x = 0,1 m.',
     arrow(70, 188, 70, 24) + arrow(70, 188, 296, 188) + path('M70 56L204 142') + dash('M70 142H204V188') + thin('M64 56h12') + text(58, 62, 500, { a: 'end' }) + text(58, 148, 150, { a: 'end' }) + text(66, 210, 0) + text(204, 210, '0,1') + text(80, 22, 'T (°C)', { a: 'start' }) + text(300, 178, 'x (m)')),

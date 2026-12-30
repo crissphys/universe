@@ -37,7 +37,7 @@ export default {
   <g fill="currentColor"><circle cx="300" cy="62" r="2"/><circle cx="308" cy="62" r="2"/><circle cx="316" cy="62" r="2"/></g>
   <g font-size="14" text-anchor="middle" ${T}><text x="32" y="138">Figura 1</text><text x="104" y="138">Figura 2</text><text x="222" y="138">Figura 3</text></g>
 </svg>`,
-  c31: `<svg viewBox="0 0 240 232" style="--w:250px" role="img" aria-label="Prisma hexagonal regular. En la cara superior se rotulan los vértices consecutivos B y C; bajo C está la arista lateral CD, con N en su punto medio. En la base inferior, después de D vienen P y E.">
+  c31: `<svg viewBox="0 -5 240 245" style="--w:250px" role="img" aria-label="Prisma hexagonal regular. En la cara superior se rotulan los vértices consecutivos B y C; bajo C está la arista lateral CD, con N en su punto medio. En la base inferior, después de D vienen P y E.">
   <path d="M18 40L92 12H194L224 40L148 68H46Z" fill="currentColor" opacity=".2"/>
   <path d="M18 40L46 68V218L18 188ZM46 68H148V218H46ZM148 68L224 40V188L148 218Z" fill="currentColor" opacity=".2"/>
   <g ${G}><path d="M18 40L92 12H194L224 40L148 68H46Z"/><path d="M18 40V188M46 68V218M148 68V218M224 40V188"/><path d="M18 188L46 218H148L224 188"/></g>
@@ -59,7 +59,7 @@ export default {
   ${opt(40, 190, `${arrow(32, 34, 2, 4)}${Elab(-4, 2)}<path d="M23.2 16.8l-4.2 -4.2l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.2"/>`)}
   <g font-family="Arial, sans-serif" font-size="14" font-weight="600"><text x="8" y="44">A)</text><text x="158" y="44">B)</text><text x="8" y="134">C)</text><text x="158" y="134">D)</text><text x="8" y="219">E)</text></g>
 </svg>`,
-  c39: `<svg viewBox="0 0 320 200" style="--w:320px" role="img" aria-label="La partícula parte del reposo en A, a 1,4 m de altura, y baja por una superficie curva hasta B, en el suelo. En A actúan F1 (hacia abajo a la izquierda), F2 (hacia abajo), F3 (hacia abajo a la derecha) y F4 (hacia arriba a la derecha).">
+  c39: `<svg viewBox="-10 0 330 200" style="--w:320px" role="img" aria-label="La partícula parte del reposo en A, a 1,4 m de altura, y baja por una superficie curva hasta B, en el suelo. En A actúan F1 (hacia abajo a la izquierda), F2 (hacia abajo), F3 (hacia abajo a la derecha) y F4 (hacia arriba a la derecha).">
   <g ${G}><path d="M34 180H300"/><path d="M40 34V186M33 40h14M33 180h14" stroke-width="1.3"/><path d="M36 48l4-8 4 8M36 172l4 8 4-8" stroke-width="1.3"/>
   <path d="M116 40C150 40 178 50 192 85S220 172 275 180" stroke-width="2"/><path d="M118.3 41.6l-2.6 6.0M122.8 41.7l-2.8 5.9M127.2 42.0l-3.0 5.8M131.6 42.4l-3.2 5.7M135.8 43.0l-3.4 5.5M139.9 43.7l-3.6 5.4M144.0 44.6l-3.9 5.2M147.9 45.6l-4.1 5.0M151.7 46.8l-4.4 4.8M155.4 48.3l-4.7 4.5M159.0 49.9l-4.9 4.3M162.5 51.7l-5.2 3.9M165.8 53.8l-5.4 3.6M169.0 56.0l-5.6 3.2M172.1 58.5l-5.8 2.8M175.0 61.3l-6.0 2.4M177.8 64.2l-6.2 2.0M180.4 67.5l-6.3 1.6M182.9 71.0l-6.4 1.2M185.3 74.8l-6.5 0.8M187.5 78.9l-6.5 0.4M189.6 83.3l-6.5 0.0M191.5 88.0l-6.5 -0.1M193.4 92.9l-6.5 -0.2M195.3 98.1l-6.5 -0.2M197.4 103.3l-6.5 -0.2M199.5 108.7l-6.5 -0.1M201.7 114.1l-6.5 0.0M204.0 119.6l-6.5 0.2M206.5 125.0l-6.5 0.3M209.2 130.4l-6.5 0.6M212.0 135.7l-6.4 0.8M215.2 141.0l-6.4 1.1M218.5 146.0l-6.3 1.4M222.1 150.9l-6.2 1.8M226.1 155.6l-6.1 2.2M230.3 160.1l-6.0 2.6M234.9 164.2l-5.7 3.1M239.9 168.0l-5.5 3.5M245.2 171.5l-5.2 4.0M251.0 174.5l-4.8 4.4M257.2 177.2l-4.4 4.8" stroke-width="1.8" stroke-linecap="butt"/><circle cx="110" cy="40" r="6" fill="#fff"/></g>
   ${arrow(105, 44, 82, 62)}${arrow(112, 46, 120, 74)}${arrow(115, 44, 148, 64)}${arrow(115, 37, 150, 22)}
@@ -83,7 +83,7 @@ export default {
   <g font-size="15" ${T}><text x="24" y="162">B<tspan font-size="10" dy="3">z</tspan><tspan dy="-3">(T)</tspan></text><text x="38" y="199">1</text><text x="24" y="249">0,5</text><text x="38" y="314">0</text>
   <text x="46" y="326">0</text><text x="100" y="326">2</text><text x="208" y="326">6</text><text x="238" y="314">t</text></g>
 </svg>`,
-  c42: `<svg viewBox="0 0 320 170" style="--w:320px" role="img" aria-label="Circuito entre los terminales X e Y, que salen hacia abajo de los extremos izquierdo y derecho. Rama inferior: tres resistencias R en serie de X a Y. Rama superior: tres resistencias R en serie; un cable une el extremo izquierdo de la rama superior con el nodo entre la segunda y la tercera resistencia, y otro cable une el nodo entre la primera y la segunda con el extremo derecho.">
+  c42: `<svg viewBox="0 0 320 192" style="--w:320px" role="img" aria-label="Circuito entre los terminales X e Y, que salen hacia abajo de los extremos izquierdo y derecho. Rama inferior: tres resistencias R en serie de X a Y. Rama superior: tres resistencias R en serie; un cable une el extremo izquierdo de la rama superior con el nodo entre la segunda y la tercera resistencia, y otro cable une el nodo entre la primera y la segunda con el extremo derecho.">
   <g ${G} stroke-width="1.5">
   <path d="M30 168V60H60M108 60H136M184 60H212M260 60H290V168M30 140H60M108 140H136M184 140H212M260 140H290"/>
   ${[60, 136, 212].map(x => `<path d="M${x} 60l4-8 8 16 8-16 8 16 8-16 8 16 4-8M${x} 140l4-8 8 16 8-16 8 16 8-16 8 16 4-8"/>`).join('')}

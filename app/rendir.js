@@ -45,8 +45,9 @@ function typeset(el) {
 const safe = h => h.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, m => m.replace(/</g, '&lt;')); // «a<b» dentro de una fórmula no es una etiqueta
 const plain = h => h.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/\\[a-zA-Z]+/g, '').replace(/[{}\\()^_]/g, '').trim().length;
 export function statement(d, i) { return body(d, i).h; } // solo el enunciado, para elegirla de una lista
+const columns = (q, w) => q.ofig ? 'five' : q.cols === 1 ? 'list' : w <= 7 ? 'tri' : w <= 16 ? 'two' : 'list';
 // La pregunta completa fuera del reproductor. w: en cuántas columnas caben las alternativas; n: cuánto texto tiene; g: si lleva figura
-export function whole(d, i) { const {q, w, h} = body(d, i), o = q.o || []; return {h, o, w: q.cols === 1 || w > 16 ? 'list' : w <= 7 ? 'tri' : 'two', n: plain(h.replace(/<svg[\s\S]*?<\/svg>/g, '') + o.join(' ')), g: h.includes('<figure')}; }
+export function whole(d, i) { const {q, w, h} = body(d, i), o = q.o || []; return {h, o, w: columns(q, w), n: plain(h.replace(/<svg[\s\S]*?<\/svg>/g, '') + o.join(' ')), g: h.includes('<figure')}; }
 export async function draw(root, ds = []) { await math(); await Promise.all(ds.map(chemistry)); typeset(root); figures(root); }
 function body(d, i) {
   const o0 = d.questions[i], q = {...o0, q: safe(o0.q), o: o0.o?.map(safe), items: o0.items?.map(safe), list2: o0.list2?.map(safe), after: o0.after && safe(o0.after)}, fig = id => d.svgs?.[id] ? `<figure class="sx-fig" role="button" tabindex="0" aria-label="Ampliar figura">${d.svgs[id]}</figure>` : '';
@@ -56,10 +57,9 @@ function body(d, i) {
 const letters = (d, i) => [...LET].slice(0, d.questions[i].o?.length || 5);
 function slide({d, i}, n, total) {
   const {q, w, h} = body(d, i), L5 = letters(d, i);
-  const lay = q.ofig ? 'five' : q.cols === 1 ? 'list' : w <= 7 ? 'tri' : w <= 16 ? 'two' : 'list';
   return `<header class="r-h">${total > 1 ? `<b>${n + 1}<small>/${total}</small></b>` : ''}<span>${esc(d.sectionOf(i)[0])}</span><button type="button" class="r-i" data-a="flag" aria-pressed="false" aria-label="Marcar como duda">${icon(X.flag)}</button></header>
     <div class="r-in"><div class="r-st">${h}</div>
-    <div class="r-o ${lay}" role="radiogroup" aria-label="Alternativas">${L5.map((L, k) => `<button type="button" role="radio" aria-checked="false" data-l="${L}"><b>${L}</b>${q.ofig || !q.o ? '' : `<span>${q.o[k]}</span>`}</button>`).join('')}</div></div>
+    <div class="r-o ${columns(q, w)}" role="radiogroup" aria-label="Alternativas">${L5.map((L, k) => `<button type="button" role="radio" aria-checked="false" data-l="${L}"><b>${L}</b>${q.ofig || !q.o ? '' : `<span>${q.o[k]}</span>`}</button>`).join('')}</div></div>
     <div class="r-l" aria-hidden="true">${L5.map(L => `<button type="button" tabindex="-1" data-l="${L}">${L}</button>`).join('')}</div>`;
 }
 const figIds = q => [...(q.q || '').matchAll(/\[\[(?:fig|svg):(\w+)\]\]/g)].map(m => m[1]).concat(q.ofig || []);
@@ -72,14 +72,24 @@ function figures(s) { // recorta el aire alrededor del dibujo, como en la págin
 }
 // Que todo quepa sin bajar ni subir: prueba letra grande y va reduciendo. Si ni así cabe, el enunciado se desplaza y las letras quedan fijas abajo.
 const SIZES = [[23, 270], [21, 240], [19, 210], [17.5, 180], [16, 150]];
+const LAY = ['tri', 'two', 'list'];
+// Una reacción larga pasa a otra línea después de la flecha; sin flecha, después de cada coma
+const parte = x => { const f = [...x.querySelectorAll('.mrel.x-arrow, .mrel:has(.x-arrow)')].slice(-1); for (const m of f.length ? f : x.querySelectorAll('.mpunct')) m.insertAdjacentHTML('afterend', '<br class="fl">'); };
+// Alternativas en tantas columnas como entren sin cortarse; `end`: además achica la que ni en su propia fila cabe
+export function options(o, end) {
+  for (const x of o.querySelectorAll('br.fl')) x.remove();
+  const base = o.dataset.lay ||= o.classList[1]; o.className = 'r-o ' + base; for (let k = LAY.indexOf(base); k >= 0 && k < 2 && [...o.children].some(b => b.scrollWidth > b.clientWidth + 1); k++) o.className = 'r-o ' + LAY[k + 1];
+  for (const b of o.children) { b.classList.remove('wr'); b.classList.toggle('wr', b.scrollWidth > b.clientWidth + 1); }
+  if (end) for (const b of o.children) { const x = $('span', b); if (!x) continue; x.style.fontSize = ''; const ds = [...x.querySelectorAll('.katex-display')].filter(k => (k.style.fontSize = '', k.scrollWidth > k.clientWidth + 1)); for (const k of ds.length ? ds : b.scrollWidth > b.clientWidth + 1 ? [x] : []) parte(k); for (const k of ds) if (k.scrollWidth > k.clientWidth + 1) k.style.fontSize = Math.max(.6, k.clientWidth / k.scrollWidth * .98) + 'em'; const over = b.scrollWidth - b.clientWidth; if (over > 1) x.style.fontSize = Math.max(.64, (x.scrollWidth - over) / x.scrollWidth) + 'em'; b.classList.toggle('wide', b.scrollWidth > b.clientWidth + 1); }
+}
 function fit(s) {
-  if (!s.firstChild) return; const st = $('.r-st', s), o = $('.r-o', s), base = o.dataset.lay ||= o.classList[1], LAY = ['tri', 'two', 'list'], box = st.parentElement; s.classList.remove('flow', 'semi');
+  if (!s.firstChild) return; const st = $('.r-st', s), o = $('.r-o', s), box = st.parentElement; s.classList.remove('flow', 'semi');
   const set = ([f, g]) => { s.style.setProperty('--f', f + 'px'); s.style.setProperty('--g', g + 'px'); };
-  const lay = () => { o.className = 'r-o ' + base; for (let k = LAY.indexOf(base); k >= 0 && k < 2 && [...o.children].some(b => b.scrollWidth > b.clientWidth + 1); k++) o.className = 'r-o ' + LAY[k + 1]; for (const b of o.children) { b.classList.remove('wr'); b.classList.toggle('wr', b.scrollWidth > b.clientWidth + 1); } };
+  const lay = () => options(o);
   for (const z of SIZES) { set(z); lay(); if (st.scrollHeight <= st.clientHeight + 2) break; if (z === SIZES.at(-1)) { set([17.5, 230]); lay(); s.classList.add(o.offsetHeight < box.clientHeight * .45 ? 'semi' : 'flow'); } } // con alternativas cortas solo se desplaza el enunciado
   for (const k of st.querySelectorAll('.sx-nobr')) if (k.offsetWidth > st.clientWidth) k.classList.remove('sx-nobr'); // una igualdad larga sí se parte
   for (const k of s.querySelectorAll('.katex-display')) { k.style.fontSize = ''; if (k.scrollWidth > k.clientWidth) k.style.fontSize = Math.max(.66, k.clientWidth / k.scrollWidth * .98) + 'em'; }
-  for (const b of o.children) { const x = $('span', b); if (!x) continue; x.style.fontSize = ''; const over = b.scrollWidth - b.clientWidth; if (over > 1) x.style.fontSize = Math.max(.7, (x.scrollWidth - over) / x.scrollWidth) + 'em'; b.classList.toggle('wide', b.scrollWidth > b.clientWidth + 1); }
+  options(o, true);
 }
 
 /* ---------- el recorrido ---------- */

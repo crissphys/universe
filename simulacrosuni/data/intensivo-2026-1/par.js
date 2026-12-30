@@ -47,7 +47,7 @@ export default {
     {q: R`Dada la siguiente reacción química (no balanceada):
         \[\ce{KClO3(s) ->[calor] KCl(s) + O2(g)}\]
         Determine el volumen (en L) de \(\ce{O2(g)}\) obtenido a partir de 10 g de \(\ce{KClO3}\) puro a condiciones normales.
-        <p>Dato: masa molar \(\ce{KClO3}\) = 122,6 g/mol; constante universal de gases \(R=62{,}4\ \dfrac{\text{mmHg·L}}{\text{mol·K}}\)</p>`,
+        <p>Dato: masa molar \(\ce{KClO3}\) = 122,6 g/mol; constante universal de gases \(R=62{,}4\ \dfrac{\text{mmHg}\cdot\text{L}}{\text{mol}\cdot\text{K}}\)</p>`,
       o: ['1,82', '2,50', '2,74', '6,00', '7,50']},
     {q: R`Indique la alternativa que corresponde a una propiedad extensiva.`,
       o: ['La ductilidad de un metal.', 'El color de una sustancia', 'El calor liberado por una reacción química', 'La dureza de un sólido', 'El carácter oxidante de una sustancia'], cols: 1},

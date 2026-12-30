@@ -34,7 +34,7 @@ export default {
   ${hatch(60, 330, 100)}${hatchV(330, 110, 280)}${tip(16, 82, Math.PI)}
   <g font-size="22" font-style="italic" ${T}><text x="120" y="92">B</text><text x="347" y="236">A</text><text x="20" y="64">F</text><path d="M20 46h14M30 42l5 4-5 4" stroke="currentColor" stroke-width="1.4" fill="none"/></g>
 </svg>`,
-  c12: `<svg viewBox="0 0 480 245" style="--w:460px" role="img" aria-label="Izquierda: circuito con una batería, un resistor variable R y un voltímetro V conectado en paralelo con R. Derecha: gráfica del voltaje V en voltios contra R en ohmios, creciente y cada vez más plana: 6 V para 1 Ω, 10 V para 5 Ω y valores mayores que se acercan a un tope para 10, 500 y 1000 Ω.">
+  c12: `<svg viewBox="0 -3 506 248" style="--w:460px" role="img" aria-label="Izquierda: circuito con una batería, un resistor variable R y un voltímetro V conectado en paralelo con R. Derecha: gráfica del voltaje V en voltios contra R en ohmios, creciente y cada vez más plana: 6 V para 1 Ω, 10 V para 5 Ω y valores mayores que se acercan a un tope para 10, 500 y 1000 Ω.">
   <g ${G} stroke-width="1.4"><path d="M22 176V104H160M160 182H82V168H52V176M122 104V128M122 160V182"/>
   <path d="M122 128l-6 4 12 5-12 5 12 5-12 5 12 5-6 4M108 158L136 128M130 128h6v6"/><circle cx="160" cy="144" r="12"/><path d="M160 104V132M160 156V182"/>
   <rect x="10" y="192" width="66" height="34"/><rect x="18" y="176" width="8" height="16" fill="currentColor"/><rect x="48" y="176" width="8" height="16" fill="currentColor"/></g>

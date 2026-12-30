@@ -11,7 +11,7 @@ const tip = (x, y, ang, h = 9) => { // punta de flecha en (x, y) apuntando al á
 const M08 = [[1, 1], [3, 2], [4, 3], [5, 4], [6, 3], [7, 2]];
 
 export default {
-  m08: `<svg viewBox="0 0 400 230" style="--w:400px" role="img" aria-label="Diagrama de bastones del número de estudiantes según el número de exposiciones: 1 exposición, 1 estudiante; 2 exposiciones, ninguno; 3, 2 estudiantes; 4, 3; 5, 4; 6, 3; 7, 2.">
+  m08: `<svg viewBox="0 0 440 230" style="--w:400px" role="img" aria-label="Diagrama de bastones del número de estudiantes según el número de exposiciones: 1 exposición, 1 estudiante; 2 exposiciones, ninguno; 3, 2 estudiantes; 4, 3; 5, 4; 6, 3; 7, 2.">
   <g ${G} stroke-width="1.4"><path d="M40 196V22M35 30l5-9 5 9M40 196H330M322 191l9 5-9 5"/>
   ${M08.map(([x, y]) => `<path d="M${40 + x * 36} 196V${196 - y * 36}"/>`).join('')}</g>
   <g ${G} stroke-width="1.3" stroke-dasharray="5 4">${[[1, 1], [2, 7], [3, 6], [4, 5]].map(([y, x]) => `<path d="M40 ${196 - y * 36}H${40 + x * 36}"/>`).join('')}</g>
@@ -19,7 +19,7 @@ export default {
   <g font-size="13" ${T}>${[1, 2, 3, 4].map(y => `<text x="24" y="${200 - y * 36}">${y}</text>`).join('')}${[1, 2, 3, 4, 5, 6, 7].map(x => `<text x="${36 + x * 36}" y="214">${x}</text>`).join('')}
   <text x="18" y="14" font-weight="700">N.° Estudiantes</text><text x="338" y="201" font-weight="700">N.° Exposiciones</text></g>
 </svg>`,
-  m22: `<svg viewBox="0 0 380 290" style="--w:340px" role="img" aria-label="Circunferencia de centro O con el diámetro vertical CA (C arriba, A abajo). Por C pasa una recta horizontal hasta D y por A otra recta horizontal, sobre la que está B. El segmento AD corta a la circunferencia en Q, y el segmento CB corta a AD en P.">
+  m22: `<svg viewBox="0 -4 380 294" style="--w:340px" role="img" aria-label="Circunferencia de centro O con el diámetro vertical CA (C arriba, A abajo). Por C pasa una recta horizontal hasta D y por A otra recta horizontal, sobre la que está B. El segmento AD corta a la circunferencia en Q, y el segmento CB corta a AD en P.">
   <g ${G}><circle cx="140" cy="144" r="119"/><path d="M140 25V263M140 25H355M140 263H300M140 263L355 25M140 25L211.7 263"/></g>
   ${dot(140, 25)}${dot(140, 263)}${dot(140, 144)}${dot(355, 25)}${dot(211.7, 263)}${dot(193.8, 203.5)}${dot(258.4, 131.9)}
   <g font-size="19" font-style="italic" ${T}><text x="132" y="16">C</text><text x="346" y="16">D</text><text x="114" y="150">O</text><text x="266" y="152">Q</text><text x="168" y="214">P</text><text x="130" y="284">A</text><text x="205" y="284">B</text></g>

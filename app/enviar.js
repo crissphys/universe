@@ -2,6 +2,7 @@
 import {$, esc, icon, num, plural, read, write, vibrate, api} from './util.js';
 import {user} from './sesion.js';
 import {uso} from './uso.js';
+import {options} from './rendir.js';
 import {enlace, previa, limpio, examen} from './enlace.js';
 export {limpio, examen};
 
@@ -37,7 +38,7 @@ export async function share(text, {url = '', file} = {}, say) {
 }
 
 /* ---------- qué se envía ---------- */
-export const alternativas = ({o, w}) => o.length ? `<ol class="rt-o ${w}">${o.map((x, i) => `<li><b>${LET[i]}</b><span>${x}</span></li>`).join('')}</ol>` : '';
+export const alternativas = ({o, w}) => o.length ? `<ol class="r-o ${w}">${o.map((x, i) => `<li><b>${LET[i]}</b><span>${x}</span></li>`).join('')}</ol>` : '';
 // r: el reto como lo lee enlace.js. h: dónde se abre en la app; x: qué es
 export const pregunta = ({r, ex, n, h}) => ({r, h, x: ex.filter(Boolean).join(', ') + (n ? `, pregunta ${n}` : ''), msg: de => `${de} te ha retado con ${n ? 'esta pregunta' : r.c ? 'una pregunta de la comunidad' : 'una pregunta que creó'}.`});
 // m: {score, max, pts} si ya rendiste ese simulacro
@@ -46,9 +47,10 @@ export const marca = m => `${num(m.score, 0)} de ${num(m.max, 0)} ${m.pts ? 'pun
 
 // Lo más ancho que la tarjeta se parte o se achica hasta caber
 export function cabe(el) {
+  const o = $('.r-o', el); if (o) options(o, true);
   for (const x of el.querySelectorAll('.sx-nobr')) if (x.offsetWidth > x.parentElement.clientWidth) x.classList.remove('sx-nobr');
   const q = el.getBoundingClientRect(), end = q.right - parseFloat(getComputedStyle(el).paddingRight);
-  for (const x of el.querySelectorAll('.katex-display, .sx-tablewrap, .px-t, .katex')) { x.style.removeProperty('font-size'); const box = x.matches('.katex') ? 0 : x.clientWidth, r = x.getBoundingClientRect(), k = box ? box / x.scrollWidth : (end - r.left) / r.width; if (k < .995) x.style.fontSize = `${k * .97 * parseFloat(getComputedStyle(x).fontSize)}px`; }
+  for (const x of el.querySelectorAll('.katex-display, .sx-tablewrap, .px-t, .katex')) { if (x.closest('.r-o')) continue; x.style.removeProperty('font-size'); const box = x.matches('.katex') ? 0 : x.clientWidth, r = x.getBoundingClientRect(), k = box ? box / x.scrollWidth : (end - r.left) / r.width; if (k < .995) x.style.fontSize = `${k * .97 * parseFloat(getComputedStyle(x).fontSize)}px`; }
 }
 
 /* ---------- la hoja para enviar ---------- */

@@ -22,7 +22,7 @@
 <body>
 <div id="carga" role="status" aria-label="Cargando"><i></i><p hidden>No se pudo abrir. Revisa tu conexión.</p><button type="button" hidden>Reintentar</button></div>
 <header class="top solid"><div class="wrap top-inner">
-  <a class="hb" id="menu" href="#opciones" aria-label="Opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></a><button class="hb" id="back" type="button" aria-label="Volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+  <a class="hb" id="menu" href="#opciones" aria-label="Opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.350 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.310.826 2.370 2.370a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.350a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.310-2.370 2.370a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.350 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.310-.826-2.370-2.370a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.350a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.310 2.370-2.370 1 .608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg></a><button class="hb" id="back" type="button" aria-label="Volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
   <a class="brand" href="#" aria-label="UNIverse, inicio"><svg class="mark" viewBox="0 0 89.5 99" aria-hidden="true"><path d="M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z"/></svg><span>UNIverse</span></a>
   <a class="hb" id="who" href="#cuenta" aria-label="Cuenta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="3.700"/><path d="M4.800 20c.9-3.700 3.700-5.600 7.200-5.600s6.300 1.900 7.200 5.600"/></svg></a>
 </div></header>
@@ -30,9 +30,8 @@
   <section class="view wrap" id="v-inicio" aria-labelledby="h-inicio" hidden>
     <a class="hero0" id="n-go" href="#cronograma"><p id="n-ciclo"></p><h1 id="h-inicio" tabindex="-1"><b id="n-dias"></b> <span id="n-u"></span></h1><p class="kt" id="n-que"></p><div id="n-cur"><ol class="wkbar" id="n-wk" aria-hidden="true"></ol><p class="split"><span id="n-sem"></span><span id="n-est"></span></p></div></a>
     <section class="tile hoy" id="hoy" aria-label="Hoy"></section>
-    <div class="sub-r"><h2 class="sub">Cursos</h2><a href="#materiales">Ver todos</a></div><nav class="els big" id="h-els" aria-label="Cursos"></nav>
-    <nav class="top4" id="top4" aria-label="Estudiar"></nav>
     <div id="launch"></div>
+    <div class="sub-r"><h2 class="sub">Cursos</h2><a href="#materiales">Ver todos</a></div><nav class="els big" id="h-els" aria-label="Cursos"></nav>
   </section>
 
   <section class="view wrap" id="v-cronograma" aria-labelledby="h-cronograma" hidden>
@@ -52,6 +51,7 @@
     <div id="ma" aria-live="polite"></div>
   </section>
   <section class="view wrap" id="v-examenes" aria-labelledby="h-examenes" hidden>
+    <a class="sec-a rl0" id="xa-go" href="#simulacros" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.500" r="7"/><path d="M12 9.500v4l2.500 1.500M9.500 3h5"/></svg><b>Rendir con reloj</b></a>
     <h1 class="sec-t" id="h-examenes" tabindex="-1">Exámenes</h1>
     <div class="tabs" id="xa-t" role="group" aria-label="Grupo"></div>
     <form class="find" id="xa-f" role="search"><label class="sr" for="xa-q">Buscar examen</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="xa-q" type="search" placeholder="Año, ciclo o curso" maxlength="60" autocomplete="off" enterkeyhint="search"></form>
@@ -59,6 +59,7 @@
     <div id="xa" class="xa" aria-live="polite"></div>
   </section>
   <section class="view wrap" id="v-simulacros" aria-labelledby="h-simulacros" hidden>
+    <a class="sec-a" href="#opciones/simulacros" aria-label="Opciones de simulacros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.350 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.310.826 2.370 2.370a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.350a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.310-2.370 2.370a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.350 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.310-.826-2.370-2.370a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.350a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.310 2.370-2.370 1 .608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg></a>
     <h1 class="sec-t" id="h-simulacros" tabindex="-1">Simulacros</h1>
     <div class="tabs" id="si-t" role="group" aria-label="Grupo"></div>
     <article class="tile gal" id="si-g"></article>
@@ -111,6 +112,7 @@
     <article class="tile"><h2>Podio del mes</h2><ol class="pod free"><li class="p2"><span>Libre</span><div><b>2</b></div></li><li class="p1"><span>Libre</span><div><b>1</b></div></li><li class="p3"><span>Libre</span><div><b>3</b></div></li></ol></article>
   </section>
   <section class="view wrap" id="v-foco" aria-labelledby="h-foco" hidden>
+    <a class="sec-a" href="#opciones/pomodoro" aria-label="Opciones del Pomodoro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.350 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.310.826 2.370 2.370a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.350a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.310-2.370 2.370a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.350 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.310-.826-2.370-2.370a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.350a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.310 2.370-2.370 1 .608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg></a>
     <h1 class="sec-t" id="h-foco" tabindex="-1">Pomodoro</h1>
     <dl class="stats two" id="fo-s"></dl><p class="hint" id="fo-r" role="status"></p>
     <div class="fo-g" id="fo"></div>
@@ -128,7 +130,7 @@
   <section class="view wrap" id="v-cuenta" aria-labelledby="h-cuenta" hidden>
     <h1 class="sec-t" id="h-cuenta" tabindex="-1">Cuenta</h1>
     <article class="tile orange" id="me"></article>
-    <nav class="tile rows ic c-blue"><a href="#perfil" data-i="user"><span>Mi perfil</span></a><a href="#progreso" data-i="flame" class="c-violet"><span>Mi progreso</span></a><a href="#ranking" data-i="bars"><span>Mi puesto</span></a><a href="#carrera" data-i="cap" class="c-mint"><span>Mi carrera</span></a></nav>
+    <nav class="tile rows ic c-blue"><a href="#perfil" data-i="user"><span>Mi perfil</span></a><a href="#opciones/estudio" data-i="target" class="c-amber"><span>Qué preparo</span></a><a href="#progreso" data-i="flame" class="c-violet"><span>Mi progreso</span></a><a href="#ranking" data-i="bars"><span>Mi puesto</span></a><a href="#carrera" data-i="cap" class="c-mint"><span>Mi carrera</span></a></nav>
   </section>
   <section class="view wrap" id="v-reclamos" aria-labelledby="h-reclamos" hidden>
     <h1 class="sec-t" id="h-reclamos" tabindex="-1">Libro de reclamaciones</h1>
@@ -138,6 +140,6 @@
   <section class="view wrap" id="v-planificador" aria-labelledby="h-planificador" hidden></section>
   <section class="view" id="v-rendir" aria-label="Preguntas" hidden><div id="ru"></div></section>
 </main>
-<nav class="dock" id="dock" aria-label="Principal"><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10.500 12 4l7.500 6.500V20h-5v-5.500h-5V20h-5z"/></svg><span>Inicio</span></a><a id="dk-a" href="#materiales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700zM12 6.500v13"/></svg><span>Materiales</span></a><a class="u" href="#practicar"><i><svg class="mark" viewBox="0 0 89.5 99" aria-hidden="true"><path d="M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z"/></svg></i><span>Practicar</span></a><a href="#simulacros"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="m9 12.500 2 2 4-4.500"/></svg><span>Simulacros</span></a><a id="dk-b" href="#ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span>Ranking</span></a></nav>
+<nav class="dock" id="dock" aria-label="Principal"><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10.500 12 4l7.500 6.500V20h-5v-5.500h-5V20h-5z"/></svg><span>Inicio</span></a><a id="dk-a" href="#materiales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700zM12 6.500v13"/></svg><span>Materiales</span></a><a class="u" href="#formuverse"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.500 8V4.500H6l6.500 7.500L6 19.500h11.500V16"/></svg></i><span>FormuVerse</span></a><a href="#simulacros"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="m9 12.500 2 2 4-4.500"/></svg><span>Simulacros</span></a><a id="dk-b" href="#ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span>Ranking</span></a></nav>
 </body>
 </html>

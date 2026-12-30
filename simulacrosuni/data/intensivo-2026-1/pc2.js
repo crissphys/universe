@@ -109,7 +109,7 @@ export default {
         <p>Dato: masas atómicas: N = 14; O = 16</p>`,
       o: [R`\(\ce{N2}\)`, R`\(\ce{N2O}\)`, R`\(\ce{N2O3}\)`, R`\(\ce{N2O4}\)`, R`\(\ce{N2O5}\)`]},
     {q: R`La combustión de etano (\(\ce{C2H6}\)) produce \(\ce{H2O}\) y \(\ce{CO2}\). Se colocan en un recipiente de 5 L, un litro de etano medido a 25 °C y 745 torr, y 6 g de \(\ce{O2}\) gaseoso. La combustión se inicia mediante una chispa eléctrica. ¿Cuál será la presión (en atm) en el interior del recipiente a 150 °C?
-        <p>Dato: \(R=0{,}082\ \text{atm·L·mol}^{-1}\text{·K}^{-1}\)</p>`,
+        <p>Dato: \(R=0{,}082\ \text{atm}\cdot\text{L}\cdot\text{mol}^{-1}\cdot\text{K}^{-1}\)</p>`,
       o: ['0,95', '1,14', '1,72', '2,14', '2,58']},
     {q: R`Calcule la masa (en g) de iones plomo(II) que se pueden producir a partir de 0,01 g de PbS y 10 mL de \(\ce{HNO3}\) 10 M, según
         \[\ce{3PbS(s) + 8HNO3(ac) -> 3Pb(NO3)2(ac) + 3S(s) + 2NO(g) + 4H2O(l)}\]

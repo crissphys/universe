@@ -22,3 +22,4 @@
 .op-h { display: grid; gap: 2px; } .view .op-h label { color: var(--fg-2); font-size: 16px; } .op-h input { width: 100%; min-height: 64px; padding: 0; border: 0; background: none; color: var(--fg); font-size: min(44px, 12cqi); font-weight: 800; letter-spacing: -.02em; } .op-h input[type="date"] { min-height: 52px; font-size: min(28px, 7.5cqi); } .op-go { min-height: 56px; margin-top: 12px; font-size: 17px; }
 /* celular angosto o letra grande */
 @container (max-width: 335px) { .op-p.cua:not(:has(small)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .op-g a { padding: 14px; } .op-g h2 { font-size: 19px; } .op-m + b { font-size: 14px; } .op-p.tres { gap: 6px; } .op-p button { padding-inline: 2px; } .op-w a { font-size: 14px; } .op-p.num b { font-size: 24px; } .op-p.sie { grid-template-columns: repeat(4, 56px); justify-content: center; gap: 10px; } }
+.op-g a:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 118px; }

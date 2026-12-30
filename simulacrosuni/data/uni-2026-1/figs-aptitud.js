@@ -1,5 +1,5 @@
 // Figuras de Aptitud Académica (Admisión UNI 2026-1), dibujadas en SVG con los datos del cuadernillo.
-import { svg, path, thin, dash, poly, circle, rect, dot, text, it, at, arrow, hatched, square, pie, grid3, options, axes } from '../figkit.js?v=1';
+import { svg, path, thin, dash, poly, circle, rect, dot, text, it, at, arrow, hatched, square, pie, grid3, options, axes } from '../figkit.js?v=2';
 
 const pent = [[70, 20], [150, 20], [178, 96], [110, 148], [42, 96]];
 const boxes = [[4, 7, 33], [2, 5, 21], [2, 9, 'x'], [3, 6, 27]];
@@ -26,7 +26,7 @@ export default {
     phones.map(([s, a, b], i) => { const x = 68 + i * 82; return rect(x, 230 - a * 2.3, 26, a * 2.3, 'style="fill:#fff"') + hatched(x, 230 - a * 2.3, 26, a * 2.3) + rect(x + 26, 230 - b * 2.3, 26, b * 2.3, 'stroke-width="1.6" style="fill:#fff"') + text(x + 26, 250, s, { o: 17 }); }).join('') +
     hatched(130, 6, 16, 14, 5) + text(152, 19, 'Varones', { a: 'start', o: 17 }) + rect(240, 6, 16, 14, 'stroke-width="1.6"') + text(262, 19, 'Mujeres', { a: 'start', o: 17 })),
   h13: svg(304, 200, 'Cinco círculos divididos en cuatro partes: 3, 8, 6, 18; a, 10, 7, 13; b, 6, 12, 18; 6, c, 14, 16; d, 3, 9, 12.', quarters.map(q => quarter(...q)).join(''), 330),
-  h15: svg(420, 314, 'Estudiantes por sección. Mujeres y varones: A 20 y 10; B 15 y 15; C 10 y 20; total 45 y 45.',
+  h15: svg(420, '-6 0 426 314', 'Estudiantes por sección. Mujeres y varones: A 20 y 10; B 15 y 15; C 10 y 20; total 45 y 45.',
     text(230, 17, 'Estudiantes por sección', { b: 1, o: 17 }) + path('M58 30V250H410') + [10, 15, 20, 45, 50].map(v => dash(`M58 ${250 - v * 4.3}H404`)).join('') +
     [0, 10, 15, 20, 30, 40, 45, 50].map(v => thin(`M54 ${250 - v * 4.3}h4`) + text(49, 254.5 - v * 4.3 + .8, v, { a: 'end', o: 16 })).join('') +
     rooms.map(([s, a, b], i) => { const x = 74 + i * 84; return `<rect x="${x}" y="${250 - a * 4.3}" width="29" height="${a * 4.3}" fill="currentColor"/>` + rect(x + 29, 250 - b * 4.3, 29, b * 4.3, 'style="fill:#fff"') + hatched(x + 29, 250 - b * 4.3, 29, b * 4.3) + text(x + 29, 267, s, { o: 17 }); }).join('') +

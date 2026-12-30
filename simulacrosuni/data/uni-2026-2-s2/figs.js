@@ -14,7 +14,7 @@ export default {
 </svg>`,
 
   // 27: F, E y D colineales; A, B, C, D colineales
-  b27: `<svg viewBox="0 0 400 225" style="--w:400px" role="img" aria-label="Triángulo con base AD que contiene a B y C en ese orden. Desde E salen los segmentos EA, EB y EC; F, E y D están alineados, con F a la izquierda y arriba de E.">
+  b27: `<svg viewBox="0 -7 400 232" style="--w:400px" role="img" aria-label="Triángulo con base AD que contiene a B y C en ese orden. Desde E salen los segmentos EA, EB y EC; F, E y D están alineados, con F a la izquierda y arriba de E.">
   <g ${G}><path d="M25 200L380 189M80 13L380 189M25 200L165 62.9L153 197M165 62.9L224 194"/></g>
   <g fill="currentColor"><circle cx="80" cy="13" r="3.5"/><circle cx="165" cy="62.9" r="3.5"/><circle cx="153" cy="197" r="3.5"/><circle cx="224" cy="194" r="3.5"/><circle cx="380" cy="189" r="3.5"/></g>
   <g font-size="18"><text x="62" y="12">F</text><text x="158" y="54">E</text><text x="10" y="220">A</text><text x="146" y="220">B</text><text x="217" y="217">C</text><text x="372" y="212">D</text></g>

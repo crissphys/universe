@@ -1,5 +1,5 @@
 // Figuras de Aptitud Académica (Admisión UNI 2025-2), dibujadas en SVG con los datos del cuadernillo.
-import { svg, path, thin, dash, poly, circle, rect, dot, text, it, arrow, axes, hatched, options } from '../figkit.js?v=1';
+import { svg, path, thin, dash, poly, circle, rect, dot, text, it, arrow, axes, hatched, options } from '../figkit.js?v=2';
 
 // Bolitas: N = negra, H = con raya horizontal, V = con raya vertical; cada elemento es [columna, fila, tipo].
 const ball = (x, y, k) => (k === 'N' ? dot(x, y, 6) : circle(x, y, 5.4, 'stroke-width="1.3"') + thin(k === 'H' ? `M${x - 5.4} ${y}h10.8` : `M${x} ${y - 5.4}v10.8`));
@@ -39,7 +39,7 @@ export default {
     cell(24, 78, 28, 28, 'a') + cell(24, 106, 28, 28, 'b') + text(88, 111, '=', { o: 20 }) + cell(110, 78, 56, 28, 'a') + cell(110, 106, 56, 28, 'b') + text(188, 111, '=', { o: 20 }) + text(204, 111, '<tspan font-style="italic">a</tspan> − <tspan font-style="italic">b</tspan>;  <tspan font-style="italic">a, b</tspan> ∈ ℕ', { o: 18, a: 'start' })),
   h06b: svg(220, 136, 'E es una casilla de 2 por 2: arriba a la izquierda 1 y 4 separados por una línea vertical; arriba a la derecha 7 sobre 6; abajo a la izquierda 8 sobre 2; abajo a la derecha 5 y 3 separados por una línea vertical.',
     text(48, 74, '<tspan font-style="italic">E</tspan> =', { o: 20 }) + num(82, 6, 30, 60, 1) + num(112, 6, 30, 60, 4) + num(142, 6, 60, 30, 7) + num(142, 36, 60, 30, 6) + num(82, 66, 60, 30, 8) + num(82, 96, 60, 30, 2) + num(142, 66, 30, 60, 5) + num(172, 66, 30, 60, 3)),
-  h09: svg(410, 270, 'Respuesta de estudiantes. A: 300; B: 1100; C: 100; D: 600; E: 400.',
+  h09: svg(410, '-8 0 418 270', 'Respuesta de estudiantes. A: 300; B: 1100; C: 100; D: 600; E: 400.',
     path('M70 22V240H396') + [200, 400, 600, 800, 1000, 1200].map(v => thin(`M66 ${240 - v / 6}h4`) + text(63, 245 - v / 6, String(v).replace(/^1/, m => (v > 999 ? '1 ' : m)), { a: 'end', o: 15 })).join('') +
     bars.map(([s, v], i) => rect(92 + i * 62, 240 - v / 6, 34, v / 6, 'style="fill:#c9ccd3"') + text(109 + i * 62, 234 - v / 6, v > 999 ? '1 100' : v, { o: 16 }) + text(109 + i * 62, 260, s, { o: 17 })).join('') + text(310, 44, 'Respuesta de') + text(310, 62, 'estudiantes') + `<g transform="rotate(-90 7 130)">${text(7, 135, 'Número de estudiantes', { o: 16 })}</g>`),
   h15q: svg(400, 86, 'Cuatro trazos: una V sobre una raya horizontal, una L invertida hacia la izquierda, una sigma y una Z.',

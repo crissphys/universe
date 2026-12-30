@@ -113,11 +113,13 @@ async function choose({root, args: [eid, tid, sec, at], S, week, alive, paint, g
       <div class="dk-n" role="group" aria-label="Preguntas">${L.map((x, i) => `<button type="button" data-n="${i}" aria-label="Pregunta ${x.i + 1}">${x.i + 1}</button>`).join('')}</div>
       <div class="dk" tabindex="0" aria-label="Preguntas, desliza para pasar">${L.map(x => { const q = whole(x.d, x.i); return `<article class="dk-c"><div class="r rt-q">${bad ? `<p class="dk-x">${esc(examen(x.e, x.t).join(', '))}</p>` : ''}${q.h}${alternativas(q)}</div></article>`; }).join('')}</div>
       <div class="dk-b"><button class="btn" type="button" data-s></button><a class="btn ghost">Resolver</a></div>`, bad ? 'Las que fallaste' : 'Una pregunta');
-    const dk = $('.dk', root); draw(dk, [...new Set(L.map(x => x.d))]).then(() => document.fonts.ready).then(() => dk.isConnected && dk.querySelectorAll('.rt-q').forEach(cabe)); dk.scrollLeft = dk.children[cur].offsetLeft - dk.offsetLeft - (dk.clientWidth - dk.children[cur].clientWidth) / 2; mark();
+    const dk = $('.dk', root); draw(dk, [...new Set(L.map(x => x.d))]).then(() => document.fonts.ready).then(() => dk.isConnected && (dk.querySelectorAll('.rt-q').forEach(cabe), alto())); dk.scrollLeft = dk.children[cur].offsetLeft - dk.offsetLeft - (dk.clientWidth - dk.children[cur].clientWidth) / 2; mark();
     dk.onscroll = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const m = dk.scrollLeft + dk.clientWidth / 2, i = [...dk.children].findIndex(c => c.offsetLeft - dk.offsetLeft + c.offsetWidth > m); if (i >= 0 && i !== cur) { cur = i; mark(); } }); };
   };
+  // la baraja mide lo que la pregunta del centro: se lee completa bajando la página
+  const alto = () => { const dk = $('.dk', root); if (dk) dk.style.height = dk.children[cur].offsetHeight + 'px'; };
   function mark() {
-    const x = L[cur], id = `${x.e.id}/${x.t.id}`, nu = $('.dk-n', root); nu.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === cur)); const b = nu.children[cur]; nu.scrollTo({left: b.offsetLeft - nu.offsetLeft - nu.clientWidth / 2 + b.offsetWidth / 2, behavior: calm.matches ? 'auto' : 'smooth'});
+    alto(); const x = L[cur], id = `${x.e.id}/${x.t.id}`, nu = $('.dk-n', root); nu.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === cur)); const b = nu.children[cur]; nu.scrollTo({left: b.offsetLeft - nu.offsetLeft - nu.clientWidth / 2 + b.offsetWidth / 2, behavior: calm.matches ? 'auto' : 'smooth'});
     $('[data-s]', root).innerHTML = `${icon(I.send)}Retar con la ${x.i + 1}`; $('.dk-b a', root).href = `#reto1/${id}:${x.i + 1}`; if (!bad) swap(`#elegir/${id}/${encodeURIComponent(s)}/${x.i + 1}`);
   }
   const jump = i => { const dk = $('.dk', root), c = dk.children[i]; dk.scrollTo({left: c.offsetLeft - dk.offsetLeft - (dk.clientWidth - c.clientWidth) / 2, behavior: calm.matches || Math.abs(i - cur) > 3 ? 'auto' : 'smooth'}); };
