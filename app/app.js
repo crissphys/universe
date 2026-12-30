@@ -432,7 +432,7 @@ function show() {
   if (!first) { v.querySelector('h1')?.focus({preventScroll: true}); if (!calm.matches && !same && !RUN[to]) v.animate({opacity: [0, 1], translate: [back ? '-18px 0' : '18px 0', '0 0']}, {duration: 240, easing: 'cubic-bezier(.23,1,.32,1)'}); }
 }
 function go(hash, swap) { if (!swap) history.replaceState({...history.state, y: scrollY}, ''); history[swap ? 'replaceState' : 'pushState']({n: deep + (swap ? 0 : 1)}, '', hash || location.pathname + location.search); show(); }
-document.addEventListener('click', e => { if (e.target.closest('[data-retry]')) return show(); const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const h = a.getAttribute('href'), swap = !!a.closest('#ma-e') && parts().length > 2; if (h === (location.hash || '#')) scrollTo({top: 0, behavior: calm.matches ? 'auto' : 'smooth'}); else go(h === '#' ? '' : h, swap); });
+document.addEventListener('click', e => { if (e.target.closest('[data-retry]')) return show(); const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const h = a.getAttribute('href'), swap = !!a.closest('#ma-e') && parts().length > 2 || !!a.closest('#fo-cs'); if (h === (location.hash || '#')) scrollTo({top: 0, behavior: calm.matches ? 'auto' : 'smooth'}); else go(h === '#' ? '' : h, swap); });
 $('#back').onclick = () => deep ? history.back() : go('', true);
 history.scrollRestoration = 'manual'; addEventListener('popstate', show);
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (day !== lima()) { day = lima(); if (!RUN[at] && !EXT[at]) show(); } else home(); });

@@ -2,42 +2,71 @@
 import {CURSOS, curso, renglones} from './datos/formu/indice.js';
 import {draw} from './figura.js';
 import {anima} from './anima.js';
-import {index, search as seek} from './buscar.js';
+import {CLASES, indice, buscar} from './formu-buscar.js';
 import {math, latex as tex} from './rendir.js';
 import {$, esc, tabs, plural, num, calm, read, write, lead, search, icon} from './util.js';
 
 const HEART = '<path d="M12 20.300 4.600 13a4.800 4.800 0 0 1 0-6.900 4.900 4.900 0 0 1 6.900 0l.5.5.5-.5a4.900 4.900 0 0 1 6.900 0 4.800 4.800 0 0 1 0 6.900z"/>';
-const SAVED = 'formu_saved', LAST = 'formu_last', q = {t: ''}; let ix;
+const SAVED = 'formu_saved', LAST = 'formu_last';
 const rich = s => s.split(/(\$[^$]*\$(?: (?:°C|[kcm]?[gJLKmN]|mol|atm|u)(?![\wáéíóú/])[.,;:)]*|[.,;:)]*))/).map((p, i) => { if (i % 2 === 0) return esc(p); const [, m, e] = p.split('$'); return e[0] !== ' ' ? tex(e ? `${m}\\text{${e}}` : m) : m.length < 14 ? `<span class="nb">${tex(m)}${esc(e)}</span>` : tex(m) + esc(e); }).join(''); // el signo y la unidad no se separan de su número
 const bloque = s => renglones(s).map(([k, t]) => k === 'f' ? `<div class="ecu">${tex(t, true)}</div>` : `<p>${rich(t)}</p>`).join('');
 const url = (k, x) => `#formuverse/${k}/${x.id}`, dec = v => typeof v !== 'number' ? String(v).replace(/\d+\.\d+/g, x => dec(+x)) : String(v && Math.abs(v) < .1 ? +v.toPrecision(2) : +v.toFixed(2)).replace('.', ',').replace('-', '−');
 const first = F => typeof F === 'function' ? F() : F.f(F.s[3]);
 // En los datos, \\qquad separa fórmulas hermanas: cada una va en su renglón. Las anchas pasan a otra línea en un signo; si un trozo aún no cabe, se achica.
-const fit = root => { for (const e of root.querySelectorAll('.ecu')) { e.style.fontSize = ''; e.classList.remove('wr'); if (!e.clientWidth || e.scrollWidth <= e.clientWidth) continue; e.classList.add('wr'); const r = e.clientWidth / e.scrollWidth; if (r < 1) { const k = getComputedStyle(e).fontSize; e.style.fontSize = Math.max(.7, r * .97) * parseFloat(k) + 'px'; } } };
+// Se mide todo junto y se cambia todo junto: medir y cambiar de una en una obliga a recalcular la página cada vez.
+const fit = root => {
+  const l = [...root.querySelectorAll('.ecu')]; for (const e of l) { e.style.fontSize = ''; e.classList.remove('wr'); }
+  const w = l.filter(e => e.clientWidth && e.scrollWidth > e.clientWidth); for (const e of w) e.classList.add('wr');
+  const m = w.map(e => [e, e.clientWidth / e.scrollWidth, parseFloat(getComputedStyle(e).fontSize)]); for (const [e, r, k] of m) if (r < 1) e.style.fontSize = Math.max(.7, r * .97) * k + 'px';
+};
 const settle = root => { fit(root); document.fonts?.ready.then(() => root.isConnected && fit(root)); };
-const row = (k, n, x) => `<a href="${url(k, x)}"><span><b>${esc(x.t)}</b><small>${esc(n)}, ${plural(x.f.length || x.tb.length, x.f.length ? 'fórmula' : 'tabla', x.f.length ? 'fórmulas' : 'tablas')}</small></span></a>`;
-const card = (c, x) => { const F = c.figs[x.id] || c.figs[x.id + '.1'] || c.esc[x.id] && (() => c.esc[x.id][0](1, .6)); return `<a class="fc" href="${url(c.k, x)}"><span class="fc-t" aria-hidden="true">${F ? draw(first(F)) : x.f[0] ? `<span class="ecu">${tex(x.f[0][1].split('\\qquad')[0])}</span>` : ''}</span><b>${esc(x.t)}</b></a>`; };
+const row = (k, n, x) => `<a href="${url(k, x)}"><span><b>${esc(x.t)}</b><small>${esc(n)}, ${cuantas(x)}</small></span></a>`;
+const cuantas = x => plural(x.f.length || x.tb.length, x.f.length ? 'fórmula' : 'tabla', x.f.length ? 'fórmulas' : 'tablas');
+const card = (c, x) => { const F = c.figs[x.id] || c.figs[x.id + '.1'] || c.esc[x.id] && (() => c.esc[x.id][0](1, .6)); return `<a class="fc" href="${url(c.k, x)}"><span class="fc-t" aria-hidden="true">${F ? draw(first(F)) : x.f[0] ? `<span class="ecu">${tex(x.f[0][1].split('\\qquad')[0])}</span>` : ''}</span><b>${esc(x.t)}</b><small>${cuantas(x)}</small></a>`; };
+const PORTADA = {aritmetica: 'interes', algebra: 'cuadratica', geometria: 'rectangulo', trigonometria: 'circunferencia-t', fisica: 'parabolico', quimica: 'enlace', economia: 'demanda', razonamiento: 'relojes'}, busco = {}, grupo = {};
 
-async function home({root, alive, paint, element}) {
-  const [all] = await Promise.all([Promise.all(CURSOS.map(c => curso(c[0]))), math()]); if (!alive()) return;
-  const of = r => { const [k, id] = r.split('/'), c = all.find(c => c.k === k), x = c?.l.find(x => x.id === id); return x && [c, x]; };
-  ix ||= index(all.flatMap(c => c.l.map(x => ({t: x.t, c: c.n, m: x.g, k: x.k, d: x.f.map(f => f[0]).join(' '), key: c.k, x}))), {temas: [], cursos: {}});
-  const last = of(read(LAST, '')), sv = read(SAVED, []).map(of).filter(Boolean), total = all.reduce((s, c) => s + c.l.reduce((n, x) => n + x.f.length, 0), 0);
-  const list = () => {
-    const on = q.t.trim(), l = on ? seek(ix, q.t).slice(0, 30) : []; $('#fo-h', root).hidden = !!on;
-    $('#fo-r', root).innerHTML = !on ? '' : l.length ? `<nav class="tile rows" aria-label="Resultados">${l.map(i => row(i.key, i.c, i.x)).join('')}</nav>` : '<article class="tile"><p>No hay fórmulas con ese nombre. Prueba con el tema, como gases o triángulos.</p></article>';
+// Un resultado: el nombre y, si es fórmula o letra, cómo se escribe. Al tocarlo se abre la ficha en ese lugar.
+const hallado = i => `<a href="${url(i.k2, i.x)}${i.a && '/' + i.a}"${i.clase === 'letra' ? ' class="le"' : ''}>${i.clase === 'letra' ? `<i>${tex(i.f)}</i>` : ''}<span><b>${rich(i.n || i.x.t)}</b>${i.clase === 'formula' ? i.f.split('\\qquad').slice(0, 2).map(f => `<span class="ecu">${tex(f, true)}</span>`).join('') : ''}<small>${i.clase === 'tema' ? `${esc(i.c)}, ${cuantas(i.x)}` : `${esc(i.x.t)}, ${esc(i.c)}`}</small></span></a>`;
+// Buscador con resultados por clase. donde: '' en la portada o el curso. Lo escrito se recuerda al volver.
+function buscador(root, donde, cursos) {
+  const q = busco[donde] ||= {t: '', k: '', n: 40}, ix = indices[donde] ||= indice(cursos), R = $('#fo-r', root);
+  const list = foco => {
+    const on = q.t.trim(), l = on ? buscar(ix, on) : [], de = k => l.filter(i => i.clase === k), hay = CLASES.map(([k, n]) => [k, n, de(k)]).filter(c => c[2].length); $('#fo-h', root).hidden = !!on; if (!hay.some(c => c[0] === q.k)) q.k = '';
+    const filas = (n, l) => `<nav class="tile rows fo-l" aria-label="${n}">${l.map(hallado).join('')}</nav>`;
+    R.innerHTML = !on ? '' : !l.length ? `<article class="tile"><p>No encontramos “${esc(on)}”${donde ? ' en este curso' : ''}.</p>${donde ? '<button class="btn" type="button" data-todo>Buscar en todos los cursos</button>' : ''}</article>`
+      : `<div class="tabs" role="group" aria-label="Qué ver">${tabs([['', 'Todo'], ...hay.map(c => [c[0], c[1], c[2].length])], q.k)}</div>${hay.filter(c => !q.k || c[0] === q.k).map(([k, n, m]) => q.k ? filas(n, m.slice(0, q.n)) + (m.length > q.n ? '<button class="btn ghost" type="button" data-mas>Ver más</button>' : '') : `<div class="sub-r"><h2 class="sub">${n}</h2>${m.length > 3 ? `<button type="button" data-k="${k}">Ver ${m.length}</button>` : ''}</div>${filas(n, m.slice(0, 3))}`).join('')}`;
+    $('#fo-n', root).textContent = on ? plural(l.length, 'resultado', 'resultados') : ''; settle(R); const p = $('.tabs [aria-pressed="true"]', R); if (p) p.parentElement.scrollLeft = p.offsetLeft - 60; if (foco) p?.focus({preventScroll: true});
   };
-  paint(`<article class="tile gal"><div class="gal-t" data-w>${lead(num(total, 0), `fórmulas en ${all.reduce((s, c) => s + c.l.length, 0)} temas`)}</div></article>${search('fo-q', 'Busca una fórmula o un tema', q.t)}<div id="fo-r" aria-live="polite"></div>
-    <div id="fo-h">${last ? `<h2 class="sub">Sigue con</h2><nav class="tile rows" aria-label="Lo último que viste">${row(last[0].k, last[0].n, last[1])}</nav>` : ''}<h2 class="sub">Cursos</h2><nav class="els big" aria-label="Cursos">${all.map(c => element(c.n, '#formuverse/' + c.k, c.l.length)).join('')}</nav>${sv.length ? `<h2 class="sub">Guardadas</h2><nav class="tile rows" aria-label="Guardadas">${sv.map(([c, x]) => row(c.k, c.n, x)).join('')}</nav>` : ''}</div>`, 'FormuVerse');
-  root.oninput = e => { if (e.target.id === 'fo-q') { q.t = e.target.value; list(); } }; list();
+  let espera; const pon = t => { Object.assign(q, {t, k: '', n: 40}); clearTimeout(espera); list(); };
+  // busca al dejar de teclear, para no trabar un celular lento
+  root.oninput = e => { if (e.target.id !== 'fo-q') return; const t = e.target.value; clearTimeout(espera); espera = setTimeout(() => R.isConnected && pon(t), t.trim() ? 140 : 0); };
+  root.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return; if (b.dataset.q) { $('#fo-q', root).value = b.dataset.q; return pon(b.dataset.q); } if ('mas' in b.dataset) { q.n += 40; return list(); }
+    if ('todo' in b.dataset) { busco[''] = {t: q.t, k: '', n: 40}; return ir('#formuverse'); }
+    if (b.closest('#fo-r') && b.dataset.k != null) { q.k = b.dataset.k; q.n = 40; list(true); if (R.getBoundingClientRect().top < 0) R.scrollIntoView(); }
+    if (b.closest('#fo-g')) { grupo[donde] = b.dataset.k; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); root.querySelectorAll('.fg-s').forEach(s => { s.hidden = !!b.dataset.k && s.dataset.g !== b.dataset.k; }); }
+  }; list();
+}
+const indices = {}; let ir;
+const caja = (donde, ph) => `${search('fo-q', ph, busco[donde]?.t)}<p class="sr" id="fo-n" role="status"></p>`;
+
+async function home({root, alive, paint, EL, go}) {
+  const [all] = await Promise.all([Promise.all(CURSOS.map(c => curso(c[0]))), math()]); if (!alive()) return; ir = go;
+  const of = r => { const [k, id] = r.split('/'), c = all.find(c => c.k === k), x = c?.l.find(x => x.id === id); return x && [c, x]; }, son = c => c.l.reduce((n, x) => n + x.f.length, 0);
+  const last = of(read(LAST, '')), sv = read(SAVED, []).map(of).filter(Boolean);
+  paint(`${caja('', `Busca en ${num(all.reduce((s, c) => s + son(c), 0), 0)} fórmulas`)}<div id="fo-r"></div>
+    <div id="fo-h"><div class="tabs" role="group" aria-label="Ejemplos de búsqueda">${['PV=nRT', 'energía cinética', 'Pitágoras', 'pH'].map(t => `<button type="button" data-q="${t}">${t}</button>`).join('')}</div><h2 class="sub">Elige un curso</h2><nav class="cus" aria-label="Cursos">${all.map(c => `<a href="#formuverse/${c.k}" style="--h:${EL[c.n][1]}"><span aria-hidden="true">${draw(first(c.figs[PORTADA[c.k]]))}</span><b>${esc(c.n)}</b><small>${son(c)} fórmulas</small></a>`).join('')}</nav>${last ? `<h2 class="sub">Sigue con</h2><nav class="tile rows" aria-label="Lo último que viste">${row(last[0].k, last[0].n, last[1])}</nav>` : ''}${sv.length ? `<h2 class="sub">Guardadas</h2><nav class="tile rows" aria-label="Guardadas">${sv.map(([c, x]) => row(c.k, c.n, x)).join('')}</nav>` : ''}</div>`, 'FormuVerse');
+  buscador(root, '', all);
 }
 
-async function lista({root, args: [k], alive, paint}) {
-  const [c] = await Promise.all([curso(k), math()]); if (!alive()) return;
-  paint([...new Set(c.l.map(x => x.g))].map(g => `<section class="fg-s"><h2 class="sub">${esc(g)}</h2><div class="fcs">${c.l.filter(x => x.g === g).map(x => card(c, x)).join('')}</div></section>`).join(''), c.n); settle(root);
+async function lista({root, args: [k], alive, paint, element, go}) {
+  const [c] = await Promise.all([curso(k), math()]); if (!alive()) return; ir = go;
+  const gs = [...new Set(c.l.map(x => x.g))], on = grupo[k] || '';
+  paint(`<nav class="els" id="fo-cs" aria-label="Cambiar de curso">${CURSOS.map(([u, n]) => element(n, '#formuverse/' + u, null, u === k)).join('')}</nav>${caja(k, `Busca en ${c.n}`)}<div id="fo-r"></div><div id="fo-h"><div class="tabs" id="fo-g" role="group" aria-label="Partes del curso">${tabs([['', 'Todo'], ...gs.map(g => [g, g])], on)}</div>${gs.map(g => `<section class="fg-s" data-g="${esc(g)}"${on && on !== g ? ' hidden' : ''}><h2 class="sub">${esc(g)}</h2><div class="fcs">${c.l.filter(x => x.g === g).map(x => card(c, x)).join('')}</div></section>`).join('')}</div>`, c.n);
+  const e = $('#fo-cs [aria-current]', root); e.parentElement.scrollLeft = e.offsetLeft - (e.parentElement.clientWidth - e.offsetWidth) / 2; buscador(root, k, [c]); settle(root);
 }
 
-async function ficha({root, args: [k, id], alive, paint, go, did}) {
+async function ficha({root, args: [k, id, en = ''], alive, paint, go, did}) {
   const [c] = await Promise.all([curso(k), math()]); if (!alive()) return;
   const i = c.l.findIndex(x => x.id === id), x = c.l[i]; if (!x) return go('#formuverse/' + k, true); write(LAST, `${k}/${id}`);
   const F = c.figs[id], s = F?.s, me = `${k}/${id}`, saved = () => read(SAVED, []), at = x.d.map(() => 1); let v = s?.[3], A;
@@ -65,7 +94,7 @@ async function ficha({root, args: [k, id], alive, paint, go, did}) {
   paint(`<article class="tile gal fh">${F ? `<div id="fo-f">${s ? '' : draw(F(), 99, x.t)}</div>${ctl}${F.out ? '<dl class="fo" id="fo-o" aria-live="off"></dl>' : ''}` : ''}<div class="acts">${x.e.length ? '<button class="btn" type="button" data-a="conc">Ver conceptos</button>' : ''}${x.d.length ? `<button class="btn${x.e.length ? ' ghost' : ''}" type="button" data-a="demo">Ver demostración</button>` : ''}<button class="btn ghost fo-s" type="button" data-a="save" aria-label="Guardar" aria-pressed="${saved().includes(me)}">${icon(HEART)}</button></div></article><article class="tile fs"><div class="fw">${bloque(x.w)}</div>${x.f.slice(0, 3).map(fila).join('')}</article>`, x.t);
   // Primero lo que se ve; lo demás entra por partes para que abrir un tema no congele un celular lento
   const mas = h => root.insertAdjacentHTML('beforeend', h);
-  const partes = [...x.f.slice(3).map((f, j) => () => { $('.fs', root).insertAdjacentHTML('beforeend', fila(f, j + 3)); mueve(); }), ...[() => x.v.length ? `<article class="tile"><h2>Qué es cada letra</h2><dl class="fv">${x.v.map(([a, b, u]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}${u ? ` <small>${rich(u)}</small>` : ''}</dd></div>`).join('')}</dl></article>` : '', ...x.tb.map(b => () => (`<article class="tile"><h2>${rich(b.t)}</h2><div class="ft" tabindex="0" role="region" aria-label="${esc(b.t.replace(/\$/g, ''))}"><table><thead><tr>${b.c.map(t => `<th scope="col">${rich(t)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map(t => `<td>${rich(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>`))].map(f => () => mas(f())),
+  const partes = [...x.f.slice(3).map((f, j) => () => { $('.fs', root).insertAdjacentHTML('beforeend', fila(f, j + 3)); mueve(); }), ...[() => x.v.length ? `<article class="tile" id="fo-v"><h2>Qué es cada letra</h2><dl class="fv">${x.v.map(([a, b, u]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}${u ? ` <small>${rich(u)}</small>` : ''}</dd></div>`).join('')}</dl></article>` : '', ...x.tb.map((b, j) => () => (`<article class="tile" id="fo-t${j}"><h2>${rich(b.t)}</h2><div class="ft" tabindex="0" role="region" aria-label="${esc(b.t.replace(/\$/g, ''))}"><table><thead><tr>${b.c.map(t => `<th scope="col">${rich(t)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map(t => `<td>${rich(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>`))].map(f => () => mas(f())),
     ...x.e.map((d, j) => () => { mas(escena(d, j)); estep(j); }), () => mas(x.p ? `<article class="tile fe"><h2>Por qué pensarlo así</h2>${bloque(x.p)}</article>` : ''), ...x.d.map((d, j) => () => { mas(demo(d, j)); step(j); }),
     () => mas(`${x.o ? `<article class="tile fn"><h2>Ten cuidado</h2><p>${rich(x.o)}</p></article>` : ''}${x.h ? `<article class="tile"><h2>Historia</h2><p>${rich(x.h)}</p></article>` : ''}<nav class="tile rows" aria-label="Más de ${esc(c.n)}">${near(-1)}${near(1)}</nav>`)];
   if (s && F.out) { const o = $('#fo-o', root); let h = 0; for (let i = 0; i <= 12; i++) { say(s[6]?.length ? s[6][i % s[6].length] : s[5] ? s[1] + i % (s[2] - s[1] + 1) : s[1] + (s[2] - s[1]) * i / 12); h = Math.max(h, o.offsetHeight); } o.style.minHeight = h + 'px'; } // alto fijo para que nada salte
@@ -82,5 +111,7 @@ async function ficha({root, args: [k, id], alive, paint, go, did}) {
     if (a === 'next') { at[j] = at[j] === x.d[j].s.length ? 1 : at[j] + 1; step(j); if (at[j] === x.d[j].s.length) did(); }
   };
   const listo = (async () => { while (partes.length) { await new Promise(r => setTimeout(r)); if (!alive()) return; const t = performance.now(); do partes.shift()(); while (partes.length && performance.now() - t < 12); } settle(root); })(); await listo;
+  // Se llegó desde el buscador: la página abre en lo que se buscó y lo marca
+  const meta = alive() && (/^f\d+$/.test(en) ? root.querySelectorAll('.fr')[+en.slice(1)] : /^([edt]\d+|v)$/.test(en) && $('#fo-' + en, root)); if (meta) { meta.classList.add('aqui'); meta.scrollIntoView({block: 'start', behavior: 'instant'}); }
 }
 export const screens = {formuverse: x => { const [k, id] = x.args; return !CURSOS.some(c => c[0] === k) ? home(x) : id ? ficha(x) : lista(x); }};
