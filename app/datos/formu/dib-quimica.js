@@ -78,3 +78,17 @@ const celda = (w, r, q, m, t, b = 'a') => D([-r, -r - .6, w + r + .6, 4 + r], `$
 dib.liquidos[0] = celda(4, 2, 0, '0,0 4,0', 'dot 2,0; txt 1,0 "r" n #t; txt 3,0 "r" n #t');
 dib.liquidos[1] = celda(5.657, 1.732, 1, '0,0 5.657,4', 'txt 2.6,2.75 "4r" #t', '√2 · a');
 dib.liquidos[2] = celda(4, 1.414, 1, '0,0 4,4', 'txt 1.55,2.6 "4r" #t');
+// Leyes que se enuncian aparte
+Object.assign(dib.materia, {4: D([-.6, -.9, 6.6, 1.5], `seg 0,0 6,0; poly 3,0 2.6,-.8 3.4,-.8; fill 3,0 2.6,-.8 3.4,-.8 #t; ${caja(.2, 0, .8, .8, '#a')}; ${caja(1, 0, .8, .8, '#b')}; ${caja(4.2, 0, 1.6, .8, '#c')}; txt 1,.8 "reactivos" n; txt 5,.8 "producto" n`, {h: 150})});
+Object.assign(dib.gases, {13: D([-.2, -.6, 6.2, 2.1], `${gas(0, 2.4, Array(6).fill('#a'))}; ${gas(3.6, 2.4, Array(6).fill('#b'))}; txt 1.2,0 "V, O_2" s #a; txt 4.8,0 "V, CO_2" s #b; txt 3,1 "="`, {h: 160})});
+Object.assign(dib.estequiometria, {6: D([0, -.5, 7.4, 3.2], `${caja(0, 1.7, .7, 1, '#a')}; ${caja(.7, 1.7, 2.8, 1, '#b')}; ${caja(0, 0, 1.4, 1, '#a')}; ${caja(1.4, 0, 5.6, 1, '#b')}; txt .35,2.7 "1 g H" n #a; txt 2.1,2.2 "8 g O"; txt .7,0 "2 g H" s #a; txt 4.2,.5 "16 g O"; txt 5.4,2.2 "agua: siempre 1 a 8"`, {h: 150})});
+Object.assign(dib.coligativas, {3: G([-.4, -.5, 4.6, 4.2], 'axes "x_{ste}" P; seg 0,0 4,3.4 #a; seg 4,0 4,3.4 ~; seg 0,3.4 4,3.4 ~; seg 2.4,0 2.4,2.04 ~; seg 0,2.04 2.4,2.04 ~; dot 4,3.4 2.4,2.04; txt 4,0 "1" s; txt -.12,3.4 "P°" w; txt 0,2.04 "P" w #a', {}, {h: 190, pad: 34})});
+Object.assign(dib.cinetica, {6: D([-.2, -.7, 5.2, 4.6], `${[1, 2, 4, 8].map((v, i) => `${caja(1.3 * i, 0, .9, v / 2, i ? '#a' : '#b')}; txt ${1.3 * i + .45},${v / 2} "${v}v" n; txt ${1.3 * i + .45},0 "${i ? `+${i}0 °{C }` : 'T'}" s`).join('; ')}`, {h: 200})});
+Object.assign(dib.acidos, {11: G([-.4, -.5, 5, 4], 'axes "C_0" α; curve g .2 4.6 #a; dot .5,2.4 3.6,.894; txt .7,2.6 "diluida" e; txt 3.6,1 "concentrada" n', {g: x => 1.697 / Math.sqrt(x)}, {h: 180})});
+Object.assign(dib.termoquimica, {9: D([-2.6, -.8, 5, 2.2], `${caja(0, 0, 2.4, 1.6, '#a')}; txt 1.2,.8 "ΔU"; vec -1.8,.8 -.1,.8 "q" #b; vec 4.2,.8 2.5,.8 "w" - #c; txt 1.2,0 "sistema" s`, {h: 150})});
+Object.assign(dib.cuantica, {
+  9: D([-.6, -.2, 5.4, 5.8], [['1s', 0], ['2s', 1.3], ['2p', 1.9], ['3s', 2.8], ['3p', 3.4], ['4s', 4.2], ['3d', 4.8]].map(([t, y], i) => `seg ${t[1] === 's' ? 1 : t[1] === 'p' ? 2.4 : 3.8},${y} ${t[1] === 's' ? 2 : t[1] === 'p' ? 3.4 : 4.8},${y} #a; txt ${t[1] === 's' ? 1 : t[1] === 'p' ? 3.4 : 4.8},${y} "${t}" ${t[1] === 's' ? 'w' : 'e'}`).join('; ') + '; vec -.3,0 -.3,5.2 #t; txt -.3,5.2 "E" n #t', {h: 250}),
+  11: D([-.2, -.7, 5, 1.3], `${casillas(0, 0, 1, 2)}; txt .5,0 "sí" s #a; ${casillas(3.4, 0, 1)}; vec 3.72,.15 3.72,.85 #b; vec 4.08,.15 4.08,.85 #b; txt 3.9,0 "no" s #b`, {h: 130}),
+  12: D([-.2, -.7, 8, 1.3], `${casillas(0, 0, 3, 3)}; txt 1.5,0 "sí" s #a; ${casillas(4.6, 0, 3)}; vec 4.92,.15 4.92,.85 #b; vec 5.28,.85 5.28,.15 #b; vec 5.92,.15 5.92,.85 #b; txt 6.1,0 "no" s #b`, {h: 120}),
+});
+dib.equilibrio[9] = D([-.4, -1, 7.4, 2.6], `${caja(0, 0, 2.6, .9, '#a')}; ${caja(4.4, 0, 2.6, .9, '#b')}; txt 1.3,.45 "reactivos"; txt 5.7,.45 "productos"; vec 1.3,2.3 1.3,1 "agregas" - #a; vec 2.8,.6 4.2,.6 #t; txt 3.5,0 "se desplaza" s #t`, {h: 160});

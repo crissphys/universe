@@ -4,6 +4,8 @@ import {readFileSync, existsSync} from 'node:fs';
 import {CURSOS, leer, renglones} from '../app/datos/formu/indice.js';
 import {draw} from '../app/figura.js';
 import {CONCEPTOS} from '../app/datos/formu/conceptos.js';
+import {LEYES} from '../app/datos/formu/leyes.js';
+const leidas = new Set();
 const load = f => { const m = {exports: {}}; new Function('module', 'exports', 'require', readFileSync(new URL('../app/lib/katex/' + f, import.meta.url), 'utf8'))(m, m.exports, () => katex); return m.exports; };
 let katex; katex = load('katex.min.js'); load('mhchem.min.js');
 export const MACROS = {'\\sen': '\\operatorname{sen}', '\\arcsen': '\\operatorname{arcsen}', '\\arccot': '\\operatorname{arccot}'};
@@ -23,6 +25,7 @@ for (const [k] of CURSOS) {
     if (x.p) text(x.p, at); if (x.e.length !== (esc[x.id]?.length || 0)) err(at, 'preguntas y escenas no coinciden', x.e.length, esc[x.id]?.length);
     x.e.forEach((d, i) => { total[6]++; if (d.s.length < 3) err(at, 'explicación incompleta', d.t); for (const s of [d.t, ...d.s]) { text(s, at); for (const [k, t] of renglones(s)) if (!t.trim() || k === 't' && t.split('$').length % 2 === 0) err(at, 'renglón mal cortado', t); }
       const F = esc[x.id]?.[i], altos = new Set(); if (F) for (let n = 0; n < d.s.length; n++) for (let u = 0; u <= 1; u += .125) { fig(0, F(n, u), 99, `${at} escena ${i} paso ${n}`); altos.add(draw(F(n, u), -1)); } if (altos.size > 1) err(at, 'la escena cambia de alto', i, ...altos); });
+    x.f.forEach(([n], j) => { const q = LEYES[`${x.id}/${j}`]; if (!q) return; leidas.add(`${x.id}/${j}`); q.forEach(s => text(s, `${at} ley ${j}`)); if (!q[1]?.endsWith('.')) err(at, 'enunciado sin cerrar', n); if (['fisica', 'quimica', 'economia', 'geometria'].includes(k) && !dib[x.id]?.[j]) err(at, 'ley sin dibujo', n); });
     const F = figs[x.id]; if (F) { used.add(x.id); if (typeof F === 'function') fig(0, F(), 99, at); else { const [, a, b, v, , o] = F.s, st = Math.max(1, (b - a) / 40); if (v < a || v > b) err(at, 'valor inicial'); if (o && o.length !== b - a + 1) err(at, 'opciones'); for (let t = a; t <= b; t += b - a <= 40 ? (Number.isInteger(a) && Number.isInteger(b) ? 1 : (b - a) / 20) : st) { fig(0, F.f(t), 99, `${at} t=${t}`); F.out?.(t).forEach(q => { if (typeof q[1] === 'number' && !Number.isFinite(q[1])) err(at, 'valor', t, q); }); } } }
     for (const j in dib[x.id] || {}) { if (!x.f[j]) err(at, 'dibujo sin fórmula', j); total[5]++; { const q = dib[x.id][j]; for (const u of typeof q === 'function' ? [0, .25, .5, .75, 1] : [0]) fig(0, typeof q === 'function' ? q(u) : q, 99, `${at} fórmula ${j}`); } } used.add('=' + x.id);
     if (x.f.length && !F && !figs[x.id + '.1'] && !x.tb.length) total[4]++;
@@ -33,4 +36,5 @@ for (const [k] of CURSOS) {
   for (const f of Object.keys(dib)) if (!used.has('=' + f)) err(k, 'dibujo sin ficha', f);
   for (const f of Object.keys(figs)) if (!used.has(f)) err(k, 'figura sin ficha', f);
 }
+if (!only.length) for (const q of Object.keys(LEYES)) if (!leidas.has(q)) err('ley sin fórmula', q);
 console.log(`${total[0]} fichas, ${total[1]} fórmulas, ${total[3]} demostraciones con dibujo, ${total[7] || 0} de una fórmula, ${total[6]} explicaciones, ${total[2]} dibujos, ${total[5]} de una sola fórmula; ${total[4]} fichas sin figura ni tabla; ${bad} errores`); process.exitCode = bad ? 1 : 0;

@@ -1,5 +1,6 @@
 // Buscador de FormuVerse: temas, fórmulas (por su nombre o escritas), conceptos, demostraciones, tablas y letras. Prueba: tools/test-app-formu-buscar.mjs
 import {index, search} from './buscar.js';
+import {LEYES} from './datos/formu/leyes.js';
 export const CLASES = [['tema', 'Temas'], ['formula', 'Fórmulas'], ['concepto', 'Conceptos'], ['demo', 'Demostraciones'], ['tabla', 'Tablas'], ['letra', 'Letras']];
 const GRIEGO = {alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', varepsilon: 'ε', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', omega: 'ω', Omega: 'Ω', phi: 'φ', varphi: 'φ', Phi: 'Φ', eta: 'η', sum: 'Σ', pm: '±', le: '≤', ge: '≥', ne: '≠', approx: '≈', cdot: '', times: '', left: '', right: '', dots: '', circ: '°', to: '→', Rightarrow: '→'};
 const sinTex = s => String(s || '').replace(/\$[^$]*\$/g, ' ');
@@ -14,7 +15,7 @@ export function indice(cursos) {
   for (const c of cursos) for (const x of c.l) {
     const add = (clase, a, t, d, o) => l.push({clase, a, t: sinTex(t), c: c.n, m: clase === 'tema' ? x.g : x.t, d, k2: c.k, x, ...o});
     add('tema', '', x.t, [x.k, x.h].map(sinTex).join(' '));
-    x.f.forEach(([n, f, cond], j) => add('formula', 'f' + j, n, sinTex(cond), {n, f, p: f.split('\\qquad').map(plano)}));
+    x.f.forEach(([n, f, cond], j) => { const e = LEYES[`${x.id}/${j}`]; add('formula', 'f' + j, e?.[0] || n, sinTex(`${n} ${cond || ''} ${e?.[1] || ''}`), {n: e?.[0] || n, f, p: f.split('\\qquad').map(plano)}); });
     x.e.forEach((e, j) => add('concepto', 'e' + j, e.t, '', {n: e.t})); x.d.forEach((e, j) => add('demo', 'd' + j, e.t, '', {n: e.t}));
     x.tb.forEach((b, j) => add('tabla', 't' + j, b.t, sinTex([...b.c, ...b.r.flat()].join(' ')), {n: b.t}));
     for (const [s, n, u] of x.v) { const id = plano(s) + n.toLowerCase(); if (!ya.has(id)) { ya.add(id); add('letra', 'v', n, s.replace(/[^a-zA-Z]+/g, ' '), {n, f: s, u, p: [plano(s)]}); } }

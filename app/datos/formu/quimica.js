@@ -314,6 +314,8 @@ d: Números cuánticos del último electrón :: En el oxígeno son $n=2$, $\ell=
 1: Hund: primero entra uno en cada orbital, con el mismo espín. Los tres primeros ocupan $-1$, $0$ y $+1$ con $m_s=+\frac12$.
 1: El cuarto ya no encuentra orbital vacío. Vuelve al primero, $m_\ell=-1$, y por Pauli su espín es el contrario: $m_s=-\frac12$.
 1: Que se empiece por $-1$ y por $+\frac12$ es un acuerdo. Lo que sí es físico es que quedan dos electrones sin pareja: por eso el oxígeno es atraído por un imán.
+f: Principio de exclusión de Pauli :: (n,\ \ell,\ m_\ell,\ m_s)_1\ne(n,\ \ell,\ m_\ell,\ m_s)_2 :: Dos electrones cualesquiera de un mismo átomo
+f: Regla de Hund :: \begin{array}{ccc}\uparrow&\uparrow&\uparrow\\\hline p_x&p_y&p_z\end{array} :: Tres electrones en un subnivel $p$
 
 # nuclear :: Química nuclear :: radiactividad alfa beta gamma vida media semidesintegración fisión fusión defecto de masa
 w: En una ecuación nuclear se conservan la suma de $A$ y la suma de $Z$. $T$ es el tiempo de vida media.
@@ -1196,6 +1198,7 @@ d: Calcular las cantidades en el equilibrio :: En $\text{H}_2+\text{I}_2\rightle
 1: Despejamos: $2x=7-7x$, de donde $x=\frac79\approx0{,}78$.
 1: $[\text{HI}]=2x\approx1{,}56$ y quedan $0{,}22$ mol/L de cada reactivo.
 1: Comprobamos: $\frac{1{,}556^2}{0{,}222^2}\approx49$. Como $K$ es mayor que $1$, hay más producto que reactivo.
+f: Principio de Le Châtelier :: Q<K\ \Rightarrow\ \text{va a los productos}\qquad Q>K\ \Rightarrow\ \text{va a los reactivos}
 
 # acidos :: Ácidos, bases y pH :: pOH hidrógeno hidróxido fuerte débil constante de acidez brönsted lowry arrhenius lewis neutralización indicadores buffer
 w: Soluciones acuosas diluidas a $25$ °C. $[H^+]$ representa a $[H_3O^+]$, en mol/L.

@@ -83,3 +83,9 @@ export const dib = {
     0: D(b, `${e}; ${l(1.6, '~ #b')}; ${l(3, '~ #b')}; ${l(4.56, '#b')}; txt 4.4,1.1 "z" #b; dot 3.2,2`, {h: 200}), 1: D(b, `${e}; txt 1.7,1.2 "R"`, {h: 190}), 2: D(b, `${e}; ball 0,0 6 #b; ball 4,0 6 #b; ball 3.2,2 6 #b; ball 1.4,3 6 #b; ball 0,2.6 6 #b; txt 1.7,1.2 "R"`, {h: 190}),
     3: G([-.6, -.12, 11, 1.1], `axes n ""; ${each(10, i => `ball ${i + 1},${z([1 / (i + 1)])} 4 #a; ball ${i + 1},${z([.6 ** (i + 1)])} 4 #b`)}; txt 3.4,.55 "1/n" #a; txt 6,-.02 "q^n" s #b`, {}, {h: 170}), 5: G([-.6, 1.6, 13, 2.9], `axes n ""; ${each(12, i => `ball ${i + 1},${((1 + 1 / (i + 1)) ** (i + 1)).toFixed(3)} 4 #a`)}; seg 0,2.718 13,2.718 ~ #b; txt 0,2.718 "e^a" w #b; txt 9,2.1 "a = 1"`, {}, {h: 170, pad: 32})}; })(),
 };
+// Teoremas que se enuncian aparte
+Object.assign(dib.division ||= {}, {
+  2: G([-.5, -.6, 5, 4], 'axes; curve g .1 4.7 #a; seg 3,0 3,1.375 ~; seg 0,1.375 3,1.375 ~; dot 3,1.375; txt 3,0 "a" s; txt 0,1.375 "R" w #b; txt 4.3,3.2 "P(x)" w #a', {g: x => .25 * (x - .5) * (x - 2) * (x - 4) + 2}, {h: 190, pad: 32}),
+  3: G([-.5, -1.4, 5, 3], 'axes; curve g 0 4.4 #a; dot 2.4,0; txt 2.5,0 "a" se; txt 3.7,1.9 "P(x)" w #a', {g: x => .3 * (x - 2.4) * (.6 * x + 1)}, {h: 180}),
+});
+Object.assign(dib.superior ||= {}, {13: G([-.5, -1.6, 5, 2.6], 'axes; curve g .4 4.2 #a; seg .8,0 .8,-.71 ~; seg 4,0 4,1.632 ~; dot .8,-.71 4,1.632; ball 2.4,0 6 #b; txt .8,0 "a" n; txt 4,0 "b" s; txt 2.4,0 "raíz" se #b', {g: x => .3 * (x - 2.4) * (.6 * x + 1)}, {h: 190})});

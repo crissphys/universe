@@ -1,6 +1,7 @@
 // FormuVerse: todas las fórmulas por curso, con figura, condiciones, demostración paso a paso e historia.
 import {CURSOS, curso, renglones} from './datos/formu/indice.js';
 import {CONCEPTOS, concepto, letras} from './datos/formu/conceptos.js';
+import {LEYES} from './datos/formu/leyes.js';
 import {draw} from './figura.js';
 import {anima} from './anima.js';
 import {CLASES, indice, buscar} from './formu-buscar.js';
@@ -116,7 +117,7 @@ async function ficha({root, args: [k, id, en = ''], alive, paint, go, did, EL}) 
   const near = d => c.l[i + d] ? `<a href="${url(k, c.l[i + d])}"><span><small>${d < 0 ? 'Anterior' : 'Siguiente'}</small><b>${esc(c.l[i + d].t)}</b></span></a>` : '';
   // Cada fórmula abre su propia demostración. Se escribe al abrirla: un tema tiene muchas y armarlas todas de golpe traba un celular lento.
   const prueba = (q, j) => !q ? '' : q.k === '>' ? `<button class="pr-b" type="button" data-a="ir" data-n="${q.s}">${icon(LAPIZ)}<b>Ver demostración</b><small>${plural(x.d[q.s].s.length, 'paso', 'pasos')} con dibujo</small></button>` : `<details class="pr" data-j="${j}"><summary>${icon(q.k === '=' ? DUDA : LAPIZ)}<b><span>${q.k === '=' ? 'Ver qué significa' : 'Ver demostración'}</span><span>Ocultar</span></b>${q.k === '=' ? '' : `<small>${plural(q.s.length, 'paso', 'pasos')}</small>`}</summary></details>`;
-  const fila = ([n, l, cond], j) => `<div class="fr"><h3>${rich(n)}</h3>${typeof c.dib[id]?.[j] === 'function' ? `<div class="fa" data-f="${j}"></div>` : c.dib[id]?.[j] ? draw(c.dib[id][j], 99, n.replace(/\$/g, '')) : ''}${l.split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('')}${cond ? `<p>${rich(cond)}</p>` : ''}${prueba(x.q[j], j)}</div>`;
+  const fila = ([n, l, cond], j) => `<div class="fr${LEYES[`${id}/${j}`] ? ' le' : ''}"><h3>${rich(LEYES[`${id}/${j}`]?.[0] || n)}</h3>${LEYES[`${id}/${j}`] ? `<p class="ley-e">${rich(LEYES[`${id}/${j}`][1])}</p>` : ''}${typeof c.dib[id]?.[j] === 'function' ? `<div class="fa" data-f="${j}"></div>` : c.dib[id]?.[j] ? draw(c.dib[id][j], 99, n.replace(/\$/g, '')) : ''}${l.split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('')}${cond ? `<p>${rich(cond)}</p>` : ''}${prueba(x.q[j], j)}</div>`;
   const mueve = () => { for (const e of root.querySelectorAll('.fa:empty')) { const j = +e.dataset.f; vivo(e, c.dib[id][j], x.f[j][0].replace(/\$/g, ''), c.dib[id][j]); } };
   paint(`<article class="tile gal fh">${F ? `<div id="fo-f">${s ? '' : draw(F(), 99, x.t)}</div>${ctl}${F.out ? '<dl class="fo" id="fo-o" aria-live="off"></dl>' : ''}` : ''}<div class="acts">${x.e.length ? '<button class="btn" type="button" data-a="conc">Ver conceptos</button>' : ''}${x.d.length ? `<button class="btn${x.e.length ? ' ghost' : ''}" type="button" data-a="demo">Ver demostración</button>` : ''}<button class="btn ghost fo-s" type="button" data-a="save" aria-label="Guardar" aria-pressed="${saved().includes(me)}">${icon(HEART)}</button></div></article><article class="tile fs"><div class="fw">${bloque(x.w)}</div>${x.f.slice(0, 3).map(fila).join('')}</article>`, x.t);
   // Primero lo que se ve; lo demás entra por partes para que abrir un tema no congele un celular lento
