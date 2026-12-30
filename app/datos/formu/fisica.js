@@ -11,6 +11,19 @@ f: Producto y cociente :: [AB]=[A][B]\qquad\left[\frac AB\right]=\frac{[A]}{[B]}
 f: Potencia :: [A^n]=[A]^n :: $n$ es un número
 f: Homogeneidad :: A=B+C\ \Rightarrow\ [A]=[B]=[C]
 f: Exponentes :: \text{en }k^{x}:\ [x]=1
+v: A, B, C :: magnitudes cualesquiera
+v: F :: fuerza :: N
+v: M, L, T :: dimensión de la masa, de la longitud y del tiempo
+v: m, m_1, m_2 :: masas :: kg
+v: a, g :: aceleración :: m/s²
+v: W :: trabajo o energía :: J
+v: P :: potencia, o presión cuando es fuerza entre área
+v: \rho :: densidad :: kg/m³
+v: G :: constante de gravitación
+v: r :: distancia :: m
+v: k :: número sin unidad
+v: V, I, q :: voltaje, corriente y carga eléctrica
+v: x, y, z :: exponentes que se buscan
 t: Fórmulas dimensionales :: Magnitud :: Dimensión :: Unidad SI
 -: velocidad :: $LT^{-1}$ :: m/s
 -: aceleración :: $LT^{-2}$ :: m/s²
@@ -56,6 +69,15 @@ f: Producto vectorial :: \vec A\times\vec B=\begin{vmatrix}\hat i&\hat j&\hat k\
 f: Perpendiculares :: \vec A\cdot\vec B=0 :: Vectores no nulos
 f: Paralelos :: \vec A\times\vec B=\vec0
 f: Teorema de Lamy :: \frac{A}{\sen\alpha}=\frac{B}{\sen\beta}=\frac{C}{\sen\gamma} :: Tres vectores coplanares de suma nula. $\alpha$ es el ángulo entre los otros dos, igual para $\beta$ y $\gamma$
+v: A, B, C :: módulos de los vectores $\vec A$, $\vec B$ y $\vec C$
+v: R :: módulo de la resultante
+v: D :: módulo de la diferencia
+v: \theta :: ángulo entre $\vec A$ y $\vec B$
+v: A_x, A_y, A_z :: componentes de $\vec A$
+v: B_x, B_y, B_z :: componentes de $\vec B$
+v: \alpha, \beta, \gamma :: ángulos con los ejes, o frente a cada vector en el teorema de Lamy
+v: A_B :: proyección de $\vec A$ sobre $\vec B$
+v: R_x, R_y :: componentes de la resultante
 d: Módulo de la resultante :: $R^2=A^2+B^2+2AB\cos\theta$.
 1: Dibujamos los dos vectores desde un mismo punto, separados un ángulo $\theta$.
 1: Completamos el paralelogramo. La resultante es la diagonal que sale del origen común.
@@ -82,6 +104,13 @@ v: v :: velocidad final :: m/s
 v: a :: aceleración :: m/s²
 v: d :: desplazamiento :: m
 v: t :: tiempo :: s
+v: v_1, v_2 :: velocidades de cada móvil o de cada tramo :: m/s
+v: v_m :: velocidad media, o en la mitad del camino :: m/s
+v: d_n, d_{n+1} :: lo que avanza en el segundo $n$ y en el que sigue :: m
+v: n :: número del segundo: primero, segundo, tercero
+v: \Delta r :: cambio de posición :: m
+v: \Delta t :: tiempo que pasa :: s
+v: x :: lo que la corriente arrastra al bote :: m
 t: Gráficas :: Gráfica :: Pendiente :: Área bajo la curva
 -: posición y tiempo :: velocidad :: no se usa
 -: velocidad y tiempo :: aceleración :: desplazamiento
@@ -112,6 +141,15 @@ f: Se suelta desde una altura :: h=\frac12gt^2\qquad v=\sqrt{2gh} :: $v_0=0$. $h
 f: Números de Galileo :: h_1:h_2:h_3=1:3:5 :: Alturas en segundos seguidos, desde el reposo
 v: g :: aceleración de la gravedad :: m/s²
 v: h :: altura :: m
+v: v_0 :: velocidad al lanzarlo :: m/s
+v: v :: velocidad en ese instante :: m/s
+v: t :: tiempo desde que sale :: s
+v: t_s, t_v :: tiempo de subida y tiempo de todo el vuelo :: s
+v: t_1, t_2 :: tiempos en que pasa por la altura $h$: al subir y al bajar :: s
+v: h_{\text{máx}} :: altura máxima :: m
+v: h_1, h_2, h_3 :: lo que cae en el primer, segundo y tercer segundo :: m
+v: H :: altura desde la que sale :: m
+v: a, d :: aceleración y desplazamiento de las ecuaciones del MRUV
 d: Altura máxima :: $h_{\text{máx}}=\frac{v_0^2}{2g}$.
 1: Lanzamos un cuerpo hacia arriba con velocidad $v_0$. La gravedad lo frena.
 1: En el punto más alto la velocidad es cero por un instante.
@@ -133,6 +171,18 @@ f: Trayectoria :: y=x\tan\theta-\frac{g\,x^2}{2v_0^2\cos^2\theta}
 f: Trayectoria con alcance :: y=x\tan\theta\left(1-\frac xL\right)
 f: Mismo alcance :: \theta_1+\theta_2=90^\circ :: Con la misma rapidez $v_0$
 f: Lanzamiento horizontal :: h=\frac12gt^2\qquad x=v_0t
+v: v_0 :: rapidez con que sale :: m/s
+v: \theta :: ángulo de salida con la horizontal
+v: v_x, v_y :: velocidad horizontal y vertical :: m/s
+v: v_{0y} :: velocidad vertical al salir :: m/s
+v: v :: rapidez en ese punto :: m/s
+v: x, y :: distancia horizontal y altura :: m
+v: g :: aceleración de la gravedad :: m/s²
+v: t, t_v :: tiempo y tiempo de todo el vuelo :: s
+v: H, H_1, H_2 :: alturas máximas :: m
+v: L, L_{\text{máx}} :: alcance y alcance máximo :: m
+v: \theta_1, \theta_2 :: ángulos de dos lanzamientos con igual alcance
+v: h :: altura desde la que cae :: m
 d: Alcance horizontal :: $L=\frac{v_0^2\sen2\theta}g$.
 1: Separamos la velocidad inicial en sus componentes. Cada una actúa por su cuenta.
 1: En vertical es un tiro hacia arriba con $v_0\sen\theta$. Regresa al mismo nivel en $t_v=\frac{2v_0\sen\theta}g$.
@@ -160,6 +210,20 @@ v: \omega :: velocidad angular :: rad/s
 v: \alpha :: aceleración angular :: rad/s²
 v: T :: periodo :: s
 v: f :: frecuencia :: Hz
+v: r, r_1, r_2 :: radios :: m
+v: s, \Delta s :: arco recorrido :: m
+v: \theta, \Delta\theta :: ángulo girado :: rad
+v: v, v_1, v_2 :: rapidez sobre la circunferencia :: m/s
+v: \Delta v :: cambio de la velocidad :: m/s
+v: t, \Delta t :: tiempo :: s
+v: n :: número de vueltas
+v: \omega_0 :: velocidad angular al empezar :: rad/s
+v: \omega_1, \omega_2 :: velocidad angular de cada móvil o rueda :: rad/s
+v: \Delta\omega :: cambio de la velocidad angular :: rad/s
+v: a_c :: aceleración centrípeta: cambia la dirección :: m/s²
+v: a_t :: aceleración tangencial: cambia la rapidez :: m/s²
+v: a :: aceleración total :: m/s²
+v: v_0, g :: rapidez al salir y gravedad, en un tiro parabólico
 d: Aceleración centrípeta :: $a_c=\frac{v^2}r$.
 1: El móvil pasa de $P$ a $Q$ en un tiempo pequeño $\Delta t$. Los radios forman un ángulo $\Delta\theta$.
 1: La velocidad tiene el mismo módulo $v$, pero gira el mismo ángulo $\Delta\theta$, porque siempre es perpendicular al radio.
@@ -185,6 +249,24 @@ f: Resortes en paralelo :: k_e=k_1+k_2 :: Igual deformación
 v: M_O :: momento respecto de $O$ :: N·m
 v: k :: rigidez del resorte :: N/m
 v: x :: deformación :: m
+v: F, F_1, F_2 :: fuerzas :: N
+v: F_x, F_y :: partes horizontal y vertical de las fuerzas :: N
+v: M, M_1, M_2, M_n :: momentos: cuánto hace girar cada fuerza :: N·m
+v: M_R :: momento de la resultante :: N·m
+v: d :: distancia del punto a la recta de la fuerza :: m
+v: r :: distancia de $O$ al punto donde se aplica :: m
+v: \theta :: ángulo señalado en el dibujo
+v: P, P_1, P_2 :: pesos :: N
+v: x_{CG}, y_{CG} :: posición del centro de gravedad :: m
+v: x_1, x_2 :: posición de cada peso o deformación de cada resorte :: m
+v: k_1, k_2, k_e :: rigidez de cada resorte y del equivalente :: N/m
+v: T :: tensión :: N
+v: R_A, R_B :: fuerza de cada apoyo :: N
+v: N :: fuerza normal :: N
+v: \mu_s :: coeficiente de rozamiento estático
+v: R :: fuerza de la pared, o radio en un semicírculo
+v: L :: largo :: m
+v: h :: altura :: m
 d: Ley de la palanca :: En equilibrio, $F_1d_1=F_2d_2$.
 1: Apoyamos una barra ligera en el punto $O$ y aplicamos una fuerza a cada lado.
 1: La fuerza $F_1$ quiere girar la barra en un sentido. Su momento es $F_1d_1$.
@@ -211,6 +293,23 @@ f: Peso en un ascensor :: N=m(g+a) :: $a$ hacia arriba. Si es hacia abajo, $N=m(
 v: N :: fuerza normal :: N
 v: \mu :: coeficiente de rozamiento :: sin unidad
 v: m :: masa :: kg
+v: F :: fuerza :: N
+v: F_c :: fuerza resultante hacia el centro :: N
+v: P :: peso :: N
+v: g :: aceleración de la gravedad :: m/s²
+v: a, a_c :: aceleración, y aceleración hacia el centro :: m/s²
+v: v, v_{\text{máx}}, v_{\text{mín}}, v_1, v_2 :: rapideces :: m/s
+v: m_1, m_2 :: masa de cada bloque :: kg
+v: f_s, f_k :: rozamiento estático y cinético :: N
+v: \mu_s, \mu_k :: coeficientes de rozamiento estático y cinético
+v: \theta, \phi :: ángulo del plano, o de la cuerda con la vertical
+v: T, T_1, T_2, T_{\text{arriba}}, T_{\text{abajo}} :: tensiones de la cuerda. En el péndulo cónico, $T$ es el periodo
+v: r, R :: radio de la curva :: m
+v: \omega :: velocidad angular :: rad/s
+v: L :: largo de la cuerda :: m
+v: h :: altura :: m
+v: t :: tiempo :: s
+v: \Delta T, \Delta\varphi :: lo que crece la tensión en un pedazo de ángulo muy pequeño
 d: Aceleración en un plano inclinado :: En un plano liso, $a=g\sen\theta$.
 1: Sobre el bloque actúan el peso $mg$ hacia abajo y la normal $N$, perpendicular al plano.
 1: Separamos el peso en dos componentes. El ángulo entre el peso y la perpendicular al plano es $\theta$, por lados perpendiculares.
@@ -235,6 +334,26 @@ f: Tercera ley de Kepler :: \frac{T_1^2}{a_1^3}=\frac{T_2^2}{a_2^3}=\frac{4\pi^2
 v: G :: constante de gravitación
 v: M :: masa del astro :: kg
 v: R :: radio del astro :: m
+v: F :: fuerza de atracción :: N
+v: m, m_1, m_2 :: masas :: kg
+v: r, r_1, r_2 :: distancias entre centros :: m
+v: g_0 :: gravedad en la superficie :: m/s²
+v: g :: gravedad en ese punto :: m/s²
+v: h :: altura sobre la superficie :: m
+v: v, v_1, v_2, v_{\text{órbita}} :: rapidez en la órbita :: m/s
+v: v_e :: velocidad de escape :: m/s
+v: U :: energía potencial :: J
+v: E :: energía total :: J
+v: A_1, A_2, \Delta A :: áreas que barre el radio :: m²
+v: t_1, t_2, \Delta t :: tiempos :: s
+v: T, T_1, T_2 :: periodos: tiempo de una vuelta :: s
+v: a, a_1, a_2 :: semieje mayor de la elipse :: m
+v: b :: semieje menor de la elipse :: m
+v: L :: momento angular del planeta
+v: \rho :: densidad del planeta :: kg/m³
+v: N :: lo que marca la balanza :: N
+v: \omega :: velocidad de giro del planeta :: rad/s
+v: x :: distancia a $m_1$, o el número pequeño $\frac hR$
 d: Tercera ley de Kepler para órbitas circulares :: $\frac{T^2}{r^3}=\frac{4\pi^2}{GM}$.
 1: La gravedad es la fuerza centrípeta: $\frac{GMm}{r^2}=m\frac{v^2}r$.
 1: Simplificamos: $v^2=\frac{GM}r$.
@@ -261,6 +380,31 @@ f: Eficiencia :: \eta=\frac{P_{\text{útil}}}{P_{\text{entregada}}}\cdot100\%
 v: W :: trabajo :: J
 v: P :: potencia :: W
 v: k :: rigidez del resorte :: N/m
+v: F :: fuerza :: N
+v: d :: distancia recorrida :: m
+v: x, \Delta x :: deformación o avance :: m
+v: E_c, E_p, E_e :: energía cinética, potencial y elástica :: J
+v: E_M :: energía mecánica: la suma de las tres :: J
+v: W_{\text{neto}} :: trabajo de todas las fuerzas :: J
+v: W_{FNC} :: trabajo de las fuerzas no conservativas, como el rozamiento :: J
+v: W_P, W_C :: trabajo del peso y de las fuerzas conservativas :: J
+v: \theta :: ángulo entre la fuerza y el movimiento, o de la cuerda con la vertical
+v: \Delta E_c, \Delta E_p, \Delta E_e, \Delta E_M :: cambios de cada energía :: J
+v: m :: masa :: kg
+v: v, v_0 :: rapidez final e inicial :: m/s
+v: a :: aceleración :: m/s²
+v: g :: aceleración de la gravedad :: m/s²
+v: h, h_{\text{mín}}, \Delta h :: altura, altura mínima y cambio de altura :: m
+v: \eta, \eta_1, \eta_2, \eta_3 :: eficiencias
+v: N, f :: fuerza normal y rozamiento :: N
+v: \mu_k :: coeficiente de rozamiento cinético
+v: R, L :: radio del rizo y largo del péndulo :: m
+v: T :: tensión :: N
+v: x_{\text{máx}} :: estiramiento máximo :: m
+v: \rho :: densidad :: kg/m³
+v: Q :: caudal: volumen por segundo :: m³/s
+v: t :: tiempo :: s
+v: P_1, P_2 :: potencia que sale de cada máquina :: W
 d: Teorema del trabajo y la energía cinética :: El trabajo neto es igual al cambio de energía cinética.
 1: Una fuerza neta constante $F$ actúa en la dirección del movimiento: $F=ma$.
 1: El trabajo es $W=Fd=ma\,d$.
@@ -288,6 +432,24 @@ f: Elástico con masas iguales :: u_1=v_2\qquad u_2=v_1
 f: Centro de masa :: \vec v_{CM}=\frac{m_1\vec v_1+m_2\vec v_2}{m_1+m_2}
 v: p :: cantidad de movimiento :: kg·m/s
 v: I :: impulso :: N·s
+v: m, m_1, m_2 :: masas :: kg
+v: v_1, v_2 :: velocidades antes del choque :: m/s
+v: u, u_1, u_2 :: velocidades después del choque :: m/s
+v: v :: velocidad :: m/s
+v: F :: fuerza :: N
+v: \Delta t :: tiempo que dura :: s
+v: \Delta p, \Delta p_1, \Delta p_2 :: cambios de la cantidad de movimiento
+v: \Delta v :: cambio de la velocidad :: m/s
+v: h, h_1, h_2, h_n :: alturas :: m
+v: g :: aceleración de la gravedad :: m/s²
+v: v_{CM}, r_1, r_2 :: velocidad del centro de masa y posición de cada cuerpo
+v: E_c, \Delta E :: energía cinética y energía que se pierde :: J
+v: \mu :: masa reducida: $\frac{m_1m_2}{m_1+m_2}$ :: kg
+v: v_r :: velocidad de un cuerpo visto desde el otro :: m/s
+v: i, r :: ángulo de llegada y de salida
+v: v_t, v_n, u_n :: parte a lo largo del piso y partes perpendiculares a él :: m/s
+v: \rho, A :: densidad y área del chorro
+v: \Delta m, m_0, m_f :: masa de gas que sale, masa inicial y masa final :: kg
 d: Conservación de la cantidad de movimiento :: En un choque sin impulso externo, $m_1v_1+m_2v_2$ no cambia.
 1: Durante el choque cada bola empuja a la otra. Por la tercera ley, las fuerzas son iguales y opuestas.
 1: Actúan durante el mismo tiempo $\Delta t$. Los impulsos también son iguales y opuestos.
@@ -304,6 +466,31 @@ f: Rodadura sin deslizar :: E_c=\frac12mv^2+\frac12I\omega^2\qquad v=\omega R ::
 f: Momento angular :: L=I\,\omega\qquad L=m\,v\,r\sen\theta :: Cuerpo rígido y partícula
 f: Conservación :: I_1\omega_1=I_2\omega_2 :: Sin momento externo
 f: Teorema de Steiner :: I=I_{CM}+m\,d^2 :: Ejes paralelos separados $d$
+v: I :: momento de inercia: cuánto cuesta hacerlo girar :: kg·m²
+v: I_1, I_2 :: momento de inercia antes y después :: kg·m²
+v: I_{CM} :: momento de inercia por el centro de masa :: kg·m²
+v: I_x, I_y, I_z :: momento de inercia por cada eje :: kg·m²
+v: m, m_i :: masa del cuerpo y de cada pedacito :: kg
+v: r, r_i :: distancia al eje, y la de cada pedacito :: m
+v: \omega, \omega_1, \omega_2 :: velocidad angular :: rad/s
+v: \alpha :: aceleración angular :: rad/s²
+v: M :: momento de las fuerzas :: N·m
+v: L, \Delta L :: momento angular y su cambio. En una varilla, $L$ es su largo
+v: E_r, E_c :: energía de rotación y energía cinética total :: J
+v: v, v_i :: rapidez del centro o de cada pedacito :: m/s
+v: p :: cantidad de movimiento
+v: F_i, a_i, L_i :: fuerza, aceleración y momento angular de cada pedacito
+v: R :: radio :: m
+v: d :: distancia entre los dos ejes :: m
+v: x, y, z :: posición de cada pedacito :: m
+v: c :: número que se busca
+v: \rho, \Delta R :: densidad y lo que crece el radio
+v: g, h :: gravedad y altura
+v: f, F :: rozamiento y fuerza :: N
+v: a :: aceleración del centro :: m/s²
+v: T :: tensión :: N
+v: W, P :: trabajo y potencia
+v: s, \theta :: arco y ángulo girado
 t: Momentos de inercia por el centro, cuerpos homogéneos :: Cuerpo :: Eje :: $I$
 -: anillo :: perpendicular a su plano :: $mR^2$
 -: disco o cilindro :: su eje :: $\frac12mR^2$
@@ -331,6 +518,22 @@ f: Péndulo en un ascensor :: T=2\pi\sqrt{\frac L{g+a}} :: $a$ hacia arriba
 v: A :: amplitud :: m
 v: \varphi :: fase inicial :: rad
 v: T :: periodo :: s
+v: x :: posición: distancia al centro :: m
+v: t :: tiempo :: s
+v: \omega :: frecuencia angular :: rad/s
+v: v, v_{\text{máx}} :: velocidad y velocidad máxima :: m/s
+v: a, a_{\text{máx}} :: aceleración y aceleración máxima :: m/s²
+v: k, k_1, k_2, k_e :: rigidez de los resortes :: N/m
+v: m :: masa :: kg
+v: E :: energía total :: J
+v: L :: largo del péndulo o de la columna de líquido :: m
+v: \Delta L :: lo que estira el peso en equilibrio :: m
+v: g :: aceleración de la gravedad :: m/s²
+v: \theta, \alpha :: ángulo con la vertical y aceleración angular
+v: d :: distancia del eje al centro de gravedad :: m
+v: I :: momento de inercia respecto al eje :: kg·m²
+v: F :: fuerza que lo regresa al centro :: N
+v: \rho, h :: densidad del líquido y profundidad sumergida
 d: Periodo del péndulo simple :: Para ángulos pequeños, $T=2\pi\sqrt{\frac Lg}$.
 1: Separamos la masa un ángulo pequeño $\theta$ de la vertical.
 1: El peso tiene una componente en la dirección del movimiento, $mg\sen\theta$, que la regresa al centro.
@@ -356,6 +559,29 @@ f: Velocidad del sonido en el aire :: v\approx331+0{,}6\,T_C\ \text{m/s} :: $T_C
 v: \lambda :: longitud de onda :: m
 v: v_o :: velocidad del observador :: m/s
 v: v_f :: velocidad de la fuente :: m/s
+v: v :: velocidad de la onda :: m/s
+v: f, f_n :: frecuencia, y la del armónico $n$ :: Hz
+v: T :: periodo. En la velocidad de un gas, temperatura en kelvin
+v: y, A :: desplazamiento de un punto y su máximo, la amplitud :: m
+v: x, t :: posición y tiempo
+v: k :: número de onda :: rad/m
+v: \omega :: frecuencia angular :: rad/s
+v: F :: tensión :: N
+v: \mu :: masa de cada metro de cuerda :: kg/m
+v: n :: número entero: 1, 2, 3
+v: L :: largo de la cuerda o del tubo :: m
+v: R, \theta :: radio y ángulo de un pedazo de cresta
+v: I, I_0, I_1, I_2 :: intensidades del sonido :: W/m²
+v: P, S :: potencia y área que atraviesa
+v: r, r_1, r_2 :: distancias a la fuente :: m
+v: \beta, \beta_1, \beta_2, \beta_N :: niveles de sonido :: dB
+v: N :: número de fuentes
+v: T_K, T_C :: temperatura en kelvin y en Celsius
+v: \Delta\varphi, \Delta x :: diferencia de fase y distancia entre los dos puntos
+v: f_p, f_1, f_2 :: frecuencia de las pulsaciones y de cada sonido :: Hz
+v: F_1, F_2 :: tensiones :: N
+v: \gamma, \rho :: número propio del gas y densidad
+v: u, m :: rapidez del material y masa del tramo
 d: Armónicos de una cuerda :: En una cuerda de longitud $L$ fija en sus extremos, $f_n=\frac{nv}{2L}$.
 1: Los extremos no se mueven. Son nodos.
 1: Entre dos nodos seguidos hay media longitud de onda.
@@ -382,6 +608,28 @@ f: Torricelli :: v=\sqrt{2gh} :: Agujero pequeño a profundidad $h$, recipiente 
 v: \rho :: densidad :: kg/m³
 v: P :: presión :: Pa
 v: E :: empuje :: N
+v: m, m_1, m_2 :: masas :: kg
+v: V :: volumen :: m³
+v: V_s :: volumen sumergido :: m³
+v: F, F_1, F_2 :: fuerzas :: N
+v: A, A_1, A_2 :: áreas :: m²
+v: P_h :: presión que hace el líquido :: Pa
+v: P_0, P_{\text{atm}} :: presión en la superficie y presión atmosférica :: Pa
+v: P_1, P_2, \Delta P :: presiones en dos puntos y su diferencia :: Pa
+v: P_a :: peso aparente. En esa fórmula, $P$ es el peso :: N
+v: g :: aceleración de la gravedad :: m/s²
+v: h, h_1, h_2, H :: alturas o profundidades :: m
+v: \rho_L, \rho_c, \rho_1, \rho_2 :: densidad del líquido, del cuerpo y de cada líquido :: kg/m³
+v: Q, Q_1, Q_2 :: caudal: volumen por segundo :: m³/s
+v: v, v_1, v_2 :: rapidez del líquido :: m/s
+v: t :: tiempo :: s
+v: W :: trabajo :: J
+v: a :: aceleración :: m/s²
+v: \omega :: velocidad de giro :: rad/s
+v: N :: fuerza normal que da el líquido :: N
+v: x :: distancia al caer el chorro :: m
+v: r :: radio :: m
+v: \gamma :: tensión superficial :: N/m
 d: Principio de Arquímedes :: Un cuerpo sumergido recibe un empuje igual al peso del líquido que desplaza.
 1: Sumergimos un bloque de base $A$ y altura $H$.
 1: Las fuerzas laterales se anulan de dos en dos, porque a igual profundidad la presión es la misma.
@@ -408,6 +656,29 @@ f: Equivalencia :: 1\ \text{cal}=4{,}186\ \text{J}
 v: c :: calor específico :: J/(kg·K)
 v: L :: calor latente :: J/kg
 v: \alpha :: coeficiente de dilatación lineal :: 1/°C
+v: T_C, T_F, T_K :: temperatura en Celsius, Fahrenheit y kelvin
+v: \Delta T, \Delta T_C, \Delta T_K, \Delta T_F :: cambios de temperatura
+v: Q :: calor :: J
+v: q :: calor que pasa cada segundo :: W
+v: m, m_1, m_2 :: masas :: kg
+v: C :: capacidad térmica :: J/K
+v: L_0, L_f, \Delta L :: largo inicial, final y lo que creció :: m
+v: S_0, S_f :: área inicial y final :: m²
+v: V_0, V_f, \Delta V :: volumen inicial, final y lo que creció :: m³
+v: \beta, \gamma, \gamma_L, \gamma_r :: coeficientes de dilatación superficial y volumétrica
+v: k, k_1, k_2 :: conductividad térmica
+v: A, t :: área y tiempo
+v: T_1, T_2, T :: temperaturas de cada cuerpo y la final
+v: c_1, c_2, c_a, c_{\text{agua}} :: calor específico de cada sustancia
+v: P, \sigma :: potencia emitida y constante de Stefan-Boltzmann
+v: X, X_0, X_1, Y, Y_0, Y_1 :: lecturas en cada escala
+v: m_{\text{eq}} :: masa de agua que gasta el mismo calor :: kg
+v: m_h, m_a :: masa de hielo y masa de agua :: kg
+v: g, h, v :: gravedad, altura y rapidez
+v: \rho_0, \rho_f :: densidad antes y después :: kg/m³
+v: L_1, L_2 :: largo o espesor de cada barra :: m
+v: \alpha_1, \alpha_2 :: coeficiente de dilatación de cada barra
+v: F :: fuerza :: N
 t: Agua a 1 atm :: Dato :: Valor
 -: calor específico del agua :: $1\ \text{cal/(g}{\cdot}\text{°C)}$
 -: calor específico del hielo y del vapor :: $\approx0{,}5\ \text{cal/(g}{\cdot}\text{°C)}$
@@ -433,6 +704,27 @@ f: Adiabático :: P\,V^\gamma=\text{constante}\qquad\gamma=\frac{C_P}{C_V} :: Pr
 f: Eficiencia :: \eta=\frac W{Q_1}=1-\frac{Q_2}{Q_1} :: $Q_1$ absorbido y $Q_2$ cedido, en valor absoluto
 f: Máquina de Carnot :: \eta_{\text{máx}}=1-\frac{T_2}{T_1} :: $T_1$ foco caliente y $T_2$ foco frío, en kelvin
 f: Refrigerador :: COP=\frac{Q_2}W :: $Q_2$: calor que saca del foco frío
+v: P, P_1, P_2 :: presiones :: Pa
+v: V, V_1, V_2 :: volúmenes :: m³
+v: n, n_1, n_2 :: cantidad de gas :: mol
+v: R :: constante de los gases :: J/(mol·K)
+v: T, T_1, T_2 :: temperaturas en kelvin :: K
+v: Q, Q_1, Q_2 :: calor :: J
+v: W :: trabajo que hace el gas :: J
+v: U, \Delta U :: energía interna y su cambio :: J
+v: \Delta V, \Delta T, \Delta P :: cambios de volumen, temperatura y presión
+v: F, A :: fuerza del gas y área del émbolo
+v: C_P, C_V :: calor para subir un kelvin a un mol, a presión y a volumen constante :: J/(mol·K)
+v: \gamma :: cociente $\frac{C_P}{C_V}$
+v: \eta, \eta_{\text{máx}} :: eficiencia y la mayor posible
+v: m, N, L, v_x :: masa de una molécula, número de moléculas, lado de la caja y velocidad hacia la pared
+v: v, v_{\text{rms}} :: rapidez de las moléculas :: m/s
+v: E_c :: energía cinética de una molécula :: J
+v: N_A :: número de Avogadro
+v: V_A, V_B, V_C, V_D :: volumen en cada punto del ciclo :: m³
+v: COP :: calor que saca por cada joule de trabajo
+v: \rho :: densidad :: kg/m³
+v: \Delta S :: cambio de entropía :: J/K
 t: Procesos :: Proceso :: Constante :: $W$ :: $\Delta U$
 -: isobárico :: presión :: $P\,\Delta V$ :: $nC_V\Delta T$
 -: isocórico :: volumen :: $0$ :: $nC_V\Delta T$
@@ -469,6 +761,24 @@ f: Dos esferas que se tocan :: \frac{Q_1}{R_1}=\frac{Q_2}{R_2} :: Conductoras, l
 v: q :: carga eléctrica :: C
 v: E :: campo eléctrico :: N/C o V/m
 v: V :: potencial :: V
+v: n :: número entero de electrones
+v: F :: fuerza :: N
+v: K :: constante de Coulomb
+v: q_1, q_2, q_3, Q :: cargas :: C
+v: d, r, r_1, r_2, d_{12}, d_{13}, d_{23} :: distancias :: m
+v: U, U_A, U_B :: energía potencial :: J
+v: V_A, V_B :: potencial en cada punto :: V
+v: W :: trabajo :: J
+v: R, R_1, R_2 :: radios :: m
+v: Q_1, Q_2 :: carga de cada esfera :: C
+v: \Phi_E, q_{\text{enc}} :: flujo del campo y carga encerrada
+v: \varepsilon_0 :: permitividad del vacío
+v: m, g :: masa y gravedad
+v: T, \theta :: tensión y ángulo
+v: \sigma, \lambda :: carga por área y carga por longitud
+v: A, L :: área y largo
+v: x, s :: distancia sobre el eje y distancia al borde del anillo :: m
+v: v, y, t, a :: rapidez, desvío, tiempo y aceleración de la carga
 d: Ley de Coulomb a partir de Gauss :: $E=K\frac Q{d^2}$.
 1: Rodeamos la carga $Q$ con una esfera imaginaria de radio $d$.
 1: Por simetría el campo tiene el mismo valor en toda la esfera y sale perpendicular a ella.
@@ -492,6 +802,19 @@ f: Dos capacitores que se conectan :: V=\frac{C_1V_1+C_2V_2}{C_1+C_2} :: Placas 
 v: C :: capacidad :: F
 v: Q :: carga de una placa :: C
 v: V :: voltaje entre placas :: V
+v: A, d :: área y separación de las placas
+v: \varepsilon_0 :: permitividad del vacío
+v: E, E_0 :: campo eléctrico, con material y con vacío :: V/m
+v: C_0, V_0 :: capacidad y voltaje con vacío
+v: U, \Delta U :: energía guardada y la que se pierde :: J
+v: C_1, C_2, C_e :: capacidad de cada uno y del equivalente :: F
+v: Q_1, Q_2 :: carga de cada uno :: C
+v: V_1, V_2 :: voltaje de cada uno :: V
+v: R, K :: radio de la esfera y constante de Coulomb
+v: C_s, C_p :: capacidad en serie y en paralelo :: F
+v: k_1, k_2, A_1, A_2 :: constante y área de cada dieléctrico
+v: F, \sigma :: fuerza y carga por área
+v: u :: energía por unidad de volumen :: J/m³
 d: Capacitores en serie :: $\frac1{C_e}=\frac1{C_1}+\frac1{C_2}$.
 1: Conectamos dos capacitores uno después del otro a una batería de voltaje $V$.
 1: Las placas del medio están aisladas de la batería. Lo que pierde una lo gana la otra, así que los dos tienen la misma carga $Q$.
@@ -518,6 +841,21 @@ f: Puente de Wheatstone :: R_1R_3=R_2R_4 :: $R_1$ y $R_3$ son opuestas. No pasa 
 v: I :: corriente :: A
 v: R :: resistencia :: Ω
 v: \varepsilon :: fuerza electromotriz :: V
+v: q, t :: carga que pasa y tiempo
+v: V, V_1, V_2 :: voltajes :: V
+v: L, A :: largo y área del alambre
+v: \rho :: resistividad :: Ω·m
+v: R_0, \Delta R :: resistencia inicial y lo que cambia :: Ω
+v: \alpha, \Delta T :: coeficiente de temperatura y cambio de temperatura
+v: R_1, R_2, R_3, R_4, R_e :: cada resistencia y la equivalente :: Ω
+v: I_1, I_2 :: corriente por cada rama :: A
+v: P, P_1, P_2, P_s, P_p, P_{\text{máx}} :: potencias :: W
+v: Q, E :: calor y energía
+v: r :: resistencia interna :: Ω
+v: R_s, R_p, R_m :: resistencia en serie, en paralelo y la que se agrega al medidor :: Ω
+v: R_a, R_b, R_c, r_a, r_b, r_c :: resistencias del triángulo y de la estrella :: Ω
+v: S :: suma de las tres resistencias del triángulo :: Ω
+v: C, V_0, \Delta V, \Delta t :: capacidad, voltaje inicial, y cambios de voltaje y tiempo
 d: Resistencias en paralelo :: $\frac1{R_e}=\frac1{R_1}+\frac1{R_2}$.
 1: Conectamos dos resistencias a los mismos dos puntos. Tienen el mismo voltaje $V$.
 1: En el nudo la corriente se reparte: $I=I_1+I_2$.
@@ -544,6 +882,26 @@ v: B :: campo magnético :: T
 v: \Phi :: flujo magnético :: Wb
 v: N :: número de vueltas
 v: \varepsilon :: fuerza electromotriz inducida :: V
+v: \mu_0 :: permeabilidad del vacío
+v: I, I_1, I_2 :: corrientes :: A
+v: d, r, R :: distancias o radios :: m
+v: L :: largo del alambre o de la bobina. Desde la inductancia en adelante, $L$ es la inductancia
+v: \ell :: largo del solenoide :: m
+v: \Delta L, \Delta B :: pedazo de alambre y el campo que produce
+v: F :: fuerza :: N
+v: q, m, v :: carga, masa y rapidez de la partícula
+v: \theta :: ángulo señalado en el dibujo
+v: A :: área :: m²
+v: \Delta\Phi, \Delta t, t :: cambio del flujo y tiempo
+v: V_1, V_2, N_1, N_2 :: voltaje y vueltas de cada bobina
+v: V_{\text{ef}}, I_{\text{ef}}, V_{\text{máx}}, I_{\text{máx}} :: valores eficaces y máximos
+v: \omega :: velocidad angular o frecuencia angular :: rad/s
+v: x, s :: distancia sobre el eje y distancia al alambre :: m
+v: T, p :: periodo de giro y paso de la hélice
+v: M, a, b :: momento sobre la espira y sus dos lados
+v: U, \Delta I :: energía de la bobina y cambio de la corriente
+v: C, V, Z :: capacidad, voltaje e impedancia
+v: f, f_0 :: frecuencia y la de resonancia :: Hz
 d: Radio de una carga en un campo magnético :: $r=\frac{mv}{|q|B}$.
 1: Una carga entra con velocidad perpendicular a un campo uniforme.
 1: La fuerza magnética siempre es perpendicular a la velocidad. No cambia la rapidez, solo la dirección.
@@ -573,6 +931,24 @@ f: Fabricante de lentes :: \frac1f=\left(\frac{n_L}{n_m}-1\right)\left(\frac1{R_
 f: Potencia de una lente :: P=\frac1f :: $f$ en metros, $P$ en dioptrías
 f: Profundidad aparente :: h_a=h\,\frac{n_{\text{obs}}}{n_{\text{obj}}} :: Mirando casi en perpendicular
 f: Imágenes entre dos espejos planos :: N=\frac{360^\circ}\alpha-1 :: Si $\frac{360^\circ}\alpha$ es un número par
+v: \theta_i, \theta_r :: ángulos con la normal, al llegar y al reflejarse
+v: n, n_1, n_2, n_L, n_m :: índices de refracción
+v: \theta_1, \theta_2 :: ángulos con la normal en cada medio
+v: c, v, v_1, v_2 :: rapidez de la luz en el vacío y en cada medio :: m/s
+v: L :: ángulo límite
+v: f, f_1, f_2 :: distancias focales :: m
+v: \theta, i, i_1 :: distancia al objeto y a la imagen
+v: R, C, R_1, R_2 :: radio de curvatura y centro del espejo o de cada cara
+v: A :: aumento. En un prisma, su ángulo
+v: h_o, h_i :: tamaño del objeto y de la imagen
+v: P, P_1, P_2 :: potencias de las lentes
+v: h, h_a, n_{\text{obs}}, n_{\text{obj}} :: profundidad real, aparente e índices de quien mira y del objeto
+v: N, \alpha :: número de imágenes y ángulo entre los espejos
+v: \lambda, \lambda_n :: longitud de onda en el vacío y en el medio
+v: \delta :: ángulo en que se desvía el rayo
+v: r_1, r_2 :: ángulos dentro del prisma
+v: D, d, y :: distancia a la pantalla, separación y altura de la franja
+v: \theta_B :: ángulo de Brewster
 d: Ecuación de las lentes delgadas :: $\frac1f=\frac1i+\frac1\theta$.
 1: Desde la punta del objeto sale un rayo paralelo al eje. La lente lo desvía y pasa por el foco.
 1: Otro rayo pasa por el centro de la lente y no se desvía. Donde se cruzan está la imagen.
@@ -599,6 +975,29 @@ f: Heisenberg :: \Delta x\,\Delta p\ge\frac h{4\pi}
 v: \phi :: función trabajo del metal :: J o eV
 v: h :: constante de Planck :: J·s
 v: V_0 :: potencial de frenado :: V
+v: E, E_0 :: energía, y la de un cuerpo quieto :: J
+v: f, f_0 :: frecuencia, y la mínima para sacar electrones :: Hz
+v: c :: rapidez de la luz :: m/s
+v: \lambda, \lambda_{\text{mín}} :: longitud de onda, y la más corta. En el decaimiento, probabilidad de desintegrarse por segundo
+v: E_c, E_{c,\text{máx}} :: energía cinética y la máxima :: J
+v: V :: voltaje :: V
+v: m, v :: masa y rapidez
+v: p :: cantidad de movimiento
+v: \Delta t_0, \Delta t :: tiempo del reloj que está en los dos sucesos y tiempo del otro :: s
+v: L_0, L :: longitud en reposo y longitud medida en movimiento :: m
+v: \gamma :: número que dice cuánto se alarga el tiempo
+v: N_0, N :: núcleos al inicio y los que quedan
+v: t, T :: tiempo y vida media :: s
+v: n :: número de periodos, o nivel del electrón
+v: \Delta x, \Delta p :: imprecisión de la posición y de la cantidad de movimiento
+v: P :: potencia :: W
+v: r, r_n, K :: radio de la órbita y constante de Coulomb
+v: E_n :: energía del nivel $n$ :: eV
+v: m_e, p_e :: masa y cantidad de movimiento del electrón
+v: u, x :: velocidad y posición vistas desde afuera
+v: A :: actividad. En el núcleo, número de protones y neutrones
+v: Z, m_p, m_n, m_N :: número de protones, masa del protón, del neutrón y del núcleo
+v: \Delta m :: masa que falta :: kg
 d: Dilatación del tiempo :: $\Delta t=\frac{\Delta t_0}{\sqrt{1-v^2/c^2}}$.
 1: En una nave, un rayo de luz sube a un espejo y vuelve. Para quien viaja, recorre $2h$ en un tiempo $\Delta t_0$, así que $h=\frac{c\,\Delta t_0}2$.
 1: Desde afuera la nave avanza con velocidad $v$. El rayo sigue un camino inclinado, más largo.

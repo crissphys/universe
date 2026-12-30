@@ -31,6 +31,17 @@ o: La densidad del agua es $1$ g/mL a $4$ °C. La del hielo es menor, $0{,}92$ g
 p: Mira siempre las partículas. Ninguna se ve, pero todo lo que ves sale de dos cosas: qué tan rápido se mueven y con cuánta fuerza se atraen. Si vence el movimiento, se separan. Si vence la atracción, se quedan juntas.
 f: Calor para cambiar la temperatura :: Q=m\,c\,\Delta T :: $c$: calor específico. El estado no cambia
 f: Calor para cambiar de estado :: Q=m\,L :: $L$: calor latente. La temperatura no cambia
+v: D :: densidad :: g/mL
+v: m, V :: masa y volumen
+v: D_m, m_1, m_2, V_1, V_2 :: densidad de la mezcla, y masa y volumen de cada parte
+v: D_r :: densidad relativa: cuántas veces es más densa que el agua
+v: T_K, T_C :: temperatura en kelvin y en Celsius
+v: E, c :: energía y rapidez de la luz
+v: Q :: calor
+v: \Delta T :: cambio de temperatura
+v: Q_1, Q_2, Q_3, Q_4 :: calor de cada tramo
+v: L_f, L_v :: calor latente de fusión y de vaporización
+v: P, g, V_h :: peso, gravedad y volumen hundido
 e: ¿Por qué el hielo se vuelve agua y el agua vapor?
 1: En el hielo cada molécula está unida a sus vecinas por puentes de hidrógeno. No está quieta: vibra alrededor de su sitio.
 1: Al calentar, cada molécula recibe energía y vibra con más amplitud. Eso es lo que mide el termómetro: la temperatura sube.
@@ -73,6 +84,15 @@ f: Átomo neutro :: e^-=Z
 f: Catión de carga $+x$ :: e^-=Z-x
 f: Anión de carga $-x$ :: e^-=Z+x
 f: Masa atómica promedio :: \overline{MA}=\frac{A_1a_1+A_2a_2+\dots}{100} :: $a_i$: abundancia en porcentaje. Aproximada, con números de masa
+v: Z :: número atómico: protones
+v: A :: número de masa: protones más neutrones
+v: n :: neutrones
+v: e^- :: electrones
+v: x :: carga del ion
+v: A_1, A_2 :: número de masa de cada isótopo
+v: a_1, a_2 :: abundancia de cada isótopo, en porcentaje
+v: E_c, E_p :: energía cinética y potencial :: J
+v: k, d :: constante de Coulomb y distancia
 t: Quién fue armando el átomo :: Año :: Científico :: Qué aportó
 -: siglo V a. C. :: Leucipo y Demócrito :: la materia está hecha de átomos que no se parten. Fue una idea, sin experimento
 -: $1808$ :: John Dalton :: los átomos de un elemento son iguales y se combinan en números enteros
@@ -166,6 +186,19 @@ o: El modelo de Bohr sirve para un solo electrón. No explica bien el helio ni l
 p: Piensa en una escalera. El electrón puede pararse en un escalón, pero no entre dos. Para subir necesita la energía justa. Al bajar la devuelve en forma de luz.
 f: Energía para arrancar el electrón :: E_{ion}=13{,}6\,\frac{Z^2}{n^2}\ \text{eV} :: Un solo electrón, desde el nivel $n$
 f: Energía de un fotón con su onda :: E=\frac{1240}{\lambda}\ \text{eV} :: $\lambda$ en nanómetros
+v: n, n_1, n_2 :: niveles: 1, 2, 3
+v: Z :: número atómico
+v: E_n, E_1, E_2, E_3 :: energía de cada nivel :: eV
+v: r_n, v_n :: radio y rapidez en el nivel $n$
+v: \Delta E :: energía del fotón: diferencia entre dos niveles :: eV
+v: h, f, c :: constante de Planck, frecuencia y rapidez de la luz
+v: \lambda :: longitud de onda del fotón
+v: R_H :: constante de Rydberg :: 1/m
+v: E_{ion} :: energía para arrancar el electrón :: eV
+v: m, v, r :: masa, rapidez y radio de la órbita del electrón
+v: F, F_c :: fuerza de atracción y fuerza centrípeta
+v: E_c, E_p :: energía cinética y potencial
+v: k :: constante de Coulomb
 e: ¿Por qué un átomo da luz?
 1: El electrón está en el nivel más bajo. Ahí es estable y no da luz.
 1: Si recibe justo $12{,}09$ eV, salta al nivel $3$.
@@ -229,6 +262,13 @@ f: Electrones por nivel :: 2n^2
 f: Energía relativa :: E_R=n+\ell :: A igual suma, tiene más energía el de mayor $n$
 f: Orden de llenado :: \begin{gathered}1s\ 2s\ 2p\ 3s\ 3p\ 4s\ 3d\ 4p\ 5s\ 4d\\5p\ 6s\ 4f\ 5d\ 6p\ 7s\ 5f\ 6d\ 7p\end{gathered}
 f: Momento magnético :: \mu=\sqrt{i(i+2)}\ \text{MB} :: $i$: electrones sin pareja. Solo por espín, en magnetones de Bohr
+v: n :: nivel
+v: \ell :: subnivel: 0 es s, 1 es p, 2 es d, 3 es f
+v: m_\ell :: orbital dentro del subnivel
+v: m_s :: espín del electrón
+v: E_R :: energía relativa: sirve para ordenar
+v: \mu :: momento magnético
+v: i :: electrones sin pareja
 t: Subniveles :: Subnivel :: $\ell$ :: Orbitales :: Electrones
 -: $s$ :: $0$ :: $1$ :: $2$
 -: $p$ :: $1$ :: $3$ :: $6$
@@ -289,6 +329,13 @@ f: Emisión de positrón :: {}^A_Z\text{X}\to{}^{A}_{Z-1}\text{Y}+{}^{\ \,0}_{+1
 f: Captura electrónica :: {}^A_Z\text{X}+{}^{\ \,0}_{-1}e\to{}^{A}_{Z-1}\text{Y}+\nu :: El núcleo atrapa un electrón de las capas internas
 f: Fisión del uranio 235 :: {}^{235}_{\ 92}\text{U}+{}^1_0n\to{}^{141}_{\ 56}\text{Ba}+{}^{92}_{36}\text{Kr}+3\,{}^1_0n :: Una de sus muchas formas de partirse. Suelta cerca de $200$ MeV
 f: Fusión de hidrógeno :: {}^2_1\text{H}+{}^3_1\text{H}\to{}^4_2\text{He}+{}^1_0n :: Suelta $17{,}6$ MeV. Pide millones de grados
+v: A :: número de masa. En la actividad, desintegraciones por segundo
+v: Z :: número atómico
+v: m, m_0 :: masa que queda y masa inicial
+v: N, N_0 :: núcleos que quedan y núcleos iniciales
+v: t, T :: tiempo y vida media
+v: \lambda :: parte de los núcleos que se desintegra en cada unidad de tiempo
+v: E, \Delta m, c :: energía, masa que falta y rapidez de la luz
 t: Radiaciones :: Radiación :: Carga :: La detiene
 -: alfa :: $+2$ :: una hoja de papel
 -: beta :: $-1$ :: una lámina de aluminio
@@ -358,6 +405,10 @@ f: Periodo :: \text{periodo}=\text{mayor nivel ocupado}
 f: Grupo A :: \text{grupo}=\text{electrones de valencia} :: Bloques $s$ y $p$. El helio está en VIIIA con $2$
 f: Carga nuclear efectiva :: Z_{ef}=Z-S :: $S$: efecto de pantalla
 f: Ley de Moseley :: \sqrt f=a(Z-b)
+v: Z, Z_{ef} :: carga del núcleo, y la que siente el electrón de afuera
+v: S :: lo que tapan los electrones de adentro
+v: f :: frecuencia de los rayos X del elemento
+v: a, b :: números que salen del experimento
 t: Cómo cambian :: Propiedad :: En un periodo, hacia la derecha :: En un grupo, hacia abajo
 -: radio atómico :: disminuye :: aumenta
 -: carácter metálico :: disminuye :: aumenta
@@ -422,6 +473,12 @@ f: Momento dipolar :: \mu=q\,d
 f: Carga formal :: CF=V-L-\frac E2 :: $V$: electrones de valencia, $L$: no enlazantes, $E$: enlazantes
 f: Orden de enlace :: OE=\frac{\text{pares enlazantes}}{\text{enlaces sigma}} :: En especies con resonancia
 f: Enlaces sigma y pi :: \text{simple}=1\sigma\qquad\text{doble}=1\sigma+1\pi\qquad\text{triple}=1\sigma+2\pi
+v: \Delta EN :: diferencia de electronegatividad
+v: EN_A, EN_B :: electronegatividad de cada átomo
+v: \mu, q, d :: momento dipolar, carga y distancia
+v: CF :: carga formal
+v: V, L, E :: electrones de valencia, no enlazantes y enlazantes
+v: OE :: orden de enlace
 t: Geometría según el átomo central :: Pares enlazados :: Pares libres :: Forma :: Ángulo :: Ejemplo
 -: $2$ :: $0$ :: lineal :: $180°$ :: $\text{CO}_2$
 -: $3$ :: $0$ :: trigonal plana :: $120°$ :: $\text{BF}_3$
@@ -491,6 +548,7 @@ f: Óxido ácido, o anhídrido :: \text{no metal}+\text{O}_2\to\text{óxido áci
 f: Hidróxido :: \text{óxido básico}+\text{H}_2\text{O}\to\text{hidróxido}
 f: Ácido oxácido :: \text{óxido ácido}+\text{H}_2\text{O}\to\text{ácido oxácido}
 f: Neutralización :: \text{ácido}+\text{hidróxido}\to\text{sal}+\text{H}_2\text{O}
+v: EO :: estado de oxidación
 t: Estados de oxidación usuales :: Elemento :: $EO$
 -: H :: $+1$, y $-1$ en hidruros metálicos
 -: O :: $-2$, y $-1$ en peróxidos
@@ -572,13 +630,19 @@ f: Átomos en una muestra :: N_{\text{átomos}}=n\cdot N_A\cdot(\text{átomos po
 v: n :: cantidad de sustancia :: mol
 v: m :: masa :: g
 v: N :: número de partículas
+v: \overline M :: masa molar: masa de un mol :: g/mol
+v: N_A :: número de Avogadro: partículas de un mol
+v: V :: volumen del gas :: L
+v: E :: elemento
+v: FM, FE :: fórmula molecular y fórmula empírica
+v: k :: cuántas veces cabe la empírica en la molecular
 h: El número lleva el nombre de Amedeo Avogadro, que en 1811 propuso que volúmenes iguales de gases tienen igual número de moléculas. Desde 2019 el mol se define con el valor exacto $6{,}02214076\times10^{23}$.
 o: Un mol de $\text{O}_2$ tiene $32$ g y un mol de átomos de O tiene $16$ g.
 p: Un mol es como una docena: un número fijo, solo que gigante. Los átomos no se pueden contar uno a uno, así que se pesan. Por eso todo pasa primero por moles.
 e: ¿Por qué usamos el mol?
 1: Un átomo es demasiado pequeño para contarlo. En $12$ g de carbono hay $6{,}022\times10^{23}$ átomos. A esa cantidad se le llama un mol.
-1: Un mol de oxígeno tiene los mismos átomos, pero pesa $16$ g, porque cada uno pesa más.
-1: Para saber cuántos moles hay, vemos cuántas veces entra la masa de un mol. En $36$ g de agua: $\frac{36}{18}=2$.
+1: Un mol de oxígeno tiene los mismos átomos, el número de Avogadro, pero pesa $16$ g, porque cada uno pesa más.
+1: Para saber cuántos moles hay, vemos cuántas veces entra la masa de un mol, que es la masa molar. En $36$ g de agua: $\frac{36}{18}=2$.
 1: Cada molécula de agua tiene $3$ átomos. En $2$ moles de agua hay $6$ moles de átomos.
 e: ¿Por qué todos los gases ocupan 22,4 litros?
 1: A $0$ °C y $1$ atm, un mol de hidrógeno, de oxígeno o de $\text{CO}_2$ llena $22{,}4$ L.
@@ -588,7 +652,7 @@ d: Hallar la fórmula empírica :: Un compuesto tiene $40\%$ de C, $6{,}7\%$ de 
 1: La fórmula cuenta átomos, pero el laboratorio mide masas. Hay que pasar de una cosa a la otra.
 1: El porcentaje no depende de cuánta muestra haya. Tomamos $100$ g para que los números sean gramos: $40$ de C, $6{,}7$ de H y $53{,}3$ de O.
 1: Pasamos a moles, dividiendo entre la masa de cada átomo: $\frac{40}{12}=3{,}33$, $\frac{6{,}7}1=6{,}7$ y $\frac{53{,}3}{16}=3{,}33$.
-1: Los átomos van en números enteros. Dividimos entre el menor, $3{,}33$: sale $1$, $2$ y $1$.
+1: Los átomos van en números enteros. Buscamos números proporcionales más simples: dividimos entre el menor, $3{,}33$: sale $1$, $2$ y $1$.
 1: La fórmula empírica es $\text{CH}_2\text{O}$. Es solo la proporción más simple.
 1: Para la molecular falta la masa molar. Si es $180$ g/mol, vemos cuántas veces entra la empírica, que pesa $30$: $k=\frac{180}{30}=6$.
 1: Multiplicamos todo por $6$: $\text{C}_6\text{H}_{12}\text{O}_6$, la glucosa. Con masa molar $60$ sería ácido acético, que tiene la misma empírica.
@@ -602,7 +666,7 @@ d: Cuántos átomos hay en 9 gramos de agua :: Hay $9{,}03\times10^{23}$ átomos
 d: Porcentaje de cada elemento en el agua :: El agua tiene $11{,}1\%$ de hidrógeno y $88{,}9\%$ de oxígeno en masa.
 1: La composición es la misma en una gota y en un lago. Elegimos la cantidad más cómoda: un mol, $18$ g.
 1: Vemos cuánto pone cada elemento: de hidrógeno $2\cdot1=2$ g y de oxígeno $1\cdot16=16$ g.
-1: Dividimos entre el total. Hidrógeno: $\frac2{18}\cdot100\approx11{,}1\%$.
+1: El porcentaje es la parte entre el total, por $100$. Hidrógeno: $\frac2{18}\cdot100\approx11{,}1\%$.
 1: Oxígeno: $\frac{16}{18}\cdot100\approx88{,}9\%$.
 1: Comprobamos: $11{,}1+88{,}9=100\%$.
 1: Hay el doble de átomos de hidrógeno, pero cada uno pesa $16$ veces menos. Porcentaje en masa y porcentaje en átomos son cosas distintas.
@@ -629,6 +693,22 @@ f: Avogadro :: \frac{V_1}{n_1}=\frac{V_2}{n_2} :: $P$ y $T$ constantes
 f: Velocidad cuadrática media :: v=\sqrt{\frac{3RT}{\overline M}} :: $R=8{,}314\ \frac{\text{J}}{\text{mol}\cdot\text{K}}$ y $\overline M$ en kg/mol
 f: Humedad relativa :: HR=\frac{P_{H_2O}}{P_v}\cdot100\% :: $P_v$: presión de vapor a esa temperatura
 f: Gas real, Van der Waals :: \left(P+\frac{a\,n^2}{V^2}\right)(V-n\,b)=n\,R\,T :: $a$ corrige la atracción y $b$ el tamaño de las moléculas
+v: P, P_1, P_2 :: presiones :: atm o mmHg
+v: V, V_1, V_2 :: volúmenes :: L
+v: T, T_1, T_2 :: temperaturas en kelvin :: K
+v: n, n_1, n_2 :: cantidad de gas :: mol
+v: R :: constante de los gases
+v: \overline M, M_1, M_2 :: masa molar :: g/mol
+v: D :: densidad :: g/L
+v: P_T, P_A, P_B :: presión total y presión de cada gas
+v: x_A, x_B :: fracción molar: parte de los moles que es de cada gas
+v: n_A, n_T :: moles del gas $A$ y moles totales
+v: v, v_1, v_2 :: rapidez de las moléculas
+v: E_c, k_B :: energía cinética de una molécula y constante de Boltzmann
+v: P_{GH}, P_{GS} :: presión del gas húmedo y del gas seco
+v: HR :: humedad relativa
+v: N, m, L, v_x, N_A :: número de moléculas, masa de una, lado de la caja, velocidad hacia la pared y número de Avogadro
+v: F, \Delta t :: fuerza sobre la pared y tiempo entre golpes
 e: ¿Por qué al apretar un gas sube la presión?
 1: Las moléculas van en línea recta hasta chocar entre sí o con una pared. Cada golpe contra la pared empuja un poco. Todos juntos son la presión.
 1: Bajamos el émbolo sin cambiar la temperatura. Van igual de rápido, pero tienen menos espacio.
@@ -664,7 +744,7 @@ d: De dónde sale la ecuación universal :: $PV=RTn$ junta tres leyes.
 1: Boyle, con $T$ y $n$ fijos: el doble de presión deja la mitad de volumen. $V\propto\frac1P$.
 1: Charles, con $P$ y $n$ fijos: el doble de kelvin da el doble de volumen. $V\propto T$.
 1: Avogadro, con $P$ y $T$ fijos: el doble de moles ocupa el doble. $V\propto n$.
-1: Si el volumen es proporcional a cada una por separado, lo es a su producto: $V\propto\frac{T\,n}P$.
+1: Con la presión, el volumen es inversamente proporcional; con las otras dos, directamente. Si el volumen es proporcional a cada una por separado, lo es a su producto: $V\propto\frac{T\,n}P$.
 1: Una proporción se vuelve igualdad con una constante. La llamamos $R$: $V=R\cdot\frac{T\,n}P$.
 1: Multiplicamos por $P$: $PV=RTn$.
 1: $R$ se mide una vez. Un mol a $273$ K y $1$ atm ocupa $22{,}4$ L: $R=\frac{1\cdot22{,}4}{1\cdot273}\approx0{,}082\ \frac{\text{atm}\cdot\text{L}}{\text{mol}\cdot\text{K}}$. Sirve para cualquier gas ideal.
@@ -682,7 +762,7 @@ d: Ley de Graham :: $\frac{v_1}{v_2}=\sqrt{\frac{\overline M_2}{\overline M_1}}$
 1: Multiplicar las dos masas por el número de Avogadro no cambia su razón. Pasan a ser masas molares: $\frac{v_1^2}{v_2^2}=\frac{\overline M_2}{\overline M_1}$.
 1: Sacamos raíz cuadrada: $\frac{v_1}{v_2}=\sqrt{\frac{\overline M_2}{\overline M_1}}$.
 1: Hidrógeno y oxígeno: $\sqrt{\frac{32}2}=4$. El hidrógeno se difunde $4$ veces más rápido.
-1: La raíz aparece porque la energía depende de la velocidad al cuadrado. Para ser $4$ veces más rápido hay que ser $16$ veces más ligero.
+1: Sacamos raíz cuadrada porque la energía depende de la velocidad al cuadrado. Para ser $4$ veces más rápido hay que ser $16$ veces más ligero.
 d: Por qué son 22,4 litros :: Un mol a $0$ °C y $1$ atm ocupa $22{,}4$ L.
 1: Las condiciones normales son una temperatura y una presión de acuerdo. En kelvin: $T=0+273=273$ K.
 1: Despejamos el volumen de $PV=RTn$: $V=\frac{R\,T\,n}P$.
@@ -698,6 +778,11 @@ f: Celda cúbica centrada en el cuerpo :: a=\frac{4r}{\sqrt3} :: $2$ átomos por
 f: Celda cúbica centrada en las caras :: a=2\sqrt2\,r :: $4$ átomos por celda
 f: Densidad de un cristal :: D=\frac{z\,\overline M}{N_A\,a^3} :: $z$: átomos por celda
 f: Presión de vapor y temperatura :: \ln\frac{P_2}{P_1}=\frac{\Delta H_v}R\left(\frac1{T_1}-\frac1{T_2}\right) :: $T$ en kelvin, $R=8{,}314\ \frac{\text{J}}{\text{mol}\cdot\text{K}}$
+v: a, r :: arista de la celda y radio del átomo
+v: D, z, N_A :: densidad, átomos por celda y número de Avogadro
+v: \overline M :: masa molar :: g/mol
+v: P_1, P_2, T_1, T_2 :: presión de vapor a cada temperatura
+v: \Delta H_v :: calor para evaporar un mol :: J/mol
 t: Presión de vapor del agua :: Temperatura, °C :: Presión, mmHg
 -: $0$ :: $4{,}58$
 -: $20$ :: $17{,}55$
@@ -761,6 +846,12 @@ f: Lavoisier :: \sum m_{\text{reactivos}}=\sum m_{\text{productos}}
 f: Proust :: \frac{m_A}{m_B}=\text{constante} :: En un mismo compuesto
 f: Contracción de volumen :: C=\frac{\sum V_R-\sum V_P}{\sum V_R} :: Gases
 f: Combustión completa :: \text{C}_x\text{H}_y+\left(x+\frac y4\right)\text{O}_2\to x\,\text{CO}_2+\frac y2\,\text{H}_2\text{O}
+v: a, b, c, d :: coeficientes de la ecuación balanceada
+v: n_A, n_B, n_C, n_D, n :: moles de cada sustancia
+v: V_A, V_B, V_C :: volumen de cada gas
+v: m_A, m_B :: masa de cada elemento en el compuesto
+v: C, V_R, V_P :: contracción, y volumen de reactivos y de productos
+v: x, y :: átomos de carbono y de hidrógeno del combustible
 t: Tipos de reacción :: Tipo :: Forma
 -: síntesis :: $A+B\to AB$
 -: descomposición :: $AB\to A+B$
@@ -794,7 +885,7 @@ d: De gramos a gramos :: Con $8$ g de hidrógeno y oxígeno de sobra se forman $
 1: La ecuación habla de moléculas, no de gramos. El camino es gramos, moles, moles y otra vez gramos.
 1: Balanceamos: $2\,\text{H}_2+\text{O}_2\to2\,\text{H}_2\text{O}$.
 1: Pasamos el dato a moles: $\frac8{2}=4$ mol de $\text{H}_2$.
-1: Los coeficientes dan la proporción. Dos de hidrógeno dan dos de agua, así que cuatro dan cuatro: $4$ mol de agua.
+1: Los coeficientes de la ecuación dan la proporción. Es una regla de tres: dos de hidrógeno dan dos de agua, así que cuatro dan cuatro: $4$ mol de agua.
 1: Volvemos a gramos con la masa molar del agua: $4\cdot18=72$ g.
 1: Los $64$ g que faltan los puso el oxígeno: $2\cdot32=64$. La masa se conserva, $8+64=72$.
 d: Con reactivo limitante :: Con $10$ g de $\text{H}_2$ y $10$ g de $\text{O}_2$ se forman $11{,}25$ g de agua.
@@ -802,7 +893,7 @@ d: Con reactivo limitante :: Con $10$ g de $\text{H}_2$ y $10$ g de $\text{O}_2$
 1: Pasamos a moles, porque reaccionan moléculas y no gramos: $\frac{10}2=5$ de $\text{H}_2$ y $\frac{10}{32}=0{,}3125$ de $\text{O}_2$.
 1: La reacción $2\,\text{H}_2+\text{O}_2\to2\,\text{H}_2\text{O}$ pide el doble de hidrógeno. Dividimos cada uno entre su coeficiente para ver cuántas veces alcanza: $\frac52=2{,}5$ y $\frac{0{,}3125}1=0{,}3125$.
 1: El menor manda: limita el oxígeno. Desde aquí ya no se usa la cantidad de hidrógeno.
-1: Cada mol de $\text{O}_2$ da $2$ de agua: $2\cdot0{,}3125=0{,}625$ mol.
+1: Por la relación molar, cada mol de $\text{O}_2$ da $2$ de agua: $2\cdot0{,}3125=0{,}625$ mol.
 1: En gramos: $0{,}625\cdot18=11{,}25$ g.
 1: Comprobamos con la masa: se usaron $0{,}625$ mol de $\text{H}_2$, que son $1{,}25$ g, y $10$ g de $\text{O}_2$. Suman $11{,}25$ g y sobran $8{,}75$ g de hidrógeno.
 
@@ -828,6 +919,19 @@ t: Parámetro de carga :: Sustancia :: $\theta$
 o: Al agregar agua no cambian los moles de soluto. Cambian el volumen y la concentración.
 p: Imagina puntitos en un vaso. La concentración es qué tan juntos están. Si agregas agua, los puntitos son los mismos, pero quedan más separados.
 f: Suma de fracciones molares :: x_{sto}+x_{ste}=1
+v: m_{sto}, m_{sol} :: masa de soluto y de solución :: g
+v: V_{sto}, V_{sol} :: volumen de soluto y de solución
+v: V :: volumen de la solución :: L
+v: M, M_1, M_2, M_3 :: molaridad: moles de soluto por litro :: mol/L
+v: V_1, V_2, V_3 :: volumen de cada solución
+v: n_{sto}, n_{ste} :: moles de soluto y de solvente
+v: N, N_a, N_b :: normalidad: equivalentes por litro
+v: V_a, V_b :: volumen de ácido y de base
+v: \theta :: equivalentes que da cada mol
+v: m :: molalidad: moles por kilogramo de solvente. En $\%m$, masa
+v: x_{sto}, x_{ste} :: fracción molar de soluto y de solvente
+v: D, \overline M :: densidad de la solución y masa molar del soluto
+v: n :: moles de soluto
 e: ¿Por qué la sal desaparece en el agua?
 1: La sal es un bloque de iones positivos y negativos bien ordenados. Las moléculas de agua no dejan de chocar con él.
 1: La molécula de agua tiene un lado negativo y otro positivo. Acerca el negativo al $\text{Na}^+$ y el positivo al $\text{Cl}^-$.
@@ -876,6 +980,13 @@ f: Descenso de la presión de vapor :: \Delta P=x_{sto}\,P^\circ
 f: Factor de Van't Hoff :: i=1+\alpha(\nu-1) :: $\alpha$: grado de disociación. $\nu$: iones por fórmula
 v: K_f :: constante crioscópica del solvente :: °C·kg/mol
 v: K_b :: constante ebulloscópica del solvente :: °C·kg/mol
+v: \Delta T_f, \Delta T_b :: cuánto baja la congelación y cuánto sube la ebullición :: °C
+v: i :: partículas que da cada fórmula al disolverse
+v: m, M :: molalidad y molaridad
+v: \pi, R, T :: presión osmótica, constante de los gases y temperatura en kelvin
+v: P, P^\circ, \Delta P :: presión de vapor de la solución, del solvente puro y lo que baja
+v: x_{ste}, x_{sto} :: fracción molar de solvente y de soluto
+v: \alpha, \nu :: parte que se disocia e iones por fórmula
 t: Constantes de algunos solventes :: Solvente :: $K_f$ :: $K_b$
 -: agua :: $1{,}86$ :: $0{,}51$
 -: benceno :: $5{,}07$ :: $2{,}64$
@@ -935,6 +1046,16 @@ f: Primer orden :: [A]=[A]_0\,e^{-kt}\qquad t_{1/2}=\frac{\ln2}k :: Para $v=k[A]
 f: Regla de Van't Hoff :: \frac{v_2}{v_1}\approx2^{\frac{T_2-T_1}{10}} :: Regla práctica: la velocidad se duplica cada $10$ °C
 v: k :: constante de velocidad
 v: E_a :: energía de activación :: J/mol
+v: v, v_A, v_B, v_C, v_D :: velocidad de la reacción y de cada sustancia
+v: v_1, v_2, T_1, T_2 :: velocidad a cada temperatura
+v: \Delta t, t :: tiempo
+v: a, b, c, d :: coeficientes de la ecuación balanceada
+v: x, y :: órdenes: cuánto pesa cada concentración
+v: A :: sustancia $A$. En Arrhenius, constante propia de la reacción
+v: B, C, D :: sustancias $B$, $C$ y $D$
+v: R, T :: constante de los gases y temperatura en kelvin
+v: t_{1/2} :: tiempo en que se gasta la mitad
+v: k_1, k_2 :: constante a cada temperatura
 t: Qué cambia la velocidad :: Factor :: Efecto
 -: más concentración :: más choques
 -: más temperatura :: más choques y con más energía
@@ -968,7 +1089,7 @@ d: Tiempo medio en una reacción de primer orden :: $t_{1/2}=\frac{\ln2}k$.
 1: Perder siempre la misma fracción da una exponencial: $[A]=[A]_0\,e^{-kt}$.
 1: Buscamos el tiempo en que queda la mitad: $\frac{[A]_0}2=[A]_0\,e^{-kt_{1/2}}$.
 1: La cantidad inicial se cancela: $\frac12=e^{-k\,t_{1/2}}$.
-1: Aplicamos logaritmo natural: $\ln\frac12=-k\,t_{1/2}$. Como $\ln\frac12=-\ln2$: $k\,t_{1/2}=\ln2$.
+1: Aplicamos logaritmo natural, que deshace la exponencial y baja el exponente: $\ln\frac12=-k\,t_{1/2}$. Como $\ln\frac12=-\ln2$: $k\,t_{1/2}=\ln2$.
 1: Entonces $t_{1/2}=\frac{\ln2}k\approx\frac{0{,}693}k$.
 1: No depende de cuánto había. Pasar de $8$ a $4$ tarda lo mismo que pasar de $4$ a $2$. Si en un problema los tiempos medios son iguales, es de primer orden.
 d: Hallar los exponentes con experimentos :: En $\text{F}_2+2\,\text{ClO}_2\to2\,\text{FClO}_2$ la ley es $v=k[\text{F}_2][\text{ClO}_2]$.
@@ -981,11 +1102,11 @@ d: Hallar los exponentes con experimentos :: En $\text{F}_2+2\,\text{ClO}_2\to2\
 1: El coeficiente de $\text{ClO}_2$ es $2$, pero su exponente es $1$. La reacción ocurre en varios pasos y el más lento manda. Por eso hay que medir.
 d: Por qué diez grados casi duplican la velocidad :: Con $E_a=50$ kJ/mol, de $25$ °C a $35$ °C la velocidad se multiplica por $1{,}9$.
 1: Solo reaccionan los choques con energía mayor que $E_a$. Arrhenius halló cómo depende esa parte de la temperatura: $k=A\,e^{-E_a/RT}$.
-1: Escribimos la ecuación para dos temperaturas y dividimos. El factor $A$ se cancela: $\ln\frac{k_2}{k_1}=\frac{E_a}R\left(\frac1{T_1}-\frac1{T_2}\right)$.
+1: Escribimos la ecuación para dos temperaturas y dividimos una entre la otra. El factor $A$ se cancela y se restan los exponentes. Con logaritmo natural: $\ln\frac{k_2}{k_1}=\frac{E_a}R\left(\frac1{T_1}-\frac1{T_2}\right)$.
 1: En kelvin: $T_1=298$ y $T_2=308$. Entonces $\frac1{298}-\frac1{308}=0{,}000109\ \text{K}^{-1}$.
 1: Por otro lado, $\frac{E_a}R=\frac{50\,000}{8{,}314}\approx6014$ K.
 1: Multiplicamos: $\ln\frac{k_2}{k_1}=6014\cdot0{,}000109\approx0{,}655$.
-1: Entonces $\frac{k_2}{k_1}=e^{0{,}655}\approx1{,}9$.
+1: La exponencial deshace el logaritmo: $\frac{k_2}{k_1}=e^{0{,}655}\approx1{,}9$.
 1: La temperatura en kelvin subió solo $3\%$, y las moléculas chocan apenas un poco más seguido. Lo que casi se duplica es la parte que supera $E_a$. Con otra $E_a$ sale otro número: la regla del doble es aproximada.
 
 # equilibrio :: Equilibrio químico :: constante Kc Kp le châtelier principio cociente de reacción grado de disociación
@@ -1009,6 +1130,17 @@ h: Cato Guldberg y Peter Waage enunciaron la ley de acción de masas en 1864. He
 o: Solo la temperatura cambia el valor de $K$. Los demás cambios mueven el equilibrio, pero $K$ sigue igual. Comprimir no lo mueve si hay igual número de moles de gas a cada lado.
 p: El equilibrio no es quietud. Es un empate entre dos reacciones que siguen ocurriendo. Si cambias algo, una gana por un rato hasta que vuelven a empatar. Los dos vasos son solo un modelo: en la reacción real $A$ y $B$ están en el mismo recipiente.
 f: Qué es el cociente de reacción :: Q=\frac{[C]^c[D]^d}{[A]^a[B]^b} :: Igual que $K_c$, pero con las concentraciones de cualquier momento
+v: K_c, K_p :: constante con concentraciones y con presiones
+v: A, B, C, D :: sustancias. Entre corchetes, su concentración :: mol/L
+v: a, b, c, d :: coeficientes de la ecuación balanceada
+v: P_A, P_B, P_C, P_D :: presión de cada gas :: atm
+v: \Delta n :: moles de gas de productos menos los de reactivos
+v: R, T :: constante de los gases y temperatura en kelvin
+v: K, K_1, K_2 :: constantes de equilibrio
+v: Q :: cociente de reacción: la misma cuenta, en cualquier momento
+v: \alpha :: parte que se disocia
+v: v_d, v_i, k_d, k_i :: velocidad y constante de la reacción directa y de la inversa
+v: n :: número por el que se multiplica la reacción
 e: ¿Por qué una reacción parece detenerse?
 1: Al inicio solo hay $A$. Las moléculas chocan y muchas se convierten en $B$: la ida es rápida.
 1: Queda menos $A$ y la ida se frena. Hay más $B$ y la vuelta crece.
@@ -1109,6 +1241,12 @@ v: \alpha :: grado de ionización: parte de las moléculas que está ionizada
 v: [A^-] :: base conjugada: lo que queda del ácido al ceder su $\text{H}^+$ :: mol/L
 v: [HA] :: ácido que sigue entero :: mol/L
 v: pK_a :: pH en el que hay tanto $\text{HA}$ como $\text{A}^-$
+v: [H^+] :: concentración de iones hidrógeno :: mol/L
+v: [OH^-] :: concentración de iones hidróxido :: mol/L
+v: K_w :: producto iónico del agua
+v: K_b :: constante de basicidad
+v: N :: normalidad :: Eq/L
+v: x :: lo que se ioniza :: mol/L
 t: Sales en agua :: Viene de :: Solución :: Ejemplo
 -: ácido fuerte y base fuerte :: neutra :: $\text{NaCl}$
 -: ácido fuerte y base débil :: ácida :: $\text{NH}_4\text{Cl}$
@@ -1196,6 +1334,10 @@ f: Sal de cuatro iones :: K_{ps}=27s^4 :: Como $\text{Al(OH)}_3$, sin contar los
 f: Sal de cinco iones :: K_{ps}=108s^5 :: Como $\text{Ca}_3(\text{PO}_4)_2$, sin contar otras reacciones de los iones
 f: ¿Se forma sólido? :: Q>K_{ps}:\text{ sí precipita}\qquad Q<K_{ps}:\text{ no precipita}
 f: Con ion común :: s\approx\frac{K_{ps}}{C} :: Sal de dos iones. $C$: concentración del ion agregado
+v: K_{ps} :: producto de solubilidad
+v: s :: solubilidad: lo que se disuelve hasta saturar :: mol/L
+v: Q :: la misma cuenta, con las concentraciones del momento
+v: C, A :: catión y anión. En el ion común, $C$ es la concentración agregada
 t: Productos de solubilidad :: Sustancia :: $K_{ps}$
 -: $\text{AgCl}$ :: $1{,}8\times10^{-10}$
 -: $\text{BaSO}_4$ :: $1{,}1\times10^{-10}$
@@ -1267,6 +1409,15 @@ o: En las dos celdas el ánodo es donde ocurre la oxidación. Lo que cambia es e
 p: Sigue al electrón. El que lo pierde se oxida y el que lo gana se reduce, siempre a la vez. Una pila es solo un truco para que ese electrón pase por un cable antes de llegar.
 f: Constante de equilibrio :: \log K=\frac{n\,E^\circ}{0{,}0592} :: A $25$ °C
 f: Carga eléctrica :: q=I\,t=n_e\,F :: $n_e$: moles de electrones
+v: E, E^\circ :: potencial de la celda, y el estándar :: V
+v: n, n_e :: moles de electrones
+v: Q :: cociente de reacción
+v: \Delta G^\circ :: energía libre estándar :: J
+v: F :: constante de Faraday: carga de un mol de electrones :: C/mol
+v: m, m_1, m_2 :: masa que se deposita :: g
+v: q, I, t :: carga, corriente y tiempo
+v: \theta, \overline M :: electrones por átomo y masa molar
+v: K, R, T :: constante de equilibrio, constante de los gases y temperatura en kelvin
 t: Pasos del ion-electrón en medio ácido :: Paso :: Qué se hace
 -: $1$ :: separar oxidación y reducción
 -: $2$ :: igualar los átomos que no son O ni H
@@ -1358,6 +1509,16 @@ f: Entropía de reacción :: \Delta S^\circ=\sum n\,S^\circ(\text{prod})-\sum n\
 f: Gibbs y equilibrio :: \Delta G^\circ=-R\,T\ln K
 f: Gibbs en cualquier momento :: \Delta G=\Delta G^\circ+R\,T\ln Q
 f: Temperatura de cambio :: T=\frac{\Delta H}{\Delta S} :: Donde $\Delta G=0$
+v: \Delta H, \Delta H_1, \Delta H_2 :: cambio de entalpía: calor a presión constante :: kJ
+v: n :: coeficiente de cada sustancia
+v: E, E_a :: energía de enlace, y energía de activación
+v: \Delta S, S^\circ :: cambio de entropía y entropía de cada sustancia
+v: \Delta G, \Delta G^\circ :: cambio de energía libre, y el estándar
+v: T, R :: temperatura en kelvin y constante de los gases
+v: Q :: cociente de reacción. En el calorímetro, calor
+v: K :: constante de equilibrio
+v: \Delta U, q, w :: cambio de energía interna, calor y trabajo
+v: P, \Delta V :: presión y cambio de volumen
 t: Cuándo ocurre sola :: $\Delta H$ :: $\Delta S$ :: Espontánea
 -: negativo :: positivo :: siempre
 -: positivo :: negativo :: nunca
@@ -1422,6 +1583,10 @@ f: Cicloalcanos :: \text{C}_n\text{H}_{2n} :: Un anillo, $n\ge3$
 f: Hidrógenos en general :: \text{H}=2n+2-2d-4t :: $d$ dobles enlaces y $t$ triples, cadena abierta
 f: Grado de insaturación :: I=\frac{2C+2+N-H-X}2 :: $X$: halógenos. Cuenta anillos y enlaces pi
 f: Combustión completa :: \text{C}_n\text{H}_{2n+2}+\frac{3n+1}2\,\text{O}_2\to n\,\text{CO}_2+(n+1)\,\text{H}_2\text{O}
+v: n :: número de carbonos
+v: d, t :: enlaces dobles y triples
+v: I :: anillos más enlaces pi
+v: C, H, N, X :: átomos de carbono, hidrógeno, nitrógeno y halógeno
 t: Prefijos :: Carbonos :: Prefijo :: Carbonos :: Prefijo
 -: $1$ :: met :: $6$ :: hex
 -: $2$ :: et :: $7$ :: hept

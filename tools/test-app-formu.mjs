@@ -3,6 +3,7 @@ import {createRequire} from 'node:module';
 import {readFileSync, existsSync} from 'node:fs';
 import {CURSOS, leer, renglones} from '../app/datos/formu/indice.js';
 import {draw} from '../app/figura.js';
+import {CONCEPTOS} from '../app/datos/formu/conceptos.js';
 const load = f => { const m = {exports: {}}; new Function('module', 'exports', 'require', readFileSync(new URL('../app/lib/katex/' + f, import.meta.url), 'utf8'))(m, m.exports, () => katex); return m.exports; };
 let katex; katex = load('katex.min.js'); load('mhchem.min.js');
 export const MACROS = {'\\sen': '\\operatorname{sen}', '\\arcsen': '\\operatorname{arcsen}', '\\arccot': '\\operatorname{arccot}'};
@@ -25,8 +26,10 @@ for (const [k] of CURSOS) {
     const F = figs[x.id]; if (F) { used.add(x.id); if (typeof F === 'function') fig(0, F(), 99, at); else { const [, a, b, v, , o] = F.s, st = Math.max(1, (b - a) / 40); if (v < a || v > b) err(at, 'valor inicial'); if (o && o.length !== b - a + 1) err(at, 'opciones'); for (let t = a; t <= b; t += b - a <= 40 ? (Number.isInteger(a) && Number.isInteger(b) ? 1 : (b - a) / 20) : st) { fig(0, F.f(t), 99, `${at} t=${t}`); F.out?.(t).forEach(q => { if (typeof q[1] === 'number' && !Number.isFinite(q[1])) err(at, 'valor', t, q); }); } } }
     for (const j in dib[x.id] || {}) { if (!x.f[j]) err(at, 'dibujo sin fórmula', j); total[5]++; { const q = dib[x.id][j]; for (const u of typeof q === 'function' ? [0, .25, .5, .75, 1] : [0]) fig(0, typeof q === 'function' ? q(u) : q, 99, `${at} fórmula ${j}`); } } used.add('=' + x.id);
     if (x.f.length && !F && !figs[x.id + '.1'] && !x.tb.length) total[4]++;
+    if (k === 'fisica') x.f.forEach(([n], j) => { if (!dib[x.id]?.[j] && x.q[j].k !== '>') err(at, 'fórmula sin dibujo', n); if (!x.v.length) err(at, 'letras sin significado'); });
     const P = F || figs[x.id + '.1']; if (P) fig(0, typeof P === 'function' ? P.viva ? P(1, .6) : P() : P.f(P.s[3]), 99, at + ' portada'); // el dibujo de la lista del curso
   }
+  for (const {t, a, s} of CONCEPTOS) { const [c, id, f] = a.split('/'); if (c === k && !l.find(x => x.id === id)?.f[f?.slice(1)]) err('concepto', t, 'apunta a una fórmula que no existe', a); if (k === CURSOS[0][0]) s.forEach(p => text(p, 'concepto ' + t)); }
   for (const f of Object.keys(dib)) if (!used.has('=' + f)) err(k, 'dibujo sin ficha', f);
   for (const f of Object.keys(figs)) if (!used.has(f)) err(k, 'figura sin ficha', f);
 }

@@ -8,7 +8,7 @@ import {pizarra, capture, thumb, saved, drawn, clear} from './pizarra.js';
 
 const STORE = 'universe-admission-exams-v1', PRAC = 'universe_app_prac', PREF = 'universe_app_run', LET = 'ABCDE', KATEX = '/app/lib/katex/';
 const get = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }, put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sin espacio: sigue en memoria */ } };
-const record = (e, t) => get(STORE)[e.id]?.[t.id], setRecord = (e, t, r) => { const d = get(STORE); if (r) (d[e.id] ||= {})[t.id] = r; else if (d[e.id]) delete d[e.id][t.id]; put(STORE, d); };
+export const record = (e, t) => get(STORE)[e.id]?.[t.id]; const setRecord = (e, t, r) => { const d = get(STORE); if (r) (d[e.id] ||= {})[t.id] = r; else if (d[e.id]) delete d[e.id][t.id]; put(STORE, d); };
 const dur = t => t.minutes * 6e4, left = (t, r) => r.start + dur(t) - Date.now();
 const clock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), p = n => String(n).padStart(2, '0'); return `${Math.floor(s / 3600)}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`; };
 const span = ms => { const m = Math.max(0, Math.round(ms / 6e4)), h = Math.floor(m / 60); return !m ? 'menos de 1 min' : h ? `${h} h${m % 60 ? ` ${m % 60} min` : ''}` : `${m} min`; };
@@ -32,9 +32,10 @@ export const formula = (el, x) => math().then(() => window.katex ? window.katex.
 function typeset(el) {
   if (!window.renderMathInElement) return;
   window.renderMathInElement(el, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], macros: MACROS, throwOnError: false});
-  for (const k of el.querySelectorAll('.katex')) { // la coma tras una fórmula no queda sola en la línea siguiente
+  for (const k of el.querySelectorAll('.katex')) { // la coma tras una fórmula, o el paréntesis antes, no quedan en otra línea
     if (k.closest('.katex-display')) continue; const h = k.parentElement.tagName === 'SPAN' && !k.parentElement.className && k.parentElement.childNodes.length === 1 ? k.parentElement : k, n = h.nextSibling, p = n?.nodeType === 3 && n.data.match(/^[,.;:)?!]+/)?.[0];
     if (p) { h.classList.add('sx-nobr'); h.append(p); n.data = n.data.slice(p.length); }
+    const v = h.previousSibling, o = v?.nodeType === 3 && v.data.match(/[(¿¡]$/)?.[0]; if (o) { if (h === k) { const w = document.createElement('span'); w.className = 'sx-nobr'; h.replaceWith(w); w.append(o, h); } else { h.classList.add('sx-nobr'); h.prepend(o); } v.data = v.data.slice(0, -1); }
   }
 }
 
@@ -42,6 +43,8 @@ function typeset(el) {
 const safe = h => h.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, m => m.replace(/</g, '&lt;')); // «a<b» dentro de una fórmula no es una etiqueta
 const plain = h => h.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/\\[a-zA-Z]+/g, '').replace(/[{}\\()^_]/g, '').trim().length;
 export function statement(d, i) { return body(d, i).h; } // solo el enunciado, para elegirla de una lista
+// La pregunta completa fuera del reproductor. w: en cuántas columnas caben las alternativas; n: cuánto texto tiene; g: si lleva figura
+export function whole(d, i) { const {q, w, h} = body(d, i), o = q.o || []; return {h, o, w: q.cols === 1 || w > 16 ? 'list' : w <= 7 ? 'tri' : 'two', n: plain(h.replace(/<svg[\s\S]*?<\/svg>/g, '') + o.join(' ')), g: h.includes('<figure')}; }
 export async function draw(root, ds = []) { await math(); await Promise.all(ds.map(chemistry)); typeset(root); figures(root); }
 function body(d, i) {
   const o0 = d.questions[i], q = {...o0, q: safe(o0.q), o: o0.o?.map(safe), items: o0.items?.map(safe), list2: o0.list2?.map(safe), after: o0.after && safe(o0.after)}, fig = id => d.svgs?.[id] ? `<figure class="sx-fig" role="button" tabindex="0" aria-label="Ampliar figura">${d.svgs[id]}</figure>` : '';
@@ -182,11 +185,11 @@ export async function rendir(root, [eid, tid, sub, arg, pz], hooks) {
   }; $('h1', root).focus({preventScroll: true});
 }
 function results(root, e, t, d, r, hooks) {
-  const g = grade(d, t, r), sc = t.scoring, max = sc ? g.max : g.valid, here = `#rendir/${e.id}/${t.id}`; r.sum = {v: 'app', score: g.score, max: g.max, right: g.right, valid: g.valid}; setRecord(e, t, r);
+  const g = grade(d, t, r), sc = t.scoring, max = sc ? g.max : g.valid, here = `#rendir/${e.id}/${t.id}`, me = Math.round(g.score), rival = get('universe_app_rivales')[`${e.id}/${t.id}`]; r.sum = {v: 'app', score: g.score, max: g.max, right: g.right, valid: g.valid}; setRecord(e, t, r);
   const st = i => d.questions[i].void ? '' : !r.answers?.[i] ? 'bl' : r.answers[i] === d.answers[i] ? 'ok' : 'no';
-  root.innerHTML = `<div class="r-c r-re"><header><button type="button" class="r-i" data-a="x" aria-label="Volver a simulacros">${icon(X.prev)}</button></header><p class="r-k">${esc(t.name)}, ${esc(e.short)}</p><h1 tabindex="-1"><b>${num(g.score, 0)}</b> <span>de ${num(max, 0)} ${sc ? 'puntos' : 'correctas'}</span></h1><i class="r-m2" style="--v:${Math.max(0, g.score / max)}"></i><p class="r-w">${r.auto ? 'Se acabó el tiempo. ' : ''}Tardaste ${span(r.end - r.start)}.${sc && !e.total ? ` Nota: ${num(nota(g.score, max), 3)} de 20.` : ''}</p>
+  root.innerHTML = `<div class="r-c r-re"><header><button type="button" class="r-i" data-a="x" aria-label="Volver a simulacros">${icon(X.prev)}</button></header><p class="r-k">${esc(t.name)}, ${esc(e.short)}</p><h1 tabindex="-1"><b>${num(g.score, 0)}</b> <span>de ${num(max, 0)} ${sc ? 'puntos' : 'correctas'}</span></h1><i class="r-m2" style="--v:${Math.max(0, g.score / max)}"></i><p class="r-w">${r.auto ? 'Se acabó el tiempo. ' : ''}Tardaste ${span(r.end - r.start)}.${sc && !e.total ? ` Nota: ${num(nota(g.score, max), 3)} de 20.` : ''}</p>${rival ? `<p class="r-w r-ri"><b>${esc(rival.de || 'Quien te retó')} sacó ${num(rival.p, 0)}.</b> ${me > rival.p ? 'Le ganaste.' : me < rival.p ? `Te faltaron ${num(rival.p - me, 0)}.` : 'Empataron.'}</p>` : ''}
     <dl class="stats"><div class="ok"><dd>${g.right}</dd><dt>correctas</dt></div><div class="no"><dd>${g.wrong}</dd><dt>falladas</dt></div><div><dd>${g.blank}</dd><dt>en blanco</dt></div></dl><p class="r-w" id="r-sy" role="status"></p>
-    <div class="r-go">${g.wrong + g.blank ? `<a href="${here}/revisar/falladas"><b>Ver falladas</b><span>${g.wrong + g.blank} con las que dejaste en blanco</span></a>` : ''}<a href="${here}/revisar"><b>Ver todo</b><span>Las ${d.questions.length} preguntas</span></a></div>
+    <div class="r-go">${g.wrong + g.blank ? `<a href="${here}/revisar/falladas"><b>Ver falladas</b><span>${g.wrong + g.blank} con las que dejaste en blanco</span></a>` : ''}<a href="${here}/revisar"><b>Ver todo</b><span>Las ${d.questions.length} preguntas</span></a></div><a class="tile wkgo c-violet r-rt" href="#completo/${e.id}/${t.id}"><span><b>Retar a un compañero</b><small>Con este mismo simulacro</small></span></a>
     <div id="r-go"></div><div id="r-ps"></div><div id="r-pz"></div><article class="tile"><h2>Por curso</h2>${bars(g.rows.map(x => ({l: esc(x.name), v: x.right / x.n, me: 1, t: `${x.right} de ${x.n}`})), 1)}</article><article class="tile"><h2>Pregunta por pregunta</h2><div class="r-g"><div>${d.questions.map((_, i) => `<a href="${here}/revisar/${i}" class="${st(i)}" aria-label="Pregunta ${i + 1}">${i + 1}</a>`).join('')}</div></div></article>
     <button type="button" class="btn ghost" data-a="re">Volver a rendir</button></div>`;
   $('.r-c', root).onclick = v => { const b = v.target.closest('button'); if (!b) return; if (b.dataset.a === 'x') hooks.back(); else if (b.dataset.sure) { setRecord(e, t, null); hooks.go(here, true); } else { b.dataset.sure = 1; b.textContent = 'Toca otra vez para borrar este resultado'; } };

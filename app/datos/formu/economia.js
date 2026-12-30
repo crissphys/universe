@@ -12,6 +12,9 @@ f: Exceso de demanda, o escasez :: Q_d-Q_o :: Si $P<P_e$
 v: Q_d :: cantidad demandada
 v: Q_o :: cantidad ofertada
 v: P :: precio
+v: P_e :: precio de equilibrio
+v: a, c :: cantidad cuando el precio fuera cero
+v: b, d :: cuánto cambia la cantidad por cada unidad de precio
 d: Precio de equilibrio :: $P_e=\frac{a-c}{b+d}$.
 1: En la gráfica la demanda baja cuando sube el precio. Es la ley de la demanda.
 1: La oferta sube con el precio. Es la ley de la oferta.
@@ -29,6 +32,14 @@ f: Ingreso :: E_y=\frac{\%\Delta Q}{\%\Delta Y}
 f: Cruzada :: E_{xy}=\frac{\%\Delta Q_x}{\%\Delta P_y}
 f: Precio de la oferta :: E_o=\frac{\%\Delta Q_o}{\%\Delta P}
 f: Ingreso del vendedor :: IT=P\cdot Q
+v: E_p :: elasticidad precio de la demanda
+v: E_y, E_{xy}, E_o :: elasticidad ingreso, cruzada y de la oferta
+v: \Delta Q, \Delta Q_d, \Delta Q_o, \Delta Q_x :: cambio de la cantidad
+v: \Delta P, \Delta P_y :: cambio del precio
+v: \Delta Y :: cambio del ingreso de las familias
+v: P, P_1, P_2 :: precio, antes y después
+v: Q, Q_1, Q_2 :: cantidad, antes y después
+v: IT :: ingreso total del vendedor
 t: Demanda según su elasticidad :: Valor :: Tipo :: Si sube el precio, el ingreso total
 -: $E_p>1$ :: elástica :: baja
 -: $E_p=1$ :: unitaria :: no cambia
@@ -59,6 +70,13 @@ f: Beneficio :: B=IT-CT
 f: Máximo beneficio :: IMg=CMg :: Con costo marginal creciente
 f: Competencia perfecta :: P=IMg=CMg
 f: Producción que cubre costos :: q=\frac{CF}{P-CVMe} :: Costo variable medio constante y $P>CVMe$
+v: CT, CF, CV :: costo total, fijo y variable
+v: CMe, CFMe, CVMe :: costo medio: total, fijo y variable, por unidad
+v: CMg :: costo marginal: lo que cuesta una unidad más
+v: IT, IMg :: ingreso total e ingreso marginal
+v: P, q :: precio y cantidad producida
+v: \Delta q :: cambio de la cantidad
+v: B :: beneficio
 d: Cuánto producir :: El beneficio es máximo donde $IMg=CMg$.
 1: Producir una unidad más agrega $IMg$ al ingreso y $CMg$ al costo.
 1: Si $IMg>CMg$, esa unidad suma más de lo que cuesta. Conviene producirla.
@@ -72,6 +90,11 @@ f: Producto marginal :: PMg=\frac{\Delta PT}{\Delta L}
 f: Producto total máximo :: PMg=0
 f: Producto medio máximo :: PMe=PMg
 f: Costo de oportunidad en la frontera :: CO_x=\left|\frac{\Delta Y}{\Delta X}\right| :: Lo que se deja de producir de $Y$ por cada unidad más de $X$
+v: PT :: producto total
+v: PMe, PMg :: producto medio y producto marginal
+v: L, \Delta L :: cantidad de trabajo y su cambio
+v: CO_x :: costo de oportunidad de una unidad de $X$
+v: \Delta X, \Delta Y :: cambio en la producción de cada bien
 t: Puntos respecto de la frontera :: Punto :: Significa
 -: sobre la curva :: uso eficiente de los recursos
 -: dentro :: recursos desocupados o mal usados
@@ -99,6 +122,10 @@ v: I :: inversión bruta
 v: G :: gasto de gobierno
 v: X :: exportaciones
 v: M :: importaciones
+v: PBI_n, PBI_r, PBI_{pc} :: PBI nominal, real y por habitante
+v: P_t, Q_t, P_0 :: precio y cantidad del año $t$, y precio del año base
+v: g :: tasa de crecimiento
+v: PNB, PNN, SFE, D :: producto nacional bruto y neto, saldo de factores y depreciación
 d: Por qué se restan las importaciones :: En el método del gasto se suma $(X-M)$.
 1: $C$, $I$ y $G$ registran todo lo que compran las familias, las empresas y el gobierno, sin mirar dónde se produjo.
 1: Una parte de esas compras vino del extranjero. No es producción interna.
@@ -120,6 +147,11 @@ v: M :: masa monetaria
 v: V :: velocidad de circulación del dinero
 v: P :: nivel de precios
 v: Q :: cantidad de bienes
+v: IPC, IPC_t, IPC_{t-1} :: índice de precios de este periodo y del anterior
+v: \pi :: tasa de inflación
+v: W_r, W_n :: salario real y salario nominal
+v: r, i :: tasa de interés real y nominal
+v: m, e :: multiplicador bancario y tasa de encaje
 d: Relación de Fisher :: $1+r=\frac{1+i}{1+\pi}$.
 1: Prestas $1$ sol a la tasa $i$. Al final recibes $1+i$ soles.
 1: Con inflación $\pi$, lo que costaba $1$ sol ahora cuesta $1+\pi$.
@@ -138,6 +170,8 @@ f: Población económicamente activa :: PEA=\text{ocupados}+\text{desocupados}
 f: Tasa de actividad :: TA=\frac{PEA}{PET}\cdot100\%
 f: Tasa de ocupación :: \frac{\text{ocupados}}{PET}\cdot100\%
 f: Tasa de desempleo :: TD=\frac{\text{desocupados}}{PEA}\cdot100\%
+v: PEA, PET :: población económicamente activa y población en edad de trabajar
+v: TA, TD :: tasa de actividad y tasa de desempleo
 t: Quién es quién :: Persona :: Grupo
 -: trabaja al menos una hora a la semana con pago :: ocupado
 -: no trabaja y busca trabajo :: desocupado
@@ -159,6 +193,14 @@ f: Ingreso disponible :: Y_d=C+S
 f: Propensión marginal a consumir :: PMgC=\frac{\Delta C}{\Delta Y_d}
 f: Propensión marginal a ahorrar :: PMgS=\frac{\Delta S}{\Delta Y_d}\qquad PMgC+PMgS=1
 f: Multiplicador del gasto :: k=\frac1{1-PMgC} :: Modelo simple: economía cerrada, sin impuestos proporcionales y con precios fijos
+v: BC, X, M :: balanza comercial, exportaciones e importaciones
+v: TI, IP_X, IP_M :: términos de intercambio e índices de precios
+v: e_r, e, P^*, P :: tipo de cambio real, nominal, precios externos e internos
+v: RF :: resultado fiscal
+v: Y_d, C, S :: ingreso disponible, consumo y ahorro
+v: PMgC, PMgS :: parte de cada sol adicional que se consume y que se ahorra
+v: \Delta C, \Delta S, \Delta Y_d, \Delta G :: cambios de consumo, ahorro, ingreso y gasto de gobierno
+v: k :: multiplicador
 d: Multiplicador del gasto :: Un gasto adicional $\Delta G$ aumenta el ingreso en $\frac{\Delta G}{1-c}$, donde $c=PMgC$.
 1: El gasto $\Delta G$ es ingreso para quien vende.
 1: Esa persona consume una parte $c$ de lo que recibe: $c\,\Delta G$. Eso es ingreso para otra.

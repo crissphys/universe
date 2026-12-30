@@ -1,5 +1,6 @@
 // Un dibujo por fórmula de Física que lo necesita: la clave es el tema y el número, su lugar en la lista de fórmulas.
 import {pol, lerp, foot, dist} from '../../figura.js';
+import {mas_dib} from './dib-fisica-b.js';
 import {D, z, run, arc, caja, sin, cos, sqrt, PI} from './dib-util.js';
 const R = PI / 180, {tan} = Math, O = [0, 0];
 const auto = (x, m) => `${caja(x - .55, .18, 1.1, .4, m)}; ball ${z([x - .3, .13])} 5; ball ${z([x + .3, .13])} 5`;
@@ -118,3 +119,4 @@ export const dib = {
     0: {f: {g: Math.sin}, box: [0, -1.3, 10, 1.7], xy: true, h: 130, d: 'seg 0,0 9.6,0 !; curve g 0 9.6 #a; dim 1.571,1.05 7.854,1.05 "λ" 4 #b', p: {}}, 2: D([0, -.6, 6, 2.4], `${m}; vec .6,2.2 2.5,.12 "hf" #b; ball 2.8,.05 6 #a; vec 2.9,.15 4.6,1.7 #a; txt 4.6,1.7 "E_c" e #a; txt 4.6,-.25 "φ"`), 3: {p: {}, box: [-.4, -1.6, 5, 2.8], xy: true, h: 180, d: 'axes f E_c; seg 1.8,0 4.6,2.5 #a; seg 0,-1.607 1.8,0 ~; dot 1.8,0; txt 1.8,0 "f_0" se #b; txt 0,-1.4 "−φ" w'}, 4: D([0, 0, 6, 2.4], 'seg .8,.2 .8,2.2 #a; seg 5.2,.2 5.2,2.2 #b; ball 1.2,1.2 6 #a; vec 1.4,1.2 3.2,1.2 "e^−" #a; seg 4.4,1.2 3.6,1.2 ~; txt .8,2.2 "+" n; txt 5.2,2.2 "−" n; txt 3,.2 "V_0"', {h: 150}),
     9: D([0, 0, 6, 1.8], `${caja(0, 1.1, 5.4, .5)}; dim 0,1.1 5.4,1.1 "L_0" 5; ${caja(0, 0, 3.4, .5, '#a')}; dim 0,0 3.4,0 "L" 8 #a; vec 3.7,.25 5.2,.25 "v" #b`, {h: 150}), 10: {f: {g: x => 4 * .5 ** x}, box: [-.3, -.6, 4.4, 4.6], xy: true, h: 180, d: 'axes t N; curve g 0 4.2 #a; txt 0,4 "N_0" w; seg 0,2 1,2 ~; seg 1,0 1,2 ~; dot 1,2 2,1; seg 2,0 2,1 ~; seg 0,1 2,1 ~; txt 1,0 "T" s #b; txt 2,0 "2T" s #b; txt 0,2 "N_0/2" ne; txt 0,1 "N_0/4" ne'}}; })(),
 };
+for (const k in mas_dib) dib[k] = {...dib[k], ...mas_dib[k]};
