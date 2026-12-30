@@ -4,8 +4,11 @@
 // e: pregunta que se explica con una escena animada, 1: paso · p: por qué pensarlo así. Sus dibujos están en esc-<curso>.js
 export const CURSOS = [['aritmetica', 'Aritmética'], ['algebra', 'Álgebra'], ['geometria', 'Geometría'], ['trigonometria', 'Trigonometría'], ['fisica', 'Física'], ['quimica', 'Química'], ['economia', 'Economía'], ['razonamiento', 'Razonamiento Matemático']];
 // Un texto en renglones: cada idea en su línea y la igualdad que la cierra, en la suya. Devuelve [['t', texto] | ['f', fórmula]].
+const UNIDAD = /\$([^$]+)\$ (°C|[kcdmMn]?(?:J|m|g|mol|L|N|Pa|V|A|C|W|eV|Hz|T|s|K|u|atm)(?:[/·](?:[kcm]?(?:mol|L|g|m|s|K|C|N)))?)(?=[.;]|$)/g;
 export function renglones(s) {
   const out = [], rel = f => /=|\\(le|ge|ne|equiv|approx|to|iff|sim|parallel|perp|propto|Rightarrow|cong)(?![a-z])|[<>]/.test(f), lines = [['']];
+  // la unidad que cierra una igualdad baja con ella a su línea
+  s = s.replace(UNIDAD, (m, f, u) => rel(f) ? `$${f}\\ \\text{${u.replace('·', '}\\cdot\\text{')}}$` : m);
   // corta el punto fuera de las fórmulas, y los dos puntos solo si sigue una igualdad o una fórmula sola
   s.split('$').forEach((x, i, p) => { if (i % 2) return lines.at(-1).push(x, ''); x.split(p[i + 1] && (rel(p[i + 1]) || /^\s*[.,]?\s*$/.test(p[i + 2])) ? /(?<=\.)\s+|(?<=:)\s+$/ : /(?<=\.)\s+/).forEach((y, j) => { if (j) lines.push(['']); const l = lines.at(-1); l[l.length - 1] += y; }); });
   for (const l of lines) {

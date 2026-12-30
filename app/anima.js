@@ -4,10 +4,11 @@ import {calm} from './util.js';
 
 const NUM = /-?\d+(?:\.\d+)?/g, SEL = 'path,ellipse,circle,text', ATTR = ['d', 'cx', 'cy', 'rx', 'ry', 'r', 'x', 'y'], POLY = /^M[^MLA]+(L[^MLA]+)*Z?$/;
 // Plan de una figura: qué valores recorre y cómo. s = [nombre, desde, hasta, inicio, unidad, opciones, 1 o lista si va por pasos enteros]
-export function plan([name, a, b, v, , tabs, whole]) {
+// «Escena»: va de a hasta b una vez y vuelve a empezar; su unidad es cuántas posiciones por segundo se calculan
+export function plan([name, a, b, v, fps, tabs, whole]) {
   const w = b - a, list = tabs || whole ? Array.isArray(whole) ? whole : Array.from({length: w + 1}, (_, i) => a + i) : null; if (list) return {vals: list, steps: true, tabs: !!tabs, at: Math.max(0, list.indexOf(v))};
-  const step = name === 'Hora' ? 2 : w >= 20 ? Math.max(1, Math.round(w / 60)) : w / 48, vals = []; for (let x = a; x < b - step / 2; x += step) vals.push(+x.toFixed(3)); vals.push(b);
-  const turn = w >= 359 && (a === 0 && (b === 360 || b === 719)), once = turn || name === 'Tiempo'; return {vals, once, hold: turn ? 0 : 900, ms: name === 'Hora' ? 6e4 : turn ? 1e4 : name === 'Tiempo' ? w > 9 ? w * 100 : w * 1000 : 5500, at: (v - a) / w * (vals.length - 1)};
+  const step = name === 'Escena' ? 1 / fps : name === 'Hora' ? 2 : w >= 20 ? Math.max(1, Math.round(w / 60)) : w / 48, vals = []; for (let x = a; x < b - step / 2; x += step) vals.push(+x.toFixed(3)); vals.push(b);
+  const turn = w >= 359 && (a === 0 && (b === 360 || b === 719)), esc = name === 'Escena', once = turn || esc || name === 'Tiempo'; return {vals, once, esc, hold: turn || esc && fps > 12 ? 0 : 900, ms: esc ? w * 1000 : name === 'Hora' ? 6e4 : turn ? 1e4 : name === 'Tiempo' ? w > 9 ? w * 100 : w * 1000 : 5500, at: (v - a) / w * (vals.length - 1)};
 }
 function parse(html) {
   const t = document.createElement('div'); t.innerHTML = html; const seen = {}, l = [...t.querySelectorAll(SEL)].map(e => {
@@ -41,7 +42,7 @@ const ease = t => 1 - (1 - t) ** 3;
 // Devuelve {go: ir a una opción}. say(v) avisa el valor que se ve.
 export function anima(el, F, title, say) {
   const P = plan(F.s), {vals} = P, n = vals.length - 1, memo = [], K = i => memo[i] ||= parse(draw(F.f(vals[i]), 99, title).replace(/(viewBox="0 0 320 )\d+/, `$1${H}`)); let raf = 0, last = 0, seen = true, on = !P.tabs && !calm.matches, cur = '', paint;
-  const H = Math.max(...(F.s[0] === 'Tiempo' && F.s[2] === 4 ? vals.slice(0, 1) : vals).map(v => draw(F.f(v), -1))); el.style.aspectRatio = `320 / ${H}`; // el alto y el lienzo no cambian mientras se mueve; las escenas ya lo tienen fijo
+  const H = Math.max(...(P.esc ? vals.slice(0, 1) : vals).map(v => draw(F.f(v), -1))); el.style.aspectRatio = `320 / ${H}`; // el alto y el lienzo no cambian mientras se mueve; las escenas ya lo tienen fijo
   const pair = (i, j, u) => { const k = i + '-' + j; if (k !== cur) { el._html = memo[i]?.html === el._html ? el._html : ''; paint = mix(el, K(i), K(j)); cur = k; } paint(u); };
   const show = p => { const i = Math.min(n - 1, Math.floor(p)), u = p - i; pair(i, i + 1, u); say(P.steps ? vals[u < .5 ? i : i + 1] : vals[i] + (vals[i + 1] - vals[i]) * u); };
   let x = P.at, dir = 1, t = 0, from = x, to = x; // x: lugar en la lista de valores; t: tiempo del tramo
@@ -49,7 +50,7 @@ export function anima(el, F, title, say) {
   const loop = now => {
     raf = 0; if (!el.isConnected || !on || !seen) return; const dt = Math.min(50, now - last || 16); last = now; el._dt = dt; t += dt;
     if (P.steps) { if (P.tabs) { const u = Math.min(1, t / 520); pair(from, to, ease(u)); if (u === 1) { on = false; return; } } else if (t > 1000) { if (from === to) { if (x + dir > n || x + dir < 0) dir = -dir; to = x + dir; } const u = Math.min(1, (t - 1000) / 620); show(from + (to - from) * ease(u)); if (u === 1) { x = from = to; t = 0; } } }
-    else if (P.once) { if (t > P.ms + P.hold) { t = 0; el._pos = null; } show(n * Math.min(1, t / P.ms)); }
+    else if (P.once) { if (t > P.ms + P.hold) { t = 0; el._pos = null; if (P.esc) el.animate([{opacity: .15}, {opacity: 1}], 260); } show(n * Math.min(1, t / P.ms)); }
     else { t %= 2 * P.ms; show(n * (1 - Math.cos(Math.PI * t / P.ms)) / 2); }
     raf = requestAnimationFrame(loop);
   };

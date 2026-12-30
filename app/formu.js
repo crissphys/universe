@@ -8,16 +8,19 @@ import {$, esc, tabs, plural, num, calm, read, write, lead, search, icon} from '
 
 const HEART = '<path d="M12 20.300 4.600 13a4.800 4.800 0 0 1 0-6.900 4.900 4.900 0 0 1 6.900 0l.5.5.5-.5a4.900 4.900 0 0 1 6.900 0 4.800 4.800 0 0 1 0 6.900z"/>';
 const SAVED = 'formu_saved', LAST = 'formu_last';
-const rich = s => s.split(/(\$[^$]*\$(?: (?:°C|[kcm]?[gJLKmN]|mol|atm|u)(?![\wáéíóú/])[.,;:)]*|[.,;:)]*))/).map((p, i) => { if (i % 2 === 0) return esc(p); const [, m, e] = p.split('$'); return e[0] !== ' ' ? tex(e ? `${m}\\text{${e}}` : m) : m.length < 14 ? `<span class="nb">${tex(m)}${esc(e)}</span>` : tex(m) + esc(e); }).join(''); // el signo y la unidad no se separan de su número
+const rich = s => s.replace(/\$([\d{},]+)\$(?=-[a-zé$])/g, (_, n) => n.replace(/\{,\}/g, ',')).split(/(\$[^$]*\$(?: (?:°C|[kcm]?[gJLKmN]|mol|atm|u)(?![\wáéíóú/])[.,;:)]*|[.,;:)]*))/).map((p, i) => { if (i % 2 === 0) return esc(p); const [, m, e] = p.split('$'); return e[0] !== ' ' ? tex(e ? `${m}\\text{${e}}` : m) : m.length < 14 ? `<span class="nb">${tex(m)}${esc(e)}</span>` : tex(m) + esc(e); }).join(''); // el signo y la unidad no se separan de su número
 const bloque = s => renglones(s).map(([k, t]) => k === 'f' ? `<div class="ecu">${tex(t, true)}</div>` : `<p>${rich(t)}</p>`).join('');
 const url = (k, x) => `#formuverse/${k}/${x.id}`, dec = v => typeof v !== 'number' ? String(v).replace(/\d+\.\d+/g, x => dec(+x)) : String(v && Math.abs(v) < .1 ? +v.toPrecision(2) : +v.toFixed(2)).replace('.', ',').replace('-', '−');
-const first = F => typeof F === 'function' ? F() : F.f(F.s[3]);
-// En los datos, \\qquad separa fórmulas hermanas: cada una va en su renglón. Las anchas pasan a otra línea en un signo; si un trozo aún no cabe, se achica.
+const first = F => typeof F === 'function' ? F.viva ? F(1, .6) : F() : F.f(F.s[3]);
+// En los datos, \\qquad separa fórmulas hermanas: cada una va en su renglón. Una ancha primero se achica un poco; si no basta, pasa de línea solo después de un signo igual o una flecha, nunca en medio de una suma.
 // Se mide todo junto y se cambia todo junto: medir y cambiar de una en una obliga a recalcular la página cada vez.
+const une = e => { for (const h of e.querySelectorAll('.katex-html')) { if (h.querySelector('.junto')) continue; let g; for (const b of [...h.children]) { if (!b.classList.contains('base')) { g = null; continue; } if (!g) { g = document.createElement('span'); g.className = 'junto'; b.before(g); } g.append(b); if ([...b.children].some(c => c.classList.contains('mrel'))) g = null; } } };
 const fit = root => {
-  const l = [...root.querySelectorAll('.ecu')]; for (const e of l) { e.style.fontSize = ''; e.classList.remove('wr'); }
-  const w = l.filter(e => e.clientWidth && e.scrollWidth > e.clientWidth); for (const e of w) e.classList.add('wr');
-  const m = w.map(e => [e, e.clientWidth / e.scrollWidth, parseFloat(getComputedStyle(e).fontSize)]); for (const [e, r, k] of m) if (r < 1) e.style.fontSize = Math.max(.7, r * .97) * k + 'px';
+  const l = [...root.querySelectorAll('.ecu')]; for (const e of l) { e.style.fontSize = ''; e.classList.remove('wr', 'su'); }
+  const mide = l => l.map(e => [e, e.clientWidth / e.scrollWidth, parseFloat(getComputedStyle(e).fontSize)]), chica = (l, min) => { for (const [e, r, k] of l) if (r < 1) e.style.fontSize = Math.max(min, r * .98) * k + 'px'; }, w = mide(l.filter(e => e.clientWidth && e.scrollWidth > e.clientWidth));
+  chica(w.filter(q => q[1] >= .8), .7); const x = w.filter(q => q[1] < .8).map(q => q[0]); for (const e of x) { une(e); e.classList.add('wr'); } chica(mide(x), .7);
+  for (const [e] of mide(l.filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1))) { une(e); e.classList.add('wr', 'su'); } // última salida: una suma muy larga sí pasa de línea en un signo
+  const t = [...root.querySelectorAll('.ft')]; for (const e of t) e.style.fontSize = ''; chica(mide(t), .82);
 };
 const settle = root => { fit(root); document.fonts?.ready.then(() => root.isConnected && fit(root)); };
 const row = (k, n, x) => `<a href="${url(k, x)}"><span><b>${esc(x.t)}</b><small>${esc(n)}, ${cuantas(x)}</small></span></a>`;
@@ -69,46 +72,47 @@ async function lista({root, args: [k], alive, paint, element, go}) {
 async function ficha({root, args: [k, id, en = ''], alive, paint, go, did}) {
   const [c] = await Promise.all([curso(k), math()]); if (!alive()) return;
   const i = c.l.findIndex(x => x.id === id), x = c.l[i]; if (!x) return go('#formuverse/' + k, true); write(LAST, `${k}/${id}`);
-  const F = c.figs[id], s = F?.s, me = `${k}/${id}`, saved = () => read(SAVED, []), at = x.d.map(() => 1); let v = s?.[3], A;
+  const F = c.figs[id], s = F?.s, vive = s?.[0] === 'Escena', me = `${k}/${id}`, saved = () => read(SAVED, []), at = x.d.map(() => 0); let v = s?.[3], A;
   const unit = () => typeof s[4] === 'function' ? s[4](v) : dec(v) + (s[4] ? (s[4] === '°' ? '' : ' ') + s[4] : '');
   // el valor se lee con una cifra decimal; solo se reescribe lo que cambia
   const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
   const say = w => { w = s[2] - s[1] >= 20 || s[6] ? Math.round(w) : +w.toFixed(1); if (w === v && say.on) return; v = w; say.on = true; put($('#fo-u', root), unit()); const o = $('#fo-o', root); if (!o) return; const l = F.out(v), d = o.children; if (d.length !== l.length) o.innerHTML = '<div><dt></dt><dd></dd></div>'.repeat(l.length); l.forEach(([n, w, u], i) => { put(d[i].firstChild, String(n)); put(d[i].lastChild, String(dec(w)) + (u ? (u === '°' || u === '%' ? '' : ' ') + u : '')); }); };
-  const ctl = !s ? '' : s[5] ? `<div class="tabs" role="group" aria-label="${esc(s[0])}">${tabs(s[5].map((t, j) => [String(s[1] + j), t]), String(v))}</div>` : `<div class="fz"><span>${esc(s[0])}</span><b id="fo-u"></b></div>`;
-  const demo = (d, j) => `<section class="tile fd" id="fo-d${j}" data-d="${j}"><h2>${rich(d.t)}</h2><div class="fd-q">${bloque(d.q)}</div><h3 class="fd-k">Demostración:</h3>${c.figs[`${id}.${j + 1}`] ? '<div class="fd-f"></div>' : ''}<ol aria-live="polite">${d.s.map(t => `<li>${bloque(t)}</li>`).join('')}</ol><div class="fd-b"><button class="btn ghost" type="button" data-a="prev">Atrás</button><span></span><button class="btn" type="button" data-a="next"></button></div></section>`;
-  const step = j => {
-    const e = $('#fo-d' + j, root), d = x.d[j], n = at[j], spec = c.figs[`${id}.${j + 1}`], li = [...e.querySelectorAll('li')]; if (spec) $('.fd-f', e).innerHTML = draw(spec(), n, d.t);
-    li.forEach((l, z) => l.classList.toggle('on', z === n - 1)); $('.fd-b span', e).textContent = `${n} de ${d.s.length}`; $('[data-a="prev"]', e).disabled = n === 1; $('[data-a="next"]', e).textContent = n === d.s.length ? 'Repetir' : 'Siguiente';
+  const ctl = !s || vive ? '' : s[5] ? `<div class="tabs" role="group" aria-label="${esc(s[0])}">${tabs(s[5].map((t, j) => [String(s[1] + j), t]), String(v))}</div>` : `<div class="fz"><span>${esc(s[0])}</span><b id="fo-u"></b></div>`;
+  const demo = (d, j) => `<section class="tile fd" id="fo-d${j}" data-d="${j}"><h2>${rich(d.t)}</h2><div class="fd-q">${bloque(d.q)}</div><h3 class="fd-k">Demostración:</h3>${c.figs[`${id}.${j + 1}`] ? '<div class="fd-f"><div></div></div>' : ''}<ol>${d.s.map(t => `<li>${bloque(t)}</li>`).join('')}</ol></section>`;
+  // La demostración se lee de corrido. Su dibujo queda a la vista y avanza con el paso que se está leyendo.
+  const step = (j, n) => {
+    if (at[j] === n) return; const e = $('#fo-d' + j, root), d = x.d[j], spec = c.figs[`${id}.${j + 1}`], f = $('.fd-f div', e), cambia = !at[j] || !spec?.viva || spec.pasos && spec.pasos[n - 1] !== spec.pasos[at[j] - 1]; at[j] = n;
+    if (spec && cambia) { if (spec.viva) { f.replaceWith(f.cloneNode()); vivo($('.fd-f div', e), u => spec(n, u), d.t, spec); } else f.innerHTML = draw(spec(), n, d.t); }
+    e.querySelectorAll('li').forEach((l, z) => l.classList.toggle('on', z === n - 1)); if (n === d.s.length) did();
   };
+  const lee = new IntersectionObserver(l => { if (!alive()) return lee.disconnect(); for (const o of l) o.target._ya = o.isIntersecting || o.boundingClientRect.top < 0; for (const e of new Set(l.map(o => o.target.closest('.fd')))) step(+e.dataset.d, Math.max(1, [...e.querySelectorAll('li')].filter(z => z._ya).length)); }, {rootMargin: '0px 0px -38% 0px'});
   // Escena: un paso a la vez, y el dibujo de ese paso se mueve solo hasta terminar la idea y vuelve a empezar
-  const vivo = (e, f, name) => anima(e, {s: ['Tiempo', 0, 4, calm.matches ? 4 : 0], f: t => f(t / 4)}, name, () => {}), ek = x.e.map(() => 0);
+  const vivo = (e, f, name, {s = 4, fps = s === 7 ? 24 : 12} = {}) => anima(e, {s: ['Escena', 0, s, calm.matches ? s : 0, fps], f: t => f(t / s)}, name, () => {}), ek = x.e.map(() => 0);
   const escena = (d, j) => `<section class="tile fd fe" id="fo-e${j}" data-e="${j}"><h2>${rich(d.t)}</h2><div class="fd-f"></div><ol aria-live="polite">${d.s.map(t => `<li>${bloque(t)}</li>`).join('')}</ol><div class="fd-b"><button class="btn ghost" type="button" data-a="eprev">Atrás</button><span></span><button class="btn" type="button" data-a="enext"></button></div></section>`;
   const estep = j => {
     const e = $('#fo-e' + j, root), d = x.e[j], n = ek[j]; $('.fd-b span', e).textContent = `${n + 1} de ${d.s.length}`; $('.fd-f', e).innerHTML = '<div></div>';
-    vivo($('.fd-f div', e), u => c.esc[id][j](n, u), d.t);
+    vivo($('.fd-f div', e), u => c.esc[id][j](n, u), d.t, c.esc[id][j]);
     e.querySelectorAll('li').forEach((l, z) => l.classList.toggle('on', z === n)); $('[data-a="eprev"]', e).disabled = !n; $('[data-a="enext"]', e).textContent = n === d.s.length - 1 ? 'Repetir' : 'Siguiente';
   };
   const near = d => c.l[i + d] ? `<a href="${url(k, c.l[i + d])}"><span><small>${d < 0 ? 'Anterior' : 'Siguiente'}</small><b>${esc(c.l[i + d].t)}</b></span></a>` : '';
   const fila = ([n, l, cond], j) => `<div class="fr"><h3>${rich(n)}</h3>${typeof c.dib[id]?.[j] === 'function' ? `<div class="fa" data-f="${j}"></div>` : c.dib[id]?.[j] ? draw(c.dib[id][j], 99, n.replace(/\$/g, '')) : ''}${l.split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('')}${cond ? `<p>${rich(cond)}</p>` : ''}</div>`;
-  const mueve = () => { for (const e of root.querySelectorAll('.fa:empty')) { const j = +e.dataset.f; vivo(e, c.dib[id][j], x.f[j][0].replace(/\$/g, '')); } };
+  const mueve = () => { for (const e of root.querySelectorAll('.fa:empty')) { const j = +e.dataset.f; vivo(e, c.dib[id][j], x.f[j][0].replace(/\$/g, ''), c.dib[id][j]); } };
   paint(`<article class="tile gal fh">${F ? `<div id="fo-f">${s ? '' : draw(F(), 99, x.t)}</div>${ctl}${F.out ? '<dl class="fo" id="fo-o" aria-live="off"></dl>' : ''}` : ''}<div class="acts">${x.e.length ? '<button class="btn" type="button" data-a="conc">Ver conceptos</button>' : ''}${x.d.length ? `<button class="btn${x.e.length ? ' ghost' : ''}" type="button" data-a="demo">Ver demostración</button>` : ''}<button class="btn ghost fo-s" type="button" data-a="save" aria-label="Guardar" aria-pressed="${saved().includes(me)}">${icon(HEART)}</button></div></article><article class="tile fs"><div class="fw">${bloque(x.w)}</div>${x.f.slice(0, 3).map(fila).join('')}</article>`, x.t);
   // Primero lo que se ve; lo demás entra por partes para que abrir un tema no congele un celular lento
   const mas = h => root.insertAdjacentHTML('beforeend', h);
   const partes = [...x.f.slice(3).map((f, j) => () => { $('.fs', root).insertAdjacentHTML('beforeend', fila(f, j + 3)); mueve(); }), ...[() => x.v.length ? `<article class="tile" id="fo-v"><h2>Qué es cada letra</h2><dl class="fv">${x.v.map(([a, b, u]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}${u ? ` <small>${rich(u)}</small>` : ''}</dd></div>`).join('')}</dl></article>` : '', ...x.tb.map((b, j) => () => (`<article class="tile" id="fo-t${j}"><h2>${rich(b.t)}</h2><div class="ft" tabindex="0" role="region" aria-label="${esc(b.t.replace(/\$/g, ''))}"><table><thead><tr>${b.c.map(t => `<th scope="col">${rich(t)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map(t => `<td>${rich(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>`))].map(f => () => mas(f())),
-    ...x.e.map((d, j) => () => { mas(escena(d, j)); estep(j); }), () => mas(x.p ? `<article class="tile fe"><h2>Por qué pensarlo así</h2>${bloque(x.p)}</article>` : ''), ...x.d.map((d, j) => () => { mas(demo(d, j)); step(j); }),
+    ...x.e.map((d, j) => () => { mas(escena(d, j)); estep(j); }), () => mas(x.p ? `<article class="tile fe"><h2>Por qué pensarlo así</h2>${bloque(x.p)}</article>` : ''), ...x.d.map((d, j) => () => { mas(demo(d, j)); step(j, 1); root.querySelectorAll(`#fo-d${j} li`).forEach(l => lee.observe(l)); }),
     () => mas(`${x.o ? `<article class="tile fn"><h2>Ten cuidado</h2><p>${rich(x.o)}</p></article>` : ''}${x.h ? `<article class="tile"><h2>Historia</h2><p>${rich(x.h)}</p></article>` : ''}<nav class="tile rows" aria-label="Más de ${esc(c.n)}">${near(-1)}${near(1)}</nav>`)];
   if (s && F.out) { const o = $('#fo-o', root); let h = 0; for (let i = 0; i <= 12; i++) { say(s[6]?.length ? s[6][i % s[6].length] : s[5] ? s[1] + i % (s[2] - s[1] + 1) : s[1] + (s[2] - s[1]) * i / 12); h = Math.max(h, o.offsetHeight); } o.style.minHeight = h + 'px'; } // alto fijo para que nada salte
   if (s) A = anima($('#fo-f', root), F, x.t, say); mueve(); fit(root);
   root.onclick = e => {
-    const b = e.target.closest('button'), a = b?.dataset.a, j = +b?.closest('[data-d]')?.dataset.d, q = +b?.closest('[data-e]')?.dataset.e; if (!b) return;
+    const b = e.target.closest('button'), a = b?.dataset.a, q = +b?.closest('[data-e]')?.dataset.e; if (!b) return;
     if (b.dataset.k != null) { b.parentElement.querySelectorAll('button').forEach(t => t.setAttribute('aria-pressed', t === b)); return A.go(+b.dataset.k); }
     if (a === 'eprev') { ek[q]--; estep(q); }
     if (a === 'enext') { ek[q] = (ek[q] + 1) % x.e[q].s.length; estep(q); if (ek[q] === x.e[q].s.length - 1) did(); }
     if (a === 'conc') listo.then(() => $('#fo-e0', root).scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));
     if (a === 'demo') listo.then(() => $('#fo-d0', root)?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));
     if (a === 'save') { const l = saved(), on = !l.includes(me); write(SAVED, on ? [me, ...l] : l.filter(y => y !== me)); b.setAttribute('aria-pressed', on); }
-    if (a === 'prev') { at[j]--; step(j); }
-    if (a === 'next') { at[j] = at[j] === x.d[j].s.length ? 1 : at[j] + 1; step(j); if (at[j] === x.d[j].s.length) did(); }
   };
   const listo = (async () => { while (partes.length) { await new Promise(r => setTimeout(r)); if (!alive()) return; const t = performance.now(); do partes.shift()(); while (partes.length && performance.now() - t < 12); } settle(root); })(); await listo;
   // Se llegó desde el buscador: la página abre en lo que se buscó y lo marca

@@ -17,7 +17,7 @@ function rich(t) {
     const s = a ?? b, d = k === '_' ? 3.5 : k === '^' ? -5 : 0, runs = k || a != null ? [s] : [s];
     h += runs.map(x => `<tspan${d - back ? ` dy="${d - back}"` : ''}${k ? ' class="sb"' : ''}>${esc(x)}</tspan>`).join(''); back = d;
   }
-  return h.replace(/<\/tspan><tspan>/g, '').replace(/>([^<]+)</g, (_, s) => '>' + s.replace(/(&\w+;|[A-Za-z]\u2060|(?<=[a-zé]{2} )[aeoy](?= )|(?<=\/)[a-z]\b|S(?=\/)|(?<=\d )[A-Za-z]\b|[A-Z](?= $))|(?!\b(?:mg|at|kx|ab|bc|ac|ad|ax|bx|bi|hf|mv)\b)([A-Za-zÁÉÍÓÚÑáéíóúñü]{2,})|(\b(?:mg|at|kx|ab|bc|ac|ad|ax|bx|bi|hf|mv)\b|[A-Za-zα-ωΔ]\u0304?)/g, (m, e, w, l) => e || (w ? `<tspan class="wd">${w}</tspan>` : /[Δ]/.test(l) ? l : `<tspan class="it">${l}</tspan>`)) + '<').replace(/\u2060/g, '').replace(/′/g, '<tspan dx="2.5">′</tspan>');
+  return h.replace(/<\/tspan><tspan>/g, '').replace(/>([^<]+)</g, (_, s) => '>' + s.replace(/(&\w+;|[A-Za-z]\u2060|(?<=[a-záéíóúñ]{2} |, )[aeoy](?= )|(?<=\/)[a-z]\b|S(?=\/)|(?<=\d )[A-Za-z]\b|[A-Z](?= $))|(?!\b(?:mg|at|kx|ab|bc|ac|ad|ax|bx|bi|hf|mv)\b(?![áéíóúñ]))([A-Za-zÁÉÍÓÚÑáéíóúñü]{2,})|(\b(?:mg|at|kx|ab|bc|ac|ad|ax|bx|bi|hf|mv)\b(?![áéíóúñ])|[A-Za-zα-ωΔ]\u0304?)/g, (m, e, w, l) => e || (w ? `<tspan class="wd">${w}</tspan>` : /[Δ]/.test(l) ? l : `<tspan class="it">${l}</tspan>`)) + '<').replace(/\u2060/g, '').replace(/′/g, '<tspan dx="2.5">′</tspan>');
 }
 const N = v => +v.toFixed(1);
 // Cada letrero busca el sitio libre más cercano: no tapa líneas, puntos ni otros letreros, no sale del dibujo y no cruza al otro lado de un trazo.
