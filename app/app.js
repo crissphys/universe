@@ -488,6 +488,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) retur
 settle(); home(); if (!location.hash && pref.abre) history.replaceState(history.state, '', '#' + pref.abre); const first0 = show(); // la sección con la que abre se elige en Opciones
 // Sin internet. Si hay una versión nueva, se cambia al salir de la app, nunca a media pregunta
 if (location.hostname !== 'localhost' || location.search === '?sw') navigator.serviceWorker?.register('/app/sw.js').catch(() => {});
+// El motor de ajedrez pesa: se baja una sola vez, con la app ya abierta, para jugar sin internet
+setTimeout(() => window.caches?.open('app-datos').then(async c => { const u = '/app/lib/lozza.js'; if (!await c.match(u)) await c.add(u); }).catch(() => {}), 8000);
 { const had = !!navigator.serviceWorker?.controller; let nueva = false; navigator.serviceWorker?.addEventListener('controllerchange', () => { nueva = had; }); document.addEventListener('visibilitychange', () => { if (document.hidden && nueva && !RUN[at]) location.reload(); }); }
 keys(); setup(studied); // retoma el pomodoro en marcha
 // La U de carga se va cuando la primera pantalla ya está lista, ni antes ni después
