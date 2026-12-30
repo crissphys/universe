@@ -1,5 +1,5 @@
 // Figuras de Matemática (Admisión UNI 2026-1), dibujadas en SVG con los datos del cuadernillo.
-import { GRAY, svg, path, thin, dash, poly, dot, text, it, sub, arc, at, square, pie } from '../figkit.js?v=1';
+import { GRAY, svg, path, thin, dash, poly, dot, text, it, sub, arc, at, square, pie } from '../figkit.js?v=2';
 
 const m = p => p.map(v => v.toFixed(1)).join(' '), L = (...p) => `M${p.map(m).join('L')}`;
 // Pregunta 32: sectores encadenados; cada vértice está sobre el lado superior del sector anterior.

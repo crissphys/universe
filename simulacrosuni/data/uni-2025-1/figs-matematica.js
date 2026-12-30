@@ -1,5 +1,5 @@
 // Figuras de Matemática (Admisión UNI 2025-1), dibujadas en SVG con los datos del cuadernillo.
-import { GRAY, svg, path, thin, dash, circle, rect, dot, text, it, arrow, tip } from '../figkit.js?v=1';
+import { GRAY, svg, path, thin, dash, circle, rect, dot, text, it, arrow, tip } from '../figkit.js?v=2';
 
 const centre = (x, y, k) => rect(x, y, 48, 34) + text(x + 24, y + 23, k, { o: 19 });
 const curve = Array.from({ length: 41 }, (_, i) => { const y = -90 + i * 4.5; return [170 + 84 * Math.sin(y * Math.PI / 180), 132 - y * .98].map(v => v.toFixed(1)).join(' '); });

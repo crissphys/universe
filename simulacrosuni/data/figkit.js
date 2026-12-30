@@ -2,7 +2,8 @@
 const n = v => +v.toFixed(1);
 export const G = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 export const GRAY = '#c9ccd3';
-export const svg = (w, h, label, body, disp = w) => `<svg viewBox="0 0 ${w} ${h}" style="--w:${disp}px" role="img" aria-label="${label}">${body}</svg>`;
+// h: alto, o el cuadro completo «x y ancho alto» cuando algo sale por la izquierda o por arriba
+export const svg = (w, h, label, body, disp = w) => `<svg viewBox="${typeof h === 'string' ? h : `0 0 ${w} ${h}`}" style="--w:${disp}px" role="img" aria-label="${label}">${body}</svg>`;
 export const path = (d, a = '') => `<path d="${d}" ${G} ${a}/>`;
 export const thin = (d, a = '') => path(d, `stroke-width="1.3" ${a}`);
 export const dash = d => thin(d, 'stroke-dasharray="5 4"');

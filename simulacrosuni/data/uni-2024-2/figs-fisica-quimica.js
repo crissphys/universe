@@ -1,5 +1,5 @@
 // Figuras de Física y Química (Admisión UNI 2024-2), dibujadas en SVG con los datos del cuadernillo.
-import { GRAY, svg, path, thin, dash, rect, circle, dot, text, it, sub, vec, arrow, tip, arc } from '../figkit.js?v=1';
+import { GRAY, svg, path, thin, dash, rect, circle, dot, text, it, sub, vec, arrow, tip, arc } from '../figkit.js?v=2';
 
 const n = v => v.toFixed(1), b = 'stroke-width="1.8"';
 const res = 'l4 -9l8 18l8 -18l8 18l8 -18l8 18l4 -9'; // resistencia horizontal de 48 de largo

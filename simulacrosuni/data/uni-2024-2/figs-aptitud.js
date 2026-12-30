@@ -1,5 +1,5 @@
 // Figuras de Aptitud Académica (Admisión UNI 2024-2), dibujadas en SVG con los datos del cuadernillo.
-import { GRAY, svg, path, thin, poly, circle, rect, dot, text, it, arrow, at, hatched, grid3, options } from '../figkit.js?v=1';
+import { GRAY, svg, path, thin, poly, circle, rect, dot, text, it, arrow, at, hatched, grid3, options } from '../figkit.js?v=2';
 
 const f = v => +v.toFixed(2);
 const bars = [['África', 125, 25], ['América', 200, 100], ['Asia', 137.5, 50], ['Europa', 175, 100], ['Oceanía', 25, 12.5]];

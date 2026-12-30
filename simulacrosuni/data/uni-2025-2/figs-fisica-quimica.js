@@ -1,5 +1,5 @@
 // Figuras de Física y Química (Admisión UNI 2025-2), dibujadas en SVG con los datos del cuadernillo.
-import { GRAY, svg, path, thin, dash, poly, rect, dot, text, it, sub, vec, arrow, tip, axes, arc, ground, options } from '../figkit.js?v=1';
+import { GRAY, svg, path, thin, dash, poly, rect, dot, text, it, sub, vec, arrow, tip, axes, arc, ground, options } from '../figkit.js?v=2';
 
 const block = (x, y, a, body = '') => `<g transform="translate(${x} ${y}) rotate(${-a})"><rect x="-24" y="-34" width="48" height="34" fill="${GRAY}" stroke="currentColor"/>${body}</g>`;
 const graphs = [['x', 'M0 84L92 14'], ['v', 'M0 26H96'], ['v', 'M0 22L92 84'], ['v', 'M0 84L92 14'], ['a', 'M0 22L92 84']];

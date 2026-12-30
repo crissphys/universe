@@ -5,7 +5,7 @@
 import {EXAMS, worth, round2, grade, nota, searchText, deskText, norm} from '/simulacrosuni/exams.js?v=20261224-sx62';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
-const VERSION = '20261224-sx60';
+const VERSION = '20261230-sx64';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];

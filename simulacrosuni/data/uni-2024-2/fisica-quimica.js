@@ -1,6 +1,6 @@
 // Admisión UNI 2024-2 · Tercera prueba: Física y Química.
 // Transcripción pregunta por pregunta del cuadernillo del examen, en su orden, cotejada con otras cuatro versiones. Las figuras se dibujan en SVG (figs-fisica-quimica.js).
-import FIGS from './figs-fisica-quimica.js?v=1';
+import FIGS from './figs-fisica-quimica.js?v=2';
 const R = String.raw;
 const mark = 'Marque la alternativa correcta.';
 const hexagon = (inner, label) => `<svg viewBox="0 0 60 52" role="img" aria-label="${label}" style="display:inline-block;width:3em;height:2.6em;vertical-align:middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 26L16.5 3H43.5L57 26L43.5 49H16.5Z${inner}"/></svg>`;

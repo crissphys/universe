@@ -1,5 +1,5 @@
 // Figuras de Matemática (Admisión UNI 2024-2), dibujadas en SVG con los datos del cuadernillo.
-import { GRAY, svg, path, thin, dash, rect, circle, dot, text, it, sub, arrow, tip, arc, at, square, options } from '../figkit.js?v=1';
+import { GRAY, svg, path, thin, dash, rect, circle, dot, text, it, sub, arrow, tip, arc, at, square, options } from '../figkit.js?v=2';
 
 const par = (vx, vy, k, x1, x2) => Array.from({ length: 21 }, (_, i) => { const x = x1 + (x2 - x1) * i / 20; return `${x.toFixed(1)} ${(vy - k * (x - vx) ** 2).toFixed(1)}`; }).join('L');
 const shade = d => `<path d="${d}" fill="${GRAY}" stroke="none"/>`;

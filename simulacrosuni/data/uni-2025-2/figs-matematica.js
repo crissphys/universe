@@ -1,5 +1,5 @@
 // Figuras de Matemática (Admisión UNI 2025-2), dibujadas en SVG con los datos del cuadernillo.
-import { GRAY, svg, path, thin, dash, poly, circle, dot, text, it, sub, arrow, axes, arc, at, square } from '../figkit.js?v=1';
+import { GRAY, svg, path, thin, dash, poly, circle, dot, text, it, sub, arrow, axes, arc, at, square } from '../figkit.js?v=2';
 
 const m = p => p.map(v => v.toFixed(1)).join(' '), L = (...p) => `M${p.map(m).join('L')}`;
 // Pregunta 12: y = 6x − x² entre (0; 0) y (3; 9), 46 px por unidad en x y 19 px en y.
@@ -32,7 +32,7 @@ export default {
     ['', 1, 2, 'n'].map((k, i) => { const p = at(...O, [330, 240, 165, 78][i], -ray); return it(p[0] - 5, p[1] + 21, k ? sub('B', k) : 'B', { o: 18 }); }).join('') +
     it(371, 182, 'L', { o: 21 }) + frac(282, 2) + frac(207, 4) + text(158, 181, '…', { o: 19 }) + frac(123, '2<tspan font-size="68%" dy="-6" font-style="italic">n</tspan>') +
     `<g transform="translate(${O[0]} ${O[1]}) rotate(-27)">${thin('M0 -36H78M0 -42v12M78 -42v12')}</g><g transform="translate(${O[0]} ${O[1]}) rotate(27)">${thin('M0 44H330M0 38v12M330 38v12')}</g>` + it(37, 116, 'r', { o: 18 }) + it(142, 310, 'R', { o: 19 })),
-  m24: svg(420, 310, 'Circunferencia de centro O. Desde R salen dos tangentes, en P y Q, que forman el ángulo x. Las rectas PN y QM, con M y N en la circunferencia, se cortan fuera de ella y forman un ángulo de 100°.',
+  m24: svg(420, '-36 -17 456 327', 'Circunferencia de centro O. Desde R salen dos tangentes, en P y Q, que forman el ángulo x. Las rectas PN y QM, con M y N en la circunferencia, se cortan fuera de ella y forman un ángulo de 100°.',
     circle(...K, R0) + path(L(go(P, T, -.32), T) + L(go(Q, T, -.4), T)) + path(L(P, go(P, X, 1.28)) + L(Q, go(Q, X, 1.32)), 'stroke-width="1.6"') + [P, Q, N, M, K].map(p => dot(...p, 3)).join('') +
     arc(...X, 20, ang(Q, X), ang(X, P)) + text(X[0] + 19, X[1] - 15, '100°', { o: 18, a: 'start' }) + arc(...T, 46, ang(T, Q), ang(T, P)) + it(T[0] - 59, T[1] - 23, 'x', { o: 20 }) +
     it(K[0] - 13, K[1] - 2, 'O', { o: 19 }) + it(P[0] + 13, P[1] - 5, 'P', { o: 19 }) + it(Q[0] - 4, Q[1] + 22, 'Q', { o: 19 }) + it(N[0] - 14, N[1] + 3, 'N', { o: 19 }) + it(M[0] - 8, M[1] - 9, 'M', { o: 19 }) + it(T[0] + 15, T[1] + 8, 'R', { o: 19 })),

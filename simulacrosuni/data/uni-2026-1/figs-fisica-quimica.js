@@ -1,5 +1,5 @@
 // Figuras de Física y Química (Admisión UNI 2026-1), dibujadas en SVG con los datos del cuadernillo.
-import { G, GRAY, svg, path, thin, dash, circle, rect, dot, text, it, sub, vec, arrow, tip, axes, arc, square, ground } from '../figkit.js?v=1';
+import { G, GRAY, svg, path, thin, dash, circle, rect, dot, text, it, sub, vec, arrow, tip, axes, arc, square, ground } from '../figkit.js?v=2';
 
 const fat = (x, y) => path(`M${x} ${y - 4}h14M${x} ${y + 4}h14M${x + 9} ${y - 10}l11 10l-11 10`, 'stroke-width="1.6"');
 const heat = x => path(`M${x} 76q-7 7 0 14t0 14M${x + 10} 76q-7 7 0 14t0 14`, 'stroke-width="1.5"') + tip(x, 109, 1.57, 7) + tip(x + 10, 109, 1.57, 7);
@@ -22,7 +22,7 @@ export default {
     text(34, 45, 8) + text(34, 125, 4) + text(157, 218, 4) + text(66, 20, '<tspan font-style="italic">x</tspan> (m)', { a: 'start' }) + text(352, 190, '<tspan font-style="italic">t</tspan> (s)') + num(110, 157, 1) + num(256, 74, 2)),
   f12: svg(360, 190, 'Izquierda: cilindro que flota en el agua con una parte fuera. Derecha: el cilindro, empujado hacia abajo por la fuerza Fy, con la tapa superior al nivel del agua.',
     cyl(104, 52, 92, 74) + cyl(250, 74, 92) + path('M14 74H66M142 74H212M288 74H346') + thin([[22, 90], [44, 104], [16, 122], [156, 92], [180, 110], [154, 130], [300, 92], [324, 110], [302, 130]].map(([x, y]) => `M${x} ${y}h18`).join('')) + arrow(250, 14, 250, 70) + it(268, 32, sub('F', 'y'), { o: 18 })),
-  f16: svg(250, 250, 'Entre A y B hay tres ramas en paralelo: dos condensadores C/2 en serie, un condensador 2C, y otros dos condensadores C/2 en serie.',
+  f16: svg(250, '-5 0 260 250', 'Entre A y B hay tres ramas en paralelo: dos condensadores C/2 en serie, un condensador 2C, y otros dos condensadores C/2 en serie.',
     path('M125 22V113M125 121V228M45 48H205M45 202H205M45 48V79M45 87V161M45 169V202M205 48V79M205 87V161M205 169V202') + cap(45, 83) + cap(45, 165) + cap(205, 83) + cap(205, 165) + cap(125, 117) + dot(125, 22, 4) + dot(125, 228, 4) +
     text(125, 14, 'A') + text(125, 246, 'B') + text(12, 89, half, { o: 17 }) + text(12, 171, half, { o: 17 }) + text(238, 89, half, { o: 17 }) + text(238, 171, half, { o: 17 }) + text(94, 123, '2<tspan font-style="italic">C</tspan>'), 270),
   f18: svg(350, 262, 'Plano inclinado de 37° con un bloque de masa m; la fuerza F jala el bloque hacia arriba, paralela al plano; la gravedad g apunta hacia abajo.',
