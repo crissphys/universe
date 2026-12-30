@@ -1,6 +1,8 @@
 // Cuenta: el servidor (/api/auth) comprueba la identidad de Google y entrega la sesión que se guarda en el equipo.
 import {read, write, token, api, script} from './util.js';
 const TOKEN = 'universe_auth_token', USER = 'universe_google_user', CLIENT = '410302293146-nr50k7kovcpd5kuekfd49ddqc041612g.apps.googleusercontent.com';
+// En los enlaces de prueba no se entra: Google y el servidor solo aceptan el dominio propio
+export const cuentas = !/\.pages\.dev$/.test(globalThis.location?.hostname);
 let now = null; const emit = () => dispatchEvent(new Event('sesion')), forget = () => { now = null; for (const k of [TOKEN, USER]) localStorage.removeItem(k); };
 export const user = () => now;
 export function signOut() { forget(); window.google?.accounts?.id?.disableAutoSelect(); emit(); }

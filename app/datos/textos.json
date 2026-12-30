@@ -119,7 +119,7 @@
    ],
    [
     "Analítica y servicios externos",
-    "<ul> <li>Google Analytics mide visitas y funcionamiento general sin convertir el contenido del chat en una publicación analítica.</li> <li>Drive, WhatsApp, YouTube, juegos WebGL y otros enlaces aplican sus propias políticas al abrirse.</li> <li>UNIverse to Study no controla los datos que esos servicios solicitan fuera de la aplicación.</li> </ul>"
+    "<ul> <li>La aplicación mide qué pantallas se abren, por cuánto tiempo y cuándo se vuelve, con un código al azar del equipo, sin nombre ni correo. Estos datos se guardan hasta tres meses en Cloudflare.</li> <li>Drive, WhatsApp, YouTube, juegos WebGL y otros enlaces aplican sus propias políticas al abrirse.</li> <li>UNIverse to Study no controla los datos que esos servicios solicitan fuera de la aplicación.</li> </ul>"
    ],
    [
     "Identificación técnica",

@@ -12,4 +12,5 @@ for (const f of files) {
   if (/universetostudy|window\.UNIVERSE|UniverseGoogleAuth/.test(s)) bad.push(f + ': nombre de la página');
 }
 const sw = readFileSync(join(ROOT, 'app/sw.js'), 'utf8'), shell = [...sw.match(/SHELL = \[(.*?)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]); for (const f of files) if (!/^(sw\.js|index\.html)$/.test(f) && !shell.includes(f)) bad.push(`sw.js: falta ${f}`); for (const f of shell) if (!existsSync(join(ROOT, 'app', f))) bad.push(`sw.js: no existe ${f}`);
+const {huella} = await import('./build-app-sw.mjs'); if (!sw.includes(`BOX = '${huella()}'`)) bad.push('sw.js: falta correr node tools/build-app-sw.mjs');
 assert.deepEqual(bad, []); console.log('app sola ok,', files.length, 'archivos');

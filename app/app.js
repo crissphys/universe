@@ -1,17 +1,22 @@
 import {EXAMS} from './datos/simulacros.js';
-import {PRE, BASICO, INTENSIVO} from './datos/ranking.js';
 import {CICLOS, SEMANAS, SILABO} from './datos/ciclos.js';
 import {EXAMENES, valor, promedio} from './notas.js';
 import {METHODS, start, setup} from './foco.js';
 import {setup as keys} from './teclado.js';
-import {user, signOut} from './sesion.js';
+import {user, signOut, cuentas} from './sesion.js';
 import {dayN, iso, streak, review, due} from './progreso.js';
 import {line, hist, bars, ranges} from './graficas.js';
 import {esc, tabs, plural, num, calm, fold, title, read, write, cache, json, FAIL, lead, rail, pref} from './util.js';
 import {music, button} from './musica.js';
 import {deviation} from './calculo.js';
-import {rendir, review as redo, close, settle, load} from './rendir.js';
+import {rendir, review as redo, close, settle, load, finished as done0} from './rendir.js';
 import {planner, wire, today, finish as planDone} from './planificador.js';
+import {lee, ruta} from './enlace.js';
+import {ADM} from './plan.js';
+import {ronda, semana, VIAS, N} from './hoy.js';
+import {uso, pantalla, mide} from './uso.js';
+import {sube} from './nube.js';
+import {bienvenida} from './bienvenida.js';
 
 const $ = s => document.querySelector(s);
 const setTabs = (id, list, on) => { const b = $(id), x = b.scrollLeft; b.innerHTML = tabs(list, on); b.scrollLeft = x; };
@@ -21,10 +26,10 @@ const fmt = (d, o) => new Date(d + 'T12:00:00Z').toLocaleDateString('es-PE', {..
 const drive = i => `https://drive.google.com/file/d/${encodeURIComponent(i)}/view`;
 
 /* ---------- lo que se guarda en el equipo ---------- */
-// shortcut: el progreso vive solo en este equipo; pasarlo a la cuenta (functions/api) cuando la app se publique.
-const KEY = 'universe_app_v1', S = {days: {}, wrong: {}, best: 0, mins: 0, topics: {}, foco: {}, taken: {}, code: '', career: '', cycle: 'pre', ...read(KEY)};
+// Con sesión iniciada también va a la cuenta (nube.js).
+const KEY = 'universe_app_v1', S = {days: {}, wrong: {}, best: 0, mins: 0, topics: {}, foco: {}, taken: {}, code: '', career: '', cycle: 'pre', via: '', fecha: '', hoy: null, ...read(KEY)};
 for (const id in S.wrong) if (id.startsWith('q:')) delete S.wrong[id];
-const save = () => write(KEY, S);
+const save = () => { S.t = Date.now(); write(KEY, S); };
 let day = lima();
 const mark = (d = day) => { S.days[d] = (S.days[d] || 0) + 1; S.best = Math.max(S.best, streak(S.days, day).run); };
 
@@ -60,7 +65,7 @@ function schedule() {
   $('#cr').innerHTML = items.sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0).map(x => x[1]).join('');
 }
 pick('#cr-f', k => { crAll = !!k; schedule(); });
-function setCycle(k) { S.cycle = k; S.set = 1; mc = first(k); save(); home(); } pick('#pk-c', setCycle); pick('#cr-c', k => { setCycle(k); schedule(); });
+function setCycle(k) { S.cycle = k; S.set = 1; mc = first(k); save(); home(); } pick('#cr-c', k => { setCycle(k); schedule(); });
 $('#cr').onchange = e => { const {w, c} = e.target.dataset, l = new Set(S.topics[w] || []); if (e.target.checked) { l.add(c); mark(); } else l.delete(c); S.topics[w] = [...l]; save(); $(`#cr em[data-n="${w}"]`).textContent = `${l.size} de ${topicsOf(+w).length}`; home(); };
 
 /* ---------- cursos como elementos ---------- */
@@ -149,8 +154,8 @@ $('#xa-c').onclick = e => { const b = e.target.closest('[data-to]'); if (b) $('#
 pick('#xa-t', k => go(`#examenes/${xg}${k && '/' + encodeURIComponent(k)}`, true));
 
 /* ---------- simulacros: el examen corre en rendir.js y guarda en universe-admission-exams-v1 ---------- */
-const SG = [['uni', 'UNI', e => e.id.startsWith('uni-')], ['cepreuni', 'CEPREUNI', e => /^(cepreuni|intensivo|pc5)/.test(e.id)], ['ien', 'IEN', e => e.id.startsWith('ien')]];
-let sg = 'uni'; const db = () => read('universe-admission-exams-v1');
+const SG = [['uni', 'UNI', e => e.id.startsWith('uni-')], ['cepreuni', 'CEPREUNI', e => /^(cepreuni|intensivo|pc5)/.test(e.id)], ['ien', 'IEN', e => e.id.startsWith('ien')], ['domingo', 'Domingos', e => e.id.startsWith('domingo-')]].filter(g => EXAMS.some(g[2]));
+let sg = S.via !== 'cepre' ? 'uni' : S.cycle === 'ien' ? 'ien' : 'cepreuni'; const db = () => read('universe-admission-exams-v1');
 const records = () => { const d = db(); return EXAMS.flatMap(e => e.tests.map(t => ({e, t, r: d[e.id]?.[t.id]}))).filter(x => x.r?.start); };
 const half = () => records().filter(h => !h.r.end).sort((a, b) => b.r.start - a.r.start)[0], doneSims = () => records().filter(h => h.r.end).sort((a, b) => b.r.end - a.r.end);
 const pct = r => r.sum?.max && r.sum.score != null ? r.sum.score / r.sum.max : r.sum?.valid ? r.sum.right / r.sum.valid : null;
@@ -190,6 +195,9 @@ function contest() {
 /* ---------- ranking ---------- */
 const TRACKS = [['pre', 'Pre Lima'], ['juliaca', 'Pre Juliaca'], ['basic', 'Básico'], ['intensivo', 'Intensivo']], boards = {}, FULL = {pre: 150, juliaca: 150, basic: 20, intensivo: 150};
 let track = 'pre', mine = null, mode = 'top', more = 10, sec = 'res', tq = [], seenRk = '', vs = null, finding = false;
+// El ranking completo pesa: se baja al abrir una pantalla que lo usa, no al entrar
+let PRE, BASICO, INTENSIVO, wait = null;
+const ranks = () => wait ||= import('./datos/ranking.js').then(m => { ({PRE, BASICO, INTENSIVO} = m); const [k, c] = S.code.split(':'); if (c) { setMine(k, c); if (mine) { track = k; mode = 'near'; } } }).catch(e => { wait = null; throw e; });
 function board(k) {
   if (!FULL[k]) return null; if (boards[k]) return boards[k]; 
   const raws = k === 'intensivo' ? INTENSIVO : k === 'basic' ? BASICO : PRE.filter(r => (r.sede || 'Lima') === (k === 'pre' ? 'Lima' : 'Juliaca'));
@@ -294,8 +302,8 @@ function goal() {
   const v = mine && ['pre', 'juliaca'].includes(mine.track) && !ARCH.includes(S.career) ? mine.r.avg / 7.5 : null; // el ranking va sobre 150 y los cortes sobre 20
   return {site, y, lo: r[0], hi: r[1], v, d: v == null ? null : v - r[0]};
 }
-function career() {
-  if (!cuts) { $('#ca-r').textContent = 'No se pudieron cargar los cortes. Revisa tu conexión.'; return; }
+async function career() {
+  if (!cuts) { const my = turn; try { cuts = await json('/app/datos/cortes.json'); } catch { $('#ca-r').textContent = 'No se pudieron cargar los cortes. Revisa tu conexión.'; return; } if (my !== turn) return; }
   const sel = $('#ca-c'); if (!sel.options.length) sel.innerHTML = '<option value="">Elige tu carrera</option>' + cuts.careers.map(c => `<option value="${esc(c[0])}">${esc(c[1])}</option>`).join('');
   sel.value = S.career; const g = goal();
   $('#ca-v').textContent = g?.v != null ? num(g.v, 3) : 'Sin dato'; $('#ca-d').hidden = g?.v == null; $('#ca-b').hidden = !g;
@@ -329,7 +337,9 @@ let turn = 0;
 /* ---------- progreso ---------- */
 function progress() {
   const s = streak(S.days, day), t = dayN(day), dow = (new Date(day + 'T00:00:00Z').getUTCDay() + 6) % 7, from = t - dow - 28, d = doneSims(), best = Math.max(0, ...d.filter(x => x.t.scoring).map(x => pct(x.r) || 0));
-  $('#pr-n').innerHTML = lead(s.run, `${s.run === 1 ? 'día seguido' : 'días seguidos'}<br>Tu récord: ${S.best}`); $('#pr-s').innerHTML = stat([[d.length, 'simulacros'], [best ? num(best * 20, 2) : 'Sin nota', 'mejor nota / 20'], [Object.values(S.topics).flat().length, 'temas avanzados'], [S.mins, 'minutos concentrado']]);
+  // El primer día no hay nada que contar: en vez de ceros, por dónde empezar. Después salen solo las cifras que ya existen.
+  const cero = !Object.keys(S.days).length && !d.length && !S.mins, l = [[d.length, 'simulacros'], [best && num(best * 20, 2), 'mejor nota / 20'], [Object.values(S.topics).flat().length, 'temas avanzados'], [S.mins, 'minutos concentrado']].filter(x => x[0]);
+  $('#pr-n').innerHTML = cero ? `<p class="mid"><b>Hoy empieza tu racha</b></p><p>${N} preguntas y aquí verás tus días, tus notas y lo que avanzas.</p><a class="btn" href="#practicar">Practicar hoy</a>` : lead(s.run || 1, s.run ? `${s.run === 1 ? 'día seguido' : 'días seguidos'}<br>Tu récord: ${S.best}` : `día para volver a empezar<br>Tu récord: ${S.best}`); $('#pr-n').toggleAttribute('data-w', cero); $('#pr-s').hidden = !l.length; $('#pr-s').innerHTML = stat(l); $('#pr-h').hidden = cero;
   $('#cal').innerHTML = [...'LMMJVSD'].map(c => `<li class="hd" aria-hidden="true">${c}</li>`).join('') + Array.from({length: 35}, (_, i) => { const k = iso(from + i), st = S.days[k] ? 'on' : s.free.has(k) ? 'free' : ''; return `<li class="${st} ${k === day ? 'now' : ''} ${k > day ? 'soon' : ''}" aria-label="${fmt(k, DM)}${st === 'on' ? ', estudiado' : st ? ', día libre' : ''}">${+k.slice(8)}</li>`; }).join('');
   $('#pr-h').innerHTML = '<h2>Tus simulacros</h2>' + (d.length ? bars(d.slice(0, 12).map(({e, t, r}) => ({l: `${esc(t.name)}, ${esc(e.short)}`, v: pct(r), me: 1, t: result(t, r)})), 1) : '<p class="hint">Rinde el primero y aquí verás tus resultados.</p><a class="btn" href="#simulacros">Ver simulacros</a>');
 }
@@ -344,8 +354,8 @@ $('#fo').onclick = e => { const b = e.target.closest('button'); if (b) focusOn({
 /* ---------- biblioteca: solo la editorial Universe (material propio, apto para Google Play) ---------- */
 let books = [], shelf = '';
 const cover = b => `<img alt="" decoding="async" loading="lazy" src="/app/datos/libros/${b.id}.webp">`, group = b => b.s.split(' · ')[0];
-function library() {
-  if (!books.length) return; const sets = [...new Set(books.map(group))], box = $('#lib-tabs'), x = box.scrollLeft; shelf ||= sets[0]; box.innerHTML = tabs(sets.map(s => [s, s]), shelf); box.scrollLeft = x;
+async function library() {
+  if (!books.length) try { books = await json('/app/datos/libros.json'); } catch { $('#books').innerHTML = FAIL; return; } const sets = [...new Set(books.map(group))], box = $('#lib-tabs'), x = box.scrollLeft; shelf ||= sets[0]; box.innerHTML = tabs(sets.map(s => [s, s]), shelf); box.scrollLeft = x;
   $('#books').innerHTML = books.filter(b => group(b) === shelf).map(b => `<a href="#libro/${b.id}">${cover(b)}<b>${esc(b.t.split(' · ')[0])}</b><span class="go">Leer</span></a>`).join('');
 }
 $('#lib-tabs').onclick = e => { const b = e.target.closest('button'); if (b) { shelf = b.dataset.k; library(); } };
@@ -361,7 +371,9 @@ async function news() {
 function me() {
   const u = user(); $('#me').innerHTML = u ? `<i class="ava" aria-hidden="true">${esc((u.name || u.email || 'U')[0].toUpperCase())}</i><h2>${esc(u.name || u.email)}</h2><p class="hint">${esc(u.email || '')}</p><button class="btn ghost" type="button" data-out>Cerrar sesión</button>` : '<h2>Entra a tu cuenta</h2><p class="hint">Guarda tus simulacros y aparece en el ranking.</p><button class="btn" type="button" data-google-signin>Entrar con Google</button>';
 }
-document.addEventListener('click', e => { if (e.target.closest('[data-out]')) signOut(); }); addEventListener('sesion', () => { me(); if (at === 'opciones' || EXT[at] && $(`#v-${at} [data-gate]`)) show(); });
+document.addEventListener('click', e => { if (e.target.closest('[data-out]')) signOut(); }); addEventListener('sesion', () => { me(); sync0(); if (at === 'opciones' || EXT[at] && $(`#v-${at} [data-gate]`)) show(); });
+// El avance va a la cuenta al entrar y al salir de la app
+const sync0 = () => sube(s => { Object.assign(S, s); if (!RUN[at]) show(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) sync0(); });
 const bar = () => { $('meta[name="theme-color"]').content = getComputedStyle($('header.top')).backgroundColor; };
 addEventListener('look', bar);
 
@@ -385,27 +397,63 @@ async function ext(id, args, y) {
   const my = turn, root = $('#v-' + id), [mod, name] = EXT[id], alive = () => my === turn; root.onclick = root.oninput = root.onchange = root.onpaste = null; root.onsubmit = e => e.preventDefault(); paint(root, WAIT, name);
   try {
     const m = await import(`./${mod}.js${tries ? '?r=' + tries : ''}`); if (!alive()) return;
-    await m.screens[id]({root, args, alive, paint: (h, n) => alive() && (paint(root, h, n), true), go, S, save, day, CY, cycle: setCycle, gcal, evals, today: focusToday, run: () => streak(S.days, day).run, element, EL, badge, mine: () => mine, did: () => { mark(); save(); home(); }}); if (alive() && y) scrollTo({top: y, behavior: 'instant'});
+    await m.screens[id]({root, args, alive, paint: (h, n) => alive() && (paint(root, h, n), true), go, S, save, day, CY, cycle: setCycle, vias: VIAS, via: k => { S.via = k; save(); home(); uso('elige', k); }, fecha: d => { S.fecha = d; save(); home(); }, gcal, week: syl, evals, today: focusToday, run: () => streak(S.days, day).run, element, EL, badge, mine: () => mine, did: () => { mark(); save(); home(); }}); if (alive() && y) scrollTo({top: y, behavior: 'instant'});
   } catch (e) { console.error(e); tries++; if (alive()) paint(root, `<article class="tile">${FAIL}</article>`, name); }
 }
 
 /* ---------- inicio ---------- */
-const I = {user: '<circle cx="12" cy="8.500" r="3.700"/><path d="M4.800 20c.9-3.700 3.700-5.600 7.200-5.600s6.300 1.900 7.200 5.600"/>', chat: '<path d="M4 5h16v11H11l-4.500 4v-4H4z"/>', flag: '<path d="M6 20.500V4.500h12l-2.500 4 2.500 4H6"/>', play: '<path d="M8 5v14l11-7z"/>', note2: '<circle cx="8.500" cy="16.500" r="3"/><path d="M11.500 16.500V4c.5 2.800 2.500 4.500 5.500 4.700"/>', lock: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>', cal: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/>', doc: '<path d="M7 3.500h7l4 4v13H7zM14 3.500v4h4M10 12h5M10 15.500h5"/>', plus: '<path d="M12 4.500 14.300 9l5 .7-3.600 3.500.8 5-4.500-2.400-4.500 2.400.8-5L4.700 9.700l5-.7z"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.500"/>', calc: '<rect x="5.500" y="3.500" width="13" height="17" rx="3"/><path d="M9 7.500h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>', door: '<path d="M6 20V4h9v16M3.500 20h17M12 12h.01M15 7h3v13"/>', cap: '<path d="m3 9 9-4.500L21 9l-9 4.500zM7 11.500V16c2.500 2.300 7.500 2.300 10 0v-4.500"/>', check: '<rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="m9 12.500 2 2 4-4.500"/>', bars: '<path d="M5 20v-6M12 20V5M19 20v-9"/>', list: '<path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/>', redo: '<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4.500V9H15"/>', flame: '<path d="M12 3.500c1 3.500 5.500 5.500 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2.300-4.700.3 1.500 1 2.300 2 2.700-.3-3 .2-6 1.200-8.500z"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>', grid: '<path d="M4.500 4.500h6v6h-6zM13.500 4.500h6v6h-6zM4.500 13.500h6v6h-6zM13.500 13.500h6v6h-6z"/>', book: '<path d="M6 4h12v16H8a2 2 0 0 1-2-2zM6 17.500A2 2 0 0 1 8 16h10"/>', send: '<path d="M20 4 4 10.500l6.500 3L14 20z"/>', cup: '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.500c0 3 1.500 4.500 3.500 4.500M16 6h3.500c0 3-1.500 4.500-3.500 4.500M12 14v3.500M8.500 20h7"/>', info: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>', news: '<path d="M5 10v4h3l7 4V6l-7 4zM18 9.500c1 1.500 1 3.500 0 5"/>', note: '<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8.500 8.500h7M8.500 12h4"/>'};
+const I = {sum: '<path d="M17.500 8V4.500H6l6.500 7.500L6 19.500h11.500V16"/>', open: '<path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700zM12 6.500v13"/>', next: '<path d="M9.500 5.500 16 12l-6.500 6.500"/>', down: '<path d="m6 9.500 6 6 6-6"/>', user: '<circle cx="12" cy="8.500" r="3.700"/><path d="M4.800 20c.9-3.700 3.700-5.600 7.200-5.600s6.300 1.900 7.200 5.600"/>', chat: '<path d="M4 5h16v11H11l-4.500 4v-4H4z"/>', flag: '<path d="M6 20.500V4.500h12l-2.500 4 2.500 4H6"/>', play: '<path d="M8 5v14l11-7z"/>', note2: '<circle cx="8.500" cy="16.500" r="3"/><path d="M11.500 16.500V4c.5 2.800 2.500 4.500 5.500 4.700"/>', lock: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2.500"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>', cal: '<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/>', doc: '<path d="M7 3.500h7l4 4v13H7zM14 3.500v4h4M10 12h5M10 15.500h5"/>', plus: '<path d="M12 4.500 14.300 9l5 .7-3.600 3.500.8 5-4.500-2.400-4.500 2.400.8-5L4.700 9.700l5-.7z"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.500"/>', calc: '<rect x="5.500" y="3.500" width="13" height="17" rx="3"/><path d="M9 7.500h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>', door: '<path d="M6 20V4h9v16M3.500 20h17M12 12h.01M15 7h3v13"/>', cap: '<path d="m3 9 9-4.500L21 9l-9 4.500zM7 11.500V16c2.500 2.300 7.500 2.300 10 0v-4.500"/>', check: '<rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="m9 12.500 2 2 4-4.500"/>', bars: '<path d="M5 20v-6M12 20V5M19 20v-9"/>', list: '<path d="M9 6.500h11M9 12h11M9 17.500h11M4.500 6.500h.01M4.500 12h.01M4.500 17.500h.01"/>', redo: '<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4.500V9H15"/>', flame: '<path d="M12 3.500c1 3.500 5.500 5.500 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2 1-3.500 2.300-4.700.3 1.500 1 2.300 2 2.700-.3-3 .2-6 1.200-8.500z"/>', clock: '<circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/>', grid: '<path d="M4.500 4.500h6v6h-6zM13.500 4.500h6v6h-6zM4.500 13.500h6v6h-6zM13.500 13.500h6v6h-6z"/>', book: '<path d="M6 4h12v16H8a2 2 0 0 1-2-2zM6 17.500A2 2 0 0 1 8 16h10"/>', send: '<path d="M20 4 4 10.500l6.500 3L14 20z"/>', cup: '<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.500c0 3 1.500 4.500 3.500 4.500M16 6h3.500c0 3-1.500 4.500-3.500 4.500M12 14v3.500M8.500 20h7"/>', info: '<circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/>', news: '<path d="M5 10v4h3l7 4V6l-7 4zM18 9.500c1 1.500 1 3.500 0 5"/>', note: '<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8.500 8.500h7M8.500 12h4"/>'};
 document.querySelectorAll('[data-i]').forEach(a => a.insertAdjacentHTML('afterbegin', `<i><svg viewBox="0 0 24 24" aria-hidden="true">${I[a.dataset.i]}</svg></i>`));
-const LAUNCH = [['CEPREUNI', 'mint', [['fijas', 'Fijas', 'target'], ['calculadora', 'Calculadora', 'calc'], ['carrera', 'Mi carrera', 'cap'], ['temariocepre', 'Temario', 'list'], ['examenes/cepreuni', 'Exámenes', 'doc'], ['examenes/refuerzo', 'Refuerzos', 'plus'], ['informacion', 'Información', 'info']]],
-  ['Admisión UNI', 'cyan', [['admision', 'Estadísticas', 'bars'], ['vacantes', 'Vacantes', 'cap'], ['temario', 'Temario', 'list'], ['fijasuni', 'Fijas UNI', 'target'], ['rankinguni', 'Ranking UNI', 'cup'], ['examenes/admision', 'Exámenes', 'doc']]],
-  ['Estudiar', 'amber', [['repaso', 'Repasar', 'redo'], ['foco', 'Pomodoro', 'clock'], ['planificador', 'Planificador', 'cal'], ['resumenes', 'Resúmenes', 'note'], ['biblioteca', 'Libros', 'book'], ['tabla', 'Tabla periódica', 'grid']]],
-  ['Tú', 'violet', [['progreso', 'Progreso', 'flame'], ['reto', 'Reto del mes', 'cup'], ['duelo', 'Retar', 'send'], ['comunidad', 'Comunidad', 'chat'], ['anuncios', 'Anuncios', 'news']]]];
+// Lo principal lleva icono; lo demás va en grupos que se abren, sin repetir nada de la barra de abajo
+const TOP = [['formuverse', 'FormuVerse', 'Fórmulas y demostraciones', 'sum'], ['duelo', 'Retar', 'Manda una pregunta', 'send'], ['planificador', 'Planificador', '', 'cal'], ['examenes', 'Exámenes', 'UNI, IEN y CEPREUNI', 'doc']];
+const MORE = {cepre: ['CEPREUNI', [['cronograma', 'Cronograma'], ['materiales', 'Materiales'], ['ranking', 'Ranking'], ['fijas', 'Fijas'], ['calculadora', 'Calculadora de puntaje'], ['carrera', 'Mi carrera'], ['temariocepre', 'Temario'], ['informacion', 'Información']]],
+  uni: ['Admisión UNI', [['admision', 'Estadísticas'], ['rankinguni', 'Ranking'], ['vacantes', 'Vacantes'], ['fijasuni', 'Fijas'], ['temario', 'Temario']]],
+  est: ['Estudiar', [['repaso', 'Repasar falladas'], ['foco', 'Pomodoro'], ['resumenes', 'Resúmenes'], ['biblioteca', 'Libros'], ['tabla', 'Tabla periódica']]],
+  tu: ['Tú', [['progreso', 'Progreso'], ['reto', 'Reto del mes'], ['anuncios', 'Anuncios']]]};
+const isPre = () => S.via === 'cepre', DOCK = () => isPre() ? [['materiales', 'Materiales', 'open'], ['ranking', 'Ranking', 'bars']] : S.via === 'otra' ? [['examenes', 'Exámenes', 'doc'], ['formuverse', 'Fórmulas', 'sum']] : [['examenes', 'Exámenes', 'doc'], ['admision', 'Admisión', 'bars']];
+const svg = i => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg>`;
+function dock() { const [a, b] = DOCK(); [['#dk-a', a], ['#dk-b', b]].forEach(([id, [h, t, i]]) => { const x = $(id); if (x.getAttribute('href') !== '#' + h) { x.href = '#' + h; x.innerHTML = `${svg(i)}<span>${t}</span>`; } }); }
+// La cuenta regresiva según lo que preparas: {a: arriba, n: días, que, h: a dónde lleva}
+const ADMS = [[0, 'Aptitud y Humanidades'], [2, 'Matemática'], [4, 'Física y Química']];
+function meta0() {
+  if (isPre()) { const e = nextExam(); return {a: {pre: 'Ciclo Pre 2027-1', basico: 'Ciclo Básico 2027-1', ien: 'Ciclo IEN 2027', intensivo: 'Intensivo 2027-1'}[S.cycle], d: e?.date, que: e ? `${e.name}, ${fmt(e.date, DM)}` : 'Ya no quedan evaluaciones', h: '#cronograma'}; }
+  if (S.via === 'otra') return {a: 'Tu examen', d: S.fecha >= day ? S.fecha : '', que: S.fecha >= day ? fmt(S.fecha, {weekday: 'long', ...DM}) : 'Toca para poner la fecha', h: '#opciones/estudio', no: S.fecha >= day ? '' : 'Sin fecha'};
+  const e = ADMS.map(([k, t]) => [iso(dayN(ADM) + k), t]).find(x => x[0] >= day); return {a: 'Admisión UNI 2027-1', d: e?.[0], que: e ? `${e[1]}, ${fmt(e[0], DM)}` : 'Ya terminó', h: '#vacantes'};
+}
+// La racha: una U encendida. Prendida si hoy ya estudiaste
+const FLAME = '<path class="u" d="M13 33C12 51 4 58 4 77A46 42 0 0 0 96 77C96 48 75 40 77 3 60 13 54 26 59 41 63 53 75 60 75 77A25 23 0 0 1 25 77C25 63 31 57 29 47 26 42 17 40 13 33Z"/><path class="n" d="M47 39C50 55 71 60 71 79A21 20 0 0 1 29 79C29 65 43 58 47 39Z"/>';
+const run0 = n => { const w = Math.floor(n / 7), d = n % 7; return !n ? '' : (w ? plural(w, 'semana', 'semanas') : '') + (w && d ? ' y ' : '') + (d ? plural(d, 'día', 'días') : '') + (n === 1 ? ' de racha' : ' seguid' + (d ? 'os' : 'as')); };
+// El simulacro nuevo del domingo se anuncia una semana: su id es domingo-AAAA-MM-DD (tools/SIMULACRO-DOMINGO.md)
+const sunday = () => { const e = EXAMS.find(x => x.id.startsWith('domingo-') && x.id.slice(8) <= day && dayN(day) - dayN(x.id.slice(8)) < 7); return e && !db()[e.id]?.[e.tests[0].id]?.end && e; };
+const pend = () => S.hoy && !S.hoy.end && Object.keys(S.hoy.a).length ? S.hoy : null;
+let news0 = [];
 function home() {
-  const e = nextExam(), n = e ? dayN(e.date) - dayN(day) : 0, h = half(), [a, b] = state(), r = due(S.wrong, day).length, k = streak(S.days, day).run, bd = board(mine?.track || track);
-  $('#n-ciclo').textContent = {pre: 'Ciclo Pre 2027-1', basico: 'Ciclo Básico 2027-1', ien: 'Ciclo IEN 2027', intensivo: 'Intensivo 2027-1'}[S.cycle]; $('#n-dias').textContent = !e ? 'Fin' : n || 'Hoy'; $('#n-u').textContent = e && n ? (n === 1 ? 'día' : 'días') : ''; $('#n-que').textContent = e ? `${e.name}, ${fmt(e.date, DM)}` : 'Ya no quedan evaluaciones';
-  $('#n-wk').style.setProperty('--n', weeks().length || 1); $('#n-wk').innerHTML = wkbar(); $('#n-sem').textContent = a; $('#n-est').textContent = b;
-  $('#t-sim').textContent = h ? `Continúa: ${h.t.name}, ${h.e.short}` : `${EXAMS.reduce((x, y) => x + y.tests.length, 0)} exámenes con tiempo y clave`; $('#t-rk').textContent = mine ? `${mine.n} de ${num(mine.of, 0)}` : 'Encuentra tu puesto';
-  if (bd) { const v = bd.vals, lo = v.at(-1), st = (v[0] - lo) / 11 || 1, c = Array(12).fill(0); v.forEach(x => c[Math.min(11, Math.floor((x - lo) / st))]++); const m = mine ? Math.min(11, Math.floor((mine.r.avg - lo) / st)) : -1, mx = Math.max(...c); $('#t-hist').innerHTML = c.map((x, i) => `<i class="${i === m ? 'me' : ''}" style="--v:${x / mx}"></i>`).join(''); }
-  $('#pick').hidden = !!S.set; $('#pk-c').innerHTML = tabs(Object.entries(CY).map(([k, v]) => [k, v[1]]), S.set ? S.cycle : ''); $('#t-mat').textContent = `Materiales ${CY[S.cycle][1]}`; $('#t-go').textContent = h ? 'Continuar' : 'Empezar';
-  $('#h-els').innerHTML = Object.keys(EL).slice(0, -1).map(c => element(c, `#materiales/${first(S.cycle)}/${encodeURIComponent(c)}`)).join('');
-  const pl = today(); $('#t-pl').textContent = !pl ? 'Reparte tus cursos hasta el examen' : pl.late ? `${plural(pl.late, 'bloque atrasado', 'bloques atrasados')}` : pl.all ? `Hoy: ${pl.done} de ${plural(pl.all, 'bloque', 'bloques')}` : 'Hoy no tienes bloques'; $('#t-pg').textContent = pl ? 'Ver mi plan' : 'Crear mi plan'; const badge = {repaso: r || '', planificador: pl && pl.all - pl.done || '', progreso: k || ''}; $('#launch').innerHTML = LAUNCH.map(([t, c, l]) => `<h2 class="sub">${t}</h2><nav class="apps c-${c}" aria-label="${t}">${l.map(([u, x, i]) => `<a href="#${u}"><i><svg viewBox="0 0 24 24" aria-hidden="true">${I[i]}</svg></i><span>${x}</span>${badge[u] ? `<em>${badge[u]}</em>` : ''}</a>`).join('')}</nav>`).join('');
-  document.querySelectorAll('.m').forEach(x => { x.textContent = fmt(day, {month: 'long'}); });
+  if (!S.via) return; dock(); const m = meta0(), n = m.d ? dayN(m.d) - dayN(day) : 0, h = half(), k = streak(S.days, day).run, on = !!S.days[day], p = pend(), pl = today(), dom = sunday(), w = semana(S.days, day, iso, dayN), ended = S.hoy?.end && S.hoy.d === day;
+  $('#n-go').href = m.h; $('#n-ciclo').textContent = m.a; $('#n-dias').textContent = m.no || (!m.d ? 'Fin' : n || 'Hoy'); $('#n-dias').classList.toggle('tx', !!m.no); $('#n-u').textContent = m.d && n ? (n === 1 ? 'día' : 'días') : ''; $('#n-que').textContent = m.que;
+  $('#n-cur').hidden = !isPre() || !weeks().length; if (isPre()) { const [a, b] = state(); $('#n-wk').style.setProperty('--n', weeks().length || 1); $('#n-wk').innerHTML = wkbar(); $('#n-sem').textContent = a; $('#n-est').textContent = b; }
+  const go1 = (u, t, s, c = '') => `<a class="h-go ${c}" href="${u}"><span><b>${t}</b><small>${s}</small></span>${svg('next')}</a>`, wk = isPre() && S.cycle === 'pre' && weeks().length ? `, semana ${syl()}` : '';
+  $('#hoy').innerHTML = `<div class="h-r"><a class="llama${on ? ' on' : ''}" href="#progreso" aria-label="${k ? `Racha de ${plural(k, 'día', 'días')}` : 'Tu racha'}"><svg viewBox="0 0 100 121" aria-hidden="true">${FLAME}</svg><b${k > 99 ? ' class="s"' : ''}>${k || 1}</b></a><div><h2>${title(fmt(day, {weekday: 'long'}))}</h2><p>${!k ? 'Responde una pregunta y enciende tu racha' : on ? run0(k) : `${run0(k)}. Falta hoy`}</p></div></div>
+    <ol class="h-w">${w.map(([c, d, ok, now]) => `<li class="${ok ? 'ok' : ''}${now ? ' now' : ''}" aria-label="${fmt(d, {weekday: 'long'})}${ok ? ', estudiado' : ''}">${c}</li>`).join('')}</ol>
+    ${h ? go1(simHref(h.e.id, h.t.id), 'Continuar simulacro', `${esc(h.t.name)}, ${esc(h.e.short)}`, 'pri') : ''}${go1('#practicar', p ? 'Continuar práctica' : ended ? 'Otra ronda' : 'Practicar hoy', p ? `Vas ${Object.keys(p.a).length} de ${p.ids.length}` : ended ? `Hiciste ${S.hoy.ok} de ${S.hoy.ids.length} bien` : `${N} preguntas de examen${wk}`, h ? '' : 'pri')}
+    ${dom && dom !== h?.e ? go1(simHref(dom.id, dom.tests[0].id), 'Simulacro del domingo', `Nuevo, ${meta(dom.tests[0])}`) : ''}${news0.map(x => go1('#duelo', x.t, x.s)).join('')}${pl?.all ? go1('#planificador', 'Tu plan de hoy', pl.late ? plural(pl.late, 'bloque atrasado', 'bloques atrasados') : `${pl.done} de ${plural(pl.all, 'bloque', 'bloques')}`) : ''}`;
+  $('#h-els').innerHTML = GRP.slice(0, 3).flatMap(g => g[1]).map(c => element(c, `#materiales/${first(S.cycle)}/${encodeURIComponent(c)}`)).join('');
+  const inDock = new Set(DOCK().map(x => x[0])), top = TOP.filter(x => !inDock.has(x[0]));
+  $('#top4').innerHTML = top.map(([u, t, s, i]) => `<a href="#${u}">${svg(i)}<b>${t}</b><small>${s || (pl ? 'Ver mi plan' : 'Reparte tus cursos')}</small></a>`).join('');
+  const open = [...document.querySelectorAll('#launch details[open]')].map(x => x.dataset.g), r = due(S.wrong, day).length;
+  $('#launch').innerHTML = (isPre() ? ['cepre', 'uni', 'est', 'tu'] : S.via === 'otra' ? ['est', 'tu', 'uni', 'cepre'] : ['uni', 'est', 'cepre', 'tu']).map(g => { const [t, l] = MORE[g], v = l.filter(x => !inDock.has(x[0])); return `<details class="mas" data-g="${g}"${open.includes(g) ? ' open' : ''}><summary><span><b>${t}</b><small>${v.map(x => x[1]).join(', ')}</small></span>${svg('down')}</summary><nav aria-label="${t}">${v.map(([u, x]) => `<a href="#${u}">${x}${u === 'repaso' && r ? `<em>${r}</em>` : ''}</a>`).join('')}</nav></details>`; }).join('');
+}
+
+/* ---------- la ronda de hoy: el botón U ---------- */
+// La última semana del sílabo que ya empezó
+const syl = () => { const w = nowWeek(), l = weeks(); return Math.max(1, Math.min(l.length, l[w] && day >= l[w][0] ? w + 1 : w)); };
+async function practice(sub) {
+  const my = turn; if (!S.hoy || S.hoy.end && (S.hoy.d !== day || sub === 'otra') || !S.hoy.end && S.hoy.d !== day && !Object.keys(S.hoy.a).length) {
+    let temas; $('#ru').innerHTML = `<div class="r-load">${WAIT}</div>`; try { temas = await json('/app/datos/temas.json'); } catch { if (my === turn) $('#ru').innerHTML = `<div class="r-load">${FAIL}</div>`; return; } if (my !== turn) return;
+    const k = S.hoy?.d === day ? (S.hoy.k || 0) + 1 : 0; S.hoy = {d: day, k, ids: ronda({day, n: k, wrong: S.wrong, via: S.via || 'uni', cycle: S.cycle, week: syl(), temas, EXAMS}), a: {}, c: 0}; save();
+  }
+  const H = S.hoy, otra = () => go('#practicar/otra', true), back = () => deep ? history.back() : go('', true);
+  if (H.end) return done0($('#ru'), {ok: H.ok, n: H.ids.length, otra, back});
+  redo($('#ru'), H.ids, {...HOOKS, title: 'Práctica de hoy', ans: H.a, at: H.c, keep: c => { H.c = c; save(); }, back, redo: otra, fin: (ok, n) => { if (!n) return; H.end = Date.now(); H.ok = ok; save(); uso('ronda', S.via, ok); home(); if (parts()[1]) history.replaceState(history.state, '', '#practicar'); }});
 }
 
 /* ---------- navegación ---------- */
@@ -413,17 +461,20 @@ const HOOKS = {fail: FAIL, go: (h, s) => go(h, s), back: () => deep ? history.ba
 function again() { const l = due(S.wrong, day).slice(0, 20); if (l.length) return redo($('#ru'), l, {...HOOKS, back: () => deep ? history.back() : go('', true)}); $('#ru').innerHTML = `<div class="r-c"><header><button type="button" class="r-i" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button></header><h1 tabindex="-1">Nada por repasar hoy</h1><p class="r-k">Lo que falles llega aquí. Vuelve al día siguiente, a los 3 y a los 7 días.</p><div class="r-go"><a href="#simulacros"><b>Practicar</b><span>Elige una prueba</span></a></div></div>`; $('#ru button').onclick = () => deep ? history.back() : go('', true); }
 const plan = sub => planner($('#v-planificador'), sub, {json, fail: FAIL, cycle: S.cycle, el: n => EL[n] || [esc(n.slice(0, 2)), 0], go: HOOKS.go, focus: focusOn, did: ok => { if (ok) { mark(); save(); } home(); }}); wire($('#v-planificador'));
 const challenge = (id, a) => { const my = turn; import('./retar.js').then(m => my === turn && m.reto($('#ru'), id, a, {...HOOKS, back: () => deep ? history.back() : go('#duelo', true)})).catch(e => { console.error(e); if (my === turn) $('#ru').innerHTML = `<div class="r-load">${FAIL}</div>`; }); };
-const RUN = {rendir: 1, repaso: 1, reto1: 1, reto2: 1, reto3: 1}, OPEN = {reto3: (...a) => challenge('reto3', a), reto1: (...a) => challenge('reto1', a), reto2: (...a) => challenge('reto2', a), rendir: (...a) => rendir($('#ru'), a, HOOKS), repaso: again, planificador: plan, inicio: home, cronograma: schedule, materiales: materials, examenes: past, simulacros: sims, ranking: place, carrera: career, admision: admission, progreso: progress, reto: contest, foco: clock, biblioteca: library, anuncios: news, cuenta: me, reclamos: () => {}};
+const RUN = {bienvenida: 1, practicar: 1, rendir: 1, repaso: 1, reto1: 1, reto2: 1, reto3: 1}, OPEN = {practicar: practice, bienvenida: () => bienvenida($('#ru'), {S, CY, day, listo: x => { Object.assign(S, x); if (x.via === 'cepre') S.set = 1; mc = first(S.cycle); save(); uso('elige', x.via === 'cepre' ? `cepre/${x.cycle}` : x.via); show(); }}), reto3: (...a) => challenge('reto3', a), reto1: (...a) => challenge('reto1', a), reto2: (...a) => challenge('reto2', a), rendir: (...a) => rendir($('#ru'), a, HOOKS), repaso: again, planificador: plan, inicio: home, cronograma: schedule, materiales: materials, examenes: past, simulacros: sims, ranking: place, carrera: career, admision: admission, progreso: progress, reto: contest, foco: clock, biblioteca: library, anuncios: news, cuenta: me, reclamos: () => {}};
 let at = null, deep = 0;
 const parts = () => { try { return location.hash.slice(1).split('/').map(decodeURIComponent); } catch { return ['']; } };
 function show() {
-  document.querySelector('dialog.ps[open]')?.close();
-  const [id, ...arg] = parts(), to = OPEN[id] || EXT[id] ? id : 'inicio', first = at === null, v = $('#v-' + (RUN[to] ? 'rendir' : to)), n = history.state?.n || 0, back = n < deep, same = at === to, y = back && history.state?.y || 0; deep = n;
-  document.querySelectorAll('.view').forEach(x => { x.hidden = x !== v; }); $('#back').hidden = to === 'inicio'; $('#menu').hidden = to !== 'inicio'; $('#dock').hidden = !!RUN[to]; document.body.classList.toggle('run', !!RUN[to]); close(); if (!RUN[to]) $('#ru').innerHTML = ''; document.body.dataset.s = EXT[to] ? EXT[to][2] : to === 'rendir' ? 'simulacros' : /^reto\d/.test(to) ? 'duelo' : to === 'planificador' ? 'cronograma' : to; document.body.style.removeProperty('--tone'); bar();
+  let ready; document.querySelector('dialog.ps[open]')?.close();
+  const [id, ...arg] = parts(), to0 = OPEN[id] || EXT[id] ? id : 'inicio', to = to0 === 'inicio' && !S.via ? 'bienvenida' : to0, first = at === null, v = $('#v-' + (RUN[to] ? 'rendir' : to)), n = history.state?.n || 0, back = n < deep, same = at === to, y = back && history.state?.y || 0; deep = n;
+  document.querySelectorAll('.view').forEach(x => { x.hidden = x !== v; }); $('#back').hidden = to === 'inicio'; $('#menu').hidden = to !== 'inicio'; $('#dock').hidden = !!RUN[to]; document.body.classList.toggle('run', !!RUN[to]); close(); if (!RUN[to]) $('#ru').innerHTML = ''; document.body.dataset.s = EXT[to] ? EXT[to][2] : to === 'rendir' ? 'simulacros' : to === 'practicar' || to === 'bienvenida' ? 'inicio' : /^reto\d/.test(to) ? 'duelo' : to === 'planificador' ? 'cronograma' : to; document.body.style.removeProperty('--tone'); bar();
   if (to !== 'materiales') $('#ma-q').value = '';
   document.querySelectorAll('#dock a').forEach(a => a.getAttribute('href').slice(1) === (to === 'inicio' ? '' : to) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  turn++; scrollTo({top: 0, behavior: 'instant'}); at = to; EXT[to] ? ext(to, arg, y) : OPEN[to](...arg); if (to === 'inicio') takeSims(); if (y) scrollTo({top: y, behavior: 'instant'});
+  turn++; scrollTo({top: 0, behavior: 'instant'}); at = to; pantalla(to); const my = turn, open = () => EXT[to] ? ext(to, arg, y) : OPEN[to](...arg);
+  if (!PRE && (to === 'ranking' || S.code && (to === 'carrera' || to === 'calculadora'))) { v.classList.add('load'); v.insertAdjacentHTML('beforeend', `<div class="lw">${WAIT}</div>`); ready = ranks().then(() => true, () => false).then(ok => { if (my !== turn && ok) return v.classList.remove('load'), v.querySelectorAll('.lw').forEach(x => x.remove()); if (my !== turn) return; if (!ok) { v.querySelector('.lw').innerHTML = FAIL; return; } v.classList.remove('load'); v.querySelectorAll('.lw').forEach(x => x.remove()); return open(); }); } else { v.classList.remove('load'); v.querySelectorAll('.lw').forEach(x => x.remove()); ready = open(); }
+  if (to === 'inicio') takeSims(); if (y) scrollTo({top: y, behavior: 'instant'});
   if (!first) { v.querySelector('h1')?.focus({preventScroll: true}); if (!calm.matches && !same && !RUN[to]) v.animate({opacity: [0, 1], translate: [back ? '-18px 0' : '18px 0', '0 0']}, {duration: 240, easing: 'cubic-bezier(.23,1,.32,1)'}); }
+  return ready;
 }
 function go(hash, swap) { if (!swap) history.replaceState({...history.state, y: scrollY}, ''); history[swap ? 'replaceState' : 'pushState']({n: deep + (swap ? 0 : 1)}, '', hash || location.pathname + location.search); show(); }
 document.addEventListener('click', e => { if (e.target.closest('[data-retry]')) return show(); const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const h = a.getAttribute('href'), swap = !!a.closest('#ma-e') && parts().length > 2 || !!a.closest('#fo-cs'); if (h === (location.hash || '#')) scrollTo({top: 0, behavior: calm.matches ? 'auto' : 'smooth'}); else go(h === '#' ? '' : h, swap); });
@@ -431,10 +482,14 @@ $('#back').onclick = () => deep ? history.back() : go('', true);
 history.scrollRestoration = 'manual'; addEventListener('popstate', show);
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (day !== lima()) { day = lima(); if (!RUN[at] && !EXT[at]) show(); } else home(); });
 
-{ const [k, c] = S.code.split(':'); if (c) { setMine(k, c); if (mine) { track = k; mode = 'near'; } } }
-settle(); home(); if (!location.hash && pref.abre) history.replaceState(history.state, '', '#' + pref.abre); show(); // la sección con la que abre se elige en Opciones
-navigator.serviceWorker?.register('/app/sw.js').catch(() => {}); // sin internet
+{ const r = lee(location); if (r) history.replaceState(history.state, '', '/app/' + ruta(r)); } // se entró por el enlace de un reto
+settle(); home(); if (!location.hash && pref.abre) history.replaceState(history.state, '', '#' + pref.abre); const first0 = show(); // la sección con la que abre se elige en Opciones
+// Sin internet. Si hay una versión nueva, se cambia al salir de la app, nunca a media pregunta
+if (location.hostname !== 'localhost' || location.search === '?sw') navigator.serviceWorker?.register('/app/sw.js').catch(() => {});
+{ const had = !!navigator.serviceWorker?.controller; let nueva = false; navigator.serviceWorker?.addEventListener('controllerchange', () => { nueva = had; }); document.addEventListener('visibilitychange', () => { if (document.hidden && nueva && !RUN[at]) location.reload(); }); }
 keys(); setup(studied); // retoma el pomodoro en marcha
-
-json('/app/datos/cortes.json').then(d => { cuts = d; if (at === 'carrera') career(); }).catch(() => {});
-json('/app/datos/libros.json').then(d => { books = d; library(); }).catch(() => { $('#books').innerHTML = FAIL; });
+// La U de carga se va cuando la primera pantalla ya está lista, ni antes ni después
+Promise.all([first0, document.fonts?.ready]).catch(() => {}).then(() => dispatchEvent(new Event('lista')));
+mide(() => ({via: S.via, ciclo: isPre() ? S.cycle : ''}));
+// Respuestas de tus compañeros, después de pintar
+if (read('universe_app_retos', []).some?.(x => x.i)) setTimeout(() => import('./enviar.js').then(async m => { news0 = (await m.novedades()).slice(0, 2).map(x => ({t: esc(m.dijo(x.r.at(-1))), s: esc(x.x)})); if (news0.length && at === 'inicio') home(); }).catch(() => {}), 600);

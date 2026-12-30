@@ -8,3 +8,9 @@
   };
   look(); addEventListener('look', look); sys.addEventListener('change', look); addEventListener('storage', look);
 }
+// La U de carga: se quita cuando app.js avisa que la primera pantalla está lista. Si algo no llega a bajar, ofrece reintentar en vez de quedarse ahí.
+{
+  let done = false; const box = () => document.getElementById('carga'), fail = () => { const b = box(); if (done || !b) return; for (const x of b.querySelectorAll('p, button')) x.hidden = false; b.querySelector('button').onclick = () => location.reload(); };
+  addEventListener('lista', () => { done = true; clearTimeout(t); const b = box(); if (!b) return; b.classList.add('fin'); setTimeout(() => b.remove(), 220); });
+  addEventListener('error', e => { if (!done && (e.target?.type === 'module' || e.error)) fail(); }, true); const t = setTimeout(fail, 15000);
+}

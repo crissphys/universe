@@ -96,21 +96,22 @@ async function ficha({root, args: [k, id, en = ''], alive, paint, go, did, EL}) 
   const pasos = (l, a) => { const vis = {s: new Set, a}; return l.map(t => `<li>${bloque(t, vis)}</li>`).join(''); };
   // Las letras que usa una demostración, con su significado
   const leyenda = l => { const v = letras(l.join(' '), x.v); return v.length ? `<dl class="fv ley" aria-label="Qué es cada letra">${v.map(([a, b, u]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}${u ? `, ${rich(u)}` : ''}</dd></div>`).join('')}</dl>` : ''; };
-  const demo = (d, j) => `<section class="tile fd fp" id="fo-d${j}" data-d="${j}"><h2>${rich(d.t)}</h2><div class="fd-q">${bloque(d.q)}${leyenda([d.q, ...d.s])}</div><h3 class="fd-k">Demostración:</h3>${c.figs[`${id}.${j + 1}`] ? '<div class="fd-f"><div></div></div>' : ''}<ol aria-live="polite">${pasos(d.s)}</ol><div class="fd-b"><button class="btn ghost" type="button" data-a="dprev">Atrás</button><span></span><button class="btn" type="button" data-a="dnext"></button></div></section>`;
+  const demo = (d, j) => `<section class="tile fd fp" id="fo-d${j}" data-d="${j}"><h2>${rich(d.t)}</h2><div class="fd-q">${bloque(d.q)}${leyenda([d.q, ...d.s])}</div><h3 class="fd-k">Demostración:</h3>${c.figs[`${id}.${j + 1}`] ? '<div class="fd-f"><div></div></div>' : ''}<div class="fd-b"><button class="btn ghost" type="button" data-a="dprev">Atrás</button><span></span><button class="btn" type="button" data-a="dnext"></button></div><ol aria-live="polite">${pasos(d.s)}</ol></section>`;
+  const ver = (e, n) => e.querySelectorAll('li').forEach((l, z) => { l.classList.toggle('on', z === n); if (z === n) fit(l); }); // las fórmulas se miden cuando su paso se ve
   // La demostración avanza solo cuando se toca Siguiente. Su dibujo repite el movimiento de ese paso.
   const step = (j, n) => {
     if (at[j] === n) return; const e = $('#fo-d' + j, root), d = x.d[j], spec = c.figs[`${id}.${j + 1}`], f = $('.fd-f div', e), cambia = !at[j] || !spec?.viva || spec.pasos && spec.pasos[n - 1] !== spec.pasos[at[j] - 1]; at[j] = n;
     if (spec && cambia) { if (spec.viva) { f.replaceWith(f.cloneNode()); vivo($('.fd-f div', e), u => spec(n, u), d.t, spec); } else f.innerHTML = draw(spec(), n, d.t); }
-    e.querySelectorAll('li').forEach((l, z) => l.classList.toggle('on', z === n - 1)); if (n === d.s.length) did();
+    ver(e, n - 1); if (n === d.s.length) did();
     $('.fd-b span', e).textContent = `${n} de ${d.s.length}`; $('[data-a="dprev"]', e).disabled = n === 1; $('[data-a="dnext"]', e).textContent = n === d.s.length ? 'Repetir' : 'Siguiente';
   };
   // Escena: un paso a la vez, y el dibujo de ese paso se mueve solo hasta terminar la idea y vuelve a empezar
   const vivo = (e, f, name, {s = 4, fps = s === 7 ? 24 : 12} = {}) => anima(e, {s: ['Escena', 0, s, calm.matches ? s : 0, fps], f: t => f(t / s)}, name, () => {}), ek = x.e.map(() => 0);
-  const escena = (d, j) => `<section class="tile fd fe" id="fo-e${j}" data-e="${j}"><h2>${rich(d.t)}</h2><div class="fd-f"></div><ol aria-live="polite">${pasos(d.s)}</ol><div class="fd-b"><button class="btn ghost" type="button" data-a="eprev">Atrás</button><span></span><button class="btn" type="button" data-a="enext"></button></div></section>`;
+  const escena = (d, j) => `<section class="tile fd fe" id="fo-e${j}" data-e="${j}"><h2>${rich(d.t)}</h2><div class="fd-f"></div><div class="fd-b"><button class="btn ghost" type="button" data-a="eprev">Atrás</button><span></span><button class="btn" type="button" data-a="enext"></button></div><ol aria-live="polite">${pasos(d.s)}</ol></section>`;
   const estep = j => {
     const e = $('#fo-e' + j, root), d = x.e[j], n = ek[j]; $('.fd-b span', e).textContent = `${n + 1} de ${d.s.length}`; $('.fd-f', e).innerHTML = '<div></div>';
     vivo($('.fd-f div', e), u => c.esc[id][j](n, u), d.t, c.esc[id][j]);
-    e.querySelectorAll('li').forEach((l, z) => l.classList.toggle('on', z === n)); $('[data-a="eprev"]', e).disabled = !n; $('[data-a="enext"]', e).textContent = n === d.s.length - 1 ? 'Repetir' : 'Siguiente';
+    ver(e, n); $('[data-a="eprev"]', e).disabled = !n; $('[data-a="enext"]', e).textContent = n === d.s.length - 1 ? 'Repetir' : 'Siguiente';
   };
   const near = d => c.l[i + d] ? `<a href="${url(k, c.l[i + d])}"><span><small>${d < 0 ? 'Anterior' : 'Siguiente'}</small><b>${esc(c.l[i + d].t)}</b></span></a>` : '';
   // Cada fórmula abre su propia demostración. Se escribe al abrirla: un tema tiene muchas y armarlas todas de golpe traba un celular lento.
@@ -129,13 +130,14 @@ async function ficha({root, args: [k, id, en = ''], alive, paint, go, did, EL}) 
   root.onclick = e => {
     const w0 = e.target.closest('.co'); if (w0) return explica(CONCEPTOS[w0.dataset.c], EL);
     const r = e.target.closest('.pr > summary')?.parentElement; if (r) { const q = x.q[r.dataset.j]; if (r.children.length === 1) r.insertAdjacentHTML('beforeend', `${leyenda([`$${x.f[r.dataset.j][1]}$`, ...q.s])}<ol${q.k === '=' ? ' class="sg"' : ''}>${pasos(q.s, `${me}/f${r.dataset.j}`)}</ol>`); return requestAnimationFrame(() => settle(r)); }
+    const y = scrollY; root.style.minHeight = '';
     const b = e.target.closest('button'), a = b?.dataset.a, q = +b?.closest('[data-e]')?.dataset.e, w = +b?.closest('[data-d]')?.dataset.d; if (!b) return;
     if (b.dataset.k != null) { b.parentElement.querySelectorAll('button').forEach(t => t.setAttribute('aria-pressed', t === b)); return A.go(+b.dataset.k); }
     if (a === 'eprev') { ek[q]--; estep(q); }
     if (a === 'enext') { ek[q] = (ek[q] + 1) % x.e[q].s.length; estep(q); if (ek[q] === x.e[q].s.length - 1) did(); }
     if (a === 'dprev') step(w, at[w] - 1);
     if (a === 'dnext') step(w, at[w] % x.d[w].s.length + 1);
-    if (/^[ed](prev|next)$/.test(a)) { const d = b.closest('.fd'), f = $('.fd-f', d), y = q => $(q, d).getBoundingClientRect(), o = y('ol').top, alto = $('.top').offsetHeight + (f ? f.offsetHeight : 0) + 12; if (o < alto - 2 || y('li.on').bottom > y('.fd-b').top) scrollBy({top: o - alto, behavior: calm.matches ? 'auto' : 'smooth'}); } // el paso se lee desde su primera línea, justo debajo del dibujo
+    if (scrollY < y) { root.style.minHeight = root.offsetHeight + y - scrollY + 'px'; scrollTo({top: y, behavior: 'instant'}); } // al final de la página, un paso más corto no la hace saltar
     if (a === 'ir') listo.then(() => $('#fo-d' + b.dataset.n, root).scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));
     if (a === 'conc') listo.then(() => $('#fo-e0', root).scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));
     if (a === 'demo') listo.then(() => $('#fo-d0', root)?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));

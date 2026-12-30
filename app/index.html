@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#08080a">
 <link rel="icon" href="/app/icono.svg" type="image/svg+xml">
 <link rel="manifest" href="/app/app.webmanifest">
+<style>#carga{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:18px;background:#08080a;color:#f6f6f7;font:500 17px/1.4 Gabarito,system-ui,sans-serif;text-align:center;transition:opacity .2s}#carga i{position:relative;display:block;width:86px;height:95px;overflow:hidden;background:#2b2b31;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 89.5 99'%3E%3Cpath d='M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 89.5 99'%3E%3Cpath d='M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z'/%3E%3C/svg%3E") center/contain no-repeat}#carga i::after{content:"";position:absolute;inset:0;background:#ff6b4a;animation:sube 1.1s cubic-bezier(.65,0,.35,1) infinite}@keyframes sube{0%{transform:translateY(100%)}55%,60%{transform:none}100%{transform:translateY(-100%)}}#carga.fin{opacity:0;pointer-events:none}#carga p{margin:0;max-width:260px}#carga button{min-height:48px;padding:0 26px;border:0;border-radius:24px;background:#ff6b4a;color:#08080a;font:700 17px Gabarito,system-ui,sans-serif}@media (prefers-reduced-motion:reduce){#carga i::after{animation:none}}</style>
 <script src="/app/tema.js"></script>
 <link rel="stylesheet" href="/app/base.css">
 <link rel="stylesheet" href="/app/app.css">
@@ -19,6 +20,7 @@
 <script type="module" src="/app/app.js"></script>
 </head>
 <body>
+<div id="carga" role="status" aria-label="Cargando"><i></i><p hidden>No se pudo abrir. Revisa tu conexión.</p><button type="button" hidden>Reintentar</button></div>
 <header class="top solid"><div class="wrap top-inner">
   <a class="hb" id="menu" href="#opciones" aria-label="Opciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></a><button class="hb" id="back" type="button" aria-label="Volver" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
   <a class="brand" href="#" aria-label="UNIverse, inicio"><svg class="mark" viewBox="0 0 89.5 99" aria-hidden="true"><path d="M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z"/></svg><span>UNIverse</span></a>
@@ -26,16 +28,10 @@
 </div></header>
 <main>
   <section class="view wrap" id="v-inicio" aria-labelledby="h-inicio" hidden>
-    <a class="hero0" href="#cronograma"><p id="n-ciclo"></p><h1 id="h-inicio" tabindex="-1"><b id="n-dias"></b> <span id="n-u"></span></h1><p class="kt" id="n-que"></p><ol class="wkbar" id="n-wk" aria-hidden="true"></ol><p class="split"><span id="n-sem"></span><span id="n-est"></span></p></a>
-    <article class="tile" id="pick" hidden><h2>¿En qué ciclo estás?</h2><div class="seg" id="pk-c" role="group" aria-label="Mi ciclo"></div></article>
-    <nav class="main4" aria-label="Lo principal">
-      <a class="c-coral w2" href="#simulacros"><h2>Simulacros</h2><p id="t-sim"></p><span class="cta" id="t-go"></span></a>
-      <a class="c-blue" href="#ranking"><h2>Ranking</h2><p id="t-rk"></p><span class="mini" id="t-hist" aria-hidden="true"></span></a>
-      <a class="c-pink" href="#examenes"><h2>Exámenes</h2><p>UNI, IEN y CEPREUNI</p><span class="cta">Abrir</span></a>
-      <a class="c-lime w2 fv0" href="#formuverse"><h2>FormuVerse</h2><p>Todas las fórmulas, con su figura y su demostración</p><span class="cta">Abrir</span><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M98 34V14H22l42 46-42 46h76V86"/></svg></a>
-      <a class="c-amber w2 pl0" href="#planificador"><h2>Planificador</h2><p id="t-pl"></p><span class="cta" id="t-pg"></span></a>
-    </nav>
-    <div class="sub-r"><h2 class="sub" id="t-mat"></h2><a href="#materiales">Ver todo</a></div><nav class="els" id="h-els" aria-label="Cursos"></nav>
+    <a class="hero0" id="n-go" href="#cronograma"><p id="n-ciclo"></p><h1 id="h-inicio" tabindex="-1"><b id="n-dias"></b> <span id="n-u"></span></h1><p class="kt" id="n-que"></p><div id="n-cur"><ol class="wkbar" id="n-wk" aria-hidden="true"></ol><p class="split"><span id="n-sem"></span><span id="n-est"></span></p></div></a>
+    <section class="tile hoy" id="hoy" aria-label="Hoy"></section>
+    <div class="sub-r"><h2 class="sub">Cursos</h2><a href="#materiales">Ver todos</a></div><nav class="els big" id="h-els" aria-label="Cursos"></nav>
+    <nav class="top4" id="top4" aria-label="Estudiar"></nav>
     <div id="launch"></div>
   </section>
 
@@ -142,6 +138,6 @@
   <section class="view wrap" id="v-planificador" aria-labelledby="h-planificador" hidden></section>
   <section class="view" id="v-rendir" aria-label="Preguntas" hidden><div id="ru"></div></section>
 </main>
-<nav class="dock" id="dock" aria-label="Principal"><a href="#cronograma"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></svg><span>Cronograma</span></a><a href="#materiales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700zM12 6.500v13"/></svg><span>Materiales</span></a><a class="u" href="#" aria-label="Inicio"><svg class="mark" viewBox="0 0 89.5 99" aria-hidden="true"><path d="M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z"/></svg></a><a href="#simulacros"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="m9 12.500 2 2 4-4.500"/></svg><span>Simulacros</span></a><a href="#ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span>Ranking</span></a></nav>
+<nav class="dock" id="dock" aria-label="Principal"><a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 10.500 12 4l7.500 6.500V20h-5v-5.500h-5V20h-5z"/></svg><span>Inicio</span></a><a id="dk-a" href="#materiales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700zM12 6.500v13"/></svg><span>Materiales</span></a><a class="u" href="#practicar"><i><svg class="mark" viewBox="0 0 89.5 99" aria-hidden="true"><path d="M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z"/></svg></i><span>Practicar</span></a><a href="#simulacros"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="m9 12.500 2 2 4-4.500"/></svg><span>Simulacros</span></a><a id="dk-b" href="#ranking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg><span>Ranking</span></a></nav>
 </body>
 </html>

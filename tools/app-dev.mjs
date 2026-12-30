@@ -18,7 +18,7 @@ globalThis.fetch = async (u, init = {}) => {
   const cur = o[last] ?? null, body = init.body && JSON.parse(init.body); if (m === 'GET') return new Response(JSON.stringify(cur), { headers: { ETag: createHmac('sha1', '').update(JSON.stringify(cur)).digest('hex') } });
   if (m === 'DELETE') delete o[last]; else o[last] = m === 'PATCH' ? { ...cur, ...body } : body; clearTimeout(wait); wait = setTimeout(() => writeFile(FILE, JSON.stringify(db)), 300); return new Response('{}');
 };
-const { onRequest } = await import('../functions/api/[[path]].js');
+const { onRequest } = await import('../functions/api/[[path]].js'), OWN = { reto: (await import('../functions/api/reto.js')).onRequest };
 const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', ico: 'image/x-icon', woff2: 'font/woff2', pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', webmanifest: 'application/manifest+json' };
 const b64 = s => Buffer.from(s).toString('base64url');
 http.createServer(async (q, s) => {
@@ -26,12 +26,13 @@ http.createServer(async (q, s) => {
     const url = new URL(q.url, 'http://' + q.headers.host);
     if (url.pathname.startsWith('/api/')) {
       const chunks = []; for await (const c of q) chunks.push(c); const body = ['GET', 'HEAD'].includes(q.method) ? undefined : Buffer.concat(chunks);
-      const r = await onRequest({ request: new Request(url, { method: q.method, headers: q.headers, body }), env, params: { path: url.pathname.slice(5).split('/') }, waitUntil() {} }); s.writeHead(r.status, Object.fromEntries(r.headers)); return s.end(Buffer.from(await r.arrayBuffer()));
+      const r = await (OWN[url.pathname.slice(5)] || onRequest)({ request: new Request(url, { method: q.method, headers: q.headers, body }), env, params: { path: url.pathname.slice(5).split('/') }, waitUntil() {} }); s.writeHead(r.status, Object.fromEntries(r.headers)); return s.end(Buffer.from(await r.arrayBuffer()));
     }
     if (url.pathname === '/entrar') {
       const n = (url.searchParams.get('n') || 'Prueba').replace(/[^\p{L} ]/gu, '').slice(0, 30), id = 'prueba-' + b64(n).replace(/[^a-zA-Z0-9]/g, ''), p = b64(JSON.stringify({ sub: id, email: id + '@prueba.test', name: n, provider: 'google', admin: url.searchParams.has('admin'), exp: Math.floor(Date.now() / 1000) + 2592e3 }));
       s.writeHead(200, { 'Content-Type': TYPE.html }); return s.end(`<script>localStorage.universe_auth_token=${JSON.stringify(p + '.' + createHmac('sha256', SECRET).update(p).digest('base64url'))};localStorage.universe_google_user=${JSON.stringify(JSON.stringify({ id, name: n, provider: 'google' }))};location.replace('/app/')</script>`);
     }
+    if (url.pathname.startsWith('/app/r/')) url.pathname = '/app/'; // la vista previa la pone functions/app/r al publicar
     let f = resolve(ROOT, '.' + decodeURIComponent(url.pathname)); if (f !== ROOT && !f.startsWith(ROOT + sep)) throw new Error('fuera'); if ((await stat(f)).isDirectory()) { if (!url.pathname.endsWith('/')) { s.writeHead(301, { Location: url.pathname + '/' + url.search }); return s.end(); } f = join(f, 'index.html'); }
     const data = await readFile(f); s.writeHead(200, { 'Content-Type': TYPE[extname(f).slice(1)] || 'application/octet-stream', 'Cache-Control': 'no-cache' }); s.end(q.method === 'HEAD' ? undefined : data);
   } catch (e) { if (e.code !== 'ENOENT' && e.message !== 'fuera') console.error(q.url, e.message); s.writeHead(e.code === 'ENOENT' || e.message === 'fuera' ? 404 : 500, { 'Content-Type': 'text/plain' }); s.end('Error'); }

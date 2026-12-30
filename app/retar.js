@@ -1,8 +1,10 @@
 // Retar: con una pregunta de un simulacro, con el simulacro completo o con una propia. Aquí se elige y se resuelve; enviar.js la envía. Preguntas de la comunidad: publicarlas y responderlas.
 import {EXAMS} from './datos/simulacros.js';
-import {$, esc, tabs, plural, num, icon, calm, read, write, api, token, vibrate, DOWN} from './util.js';
+import {$, esc, tabs, plural, num, icon, calm, read, write, api, token, vibrate, json, DOWN} from './util.js';
 import {load, find, statement, whole, draw, formula, math, solo, record} from './rendir.js';
-import {share, enviar, pregunta, completo, alternativas, examen, limpio, retos, anota, cabe} from './enviar.js';
+import {share, enviar, pregunta, completo, alternativas, examen, limpio, retos, anota, cabe, responde, novedades, vistos, dijo} from './enviar.js';
+import {ID} from './enlace.js';
+import {pools} from './hoy.js';
 import {pizarra, picture, clear} from './pizarra.js';
 import {CURSOS, MAX, clean, data, brief, image, roman, pack, unpack} from './pregunta.js';
 
@@ -29,11 +31,11 @@ async function link(q) {
   if (z.length < 30000) return to('z/' + z); throw new Error(token() ? 'image_too_large' : 'google_login_required'); // shortcut: 30 000 caracteres caben en un mensaje de WhatsApp (65 536); con más fotos hace falta el servidor
 }
 
-/* ---------- resolver: #reto1/<examen>/<prueba>:<n>/<quién>, #reto2/z/<pregunta>/<quién>, #reto2/c/<id>, #reto2/p/<propia>, #reto3/<examen>/<prueba>/<quién>/<puntaje> ---------- */
+/* ---------- resolver: #reto1/<examen>/<prueba>:<n>/<quién>/<código>, #reto2/z/<pregunta>/<quién>/<código>, #reto2/c/<id>/<quién>/<código>, #reto2/p/<propia>, #reto3/<examen>/<prueba>/<quién>/<puntaje>/<código>. Los arma enlace.js ---------- */
 const RIVAL = 'universe_app_rivales';
-async function aceptar(root, [eid, tid, w, p], hooks, fail) {
+async function aceptar(root, [eid, tid, w, p, i], hooks, fail) {
   const [e, t] = find(eid, tid) || []; if (!t) return fail('Este simulacro ya no está.'); const de = limpio(w), ex = examen(e, t), max = t.scoring?.max || t.count, pts = p !== undefined && p !== '' && +p >= 0 && +p <= max ? Math.round(+p) : null, id = `${e.id}/${t.id}`, r = record(e, t);
-  if (pts !== null) write(RIVAL, {...read(RIVAL), [id]: {de, p: pts}}); anota({h: location.hash, x: ex.join(', '), de: de || 'Alguien'});
+  if (pts !== null || ID.test(i)) write(RIVAL, {...read(RIVAL), [id]: {de, p: pts, i: ID.test(i) ? i : ''}}); anota({h: location.hash, x: ex.join(', '), de: de || 'Alguien'});
   root.innerHTML = `<div class="r-c"><header><button type="button" class="r-i" data-a="x" aria-label="Volver">${icon('<path d="M14.500 5.500 8 12l6.500 6.500"/>')}</button></header><p class="r-k">${de ? `${esc(de)} te retó a este simulacro` : 'Te retaron a este simulacro'}</p><h1 tabindex="-1">${esc(ex[0])}</h1><div>${ex[1] ? `<p class="rt-x">${esc(ex[1])}</p>` : ''}<div class="r-nu"><p><b>${t.count}</b>preguntas</p><p><b>${t.minutes / 60}</b>horas</p></div>${pts === null ? '' : `<p class="rt-v"><b>${num(pts, 0)}</b><span>de ${num(max, 0)} ${t.scoring?.max ? 'puntos' : 'correctas'} sacó ${esc(de || 'quien te retó')}</span></p>`}</div>
     <div class="r-go fin"><a href="#rendir/${esc(id)}"><b>${r?.end ? 'Ver mi nota' : r ? 'Continuar' : 'Aceptar'}</b><span>${r?.end ? 'Ya rendiste este simulacro' : 'Con reloj o en práctica'}</span></a><a href="#duelo"><b>Retar yo</b><span>Elige otra prueba</span></a></div></div>`;
   $('[data-a]', root).onclick = hooks.back; $('h1', root).focus({preventScroll: true});
@@ -41,20 +43,21 @@ async function aceptar(root, [eid, tid, w, p], hooks, fail) {
 export async function reto(root, id, args, hooks) {
   const fail = t => { root.innerHTML = `<div class="r-load"><p>${t}</p><button class="btn" type="button" data-b>Volver</button></div>`; $('[data-b]', root).onclick = hooks.back; };
   if (id === 'reto3') return aceptar(root, args, hooks, fail);
-  let x = args.slice(0, 2).join('/'), q, who = limpio(args[2]), pub = false, open = true;
+  let x = args.slice(0, 2).join('/'), q, who = limpio(args[2]), pub = false, open = true; const cod = ID.test(args[3]) ? args[3] : '';
   if (id === 'reto2') {
     const [k, v] = args; root.innerHTML = '<div class="r-load"><i class="sk"></i><i class="sk"></i></div>'; const here = location.hash;
     if (k === 'z') q = await unpack(v || ''); else if (k === 'p') { q = clean(all().find(y => y.id === v)); open = false; }
-    else try { const r = (await api(`${API}?id=${encodeURIComponent(v)}`)).question; q = clean(r.q); who = r.name; pub = true; } catch (e) { if (location.hash === here) fail(e.message === 'question_not_found' ? WHY.question_not_found : 'No se pudo cargar. Revisa tu conexión.'); return; }
+    else try { const r = (await api(`${API}?id=${encodeURIComponent(v)}`)).question; q = clean(r.q); who ||= r.name; pub = true; } catch (e) { if (location.hash === here) fail(e.message === 'question_not_found' ? WHY.question_not_found : 'No se pudo cargar. Revisa tu conexión.'); return; }
     if (location.hash !== here) return; if (!q) return fail('Este enlace está incompleto. Pide que te lo envíen otra vez.'); x = {id: `${k}-${k === 'z' ? v.slice(-24) : v}`, d: data(q)};
   }
   const [e, t] = id === 'reto1' ? find(...x.split(':')[0].split('/')) || [] : [], what = t ? `${examen(e, t).join(', ')}, pregunta ${x.split(':')[1]}` : q ? `Una pregunta propia${q.c === 'Otro' ? '' : ` de ${q.c}`}` : '', log = m => open && !pub && what && anota({h: location.hash, x: what, de: who || 'Alguien', ...m}); log();
   solo(root, x, {...hooks, title: !open ? 'Tu pregunta' : pub ? `De ${who}` : who ? `${who} te retó` : 'Te retaron', done: async (l, ok, key, figs) => {
-    if (!open) return hooks.back(); log({ok: !!ok}); if (pub && l) write(DONE, {...read(DONE), [args[1]]: l});
+    if (!open) return hooks.back(); log({ok: !!ok}); const visto = responde(cod, {ok: ok ? 1 : 0}); if (pub && l) write(DONE, {...read(DONE), [args[1]]: l});
     const img = await picture(key, figs()), text = l ? `Marqué la ${l}${ok ? ' y acerté.' : '. Fallé.'}` : 'No la respondí.';
-    root.innerHTML = `<div class="r-c r-re"><header><button type="button" class="r-i" data-a="x" aria-label="Volver">${icon('<path d="M14.500 5.500 8 12l6.500 6.500"/>')}</button></header><p class="r-k">${pub ? `Pregunta de ${esc(who)}` : `${who ? `Reto de ${esc(who)}. ` : ''}${esc(what)}`}</p><h1 tabindex="-1">${ok ? 'Correcta' : l ? 'Fallaste' : 'En blanco'}</h1>${pub ? `<div class="r-go"><a href="#comunidad/${esc(args[1])}"><b>Ver respuestas</b><span>Mira cómo la resolvieron y deja la tuya</span></a></div>` : ''}
+    root.innerHTML = `<div class="r-c r-re"><header><button type="button" class="r-i" data-a="x" aria-label="Volver">${icon('<path d="M14.500 5.500 8 12l6.500 6.500"/>')}</button></header><p class="r-k">${pub ? `Pregunta de ${esc(who)}` : `${who ? `Reto de ${esc(who)}. ` : ''}${esc(what)}`}</p><h1 tabindex="-1">${ok ? 'Correcta' : l ? 'Fallaste' : 'En blanco'}</h1><p class="r-w" id="rt-vi" role="status"></p>${pub ? `<div class="r-go"><a href="#comunidad/${esc(args[1])}"><b>Ver respuestas</b><span>Mira cómo la resolvieron y deja la tuya</span></a></div>` : ''}
       <article class="tile"><h2>Envía tu solución</h2><div class="so" ${img ? '' : 'hidden'}></div><div class="acts">${img ? '<button class="btn" type="button" data-a="ink">Enviar pizarra</button>' : ''}<label class="btn ${img ? 'ghost' : ''}">Foto de mi hoja<input type="file" accept="image/*" hidden></label><button class="btn ghost" type="button" data-a="l">Solo mi clave</button></div><p class="err" role="status"></p></article>
       <div class="r-go"><a href="#duelo"><b>Devolver el reto</b><span>Una pregunta o un simulacro</span></a></div></div>`;
+    visto.then(v => { const e = $('#rt-vi', root); if (v && e) e.textContent = `${who || 'Quien te retó'} ya puede ver que ${ok ? 'acertaste' : l ? 'fallaste' : 'la dejaste en blanco'}.`; });
     if (img) $('.so', root).append(img); const say = t => { $('.err', root).textContent = t; }; $('h1', root).focus({preventScroll: true});
     root.querySelector('.r-c').onclick = async e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'x') hooks.back(); else if (a === 'l') share(text, {}, say); else if (a === 'ink') share(text, {file: await toFile(img.toDataURL('image/png'), 'solucion')}, say); };
     $('input[type=file]', root).onchange = async e => { const f = e.target.files[0]; if (f) share(text, {file: f}, say); e.target.value = ''; };
@@ -64,16 +67,19 @@ export async function reto(root, id, args, hooks) {
 /* ---------- inicio de Retar ---------- */
 const T = {q: '<path d="M9 9a3 3 0 1 1 4.200 2.700c-.8.4-1.200 1-1.200 1.800v.5M12 17.500h.01"/><rect x="3.500" y="3.500" width="17" height="17" rx="5"/>', s: '<rect x="5" y="3.500" width="14" height="17" rx="3"/><path d="M9 8.500h6M9 12h6M9 15.500h3"/>', r: '<path d="M4 7h3.500c5 0 4 10 9 10H20M4 17h3.500c1.600 0 2.600-1 3.300-2.400M13.500 9.200C14.200 8 15.100 7 16.500 7H20M17.500 4.500 20 7l-2.500 2.500M17.500 14.500 20 17l-2.500 2.500"/>', w: '<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9M19.500 4.500V9H15"/>', n: '<path d="M4.500 19.500 6 14.500 16 4.500l3.500 3.500-10 10z"/>'};
 const falladas = S => Object.keys(S.wrong).map(id => { const [r, k] = id.split(':'), [e, t] = find(...r.split('/')) || []; return t && {e, t, i: k - 1}; }).filter(Boolean).slice(-20).reverse();
-function hub({root, S, paint, go}) {
+async function hub({root, S, paint, go, alive}) {
+  const draw = () => hub1(S, paint); draw(); await novedades(); if (alive()) { draw(); vistos(); }
+}
+function hub1(S, paint) {
   const l = all(), n = falladas(S).length, h = retos(), way = (u, i, b, s, c = '') => `<a class="${c}" href="#${u}">${icon(T[i])}<span><b>${b}</b><small>${s}</small></span></a>`;
-  paint(`<nav class="rtw" aria-label="Tipos de reto">${way('elegir', 'q', 'Una pregunta', `De ${EXAMS.reduce((a, e) => a + e.tests.length, 0)} exámenes con clave`, 'a')}${way('completo', 's', 'Un simulacro completo', 'Con reloj, a ver quién saca más', 'b')}${way('elegir/azar', 'r', 'Al azar', 'La que salga')}${n ? way('elegir/fallo', 'w', 'Una que fallaste', plural(n, 'pregunta', 'preguntas')) : ''}${way('crear', 'n', 'Crea la tuya', 'Con fórmulas y gráficos')}</nav>
+  paint(`<nav class="rtw" aria-label="Tipos de reto">${way('elegir', 'q', 'Una pregunta', `De ${EXAMS.reduce((a, e) => a + e.tests.length, 0)} exámenes con clave`, 'a')}${way('completo', 's', 'Un simulacro completo', 'Con reloj, a ver quién saca más', 'b')}${S.via === 'cepre' && S.cycle === 'pre' ? way('elegir/semana', 'r', 'De esta semana', 'Temas que llevas en el Pre') : way('elegir/azar', 'r', 'Al azar', 'La que salga')}${n ? way('elegir/fallo', 'w', 'Una que fallaste', plural(n, 'pregunta', 'preguntas')) : ''}${way('crear', 'n', 'Crea la tuya', 'Con fórmulas y gráficos')}</nav>
     <a class="tile wkgo c-violet cm" href="#comunidad"><span><b>Comunidad</b><small>Preguntas de otros estudiantes</small></span></a>
-    ${h.length ? `<h2 class="sub">Tus retos</h2><nav class="tile rows">${h.slice(0, 8).map(r => `<a href="${esc(r.h)}"><span><b>${r.de ? `${esc(r.de)} te retó` : 'Enviaste un reto'}</b><small>${esc(r.x)}, ${ago(r.t)}</small></span>${'ok' in r ? `<em class="${r.ok ? 'ok' : 'no'}">${r.ok ? 'Acertaste' : 'Fallaste'}</em>` : ''}</a>`).join('')}</nav>` : ''}
+    ${h.length ? `<h2 class="sub">Tus retos</h2><nav class="tile rows">${h.slice(0, 8).map(r => `<a href="${esc(r.h)}"><span><b>${r.de ? `${esc(r.de)} te retó` : r.r?.length ? esc(r.r.slice(-3).map(dijo).join(', ')) : 'Enviaste un reto'}</b><small>${esc(r.x)}, ${ago(r.t)}</small></span>${'ok' in r ? `<em class="${r.ok ? 'ok' : 'no'}">${r.ok ? 'Acertaste' : 'Fallaste'}</em>` : ''}</a>`).join('')}</nav>` : ''}
     ${l.length ? `<h2 class="sub">Tus preguntas</h2><nav class="tile rows">${l.map(q => `<a href="#crear/${esc(q.id)}"><span><b>${esc(brief({b: q.b}))}</b><small>${esc(q.c || 'Sin curso')}${clean(q) ? '' : ', incompleta'}</small></span></a>`).join('')}</nav>` : ''}`);
 }
 
 /* ---------- elegir ---------- */
-const GRUPOS = [['UNI', e => e.id.startsWith('uni-')], ['CEPREUNI', e => /cepre|intensivo|^pc5/i.test(e.id)], ['IEN', e => e.id.startsWith('ien')]];
+const GRUPOS = [['UNI', e => e.id.startsWith('uni-')], ['CEPREUNI', e => /cepre|intensivo|^pc5/i.test(e.id)], ['IEN', e => e.id.startsWith('ien')], ...(EXAMS.some(e => e.id.startsWith('domingo-')) ? [['Domingos', e => e.id.startsWith('domingo-')]] : [])];
 // Todos los exámenes con sus pruebas: pestañas arriba y una ficha por prueba
 function catalogo(g, on) {
   return `<div class="tabs" role="group" aria-label="Tipo de examen">${tabs(GRUPOS.map(x => [x[0], x[0]]), g)}</div>${EXAMS.filter(GRUPOS.find(x => x[0] === g)[1]).map(e => `<section class="ct"><h3>${esc(e.title)}</h3><div class="ct-l${e.byYear ? ' yr' : ''}">${e.tests.map(t => `<button type="button" data-x="${esc(`${e.id}/${t.id}`)}"${`${e.id}/${t.id}` === on ? ' aria-current="true"' : ''}><b>${esc(e.byYear ? t.order : e.tests.length < 2 ? 'Prueba única' : t.name.replace(/ · /g, ', '))}</b><small>${t.count} preguntas</small></button>`).join('')}</div></section>`).join('')}`;
@@ -81,20 +87,20 @@ function catalogo(g, on) {
 const grupo = e => GRUPOS.find(x => x[1](e))[0];
 function simulacros({root, args: [eid, tid], paint}) {
   let g = eid && find(eid, tid)?.[1] ? grupo(find(eid, tid)[0]) : 'UNI'; const view = () => paint(catalogo(g)); view();
-  const open = async (e, t) => {
-    const d = await load(e, t).catch(() => null); if (!d) return; const s = record(e, t), m = s?.end && s.sum && {score: s.sum.score, max: t.scoring ? s.sum.max : s.sum.valid, pts: !!t.scoring};
-    enviar(completo({e, t, d, m, url: (de, con) => `#reto3/${e.id}/${t.id}/${de}${con ? `/${Math.round(m.score)}` : ''}`}));
+  const open = (e, t) => {
+    const s = record(e, t), m = s?.end && s.sum && {score: s.sum.score, max: t.scoring ? s.sum.max : s.sum.valid, pts: !!t.scoring};
+    enviar(completo({e, t, m}));
   };
-  root.onclick = async v => { const b = v.target.closest('button'); if (b?.dataset.k) { g = b.dataset.k; view(); } else if (b?.dataset.x) { b.disabled = true; await open(...find(...b.dataset.x.split('/'))); b.disabled = false; } };
+  root.onclick = v => { const b = v.target.closest('button'); if (b?.dataset.k) { g = b.dataset.k; view(); } else if (b?.dataset.x) { open(...find(...b.dataset.x.split('/'))); } };
   const x = find(eid, tid); if (x?.[1]) open(...x);
 }
-async function choose({root, args: [eid, tid, sec, at], S, alive, paint, go}) {
+async function choose({root, args: [eid, tid, sec, at], S, week, alive, paint, go}) {
   const swap = h => history.replaceState(history.state, '', h), bad = eid === 'fallo'; let L, e, t, d, secs = [], s = '', k = 0;
   if (bad) {
     L = (await Promise.all(falladas(S).map(async x => ({...x, d: await load(x.e, x.t).catch(() => null)})))).filter(x => x.d?.questions[x.i] && !x.d.questions[x.i].void); if (!alive()) return;
     if (!L.length) return void paint('<article class="tile"><h2>Todavía no fallas ninguna</h2><p class="hint">Las que falles en un simulacro aparecen aquí.</p><a class="btn" href="#elegir">Elegir otra</a></article>', 'Las que fallaste');
   } else {
-    if (eid === 'azar') { const p = EXAMS.flatMap(x => x.tests.map(y => [x, y])); [e, t] = p[Math.floor(Math.random() * p.length)]; } else [e, t] = find(eid, tid) || []; if (!t) { e = EXAMS[0]; t = e.tests[0]; }
+    if (eid === 'azar') { const p = EXAMS.flatMap(x => x.tests.map(y => [x, y])); [e, t] = p[Math.floor(Math.random() * p.length)]; } else if (eid === 'semana') { const l = pools({via: 'cepre', cycle: 'pre', week: week(), temas: await json('/app/datos/temas.json'), EXAMS}).flat(), [r, n] = l[Math.floor(Math.random() * l.length)].split(':'); [e, t] = find(...r.split('/')); at = +n; } else [e, t] = find(eid, tid) || []; if (!t) { e = EXAMS[0]; t = e.tests[0]; }
     d = await load(e, t); if (!alive()) return; secs = [...new Set(d.questions.map((_, i) => d.sectionOf(i)[0]))];
     if (eid === 'azar') { const ok = d.questions.map((q, i) => i).filter(i => !d.questions[i].void); at = ok[Math.floor(Math.random() * ok.length)] + 1; }
     const n = +at - 1; s = d.questions[n] ? d.sectionOf(n)[0] : secs.includes(sec) ? sec : secs[0]; if (d.questions[n]) k = n;
@@ -118,7 +124,7 @@ async function choose({root, args: [eid, tid, sec, at], S, alive, paint, go}) {
   root.onclick = v => {
     const b = v.target.closest('button'); if (!b) return; const {k: c, n, s: go1, e: ch} = b.dataset;
     if (c) { s = c; k = -1; view(); } else if (n) jump(+n); else if (ch !== undefined) cambiar(grupo(e), `${e.id}/${t.id}`, h => go(`#elegir/${h}`, true));
-    else if (go1 !== undefined) { const x = L[cur], h = `${x.e.id}/${x.t.id}`; enviar(pregunta({d: x.d, i: x.i, n: x.i + 1, ex: examen(x.e, x.t), h: `#elegir/${h}/_/${x.i + 1}`, url: de => `#reto1/${h}:${x.i + 1}/${de}`})); }
+    else if (go1 !== undefined) { const x = L[cur], h = `${x.e.id}/${x.t.id}`; enviar(pregunta({r: {e: x.e.id, t: x.t.id, n: x.i + 1}, n: x.i + 1, ex: examen(x.e, x.t), h: `#elegir/${h}/_/${x.i + 1}`})); }
   };
   view();
 }
@@ -169,7 +175,7 @@ function create({root, args: [id], paint, go}) {
   const ready = () => { keep(); const c = clean(q); if (c) return c; const none = !q.b.some(b => [b.x].flat(2).some(v => v?.trim())); say(none ? 'Escribe el enunciado.' : q.o.filter(x => x.trim()).length < 2 ? 'Escribe al menos dos alternativas.' : 'Marca cuál es la clave.'); return null; };
   const GO = {
     see: () => { if (ready()) { if (!id) history.replaceState(history.state, '', `#crear/${q.id}`); go(`#reto2/p/${q.id}`); } },
-    share: async () => { const c = ready(); if (!c) return; say(''); try { const u = (await link(c)).split('/app/')[1]; enviar(pregunta({d: data(c), i: 0, ex: ['Pregunta propia', q.c], h: `#crear/${q.id}`, url: de => `${u}/${de}`})); } catch (e) { say(e.message === 'google_login_required' ? `Con fotos hace falta tu cuenta. ${GOOGLE}` : why(e)); } },
+    share: async () => { const c = ready(); if (!c) return; say(''); try { const [, k, v] = (await link(c)).split('#')[1].split('/'); enviar(pregunta({r: {[k]: v}, ex: ['Pregunta propia', q.c], h: `#crear/${q.id}`})); } catch (e) { say(e.message === 'google_login_required' ? `Con fotos hace falta tu cuenta. ${GOOGLE}` : why(e)); } },
     pub: async () => { const c = ready(); if (!c) return; if (!q.c) return say('Elige el curso.'); if (!token()) return say(`Para publicar entra a tu cuenta. ${GOOGLE}`); say('Publicando'); try { const r = await api(API, {q: c}); vibrate(12); go(`#comunidad/${r.id}`); } catch (e) { say(why(e)); } },
     del: b => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Toca otra vez para borrar'; return; } clearTimeout(wait); store(all().filter(x => x.id !== q.id)); clear(`crear/${q.id}-`); go('#duelo', true); }};
   root.onclick = async e => {
@@ -221,7 +227,7 @@ async function thread({root, alive, paint, go}, id) {
   view(); const say = t => { const e = $('#rq-f .err', root); if (e) e.textContent = t; }, top = t => { $('[data-top]', root).innerHTML = t; }, attach = u => { pic = u; const o = $('.so', root); o.hidden = !u; o.innerHTML = u ? `<img src="${u}" alt="Tu solución">` : ''; };
   root.onclick = async e => {
     const b = e.target.closest('[data-d]'); if (!b) return; const {d: a, id: aid, w} = b.dataset;
-    if (a === 'open') { show = true; view(); } else if (a === 'share') enviar({...pregunta({d, i: 0, ex: [`Pregunta de ${x.name}`, q.c], h: `#comunidad/${id}`, url: () => `#reto2/c/${id}`}), msg: de => `${de} te ha retado con una pregunta de la comunidad de UNIverse.\n${q.c}.\n¿La resuelves?`}); else if (a === 'ink') attach(await shrink(ink, 180000, 'image/webp'));
+    if (a === 'open') { show = true; view(); } else if (a === 'share') enviar(pregunta({r: {c: id}, ex: [`Pregunta de ${x.name}`, q.c], h: `#comunidad/${id}`})); else if (a === 'ink') attach(await shrink(ink, 180000, 'image/webp'));
     else if ((a === 'del' || a === 'mute') && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = a === 'del' ? 'Toca otra vez para borrar' : 'Toca otra vez para confirmar'; }
     else if (a === 'mute') { write(MUTE, [...new Set([...muted(), w])]); w === x.who ? go('#comunidad', true) : view(); }
     else { if (!token()) return top(`Entra a tu cuenta para reportar. ${GOOGLE}`); b.disabled = true; try { if (a === 'del') { await api(`${API}?id=${id}${aid ? '&a=' + aid : ''}`, null, 'DELETE'); if (!aid) return go('#comunidad', true); r.answers = r.answers.filter(y => y.id !== aid); view(); } else { await api(API, {id, a: aid, [a]: true}); b.textContent = a === 'report' ? 'Gracias, lo revisaremos' : 'Listo'; } } catch (err) { b.disabled = false; top(why(err)); } }
