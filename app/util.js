@@ -2,9 +2,11 @@ export const $ = (s, r = document) => r.querySelector(s);
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 export const tabs = (list, on) => list.map(([k, n, x]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === on}">${esc(n)}${x == null ? '' : ` <small>${x}</small>`}</button>`).join('');
 export const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`, num = (n, d) => n.toLocaleString('es-PE', {minimumFractionDigits: d, maximumFractionDigits: d});
-export const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// Preferencias elegidas en Opciones; tema.js aplica las que se ven
+export const pref = (() => { try { return JSON.parse(localStorage.getItem('universe_app_pref')) || {}; } catch { return {}; } })(), setPref = (k, v) => { pref[k] = v; write('universe_app_pref', pref); dispatchEvent(new Event('look')); };
+const still = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)'); export const calm = {get matches() { return !!pref.calma || !!still?.matches; }};
 export const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-export const vibrate = p => navigator.vibrate?.(p);
+export const vibrate = p => pref.quieto || navigator.vibrate?.(p);
 export const fold = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
 export const title = s => s.toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 export const read = (k, d = {}) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };

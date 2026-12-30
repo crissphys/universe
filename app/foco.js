@@ -21,12 +21,13 @@ function arm() {
   tones.forEach(o => { try { o.stop(); } catch { /* ya sonó */ } }); tones = []; if (!st.sound || !running() || st.left != null || !audio()) return; const a = st.phase === 'cool' ? st.endsAt - COOL : st.endsAt, end = a + COOL;
   for (let t = a; t < end; t += 1000) if (t > Date.now() - 40) { tone(t, 1046, .11, .09); tone(t + 160, 1046, .11, .09); } if (end >= Date.now()) { tone(end, 784, .22, .1); tone(end + 220, 1175, .45, .1); }
 }
-function notify(was) { const [s, b] = METHODS[st.m]; if (document.hidden && window.Notification?.permission === 'granted') try { new Notification(was === 'study' ? 'Descanso en 5 s' : 'A estudiar en 5 s', {body: was === 'study' ? `${b} min de descanso` : `${s} min, ${st.title || 'Estudio libre'}`, tag: 'universe-focus', icon: 'icono.svg'}); } catch { /* Android solo avisa desde un servicio */ } }
+function notify(was) { const [s, b] = METHODS[st.m]; if (!document.hidden || window.Notification?.permission !== 'granted') return; const a = [was === 'study' ? 'Descanso en 5 s' : 'A estudiar en 5 s', {body: was === 'study' ? `${b} min de descanso` : `${s} min, ${st.title || 'Estudio libre'}`, tag: 'universe-focus', icon: 'icono.svg'}]; try { new Notification(...a); } catch { navigator.serviceWorker?.ready.then(r => r.showNotification(...a)).catch(() => {}); } } // Android solo avisa desde el servicio
 async function awake() { if (!D?.open || document.hidden || wake) return; try { wake = await navigator.wakeLock.request('screen'); wake.onrelease = () => { wake = null; }; } catch { /* sin permiso */ } }
 
 /* ---------- controles ---------- */
 const keep = () => { write(KEY, st); arm(); paint(); }, begin = () => { Object.assign(st, {phase: 'study', left: null, n: 1, endsAt: Date.now() + METHODS[st.m][0] * 6e4}); keep(); };
 const partial = () => { if (st.phase === 'study') studied((len(st) - left()) / 6e4); }; // al saltar o terminar antes solo cuenta lo estudiado
+export const config = o => { Object.assign(st, o); keep(); }; // desde Opciones
 export function resume() { if (!running()) return begin(); if (st.left == null) return; st.endsAt = Date.now() + st.left; st.left = null; keep(); }
 export function pause() { if (!running() || st.left != null) return; st.left = left(); keep(); }
 export function skip() { if (!running()) return; partial(); st.left = null; const to = st.phase === 'cool' ? st.next : st.phase === 'study' ? 'break' : 'study'; if (to === 'study') st.n++; st.phase = to; st.endsAt = Date.now() + len(st); keep(); }

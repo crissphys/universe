@@ -3,11 +3,11 @@ import {PRE, BASICO, INTENSIVO} from './datos/ranking.js';
 import {CICLOS, SEMANAS, SILABO} from './datos/ciclos.js';
 import {EXAMENES, valor, promedio} from './notas.js';
 import {METHODS, start, setup} from './foco.js';
-import {setup as keys, phone, setPhone} from './teclado.js';
+import {setup as keys} from './teclado.js';
 import {user, signOut} from './sesion.js';
 import {dayN, iso, streak, review, due} from './progreso.js';
 import {line, hist, bars, ranges} from './graficas.js';
-import {esc, tabs, plural, num, calm, fold, title, read, write, cache, json, FAIL, lead, rail} from './util.js';
+import {esc, tabs, plural, num, calm, fold, title, read, write, cache, json, FAIL, lead, rail, pref} from './util.js';
 import {music, button} from './musica.js';
 import {deviation} from './calculo.js';
 import {rendir, review as redo, close, settle, load} from './rendir.js';
@@ -338,7 +338,7 @@ function progress() {
 const focusToday = () => S.foco.d === day ? S.foco.m : 0, focusOn = d => { start(d); button(focusOn); };
 // id: el bloque del plan que se completó; sin él, solo suman los minutos
 function studied(m, id) { m = Math.round(m); if (m < 1) return; S.foco = {d: day, m: focusToday() + m}; S.mins += m; mark(); save(); home(); if (at === 'foco') clock(); if (id) planDone(id); }
-function clock() { music($('#fo-m'), focusOn); $('#fo').innerHTML = METHODS.map(([a, b, n], i) => `<button type="button" data-m="${i}"><b>${a}</b><small><strong>${n}</strong>Descansas ${b} min</small></button>`).join(''); $('#fo-s').innerHTML = stat([[focusToday(), 'minutos hoy'], [S.mins, 'minutos en total']]); }
+function clock() { music($('#fo-m'), focusOn); $('#fo').innerHTML = METHODS.map(([a, b, n], i) => `<button type="button" data-m="${i}"><b>${a}</b><small><strong>${n}</strong>Descansas ${b} min</small></button>`).join(''); $('#fo-s').innerHTML = stat([[focusToday(), pref.meta ? `de ${pref.meta} minutos hoy` : 'minutos hoy'], [S.mins, 'minutos en total']]); }
 $('#fo').onclick = e => { const b = e.target.closest('button'); if (b) focusOn({m: +b.dataset.m}); }; document.addEventListener('foco', () => focusOn());
 
 /* ---------- biblioteca: solo la editorial Universe (material propio, apto para Google Play) ---------- */
@@ -360,19 +360,13 @@ async function news() {
 /* ---------- cuenta y opciones ---------- */
 function me() {
   const u = user(); $('#me').innerHTML = u ? `<i class="ava" aria-hidden="true">${esc((u.name || u.email || 'U')[0].toUpperCase())}</i><h2>${esc(u.name || u.email)}</h2><p class="hint">${esc(u.email || '')}</p><button class="btn ghost" type="button" data-out>Cerrar sesión</button>` : '<h2>Entra a tu cuenta</h2><p class="hint">Guarda tus simulacros y aparece en el ranking.</p><button class="btn" type="button" data-google-signin>Entrar con Google</button>';
-  $('#op-u').textContent = u ? u.name || u.email : 'Sin sesión'; $('#out').hidden = !u;
 }
-document.addEventListener('click', e => { if (e.target.closest('#out, [data-out]')) signOut(); }); addEventListener('sesion', () => { me(); if (EXT[at] && $(`#v-${at} [data-gate]`)) show(); });
-function options() { me(); $('#theme-btn').innerHTML = tabs([['dark', 'Oscuro'], ['light', 'Claro']], document.documentElement.dataset.theme); $('#op-c').innerHTML = tabs(Object.entries(CY).map(([k, v]) => [k, v[1]]), S.cycle); $('#op-t').innerHTML = tabs([['app', 'De la app'], ['movil', 'Del móvil']], phone() ? 'movil' : 'app'); }
+document.addEventListener('click', e => { if (e.target.closest('[data-out]')) signOut(); }); addEventListener('sesion', () => { me(); if (at === 'opciones' || EXT[at] && $(`#v-${at} [data-gate]`)) show(); });
 const bar = () => { $('meta[name="theme-color"]').content = getComputedStyle($('header.top')).backgroundColor; };
-pick('#theme-btn', k => { document.documentElement.dataset.theme = k; try { localStorage.setItem('universe_theme', k); } catch { /* sin guardar */ } bar(); options(); }); pick('#op-c', k => { setCycle(k); options(); }); pick('#op-t', k => { setPhone(k === 'movil'); options(); });
-$('#rem').onsubmit = e => {
-  e.preventDefault(); const h = $('#rem-h').value.replace(':', ''), m = Math.min(1439, +h.slice(0, 2) * 60 + +h.slice(2) + 30), end = String(Math.floor(m / 60)).padStart(2, '0') + String(m % 60).padStart(2, '0');
-  const last = evals().at(-1)?.date; open(gcal('Estudiar en UNIverse', day, h, end, 'RRULE:FREQ=DAILY' + (last > day ? ';UNTIL=' + last.replace(/-/g, '') : '')), '_blank', 'noopener');
-};
+addEventListener('look', bar);
 
 /* ---------- pantallas propias que se cargan al abrirlas: [módulo, título, color] ---------- */
-const EXT = {duelo: ['retar', 'Retar', 'duelo'], elegir: ['retar', 'Elige una pregunta', 'duelo'], crear: ['retar', 'Crea tu pregunta', 'duelo'], comunidad: ['retar', 'Comunidad', 'duelo'], fijas: ['cepre', 'Fijas CEPREUNI', 'materiales'], calculadora: ['cepre', 'Calculadora', 'carrera'], informacion: ['textos', 'Información CEPREUNI', 'materiales'],
+const EXT = {opciones: ['opciones', 'Opciones', 'opciones'], duelo: ['retar', 'Retar', 'duelo'], elegir: ['retar', 'Elige una pregunta', 'duelo'], crear: ['retar', 'Crea tu pregunta', 'duelo'], comunidad: ['retar', 'Comunidad', 'duelo'], fijas: ['cepre', 'Fijas CEPREUNI', 'materiales'], calculadora: ['cepre', 'Calculadora', 'carrera'], informacion: ['textos', 'Información CEPREUNI', 'materiales'],
   vacantes: ['uni', 'Vacantes', 'admision'], rankinguni: ['uni', 'Ranking UNI', 'admision'], temario: ['uni', 'Temario de admisión', 'admision'], temariocepre: ['uni', 'Temario CEPREUNI', 'materiales'], fijasuni: ['uni', 'Fijas UNI', 'admision'],
   formuverse: ['formu', 'FormuVerse', 'formuverse'], resumenes: ['saber', 'Resúmenes', 'materiales'], tabla: ['saber', 'Tabla periódica', 'progreso'], libro: ['saber', 'Libro', 'materiales'],
   perfil: ['cuenta', 'Mi perfil', 'cuenta'], contacto: ['cuenta', 'Contacto', 'opciones'], correcciones: ['cuenta', 'Reportar un error', 'opciones'],
@@ -391,7 +385,7 @@ async function ext(id, args, y) {
   const my = turn, root = $('#v-' + id), [mod, name] = EXT[id], alive = () => my === turn; root.onclick = root.oninput = root.onchange = root.onpaste = null; root.onsubmit = e => e.preventDefault(); paint(root, WAIT, name);
   try {
     const m = await import(`./${mod}.js${tries ? '?r=' + tries : ''}`); if (!alive()) return;
-    await m.screens[id]({root, args, alive, paint: (h, n) => alive() && (paint(root, h, n), true), go, S, save, day, element, EL, badge, mine: () => mine, did: () => { mark(); save(); home(); }}); if (alive() && y) scrollTo({top: y, behavior: 'instant'});
+    await m.screens[id]({root, args, alive, paint: (h, n) => alive() && (paint(root, h, n), true), go, S, save, day, CY, cycle: setCycle, gcal, evals, today: focusToday, run: () => streak(S.days, day).run, element, EL, badge, mine: () => mine, did: () => { mark(); save(); home(); }}); if (alive() && y) scrollTo({top: y, behavior: 'instant'});
   } catch (e) { console.error(e); tries++; if (alive()) paint(root, `<article class="tile">${FAIL}</article>`, name); }
 }
 
@@ -419,7 +413,7 @@ const HOOKS = {fail: FAIL, go: (h, s) => go(h, s), back: () => deep ? history.ba
 function again() { const l = due(S.wrong, day).slice(0, 20); if (l.length) return redo($('#ru'), l, {...HOOKS, back: () => deep ? history.back() : go('', true)}); $('#ru').innerHTML = `<div class="r-c"><header><button type="button" class="r-i" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button></header><h1 tabindex="-1">Nada por repasar hoy</h1><p class="r-k">Lo que falles llega aquí. Vuelve al día siguiente, a los 3 y a los 7 días.</p><div class="r-go"><a href="#simulacros"><b>Practicar</b><span>Elige una prueba</span></a></div></div>`; $('#ru button').onclick = () => deep ? history.back() : go('', true); }
 const plan = sub => planner($('#v-planificador'), sub, {json, fail: FAIL, cycle: S.cycle, el: n => EL[n] || [esc(n.slice(0, 2)), 0], go: HOOKS.go, focus: focusOn, did: ok => { if (ok) { mark(); save(); } home(); }}); wire($('#v-planificador'));
 const challenge = (id, a) => { const my = turn; import('./retar.js').then(m => my === turn && m.reto($('#ru'), id, a, {...HOOKS, back: () => deep ? history.back() : go('#duelo', true)})).catch(e => { console.error(e); if (my === turn) $('#ru').innerHTML = `<div class="r-load">${FAIL}</div>`; }); };
-const RUN = {rendir: 1, repaso: 1, reto1: 1, reto2: 1}, OPEN = {reto1: (...a) => challenge('reto1', a), reto2: (...a) => challenge('reto2', a), rendir: (...a) => rendir($('#ru'), a, HOOKS), repaso: again, planificador: plan, inicio: home, cronograma: schedule, materiales: materials, examenes: past, simulacros: sims, ranking: place, carrera: career, admision: admission, progreso: progress, reto: contest, foco: clock, biblioteca: library, anuncios: news, cuenta: me, opciones: options, reclamos: () => {}};
+const RUN = {rendir: 1, repaso: 1, reto1: 1, reto2: 1}, OPEN = {reto1: (...a) => challenge('reto1', a), reto2: (...a) => challenge('reto2', a), rendir: (...a) => rendir($('#ru'), a, HOOKS), repaso: again, planificador: plan, inicio: home, cronograma: schedule, materiales: materials, examenes: past, simulacros: sims, ranking: place, carrera: career, admision: admission, progreso: progress, reto: contest, foco: clock, biblioteca: library, anuncios: news, cuenta: me, reclamos: () => {}};
 let at = null, deep = 0;
 const parts = () => { try { return location.hash.slice(1).split('/').map(decodeURIComponent); } catch { return ['']; } };
 function show() {
@@ -438,7 +432,7 @@ history.scrollRestoration = 'manual'; addEventListener('popstate', show);
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (day !== lima()) { day = lima(); if (!RUN[at] && !EXT[at]) show(); } else home(); });
 
 { const [k, c] = S.code.split(':'); if (c) { setMine(k, c); if (mine) { track = k; mode = 'near'; } } }
-settle(); home(); show();
+settle(); home(); if (!location.hash && pref.abre) history.replaceState(history.state, '', '#' + pref.abre); show(); // la sección con la que abre se elige en Opciones
 navigator.serviceWorker?.register('/app/sw.js').catch(() => {}); // sin internet
 keys(); setup(studied); // retoma el pomodoro en marcha
 

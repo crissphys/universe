@@ -1,7 +1,7 @@
 // Rendir: una pregunta por pantalla, se pasa deslizando. Sirve para el examen con tiempo, la práctica con clave al instante, la revisión y Repasar.
 import {EXAMS} from './datos/simulacros.js';
 import {worth, grade, nota} from './notas.js';
-import {$, esc, tabs, plural, num, calm, icon, vibrate, json, select, write, api} from './util.js';
+import {$, esc, tabs, plural, num, calm, icon, vibrate, json, select, write, api, pref as opt} from './util.js';
 import {bars} from './graficas.js';
 import {percentile, place, verdict} from './calculo.js';
 import {pizarra, capture, thumb, saved, drawn, clear} from './pizarra.js';
@@ -120,7 +120,7 @@ function player(root, {mode, ink, L, at = 0, title, ans, flags = new Set(), cut 
   function board(open) { // la pizarra ocupa la parte de abajo y el enunciado sigue a la vista; con la respuesta ya vista se abre completa
     pad.hidden = open === undefined ? !pad.hidden : !open; $('[data-a=pen]', r).setAttribute('aria-pressed', !pad.hidden); if (pad.hidden) return; const {d, i} = L[cur]; pz.open(inkKey(cur), () => figsOf(d, i), !!seen(cur));
   }
-  function stop() { clearTimeout(wait); clearInterval(timer); cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('keydown', key); if (map.open) map.close(); }
+  let over = false, off = () => {}; function stop() { off(); clearTimeout(wait); clearInterval(timer); cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('keydown', key); if (map.open) map.close(); }
   function leave(f) { stop(); f(); }
   const ACT = {exit: () => leave(exit), end: finish, prev: () => go(cur - 1), next: () => go(cur + 1), map: chart, shut: () => map.close(), send: () => leave(done), pen: () => board(),
     cut: b => { cutting = !cutting; b.setAttribute('aria-pressed', cutting); r.classList.toggle('cutting', cutting); }, flag: () => { flags.has(cur) ? flags.delete(cur) : flags.add(cur); paint(cur); keep(cur, flags); }};
@@ -134,8 +134,9 @@ function player(root, {mode, ink, L, at = 0, title, ans, flags = new Set(), cut 
   const size = () => { sl.forEach(fit); pg.scrollTo({left: cur * pg.clientWidth, behavior: 'instant'}); pz.draw(); };
   const key = e => { if (e.ctrlKey || e.metaKey || e.altKey || r.querySelector('dialog[open]')) return; const l = e.key.toUpperCase(); if (e.key === 'ArrowRight' && cur < n - 1) go(cur + 1); else if (e.key === 'ArrowLeft') go(cur - 1); else if (l.length === 1 && LET.includes(l)) choose(l); else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.sx-fig')) zoom(e.target); else return; e.preventDefault(); };
   addEventListener('resize', size); addEventListener('keydown', key);
-  if (time) { const tick = () => { const ms = time(), c = $('.r-ti', r); c.textContent = clock(ms); c.classList.toggle('low', ms < 6e5); if (ms <= 0) leave(() => done(true)); }; timer = setInterval(tick, 1000); tick(); }
+  if (time) { const tick = () => { const ms = time(), c = $('.r-ti', r); c.textContent = clock(ms); c.classList.toggle('low', ms < 6e5); c.classList.toggle('sr', !!opt.sinreloj && ms >= 6e5); if (ms <= 0) leave(() => done(true)); }; timer = setInterval(tick, 1000); tick(); }
   if (mode === 'review') Promise.all([...new Set(L.map(x => `${ink || ''}${x.e.id}/${x.t.id}:`))].map(async p => { for (const [i, x] of await saved(p)) if (drawn(x)) inked.add(p + i); })).then(bar);
+  let lock; const awake = async () => { if (mode === 'review' || opt.duerme || document.hidden || over) return; try { lock = await navigator.wakeLock.request('screen'); if (over) lock.release(); } catch { /* sin permiso o sin batería */ } }; document.addEventListener('visibilitychange', awake); awake(); off = () => { over = true; document.removeEventListener('visibilitychange', awake); lock?.release().catch(() => {}); };
   go(cur, true); document.fonts?.ready.then(() => sl.forEach(s => s.firstChild && fit(s))); if (open) board(true); return stop;
 }
 
