@@ -18,7 +18,7 @@ globalThis.fetch = async (u, init = {}) => {
   const cur = o[last] ?? null, body = init.body && JSON.parse(init.body); if (m === 'GET') return new Response(JSON.stringify(cur), { headers: { ETag: createHmac('sha1', '').update(JSON.stringify(cur)).digest('hex') } });
   if (m === 'DELETE') delete o[last]; else o[last] = m === 'PATCH' ? { ...cur, ...body } : body; clearTimeout(wait); wait = setTimeout(() => writeFile(FILE, JSON.stringify(db)), 300); return new Response('{}');
 };
-const { onRequest } = await import('../functions/api/[[path]].js'), OWN = { reto: (await import('../functions/api/reto.js')).onRequest };
+const { onRequest } = await import('../functions/api/[[path]].js'), OWN = { reto: (await import('../functions/api/reto.js')).onRequest, partida: (await import('../functions/api/partida.js')).onRequest };
 const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', ico: 'image/x-icon', woff2: 'font/woff2', pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', webmanifest: 'application/manifest+json' };
 const b64 = s => Buffer.from(s).toString('base64url');
 http.createServer(async (q, s) => {
