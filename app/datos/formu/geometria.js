@@ -1,4 +1,5 @@
 export {dib} from './dib-geometria.js';
+export {pru} from './pru-geometria.js';
 import {pol, lerp, foot, dist, circum, incenter, cross} from '../../figura.js';
 const S = Math.sin, C = Math.cos, PI = Math.PI, R = PI / 180, r5 = Math.sqrt(5);
 export const texto = String.raw`

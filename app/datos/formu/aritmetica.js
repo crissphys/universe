@@ -228,8 +228,8 @@ o: El $1$ no es primo ni compuesto, y $2$ es el único primo par.
 
 # mcd :: MCD y MCM :: algoritmo de euclides divisiones sucesivas máximo común divisor mínimo común múltiplo
 w: Enteros positivos.
-f: MCD con factores primos :: MCD=\text{factores comunes con el menor exponente}
-f: MCM con factores primos :: MCM=\text{todos los factores con el mayor exponente}
+f: MCD con factores primos :: MCD=\text{factores comunes }\allowbreak\text{con el menor exponente}
+f: MCM con factores primos :: MCM=\text{todos los factores }\allowbreak\text{con el mayor exponente}
 f: Producto de dos números :: A\cdot B=MCD(A,B)\cdot MCM(A,B) :: Solo para dos números
 f: Forma con el MCD :: A=d\,p\qquad B=d\,q :: $d=MCD(A,B)$, $p$ y $q$ primos entre sí
 f: MCM con esa forma :: MCM(A,B)=d\,p\,q

@@ -51,7 +51,7 @@ export const dib = {
     4: {f: {g: x => Math.sin(x - 1.2), h: Math.sin}, box: [-.4, -1.4, 7.6, 1.4], xy: true, h: 180, d: 'axes; curve h -.4 7.6 ~ !; curve g -.4 7.6 #a; vec 0,0 1.2,0 #b; txt .75,0 "x_0" s #b'},
     5: {f: {g: x => Math.sin(x) ** 2}, box: [-.4, -.7, 6.8, 1.3], xy: true, h: 170, d: 'axes; curve g -.4 6.8 #a; dot 0,0 3.1416,0 6.283,0; dim 0,-.25 3.1416,-.25 "T" 4 #b'}}; })(),
   inversas: {
-    0: D(G, 'poly A B C; right A C B; ang C A B "θ" #t; seg C B "x" #a; lab A B "1"; txt 1.8,.2 "θ = arcsen x" s'), 1: D(G, 'poly A B C; right A C B; seg C B "x" #a; lab A B "1"; ang C A B "arcsen x" 26 #t; ang A B C "" 26 #b; txt 3.4,1.75 "arccos x" w #b', {h: 230}),
+    0: D(G, 'poly A B C; right A C B; ang C A B "θ" #t; seg C B "x" #a; lab A B "1"; txt 1.8,0 "θ = arcsen x" s'), 1: D(G, 'poly A B C; right A C B; seg C B "x" #a; lab A B "1"; ang C A B "arcsen x" 26 #t; ang A B C "" 26 #b; txt 3.4,1.75 "arccos x" w #b', {h: 230}),
     2: D(G, 'poly A B C; right A C B; seg C B "x" #a; seg A C "1" #c; ang C A B "arctan x" 26 #t; ang A B C "" 26 #b; txt 3.4,1.75 "arccot x" w #b', {h: 230}),
     3: {f: {g: Math.asin}, box: [-1.3, -1.7, 1.3, 1.7], h: 210, xy: true, d: 'axes; curve g -1 1 #a; dot .8,.927 -.8,-.927; seg .8,0 .8,.927 ~; seg 0,.927 .8,.927 ~ #b; seg -.8,0 -.8,-.927 ~; seg 0,-.927 -.8,-.927 ~ #c; txt .8,0 "x" s; txt -.8,0 "−x" n; txt 0,.927 "arcsen x" w #b; txt 0,-.927 "−arcsen x" e #c'},
     4: D({A: [0, 0], H: [2.2, 0], X: [2.2, 1.3], Y: [2.2, -.8]}, 'poly A X Y; seg A H "1" -; right A H X; seg H X "x" #a; seg H Y "y" #b; ang H A X "" 40 #a; ang H A Y "" 32 #b')},

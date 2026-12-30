@@ -1,4 +1,5 @@
 export {dib} from './dib-trigonometria.js';
+export {pru} from './pru-trigonometria.js';
 import {pol, lerp, foot, dist, circum, incenter} from '../../figura.js';
 const S = Math.sin, C = Math.cos, PI = Math.PI, R = PI / 180, n3 = v => Math.abs(v) > 1e4 ? 'no existe' : v;
 export const texto = String.raw`
