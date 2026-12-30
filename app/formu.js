@@ -4,10 +4,11 @@ import {draw} from './figura.js';
 import {anima} from './anima.js';
 import {index, search as seek} from './buscar.js';
 import {math, latex as tex} from './rendir.js';
-import {$, esc, tabs, plural, num, calm, read, write, lead, search} from './util.js';
+import {$, esc, tabs, plural, num, calm, read, write, lead, search, icon} from './util.js';
 
+const HEART = '<path d="M12 20.300 4.600 13a4.800 4.800 0 0 1 0-6.900 4.900 4.900 0 0 1 6.900 0l.5.5.5-.5a4.900 4.900 0 0 1 6.900 0 4.800 4.800 0 0 1 0 6.900z"/>';
 const SAVED = 'formu_saved', LAST = 'formu_last', q = {t: ''}; let ix;
-const rich = s => s.split(/(\$[^$]*\$[.,;:)]*)/).map((p, i) => { if (i % 2 === 0) return esc(p.replace(/^ (?=°C|[kcm]?[gJLKmN]\b|mol\b|atm\b|u\b)/, '\u00a0')); const [, m, e] = p.split('$'); return tex(e ? `${m}\\text{${e}}` : m); }).join(''); // el signo no se separa de su fórmula
+const rich = s => s.split(/(\$[^$]*\$(?: (?:°C|[kcm]?[gJLKmN]|mol|atm|u)(?![\wáéíóú/])[.,;:)]*|[.,;:)]*))/).map((p, i) => { if (i % 2 === 0) return esc(p); const [, m, e] = p.split('$'); return e[0] !== ' ' ? tex(e ? `${m}\\text{${e}}` : m) : m.length < 14 ? `<span class="nb">${tex(m)}${esc(e)}</span>` : tex(m) + esc(e); }).join(''); // el signo y la unidad no se separan de su número
 const bloque = s => renglones(s).map(([k, t]) => k === 'f' ? `<div class="ecu">${tex(t, true)}</div>` : `<p>${rich(t)}</p>`).join('');
 const url = (k, x) => `#formuverse/${k}/${x.id}`, dec = v => typeof v !== 'number' ? String(v).replace(/\d+\.\d+/g, x => dec(+x)) : String(v && Math.abs(v) < .1 ? +v.toPrecision(2) : +v.toFixed(2)).replace('.', ',').replace('-', '−');
 const first = F => typeof F === 'function' ? F() : F.f(F.s[3]);
@@ -60,21 +61,23 @@ async function ficha({root, args: [k, id], alive, paint, go, did}) {
   };
   const near = d => c.l[i + d] ? `<a href="${url(k, c.l[i + d])}"><span><small>${d < 0 ? 'Anterior' : 'Siguiente'}</small><b>${esc(c.l[i + d].t)}</b></span></a>` : '';
   const fila = ([n, l, cond], j) => `<div class="fr"><h3>${rich(n)}</h3>${typeof c.dib[id]?.[j] === 'function' ? `<div class="fa" data-f="${j}"></div>` : c.dib[id]?.[j] ? draw(c.dib[id][j], 99, n.replace(/\$/g, '')) : ''}${l.split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('')}${cond ? `<p>${rich(cond)}</p>` : ''}</div>`;
-  const lista0 = () => `${x.p ? `<article class="tile fe"><h2>Por qué pensarlo así</h2>${bloque(x.p)}</article>` : ''}<article class="tile fs"><div class="fw">${bloque(x.w)}</div>${x.f.slice(0, 3).map(fila).join('')}</article>`;
   const mueve = () => { for (const e of root.querySelectorAll('.fa:empty')) { const j = +e.dataset.f; vivo(e, c.dib[id][j], x.f[j][0].replace(/\$/g, '')); } };
-  paint(`<article class="tile gal fh">${F ? `<div id="fo-f">${s ? '' : draw(F(), 99, x.t)}</div>${ctl}${F.out ? '<dl class="fo" id="fo-o" aria-live="off"></dl>' : ''}` : ''}<div class="acts">${x.e.length ? '<button class="btn" type="button" data-a="form">Ir a las fórmulas</button>' : ''}${x.d.length ? `<button class="btn${x.e.length ? ' ghost' : ''}" type="button" data-a="demo">Ver demostración</button>` : ''}<button class="btn ghost" type="button" data-a="save" aria-pressed="${saved().includes(me)}">${saved().includes(me) ? 'Guardada' : 'Guardar'}</button></div></article>${x.e.length ? escena(x.e[0], 0) : lista0()}`, x.t);
+  paint(`<article class="tile gal fh">${F ? `<div id="fo-f">${s ? '' : draw(F(), 99, x.t)}</div>${ctl}${F.out ? '<dl class="fo" id="fo-o" aria-live="off"></dl>' : ''}` : ''}<div class="acts">${x.e.length ? '<button class="btn" type="button" data-a="conc">Ver conceptos</button>' : ''}${x.d.length ? `<button class="btn${x.e.length ? ' ghost' : ''}" type="button" data-a="demo">Ver demostración</button>` : ''}<button class="btn ghost fo-s" type="button" data-a="save" aria-label="Guardar" aria-pressed="${saved().includes(me)}">${icon(HEART)}</button></div></article><article class="tile fs"><div class="fw">${bloque(x.w)}</div>${x.f.slice(0, 3).map(fila).join('')}</article>`, x.t);
   // Primero lo que se ve; lo demás entra por partes para que abrir un tema no congele un celular lento
-  const partes = [...(x.e.length ? [...x.e.slice(1).map((d, j) => () => { root.insertAdjacentHTML('beforeend', escena(d, j + 1)); estep(j + 1); }), () => { root.insertAdjacentHTML('beforeend', lista0()); mueve(); }] : []), ...x.f.slice(3).map((f, j) => () => { $('.fs', root).insertAdjacentHTML('beforeend', fila(f, j + 3)); mueve(); }), ...[() => x.v.length ? `<article class="tile"><h2>Qué es cada letra</h2><dl class="fv">${x.v.map(([a, b, u]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}${u ? ` <small>${rich(u)}</small>` : ''}</dd></div>`).join('')}</dl></article>` : '', ...x.tb.map(b => () => (`<article class="tile"><h2>${rich(b.t)}</h2><div class="ft" tabindex="0" role="region" aria-label="${esc(b.t.replace(/\$/g, ''))}"><table><thead><tr>${b.c.map(t => `<th scope="col">${rich(t)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map(t => `<td>${rich(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>`)), ...x.d.map((d, j) => () => demo(d, j)), () => `${x.o ? `<article class="tile fn"><h2>Ten cuidado</h2><p>${rich(x.o)}</p></article>` : ''}${x.h ? `<article class="tile"><h2>Historia</h2><p>${rich(x.h)}</p></article>` : ''}<nav class="tile rows" aria-label="Más de ${esc(c.n)}">${near(-1)}${near(1)}</nav>`].map((f, i) => () => { root.insertAdjacentHTML('beforeend', f()); const d = i - 1 - x.tb.length; if (x.d[d]) step(d); })];
+  const mas = h => root.insertAdjacentHTML('beforeend', h);
+  const partes = [...x.f.slice(3).map((f, j) => () => { $('.fs', root).insertAdjacentHTML('beforeend', fila(f, j + 3)); mueve(); }), ...[() => x.v.length ? `<article class="tile"><h2>Qué es cada letra</h2><dl class="fv">${x.v.map(([a, b, u]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}${u ? ` <small>${rich(u)}</small>` : ''}</dd></div>`).join('')}</dl></article>` : '', ...x.tb.map(b => () => (`<article class="tile"><h2>${rich(b.t)}</h2><div class="ft" tabindex="0" role="region" aria-label="${esc(b.t.replace(/\$/g, ''))}"><table><thead><tr>${b.c.map(t => `<th scope="col">${rich(t)}</th>`).join('')}</tr></thead><tbody>${b.r.map(r => `<tr>${r.map(t => `<td>${rich(t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></article>`))].map(f => () => mas(f())),
+    ...x.e.map((d, j) => () => { mas(escena(d, j)); estep(j); }), () => mas(x.p ? `<article class="tile fe"><h2>Por qué pensarlo así</h2>${bloque(x.p)}</article>` : ''), ...x.d.map((d, j) => () => { mas(demo(d, j)); step(j); }),
+    () => mas(`${x.o ? `<article class="tile fn"><h2>Ten cuidado</h2><p>${rich(x.o)}</p></article>` : ''}${x.h ? `<article class="tile"><h2>Historia</h2><p>${rich(x.h)}</p></article>` : ''}<nav class="tile rows" aria-label="Más de ${esc(c.n)}">${near(-1)}${near(1)}</nav>`)];
   if (s && F.out) { const o = $('#fo-o', root); let h = 0; for (let i = 0; i <= 12; i++) { say(s[6]?.length ? s[6][i % s[6].length] : s[5] ? s[1] + i % (s[2] - s[1] + 1) : s[1] + (s[2] - s[1]) * i / 12); h = Math.max(h, o.offsetHeight); } o.style.minHeight = h + 'px'; } // alto fijo para que nada salte
-  if (s) A = anima($('#fo-f', root), F, x.t, say); if (x.e.length) estep(0); else mueve(); fit(root);
+  if (s) A = anima($('#fo-f', root), F, x.t, say); mueve(); fit(root);
   root.onclick = e => {
     const b = e.target.closest('button'), a = b?.dataset.a, j = +b?.closest('[data-d]')?.dataset.d, q = +b?.closest('[data-e]')?.dataset.e; if (!b) return;
     if (b.dataset.k != null) { b.parentElement.querySelectorAll('button').forEach(t => t.setAttribute('aria-pressed', t === b)); return A.go(+b.dataset.k); }
     if (a === 'eprev') { ek[q]--; estep(q); }
     if (a === 'enext') { ek[q] = (ek[q] + 1) % x.e[q].s.length; estep(q); if (ek[q] === x.e[q].s.length - 1) did(); }
-    if (a === 'form') listo.then(() => $('.fs', root).scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));
+    if (a === 'conc') listo.then(() => $('#fo-e0', root).scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));
     if (a === 'demo') listo.then(() => $('#fo-d0', root)?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}));
-    if (a === 'save') { const l = saved(), on = !l.includes(me); write(SAVED, on ? [me, ...l] : l.filter(y => y !== me)); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Guardada' : 'Guardar'; }
+    if (a === 'save') { const l = saved(), on = !l.includes(me); write(SAVED, on ? [me, ...l] : l.filter(y => y !== me)); b.setAttribute('aria-pressed', on); }
     if (a === 'prev') { at[j]--; step(j); }
     if (a === 'next') { at[j] = at[j] === x.d[j].s.length ? 1 : at[j] + 1; step(j); if (at[j] === x.d[j].s.length) did(); }
   };
