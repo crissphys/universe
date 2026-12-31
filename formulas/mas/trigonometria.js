@@ -1,6 +1,6 @@
 // Lo que la web agrega a Trigonometría para cubrir el temario de la UNI. El formato está en assets/app/datos/formu/indice.js y cómo se une, en formulas/mas.js
 const T = t => Math.tan(t * Math.PI / 180), NS = [-.9, -.5, 0, .5, .7, .9];
-export const TRAS = {verticales: 'notables', horizontales: 'radios', 'inecuaciones-t': 'ecuaciones'};
+export const TRAS = {verticales: 'notables', horizontales: 'radios', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones'};
 export const texto = String.raw`
 ## Razones trigonométricas
 # verticales :: Ángulos verticales :: ángulo de elevación depresión observación línea visual horizontal torre edificio altura distancia
@@ -39,6 +39,24 @@ v: \alpha :: ángulo que da la función inversa
 v: n :: cualquier entero
 v: \phi :: ángulo auxiliar
 o: Al multiplicar o dividir por un número negativo, la desigualdad se voltea. Si no sabes el signo de $\sen x$ o $\cos x$, no multipliques por él.
+# sistemas-t :: Sistemas de ecuaciones trigonométricas :: sistema dos incógnitas senos iguales cosenos iguales tangentes iguales suma diferencia de ángulos
+w: $n$ es cualquier entero. La idea es hallar $x+y$ y $x-y$. De ahí salen los dos ángulos.
+f: Senos iguales :: \alpha-\beta=2n\pi\qquad\alpha+\beta=(2n+1)\pi :: Si $\sen\alpha=\sen\beta$. Vale una o la otra
+f: Cosenos iguales :: \alpha-\beta=2n\pi\qquad\alpha+\beta=2n\pi :: Si $\cos\alpha=\cos\beta$. Vale una o la otra
+f: Tangentes iguales :: \alpha-\beta=n\pi :: Si $\tan\alpha=\tan\beta$
+f: Seno igual al coseno de otro ángulo :: \alpha+\beta=(4n+1)\frac\pi2\qquad\alpha-\beta=(4n+1)\frac\pi2 :: Si $\sen\alpha=\cos\beta$. Vale una o la otra
+f: Con la suma y la resta de ángulos :: x=\frac{s+d}2\qquad y=\frac{s-d}2 :: Si $x+y=s$ y $x-y=d$
+f: Con una suma de senos :: \cos\frac{x-y}2=\frac m{2\sen\frac s2} :: Si $x+y=s$ y $\sen x+\sen y=m$
+f: Con un producto de senos :: \cos(x-y)=2m+\cos s :: Si $x+y=s$ y $\sen x\sen y=m$
+f: Con una suma de tangentes :: \tan x\tan y=1-\frac m{\tan s} :: Si $x+y=s$ y $\tan x+\tan y=m$
+f: Con una resta de cuadrados :: \sen(x+y)=\frac m{\sen d} :: Si $x-y=d$ y $\sen^2x-\sen^2y=m$
+f: Con dos productos :: \sen(x+y)=a+b\qquad\sen(x-y)=a-b :: Si $\sen x\cos y=a$ y $\cos x\sen y=b$
+f: Con dos sumas :: \tan\frac{x+y}2=\frac ab\qquad\cos(x-y)=\frac{a^2+b^2-2}2 :: Si $\sen x+\sen y=a$ y $\cos x+\cos y=b$, con $b\ne0$
+v: x, y :: ángulos que buscamos
+v: s :: suma de los ángulos
+v: d :: resta de los ángulos
+v: m, a, b :: números que da el problema
+o: Prueba cada solución en las ecuaciones del problema. Al elevar al cuadrado o dividir pueden aparecer o perderse soluciones.
 
 ## Resolución de triángulos
 # horizontales :: Ángulos horizontales y rosa náutica :: rumbo dirección norte sur este oeste brújula puntos cardinales barco puerto mapa noreste cuarta
@@ -70,4 +88,5 @@ export const figs = {
   verticales: {s: ['Elevación α', 10, 55, 37, '°'], f: t => ({p: {O: [0, 0], A: [6, 0], B: [6, 6 * T(t)]}, box: [-.3, -.3, 6.5, 8.6], h: 270, d: 'ground -.3,0 6.5,0; seg O B "" #b; seg A B "h" #a; lab O A "d"; right O A B; ang A O B "α"; dot O B'}), out: t => [['tan α', T(t)], ['h con d = 6', 6 * T(t)]]},
   horizontales: {s: ['Rumbo N θ E', 0, 90, 37, '°'], f: t => { const x = 6 * Math.sin(t * Math.PI / 180), y = 6 * Math.cos(t * Math.PI / 180); return {p: {A: [0, 0], B: [x, y], C: [0, y]}, box: [-2.4, -2.4, 7.4, 7.4], h: 250, d: `seg 0,-1.6 0,6.6 !; seg -1.6,0 6.6,0 !; txt 0,7.1 "N"; txt 7.1,0 "E"; txt 0,-2.1 "S"; txt -2.1,0 "O"; seg C B ~ #c; seg A C #a; seg A B #b; dot A B${t > 6 ? '; ang C A B "θ" 40' : ''}`}; }, out: t => [['norte con d = 10', 10 * Math.cos(t * Math.PI / 180)], ['este con d = 10', 10 * Math.sin(t * Math.PI / 180)]]},
   'inecuaciones-t': {s: ['Altura N', 0, 5, 3, '', ['−0,9', '−0,5', '0', '0,5', '0,7', '0,9'], 1], f: t => { const N = NS[t], a = Math.asin(N) * 180 / Math.PI, x = Math.sqrt(1 - N * N); return {p: {}, box: [-1.35, -1.2, 1.35, 1.2], h: 250, d: `axes; circ 0,0 1 !; seg -1.25,${N} 1.25,${N} ~ #c; txt 1.27,${N} "N" n #c; sec 0,0 1 ${a} ${180 - a} #t; arc 0,0 1 ${a} ${180 - a} #t; arc 0,0 1.015 ${a} ${180 - a} #t; seg 0,0 ${x},${N} #a; seg 0,0 ${-x},${N} #b; dot ${x},${N} ${-x},${N}`}; }, out: t => [['empieza en', Math.asin(NS[t]) * 180 / Math.PI, '°'], ['termina en', 180 - Math.asin(NS[t]) * 180 / Math.PI, '°']]},
+  'sistemas-t': {s: ['Mitad de la resta', 5, 60, 30, '°'], f: t => { const P = g => [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)]; return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${P(60 + t)} #a; seg 0,0 ${P(60 - t)} #b; seg 0,0 ${P(60)} ~ #t; arc 0,0 .5 60 ${60 + t} #a; arc 0,0 .44 ${60 - t} 60 #b; dot ${P(60 + t)} ${P(60 - t)}; txt ${P(60 + t).map(v => v * 1.14)} "x" #a; txt ${P(60 - t).map(v => v * 1.14)} "y" #b`}; }, out: t => [['x + y', 120, '°'], ['x − y', 2 * t, '°'], ['x', 60 + t, '°'], ['y', 60 - t, '°']]},
 };

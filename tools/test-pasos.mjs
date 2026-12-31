@@ -26,9 +26,9 @@ export function valor(t, v = {}) {
 // «P=(x, y)» no se evalúa: sus coordenadas se comprueban en otra línea. De «a=b, k entero» se evalúa la igualdad
 // RT es cualquiera de las seis razones y co-RT su cofunción: se prueban todas, con + y con -, salvo el signo
 const PAR = [['sen', 'cos'], ['cos', 'sen'], ['tan', 'cot'], ['cot', 'tan'], ['sec', 'csc'], ['csc', 'sec']];
-const iguales = (t, todo, at) => t.replace(/\\ \\ (\\left)?\(\|.*?(?=\\qquad|$)/g, '').split(/\\q?quad/).forEach((q, i) => {
-  // x=[1, 2]: un valor para cada parte de la línea
-  let v = Object.fromEntries(Object.entries(todo).map(([k, a]) => [k, Array.isArray(a) ? a[i % a.length] : a]));
+const iguales = (t, todo, at, caso) => t.replace(/\\ \\ (\\left)?\(\|.*?(?=\\qquad|$)/g, '').split(/\\q?quad/).forEach((q, i) => {
+  // x=[1, 2]: un valor para cada parte de la línea o, desde el paso «Primer caso» y el «Segundo caso», uno para cada caso
+  let v = Object.fromEntries(Object.entries(todo).map(([k, a]) => [k, Array.isArray(a) ? a[(caso ?? i) % a.length] : a]));
   q = q.replace(/(\\sum_\{\w)=/g, '$1:');
   if (/\\c?dots/.test(q)) return; // «y así»: se comprueba con los casos escritos
   if (/\\(Rightarrow|iff)/.test(q)) return q.split(/\\(?:Rightarrow|iff)/).forEach(p => p.includes('tiene') || iguales(p.replace(/^(\\ )*\{(.*)\}$/, '$2'), v, at));
@@ -52,7 +52,7 @@ for (const me of HAY) {
   if (l.length < x.f.length || figs.length !== l.length) err(me, 'faltan demostraciones', l.length, figs.length, 'de', x.f.length); if (new Set(l.orden).size !== l.length || l.orden.length !== l.length) err(me, 'número repetido'); if (/[–—]/.test(texto)) err(me, 'raya');
   Array.from(l, (d, j) => {
     const f = d?.f || x.f[j], at = `${me} ${j}`; if (!d || !f) return err(at, 'sin demostración'); n[0]++; n[2] += d.s.length; const v = Object.fromEntries(Object.entries(d.n || {}).map(([a, b]) => [a, new Function('pi', 'return ' + b)(Math.PI)]));
-    iguales(f[1], v, at + ' fórmula'); d.s.forEach(([t, ...e], i) => { if (!/[.:]$/.test(t)) err(at, 'paso sin cerrar', t); if (/\d\.\d/.test(t)) err(at, 'punto decimal', t); if (/\[[^\]]*\$[^\]]*\]\(/.test(t)) err(at, 'fórmula dentro del subrayado', t); e.forEach(q => iguales(q, v, `${at} paso ${i + 1}`)); for (const [, a] of t.matchAll(/\]\((\w+)\)/g)) TEMAS[a] ? usa.add(a) : err(at, 'tema que no existe', a); });
+    iguales(f[1], v, at + ' fórmula'); let caso; d.s.forEach(([t, ...e], i) => { caso = t.startsWith('Primer caso') ? 0 : t.startsWith('Segundo caso') ? 1 : t.startsWith('Comprobamos') ? undefined : caso; if (!/[.:]$/.test(t)) err(at, 'paso sin cerrar', t); if (/\d\.\d/.test(t)) err(at, 'punto decimal', t); if (/\[[^\]]*\$[^\]]*\]\(/.test(t)) err(at, 'fórmula dentro del subrayado', t); e.forEach(q => iguales(q, v, `${at} paso ${i + 1}`, caso)); for (const [, a] of t.matchAll(/\]\((\w+)\)/g)) TEMAS[a] ? usa.add(a) : err(at, 'tema que no existe', a); });
     const h = paso(d, f, j, j + 1, l.length); if (/katex-error|undefined/.test(h)) err(at, 'no compila', h.match(/title="([^"]*)"/)?.[1]);
     const F = figs[j], altos = new Set; if (F.pasos.length !== d.s.length) err(at, 'dibujos', F.pasos.length, 'pasos', d.s.length); for (let p = 1; p <= d.s.length; p++) for (let u = 0; u <= 1; u += 1 / 24) { try { const s = draw(F(p, u), 99, at); n[3]++; if (/NaN|undefined|Infinity/.test(s)) err(at, 'dibujo roto', p, u); altos.add(draw(F(p, u), -1)); } catch (e) { err(at, 'dibujo', p, u, e.message); break; } } if (altos.size > 1) err(at, 'cambia de alto', ...altos);
   });
