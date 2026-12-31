@@ -7,7 +7,7 @@ import {index} from '../assets/app/buscar.js';
 import {CLASES, buscar} from '../assets/app/formu-buscar.js';
 import {$, esc, plural, calm, read, write, script, json, icon, FAIL} from '../assets/app/util.js';
 import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js?v=4';
-import {HAY, TEMAS, indice, leer as largas, paso} from './pasos.js?v=8';
+import {HAY, TEMAS, indice, leer as largas, paso} from './pasos.js?v=9';
 
 const main = $('#main'), {c: k, t: id} = main.dataset, SABE = 'universe_formulas', SAVED = 'formu_saved', LAST = 'formu_last', K = '/assets/katex/';
 const math = () => script(K + 'katex.min.js', 'katex').then(() => script(K + 'mhchem.min.js'));
@@ -42,7 +42,7 @@ async function tema() {
   const me = `${k}/${id}`, save = $('[data-a="save"]'), saved = () => read(SAVED, []); write(LAST, me); save.setAttribute('aria-pressed', saved().includes(me));
   save.onclick = () => { const l = saved(), on = !l.includes(me); write(SAVED, on ? [me, ...l] : l.filter(y => y !== me)); save.setAttribute('aria-pressed', on); };
   settle(main);
-  const largo = HAY.includes(me) && import(`./pasos/${me}.js?v=8`), c = await curso(k), x = c.l.find(x => x.id === id); if (largo) x.d = [];
+  const largo = HAY.includes(me) && import(`./pasos/${me}.js?v=9`), c = await curso(k), x = c.l.find(x => x.id === id); if (largo) x.d = [];
   const F = c.figs[id], s = F?.s, at = x.d.map(() => 0), ek = x.e.map(() => 0); let v = s?.[3], A;
   const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
   // el valor se lee con una cifra decimal; solo se reescribe lo que cambia
@@ -81,7 +81,7 @@ async function tema() {
   const pes = $('.f-pes'), pon = p => { if (main.dataset.ver === p) return; main.dataset.ver = p; for (const b of pes.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.p === p); fit($(`.f-p[data-p="${p}"]`)); };
   // Reemplaza al onclick escrito en la página, que atiende las pestañas mientras esto carga
   pes.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (largo && P && b.dataset.p === 'dem' && J >= 0) lista(); pon(b.dataset.p); history.replaceState(null, '', location.pathname); if (pes.getBoundingClientRect().top <= 1) scrollTo(0, pes.offsetTop); };
-  const ir = h => { if (largo && (/^#d\d+$/.test(h) || !h && J >= 0)) { if (P && (!h || P.l[h.slice(2)])) { pon('dem'); va(h); } return; } const e = /^#[a-z]\d*$/.test(h) && $(h), p = e?.closest('.f-p')?.dataset.p; if (p) pon(p); e?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); };
+  const ir = h => { if (largo && (/^#d\d+$/.test(h) || !h && J >= 0)) { if (P && (!h || P.l[h.slice(2)])) { pon('dem'); va(h); } return; } const e = /^#[a-z]\d*$/.test(h) ? $(h) : null, p = e?.closest('.f-p')?.dataset.p; if (p) pon(p); e?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); };
   salta = ir; if (location.hash) ir(location.hash); listo.then(() => /^#[de]\d+$/.test(location.hash) && ir(location.hash), () => { $('#dem').innerHTML = FAIL; });
   main.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.co')) { e.preventDefault(); e.target.click(); } };
   main.onclick = e => {

@@ -9,7 +9,7 @@ const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Mat
 export function valor(t, v = {}) {
   // 37^\circ=... en «=:» da el valor exacto de un ángulo que se redondea
   t = t.replace(/\d+\^\\circ/g, a => a in v ? `(${v[a]})` : a).replace(/(\d+\^\\circ)(\d+')/g, '($1+$2)');
-  t = t.replace(/\|([^|]*)\|/g, '\\abs($1)').replace(/(?<![A-Za-z\\])[A-Z]{2}(?![A-Za-z])/g, a => a in v ? `«${a}»` : a).replace(/\\(sen|cos) n\\pi/g, '\\$1(n\\pi)').replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\?[a-zA-Z]+)_(\d)/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\left|\\right|\\[ ,;]/g, ' ');
+  t = t.replace(/\|([^|]*)\|/g, '\\abs($1)').replace(/(?<![A-Za-z\\])[A-Z]{2}(?![A-Za-z])/g, a => a in v ? `«${a}»` : a).replace(/\\(sen|cos) n\\pi/g, '\\$1(n\\pi)').replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\?[a-zA-Z]+)_(\d)/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\mp/g, '-').replace(/\\left|\\right|\\[ ,;]/g, ' ').replace(/^\s*\+/, '');
   const T = t.match(/«[^»]*»|\\[a-zA-Z]+|@\w|\d+(?:\.\d+)?|\S/g) || []; let i = 0;
   const U = {'@d': G, '@g': C, '@p': G / 60, '@q': G / 3600, '@m': C / 100, '@s': C / 1e4}, val = x => { if (!(x in v)) throw new Error('letra sin valor: ' + x); return v[x]; };
   const arg = () => { if (T[i] === '{') { i++; const r = suma(); i++; return r; } const x = T[i]; if (/^\d/.test(x)) { if (x.length > 1) T[i] = x.slice(1); else i++; return +x[0]; } return atomo(); };
@@ -26,6 +26,10 @@ export function valor(t, v = {}) {
 // RT es cualquiera de las seis razones y co-RT su cofunción: se prueban todas, con + y con -, salvo el signo
 const PAR = [['sen', 'cos'], ['cos', 'sen'], ['tan', 'cot'], ['cot', 'tan'], ['sec', 'csc'], ['csc', 'sec']];
 const iguales = (t, v, at) => t.split(/\\q?quad/).forEach(q => {
+  if (q.includes('\\Rightarrow')) return q.split('\\Rightarrow').forEach(p => iguales(p, v, at));
+  if (/\\[pm]{2}(?![a-z])/.test(q) && 'a_' in v) { // signos de abajo: se cambian todos a la vez; a_ es el valor de a en ese caso
+    const {a_, ...w} = v; iguales(q.replace(/\\pm/g, '-').replace(/\\mp/g, '+'), {...w, a: a_}, at); v = w;
+  }
   if (q.includes('{RT}')) return PAR.forEach(([a, b]) => ['+', '-'].forEach(s => { const [x, y] = q.replace(/\\text\{co-RT\}/g, '\\' + b).replace(/\\text\{RT\}/g, '\\' + a).replace(/=\\pm/, '=').replace(/\\pm/g, s).split('=').map(p => valor(p, v)); n[1]++; if (Math.abs(q.includes('=\\pm') ? Math.abs(x) - Math.abs(y) : x - y) > 1e-9) err(at, 'no es igual', a, s, q); }));
    const z = q.split(/,\\[ ,]/)[0]; if (z !== q) { if (z.includes('=(')) return; q = z; } 
   // Límite en 0: se prueba con un valor muy chico. Las desigualdades se prueban una por una

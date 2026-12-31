@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -78,6 +78,18 @@ cuerda :: Cuerda de un arco :: trigonometria/circunferencia-t/f8 :: Es la línea
 suplem :: Suplementarios :: trigonometria/reduccion/f2 :: Dos ángulos que suman $180^\circ$ tienen el mismo seno, porque sus puntos están a la misma altura. // Se escribe: $\sen(180^\circ-\alpha)=\sen\alpha$.
 absoluto :: Valor absoluto ::  :: Es la distancia de un número al $0$. Nunca es negativo. // Así: $|3|=3$ y $|-3|=3$.
 paralelas :: Ángulos entre paralelas ::  :: Si una línea corta a dos paralelas, forma con ellas los mismos ángulos. // Los que quedan adentro, uno a cada lado de esa línea, son iguales.
+pitag :: Identidad pitagórica :: trigonometria/fundamentales/f0 :: En la circunferencia de radio $1$, el seno y el coseno son los catetos y la hipotenusa mide $1$. // Por Pitágoras: $\sen^2x+\cos^2x=1$.
+cociente :: Identidades por cociente :: trigonometria/fundamentales/f3 :: La tangente es la altura entre el avance: $\tan x=\frac{\sen x}{\cos x}$. // La cotangente es al revés: $\cot x=\frac{\cos x}{\sen x}$.
+reciproca :: Recíprocas :: trigonometria/fundamentales/f4 :: La cosecante, la secante y la cotangente son las otras tres volteadas. // Así: $\csc x=\frac1{\sen x}$, $\sec x=\frac1{\cos x}$ y $\cot x=\frac1{\tan x}$.
+contan :: Identidad con tangente :: trigonometria/fundamentales/f1 :: Sale de dividir la identidad pitagórica entre $\cos^2x$. // Queda: $1+\tan^2x=\sec^2x$.
+concot :: Identidad con cotangente :: trigonometria/fundamentales/f2 :: Sale de dividir la identidad pitagórica entre $\sen^2x$. // Queda: $1+\cot^2x=\csc^2x$.
+tanmascot :: Tangente más cotangente :: trigonometria/fundamentales/f7 :: La hipotenusa de ese triángulo se forma con dos pedazos: la tangente y la cotangente. // Juntos miden: $\tan x+\cot x=\sec x\csc x$.
+potpot :: Potencia de una potencia ::  :: Elevar $a^2$ al cuadrado es multiplicarlo dos veces: $a^2\cdot a^2=a^4$. // Los exponentes se multiplican: $(a^2)^2=a^4$ y $(a^2)^3=a^6$.
+cubosuma :: Cubo de una suma :: algebra/productos/f3 :: Al multiplicar $(m+n)$ tres veces salen los dos cubos y tres veces cada producto cruzado. // Se escribe: $(m+n)^3=m^3+n^3+3mn(m+n)$.
+sumacubos :: Suma y diferencia de cubos :: algebra/productos/f4 :: Al multiplicar $(a+b)(a^2-ab+b^2)$, los términos del medio se cancelan. Quedan los cubos. // Con la resta es: $a^3-b^3=(a-b)(a^2+ab+b^2)$.
+trinomio :: Cuadrado de un trinomio :: algebra/productos/f6 :: Son los tres cuadrados más el doble de cada producto. // Se escribe: $(a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ac)$.
+denom :: Sumar fracciones ::  :: Solo se suman directamente si tienen lo mismo abajo. // Si no, se multiplica cada una arriba y abajo por lo que le falta: $\frac a b+\frac c d=\frac{ad}{bd}+\frac{cb}{bd}$.
+tocap :: Recta que toca a la circunferencia ::  :: Si una recta toca a la circunferencia en un solo punto, forma un ángulo recto con el radio de ese punto. // Por eso aquí el radio, que mide $1$, es la altura del triángulo.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;
