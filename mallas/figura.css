@@ -1,0 +1,2 @@
+/* La malla como figura (piezas.js: figura). La usan /mallas y la cuenta */
+.m-f { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; } .m-f i { display: grid; align-content: start; gap: 3px; } .m-f b { display: block; aspect-ratio: 2 / 1; border-radius: 2px; background: color-mix(in oklab, var(--accent) calc(22% + var(--i) * 8%), rgba(var(--ink), .16)); transition: background-color 200ms ease; } .m-f.con b { background: rgba(var(--ink), .16); } .m-f.con .ok { background: var(--accent); }
