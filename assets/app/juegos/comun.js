@@ -2,6 +2,7 @@
 import {read, write, vibrate, calm, icon} from '../util.js';
 export const vibrate0 = p => vibrate(p);
 const KEY = 'universe_juegos'; export const G = read(KEY);
+globalThis.addEventListener?.('universe:sync', () => Object.assign(G, read(KEY)));
 export const guarda = (id, o) => { G[id] = {...G[id], ...o}; write(KEY, G); };
 export const TONO = {coral: '#ff6b4a', ambar: '#ffb829', menta: '#3ddc97', rosa: '#ff8abf', azul: '#78a4ff', cian: '#4fd8ea', violeta: '#b9a0ff', lima: '#d4f34a'}, BOLAS = [TONO.coral, TONO.azul, TONO.lima, TONO.rosa, TONO.cian, '#f6f6f7'];
 export const IC = {atras: '<path d="M14.500 5.500 8 12l6.500 6.500"/>', deshacer: '<path d="M8 5 3.500 9.500 8 14M4 9.500h10a5.500 5.500 0 0 1 0 11h-3"/>', otra: '<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3.500v4.200h-4.200"/>', son: '<path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4z"/><path d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>', mudo: '<path d="M4 9.500h3.500L12 6v12l-4.500-3.500H4zM16 9.500l5 5m0-5-5 5"/>', lista: '<path d="M5 6.500h14M5 12h14M5 17.500h9"/>'};

@@ -741,18 +741,11 @@
   });
 
   /* ---------- Calendario (.ics) ---------- */
-  function ics() {
-    const t0 = today();
-    const z = (d, t) => { const x = new Date(Date.UTC(...d.split('-').map((v, i) => i === 1 ? v - 1 : +v), +t.slice(0, 2) + 5, +t.slice(3))); return x.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
-    const clean = s => String(s).replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, ' ');
-    const ev = state.blocks.filter(b => b.d >= t0 && isStudy(b)).map(b => ['BEGIN:VEVENT', `UID:${b.id}@universetostudy.com`, `DTSTAMP:${z(t0, '00:00')}`, `DTSTART:${z(b.d, b.s)}`, `DTEND:${z(b.d, b.e)}`, `SUMMARY:${clean(nameOf(b) + ' · ' + KIND[b.k])}`, `DESCRIPTION:${clean(b.t)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Estudio', 'TRIGGER:-PT5M', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
-    const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UNIverse//Planificador//ES', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' }));
-    a.download = 'plan-universe.ics';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  async function ics() {
+    const [{ calendarioDe, descarga }, { calendario }] = await Promise.all([import('/assets/app/nube.js'), import('/assets/app/ics.js')]);
+    calendarioDe(() => descarga(calendario({ plan: state }, today()), 'plan-universe.ics'));
   }
+  addEventListener('universe:sync', e => { if (e.detail.includes(KEY)) location.reload(); }); // llegó un plan más nuevo de la cuenta
 
   /* ---------- Aviso ---------- */
   function toast(text, action) {

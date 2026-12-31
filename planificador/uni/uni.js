@@ -1,4 +1,6 @@
 // Planificador para quien ya estudia en la UNI. El reparto está en assets/app/plan.js (funciones de «uni»); aquí se elige, se dibuja y se guarda en universe-plan-uni.
+import {calendarioDe, descarga} from '/assets/app/nube.js';
+import {calendario} from '/assets/app/ics.js';
 import {$, esc, plural, icon, json, read, write, vibrate} from '../../assets/app/util.js';
 import {defaults, courses, late, reschedule, classes, slotsFor, addD, dow, ts, tm, diffD, uid, uni, desde, cruce, consejo, logro, BLOCK, KIND} from '../../assets/app/plan.js';
 const KEY = 'universe-plan-uni', app = $('#app'), d$ = $('#dlg'), WD = ['D', 'L', 'M', 'X', 'J', 'V', 'S'], WL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], WS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], EJ = [['Mañana', 8], ['Tarde', 14], ['Noche', 18]];
@@ -71,11 +73,7 @@ function editaCurso(id, nombre = '', vuelve = nombre) {
   d$.onclick = e => { if (e.target === d$) return d$.close(); const b = e.target.closest('button'); if (!b) return; const s = b.dataset; if ('x' in s) return vuelve ? malla() : d$.close(); if (s.dd) { const [i, x] = s.dd.split('|').map(Number), r = D.r[i]; r.d = r.d.includes(x) ? r.d.filter(y => y !== x) : [...r.d, x]; return b.setAttribute('aria-pressed', r.d.includes(x)); } if ('otro' in s) { D.r.push({...D.r.at(-1), d: []}); dib(); return $(`[data-dd="${D.r.length - 1}|1"]`, d$).focus(); } if ('no' in s) { c.clases = c.clases.filter(r => r.c !== id); delete c.temas[id]; P.blocks = P.blocks.filter(x => x.c !== id || x.done || x.d < now().d); fin(); } };
   dib(); d$.scrollTop = 0; abre();
 }
-function ics() {
-  const z = (d, t) => `${d.replace(/-/g, '')}T${t.replace(':', '')}00`, c = s => String(s).replace(/([,;\\])/g, '\\$1'), n = now(), DIA = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'], ev = (id, d, s, e, t, x, r = '') => ['BEGIN:VEVENT', `UID:${id}@universetostudy.com`, `DTSTAMP:${z(n.d, '00:00')}`, `DTSTART;TZID=America/Lima:${z(d, s)}`, `DTEND;TZID=America/Lima:${z(d, e)}`, ...(r ? [r] : []), `SUMMARY:${c(t)}`, `DESCRIPTION:${c(x)}`, 'END:VEVENT'];
-  const x = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UNIverse//Planificador UNI//ES', ...P.cfg.clases.flatMap((r, i) => { let d = n.d; while (!r.d.includes(dow(d))) d = addD(d, 1); return ev('clase' + i + '-' + r.s.replace(':', ''), d, r.s, r.e, r.c, 'Clase', `RRULE:FREQ=WEEKLY;BYDAY=${r.d.map(q => DIA[q]).join(',')};UNTIL=${P.cfg.fin.replace(/-/g, '')}T235900Z`); }), ...P.blocks.filter(b => b.d >= n.d && !b.done).flatMap(b => ev(b.id, b.d, b.s, b.e, b.c, b.t)), 'END:VCALENDAR'].join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([x], {type: 'text/calendar'})); a.download = 'mi-ciclo-uni.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); msg = 'Abre el archivo descargado con Google Calendar, Outlook o el calendario de tu celular.'; pinta();
-}
+const ics = () => calendarioDe(() => descarga(calendario({uni: P}, now().d), 'mi-ciclo-uni.ics'));
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const {cur, ej, tema: te, ok, ver, foco, day, w, d, hr, p, a} = b.dataset, find = i => P.blocks.find(x => x.id === i), c = P.cfg, otra = s => { rearma(); pinta(); $(s, app)?.focus({preventScroll: true}); };
   if (cur != null) return cur ? editaCurso(cur) : malla(); if (ej) { c.clases = ejemplo(+ej); c.from = desde(c); rearma(); return pinta(); } if (te) { const [i, ...x] = te.split('|'); return tema(x.join('|'), +i); }
