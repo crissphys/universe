@@ -4,7 +4,7 @@ import {G, guarda, boton, son} from '../assets/app/juegos/comun.js';
 import {JUEGOS, FILTROS, marca, mandos, rival, cara} from './lista.js?v=4';
 const main = $('#main'), id = main.dataset.j, J = JUEGOS[id], mil = n => n.toLocaleString('es-PE');
 // Partidas que se muestran en vivo: se piden al abrir y con el botón
-const vivo = $('.j-vivo'); async function vivos() { if (!vivo) return; let l = []; try { l = await (await import('../assets/app/juegos/red.js?v=3')).vivos(); } catch { /* sin conexión: queda vacío */ } if (J) l = l.filter(x => x.j === id); vivo.hidden = !J && !l.length; $('ul', vivo).innerHTML = l.map(x => `<li><a href="/juegos/${x.j}/?ver=${x.i}"><b>${JUEGOS[x.j].t}</b><span>${x.n ? `Jugada ${x.n}` : 'Recién empieza'}</span></a></li>`).join('') || '<li>Nadie está mostrando su partida ahora.</li>'; }
+const vivo = $('.j-vivo'); async function vivos() { if (!vivo) return; let l = []; try { l = await (await import('../assets/app/juegos/red.js?v=4')).vivos(); } catch { /* sin conexión: queda vacío */ } if (J) l = l.filter(x => x.j === id); vivo.hidden = !J && !l.length; $('ul', vivo).innerHTML = l.map(x => `<li><a href="/juegos/${x.j}/?ver=${x.i}"><b>${JUEGOS[x.j].t}</b><span>${x.n ? `Jugada ${x.n}` : 'Recién empieza'}</span></a></li>`).join('') || '<li>Nadie está mostrando su partida ahora.</li>'; }
 if (vivo) { vivos(); $('button', vivo).onclick = vivos; }
 if (!J) {
   const lis = [...main.querySelectorAll('.j-mos li')], ult = JUEGOS[G.ult] && G.ult; for (const l of lis) $('i', l).textContent = marca(l.dataset.id, G[l.dataset.id]);
@@ -43,7 +43,7 @@ if (!J) {
   // Ajedrez, cuatro en línea y michi
   async function mesa(o) {
     entra(); barra.hidden = true; esc.className = 'j-esc mesa'; esc.innerHTML = ''; let D, g;
-    try { const [d, M] = await Promise.all([import('./duelo.js?v=4'), import(`../assets/app/juegos/${J.f}.js?v=4`)]); D = d; g = {...(id === 'ajedrez' ? M.default : M[id]), sello: M.sello, elige: J.elige}; } catch (e) { console.error(e); return falla(); }
+    try { const [d, M] = await Promise.all([import('./duelo.js?v=5'), import(`../assets/app/juegos/${J.f}.js?v=4`)]); D = d; g = {...(id === 'ajedrez' ? M.default : M[id]), sello: M.sello, elige: J.elige}; } catch (e) { console.error(e); return falla(); }
     if (!caja.classList.contains('on')) return; const H = {azar: o.azar, back: salir, cierra: f => al.push(f), jugo: () => pinta()};
     if (o.ver) D.espia(esc, g, o.ver, H); else if (o.i) D.entra(esc, g, o.i, H); else D.duelo(esc, g, o, H); if (!chico.matches) caja.scrollIntoView({block: 'nearest'});
   }
@@ -52,7 +52,7 @@ if (!J) {
   lado.onclick = async e => { const rit = $('[name="rit"]:checked', lado)?.value || '';
     const b = e.target.closest('button'); if (!b) return; const {n, j} = b.dataset; vibrate(8); if (n) return arcade(+n);
     if (j === 'sigue') return mesa(G[id].p); if (j === 'local') return mesa({modo: 'local', r: rit}); if (j === 'solo') return mesa({modo: 'solo', r: rit, nivel: J.de[$('[name="niv"]', lado).value], yo: (k => k === 2 ? Math.round(Math.random()) : k)(+($('[name="lado"]:checked', lado)?.value || 0))});
-    const z = $('[role="status"]', lado); if (!j) return; b.disabled = true; z.textContent = j === 'azar' ? 'Buscando rival' : 'Creando la partida'; let R; try { R = await import('../assets/app/juegos/red.js?v=3'); const i = await R.crea(id, j === 'azar' ? 'busca' : 'crea', rit); z.textContent = ''; history.replaceState(null, '', '?p=' + i); mesa({i, azar: j === 'azar'}); } catch (x) { z.textContent = R?.TXT[x.code] || R?.TXT.red || 'Sin conexión. Revisa tu internet.'; } b.disabled = false;
+    const z = $('[role="status"]', lado); if (!j) return; b.disabled = true; z.textContent = j === 'azar' ? 'Buscando rival' : 'Creando la partida'; let R; try { R = await import('../assets/app/juegos/red.js?v=4'); const i = await R.crea(id, j === 'azar' ? 'busca' : 'crea', rit); z.textContent = ''; history.replaceState(null, '', '?p=' + i); mesa({i, azar: j === 'azar'}); } catch (x) { z.textContent = R?.TXT[x.code] || R?.TXT.red || 'Sin conexión. Revisa tu internet.'; } b.disabled = false;
   };
   lado.onsubmit = e => { e.preventDefault(); const c = e.target.cod.value.trim().toLowerCase(); if (c.length !== 5) { $('[role="status"]', lado).textContent = 'El código tiene 5 letras o números.'; return; } history.replaceState(null, '', '?p=' + c); mesa({i: c}); };
   pinta(); const q = new URLSearchParams(location.search), p = q.get('p'), ver = q.get('ver'); if (J.de && (ver || p)) mesa(ver ? {ver} : {i: p});

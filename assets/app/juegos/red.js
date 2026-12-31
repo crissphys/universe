@@ -3,13 +3,14 @@ import {G, guarda} from './comun.js';
 const LET = 'abcdefghjkmnpqrstuvwxyz23456789', cod = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => LET[b % LET.length]).join('');
 // k: la clave, siempre en la cabecera
 async function pide(q, body, ms = 3e4, tok, k) { const r = await fetch('/api/partida' + q, {cache: 'no-store', signal: AbortSignal.timeout(ms), ...(k && {headers: {'X-Clave': k}}), ...(body && {method: 'POST', headers: {'Content-Type': 'application/json', ...(tok && {Authorization: 'Bearer ' + tok})}, body: JSON.stringify(body)})}), j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || 'red'), {code: j.error || 'red'}); return j; }
-export const TXT = {sin_servidor: 'Jugar por internet no está disponible ahora.', no_existe: 'Esa partida ya terminó o el código no es correcto.', llena: 'Este enlace ya lo usó otra persona.', ajeno: 'Este enlace ya lo usó otra persona.', privada: 'Los jugadores dejaron de mostrarla.', existe: 'No se pudo crear. Prueba otra vez.', rate: 'Muchos intentos seguidos. Espera un minuto.', red: 'Sin conexión. Revisa tu internet.', sesion: 'Entra otra vez con Google.', calma: 'Espera unos segundos.', ilegal: 'Esa jugada no se puede.', repetido: 'Eso ya lo dijiste.', enlace: 'El chat no acepta enlaces.'};
+export const TXT = {sin_servidor: 'Jugar por internet no está disponible ahora.', no_existe: 'La partida ya terminó o el código no es correcto.', llena: 'Este enlace ya lo usó otra persona.', ajeno: 'Este enlace ya lo usó otra persona.', privada: 'Los jugadores dejaron de mostrarla.', existe: 'No se pudo crear. Prueba otra vez.', rate: 'Muchos intentos seguidos. Espera un minuto.', red: 'Sin conexión. Revisa tu internet.', sesion: 'Entra otra vez con Google.', calma: 'Espera unos segundos.', ilegal: 'Esa jugada no se puede.', repetido: 'Eso ya lo dijiste.', enlace: 'El chat no acepta enlaces.'};
 const pon = (i, k) => guarda('red', {l: Object.fromEntries([...Object.entries(G.red?.l || {}).filter(x => x[0] !== i), [i, k]].slice(-20))}), clave = i => { const l = G.red?.l || {}; if (!l[i]) pon(i, cod(10)); return G.red.l[i]; };
 // a: 'crea' una partida para un amigo o 'busca' a cualquiera que esté esperando
 export async function crea(j, a = 'crea', r = '') { for (let t = 0; ; t++) { const i = cod(5), k = cod(10); try { const v = await pide('', {a, i, j, k, ...(r && {r})}); pon(v.i, k); return v.i; } catch (e) { if (e.code !== 'existe' || t > 3) throw e; } } }
 export const une = i => pide('', {a: 'une', i, k: clave(i)});
 export const mueve = async (i, g, n, m) => { for (let t = 0; ; t++) try { return await pide('', {a: 'mueve', i, k: clave(i), g, n, m}, 12e3); } catch (e) { if (e.code && !['red', 'servidor'].includes(e.code) || t > 3) throw e; await new Promise(r => setTimeout(r, 1000 * (t + 1))); } };
-export const otra = (i, g) => pide('', {a: 'otra', i, k: clave(i), g});
+// La partida terminó: este equipo también olvida su clave
+export const olvida = i => { const {[i]: _, ...l} = G.red?.l || {}; guarda('red', {l}); };
 export const vivo = (i, v) => pide('', {a: 'vivo', i, k: clave(i), v: v ? 1 : 0});
 export const vivos = async () => (await pide('?vivos=1')).l;
 // h: lo que ya se tiene de la sala {s: último mensaje, q: cuántos miran}
