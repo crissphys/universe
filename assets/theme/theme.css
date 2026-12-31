@@ -24,3 +24,5 @@ html[data-theme="light"] .ut-theme .moon { opacity: 1; transform: none; }
 .ut-theme.float { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; margin: 0; background: var(--surface); box-shadow: 0 8px 24px -10px rgba(0,0,0,.4); }
 /* contadores pequeños atenuados con opacidad: en claro casi opacos para no bajar de 4.5:1 */
 html[data-theme="light"] :is(.tab span, .steps abbr small, .need small, .lawnav a span, .exam-tabs button small, .m-kinds button span, .m-courses button span, .x-tabs span, .x-filters span) { opacity: .92; }
+/* logos del pie (assets/channels): son blancos con transparencia, en claro pasan a negro */
+html[data-theme="light"] .loop-tile img { filter: brightness(0); }
