@@ -1,8 +1,9 @@
 // Demostraciones largas de la web: una por fórmula, línea por línea y con un dibujo que cambia en cada paso. Van en formulas/pasos/<curso>/<tema>.js
 // Las cortas de assets/app/datos siguen igual para la app. Prueba: tools/test-pasos.mjs
 // d: fórmula :: enunciado · v: letra :: qué es · =: valores con los que se comprueba cada igualdad · 1: qué hacemos :: igualdad :: igualdad
+// f: nombre :: fórmula, solo si la demostración no es de una fórmula de la ficha
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
-import {esc} from '../assets/app/util.js';
+import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
 export const HAY = ['trigonometria/medidas', 'trigonometria/arco'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
@@ -33,12 +34,17 @@ potencia :: Cuadrado de un producto ::  :: Elevar al cuadrado es multiplicar por
 export function leer(texto) {
   const l = []; let d;
   for (const row of texto.split('\n')) {
-    if (!row.trim()) continue; const [, m, s] = row.match(/^([dv1=]):\s+(.*)$/) || []; if (!m) throw new Error('línea sin marca: ' + row); const c = s.split(' :: ');
-    if (m === 'd') l[+c[0]] = d = {q: c[1], v: [], s: []}; else if (m === 'v') d.v.push(c); else if (m === '=') d.n = Object.fromEntries(s.split('; ').map(x => x.split('='))); else d.s.push(c);
+    if (!row.trim()) continue; const [, m, s] = row.match(/^([dvf1=]):\s+(.*)$/) || []; if (!m) throw new Error('línea sin marca: ' + row); const c = s.split(' :: ');
+    if (m === 'd') l[+c[0]] = d = {q: c[1], v: [], s: []}; else if (m === 'f') d.f = c; else if (m === 'v') d.v.push(c); else if (m === '=') d.n = Object.fromEntries(s.split('; ').map(x => x.split('='))); else d.s.push(c);
   }
   return l;
 }
 const CLASES = Object.fromEntries(['ca', 'cb', 'cc', 'ct'].map(k => ['\\' + k, `\\htmlClass{${k}}{#1}`]));
 export const linea = t => t.split('\\qquad').map(x => `<div class="ecu">${globalThis.katex.renderToString(x, {throwOnError: false, displayMode: true, strict: 'ignore', trust: o => o.command === '\\htmlClass', macros: {...MACROS, ...CLASES}})}</div>`).join('');
 const dice = s => s.split(/(\[[^\]]+\]\(\w+\))/).map(p => { const [, w, k] = p.match(/^\[(.+)\]\((\w+)\)$/) || []; return k ? `<span class="co" role="button" tabindex="0" data-p="${k}">${esc(w)}</span>` : rich(p); }).join('');
-export const paso = (d, f, j) => `<section class="f-sec fd pp" id="d${j}"><h2>${rich(f[0])}</h2><div class="fd-q"><p>${rich(d.q)}</p><div class="ecu">${f[1].split('\\qquad').map(t => tex(t, true)).join('</div><div class="ecu">')}</div>${d.v.length ? `<dl class="fv ley" aria-label="Qué es cada letra">${d.v.map(([a, b]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}</dd></div>`).join('')}</dl>` : ''}</div><div class="pp-c"><div class="fd-f"><div></div></div><ol aria-live="polite">${d.s.map(([t, ...e]) => `<li hidden><p>${dice(t)}</p>${e.map(linea).join('')}</li>`).join('')}</ol><div class="fd-b"><button class="btn ghost" type="button" data-n="-1">Atrás</button><span></span><button class="btn" type="button" data-n="1">Siguiente</button></div></div></section>`;
+const FLECHA = icon('<path d="m9 6 6 6-6 6"/>'), VUELVE = icon('<path d="m15 6-6 6 6 6"/>'), formula = f => f[1].split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('');
+// Primero se elige la fórmula; después su demostración ocupa la pantalla
+export const indice = l => `<div class="pp-i"><h2>Elige una fórmula</h2><nav aria-label="Demostraciones">${l.map(([f, n], j) => `<a href="#d${j}"><span><b>${rich(f[0])}</b>${formula(f)}</span><small>${n} pasos</small>${FLECHA}</a>`).join('')}</nav></div>`;
+// Un paso a la vez. Todos ocupan el mismo sitio, así los botones no cambian de lugar. El primero dice qué se va a demostrar.
+const cuerpo = ([t, ...e]) => `<p>${dice(t)}</p>${e.map(q => `<div class="pp-e">${linea(q)}</div>`).join('')}`;
+export const paso = (d, f, j, total) => `<section class="pp" id="d${j}"><div class="pp-h"><button type="button" class="btn ghost" data-a="lista">${VUELVE}Todas las fórmulas</button><span>${j + 1} de ${total}</span></div><h2>${rich(f[0])}</h2><div class="pp-c"><div class="fd-f"><div></div></div><div class="pp-t"><p class="pp-n"></p><ol class="pp-s" aria-live="polite"><li><p>${rich(d.q)}</p><div class="pp-e">${formula(f)}</div>${d.v.length ? `<dl class="fv ley" aria-label="Qué es cada letra">${d.v.map(([a, b]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}</dd></div>`).join('')}</dl>` : ''}</li>${d.s.map(p => `<li>${cuerpo(p)}</li>`).join('')}</ol><div class="fd-b"><button class="btn ghost" type="button" data-n="-1">Atrás</button><button class="btn" type="button" data-n="1"></button></div></div></div><details class="pp-d"><summary>Leer todo seguido${FLECHA}</summary><ol>${d.s.map(p => `<li>${cuerpo(p)}</li>`).join('')}</ol></details></section>`;

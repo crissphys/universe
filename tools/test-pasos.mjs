@@ -26,11 +26,11 @@ for (const [t, ok] of [['\\frac{54}9=6', 1], ['\\frac{54}9=7', 0], ['54^\\circ=6
 const usa = new Set, cursos = {};
 for (const me of HAY) {
   const [k, id] = me.split('/'), {texto, figs} = await import(`../formulas/pasos/${me}.js`), l = leer(texto), c = cursos[k] ||= await curso(k), x = c.l.find(x => x.id === id);
-  if (l.length !== x.f.length || figs.length !== l.length) err(me, 'faltan demostraciones', l.length, figs.length, 'de', x.f.length); if (/[–—]/.test(texto)) err(me, 'raya');
-  x.f.forEach((f, j) => {
-    const d = l[j], at = `${me} ${j}`; if (!d) return err(at, 'sin demostración'); n[0]++; n[2] += d.s.length; const v = Object.fromEntries(Object.entries(d.n).map(([a, b]) => [a, new Function('pi', 'return ' + b)(Math.PI)]));
+  if (l.length < x.f.length || figs.length !== l.length) err(me, 'faltan demostraciones', l.length, figs.length, 'de', x.f.length); if (/[–—]/.test(texto)) err(me, 'raya');
+  Array.from(l, (d, j) => {
+    const f = d?.f || x.f[j], at = `${me} ${j}`; if (!d || !f) return err(at, 'sin demostración'); n[0]++; n[2] += d.s.length; const v = Object.fromEntries(Object.entries(d.n).map(([a, b]) => [a, new Function('pi', 'return ' + b)(Math.PI)]));
     iguales(f[1], v, at + ' fórmula'); d.s.forEach(([t, ...e], i) => { if (!/[.:]$/.test(t)) err(at, 'paso sin cerrar', t); if (/\d\.\d/.test(t)) err(at, 'punto decimal', t); e.forEach(q => iguales(q, v, `${at} paso ${i + 1}`)); for (const [, a] of t.matchAll(/\]\((\w+)\)/g)) TEMAS[a] ? usa.add(a) : err(at, 'tema que no existe', a); });
-    const h = paso(d, f, j); if (/katex-error|undefined/.test(h)) err(at, 'no compila', h.match(/title="([^"]*)"/)?.[1]);
+    const h = paso(d, f, j, l.length); if (/katex-error|undefined/.test(h)) err(at, 'no compila', h.match(/title="([^"]*)"/)?.[1]);
     const F = figs[j], altos = new Set; if (F.pasos.length !== d.s.length) err(at, 'dibujos', F.pasos.length, 'pasos', d.s.length); for (let p = 1; p <= d.s.length; p++) for (let u = 0; u <= 1; u += 1 / 24) { try { const s = draw(F(p, u), 99, at); n[3]++; if (/NaN|undefined|Infinity/.test(s)) err(at, 'dibujo roto', p, u); altos.add(draw(F(p, u), -1)); } catch (e) { err(at, 'dibujo', p, u, e.message); break; } } if (altos.size > 1) err(at, 'cambia de alto', ...altos);
   });
 }
