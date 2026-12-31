@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -90,6 +90,20 @@ sumacubos :: Suma y diferencia de cubos :: algebra/productos/f4 :: Al multiplica
 trinomio :: Cuadrado de un trinomio :: algebra/productos/f6 :: Son los tres cuadrados más el doble de cada producto. // Se escribe: $(a+b+c)^2=a^2+b^2+c^2+2(ab+bc+ac)$.
 denom :: Sumar fracciones ::  :: Solo se suman directamente si tienen lo mismo abajo. // Si no, se multiplica cada una arriba y abajo por lo que le falta: $\frac a b+\frac c d=\frac{ad}{bd}+\frac{cb}{bd}$.
 tocap :: Recta que toca a la circunferencia ::  :: Si una recta toca a la circunferencia en un solo punto, forma un ángulo recto con el radio de ese punto. // Por eso aquí el radio, que mide $1$, es la altura del triángulo.
+perpend :: Ángulos de lados perpendiculares ::  :: Al girar una esquina $90^\circ$, los dos lados giran lo mismo y el ángulo entre ellos no cambia. // Por eso, si los lados de un ángulo son perpendiculares a los de otro, los dos miden lo mismo.
+sensuma :: Seno de una suma :: trigonometria/compuestos/f0 :: Es la suma de dos alturas: $\sen(\alpha+\beta)=\sen\alpha\cos\beta+\cos\alpha\sen\beta$. // En la resta cambia el signo del medio.
+cosresta :: Coseno de una suma o una resta :: trigonometria/compuestos/f1 :: Con la resta va un más: $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sen\alpha\sen\beta$. // Con la suma va un menos: $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sen\alpha\sen\beta$.
+tansuma :: Tangente de una suma :: trigonometria/compuestos/f2 :: Sale de dividir el seno de la suma entre el coseno de la suma. // Queda: $\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$.
+cotsuma :: Cotangente de una suma :: trigonometria/compuestos/f9 :: Sale de dividir el coseno de la suma entre el seno de la suma. // Queda: $\cot(\alpha+\beta)=\frac{\cot\alpha\cot\beta-1}{\cot\beta+\cot\alpha}$.
+auxiliar :: Ángulo auxiliar :: trigonometria/compuestos/f6 :: Con $a$ y $b$ como catetos se arma un triángulo de hipotenusa $\sqrt{a^2+b^2}$ y ángulo $\phi$. // Así: $a\sen x+b\cos x=\sqrt{a^2+b^2}\,\sen(x+\phi)$.
+sendoble :: Seno del doble :: trigonometria/doble/f0 :: Es el seno de $x+x$: $\sen2x=2\sen x\cos x$. // Leído al revés: $\sen x\cos x=\frac{\sen2x}2$.
+cosdoble :: Coseno del doble :: trigonometria/doble/f1 :: Es el coseno de $x+x$: $\cos2x=\cos^2x-\sen^2x$. // También vale $1-2\sen^2x$ y $2\cos^2x-1$.
+degrada :: Degradación :: trigonometria/doble/f3 :: Se despeja el cuadrado del coseno del doble. // Quedan: $2\sen^2x=1-\cos2x$ y $2\cos^2x=1+\cos2x$.
+cuadsuma :: Cuadrado de seno más coseno :: trigonometria/doble/f7 :: Los cuadrados suman $1$ y el doble producto es el seno del doble. // Queda: $(\sen x+\cos x)^2=1+\sen2x$.
+prodcos :: Cosenos que se duplican :: trigonometria/doble/f11 :: Al multiplicar por $\sen x$, cada coseno duplica el ángulo y agrega un $2$ abajo. // Con tres: $\cos x\cos2x\cos4x=\frac{\sen8x}{8\sen x}$.
+cuartapot :: Cuartas potencias :: trigonometria/fundamentales/f5 :: Sale de elevar al cuadrado la identidad pitagórica. // Queda: $\sen^4x+\cos^4x=1-2\sen^2x\cos^2x$.
+sextapot :: Sextas potencias :: trigonometria/fundamentales/f6 :: Sale de elevar al cubo la identidad pitagórica. // Queda: $\sen^6x+\cos^6x=1-3\sen^2x\cos^2x$.
+mediana :: Punto medio de la hipotenusa ::  :: Un triángulo rectángulo es la mitad de un rectángulo, y la hipotenusa es su diagonal. // Las diagonales se cortan por la mitad. Por eso ese punto está a la misma distancia de los tres vértices.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;

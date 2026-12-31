@@ -15,7 +15,7 @@ export function valor(t, v = {}) {
   const arg = () => { if (T[i] === '{') { i++; const r = suma(); i++; return r; } const x = T[i]; if (/^\d/.test(x)) { if (x.length > 1) T[i] = x.slice(1); else i++; return +x[0]; } return atomo(); };
   const atomo = () => {
     const x = T[i++]; let r; if (x === undefined) throw new Error('falta algo'); if (x === '{') { if (T[i] === '}') { i++; r = 1; } else { r = suma(); if (T[i++] !== '}') throw new Error('llave'); } } else if (x === '(') { r = suma(); if (T[i++] !== ')') throw new Error('paréntesis'); }
-    else if (/^\d/.test(x)) r = +x; else if (x === '\\frac') { const a = arg(); r = a / arg(); } else if (x === '\\sqrt') r = Math.sqrt(arg()); else if (FUN[x.slice(1)]) { let e = 1; if (T[i] === '^') { i++; e = arg(); } r = FUN[x.slice(1)](atomo()) ** e; } else if (NOM[x.slice(1)]) r = NOM[x.slice(1)]; else if (/^@/.test(x)) return U[x]; else r = val(x.replace(/[«»]/g, ''));
+    else if (/^\d/.test(x)) r = +x; else if (x === '\\frac') { const a = arg(); r = a / arg(); } else if (x === '\\sqrt') r = Math.sqrt(arg()); else if (FUN[x.slice(1)]) { let e = 1; if (T[i] === '^') { i++; e = arg(); } const j = i; let w = atomo(); if (/^\d/.test(T[j]) && T[i - 1][0] !== '@' && /^(?:[a-z]|\\(?:theta|alpha|beta|phi))$/.test(T[i] || '')) w *= atomo(); r = FUN[x.slice(1)](w) ** e; } else if (NOM[x.slice(1)]) r = NOM[x.slice(1)]; else if (/^@/.test(x)) return U[x]; else r = val(x.replace(/[«»]/g, ''));
     for (;;) { if (T[i] === '^') { i++; r **= arg(); } else if (/^@/.test(T[i])) r *= U[T[i++]]; else return r; }
   };
   const prod = () => { let r = 1, neg = false; while (T[i] === '-') { i++; neg = !neg; } r = atomo(); for (;;) { const x = T[i]; if (x === '\\cdot') { i++; r *= atomo(); } else if (x === '\\div') { i++; r /= atomo(); } else if (x === undefined || /^[+\-})]$/.test(x)) return neg ? -r : r; else r *= atomo(); } };
@@ -26,6 +26,7 @@ export function valor(t, v = {}) {
 // RT es cualquiera de las seis razones y co-RT su cofunción: se prueban todas, con + y con -, salvo el signo
 const PAR = [['sen', 'cos'], ['cos', 'sen'], ['tan', 'cot'], ['cot', 'tan'], ['sec', 'csc'], ['csc', 'sec']];
 const iguales = (t, v, at) => t.split(/\\q?quad/).forEach(q => {
+  if (q.includes('\\cdots')) return; // «y así»: se comprueba con los casos escritos
   if (q.includes('\\Rightarrow')) return q.split('\\Rightarrow').forEach(p => iguales(p, v, at));
   if (/\\[pm]{2}(?![a-z])/.test(q) && 'a_' in v) { // signos de abajo: se cambian todos a la vez; a_ es el valor de a en ese caso
     const {a_, ...w} = v; iguales(q.replace(/\\pm/g, '-').replace(/\\mp/g, '+'), {...w, a: a_}, at); v = w;
@@ -37,7 +38,7 @@ const iguales = (t, v, at) => t.split(/\\q?quad/).forEach(q => {
   if (/[<>]|\\[lg]e(?![a-z])/.test(q)) { if (/\\text|\\in/.test(q)) return; const p = q.split(/(=|<|>|\\[lg]e(?![a-z]))/); try { for (let i = 1; i < p.length; i += 2) { const a = valor(p[i - 1], w), b = valor(p[i + 1], w), e = 1e-12; n[1]++; if (!{'=': Math.abs(a - b) < 1e-9, '<': a < b - e, '>': a > b + e, '\\le': a <= b + e, '\\ge': a >= b - e}[p[i]]) err(at, 'no cumple', q, a, b); } } catch (e) { err(at, e.message, q); } return; }
   const l = q.split('='); if (l.length < 2 || /\\in/.test(q)) return; let x; try { x = l.map(p => valor(p, w)); } catch (e) { return err(at, e.message, q); } n[1] += x.length - 1; if (x.some(y => !(Math.abs(y - x[0]) <= tol * Math.max(1, Math.abs(x[0]))))) err(at, 'no es igual', q, x); });
 // la prueba se prueba: si acepta algo falso, no sirve
-for (const [t, ok] of [['\\frac{54}9=6', 1], ['\\frac{54}9=7', 0], ['54^\\circ=60^{g}', 1], ["1^\\circ=50'", 0], ['2\\sen(30^\\circ)=1', 1]]) { const [a, b] = t.split('=').map(x => valor(x)); if (Math.abs(a - b) < 1e-9 !== !!ok) err('comprobador', t); }
+for (const [t, ok] of [['\\frac{54}9=6', 1], ['\\frac{54}9=7', 0], ['54^\\circ=60^{g}', 1], ["1^\\circ=50'", 0], ['2\\sen(30^\\circ)=1', 1], ['\\sen2\\cdot3=\\sen6', 0]]) { const [a, b] = t.split('=').map(x => valor(x)); if (Math.abs(a - b) < 1e-9 !== !!ok) err('comprobador', t); }
 for (const q of ['\\sen\\theta>\\theta', '1<\\cos\\theta', '2\\le1', '\\lim_{\\theta\\to0}\\frac{\\sen\\theta}\\theta=2']) { const b = bad, c = console.log; console.log = () => {}; iguales(q, {'\\theta': .5}, ''); console.log = c; if (bad === b) err('comprobador', q); else bad = b; }
 const usa = new Set, cursos = {};
 for (const me of HAY) {
