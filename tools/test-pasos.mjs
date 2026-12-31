@@ -2,14 +2,14 @@
 import {createRequire} from 'node:module';
 import {readFileSync} from 'node:fs';
 globalThis.katex = createRequire(import.meta.url)('../assets/katex/katex.min.js');
-const {HAY, TEMAS, leer, paso} = await import('../formulas/pasos.js'), {curso} = await import('../assets/app/datos/formu/indice.js'), {draw} = await import('../assets/app/figura.js');
+const {HAY, TEMAS, leer, paso} = await import('../formulas/pasos.js'), {curso} = await import('../formulas/mas.js'), {draw} = await import('../assets/app/figura.js');
 let bad = 0, n = [0, 0, 0, 0]; const err = (...a) => { bad++; console.log('ERROR', ...a); };
 // Una expresión en TeX a su valor. Las unidades valen su medida en radianes, así 54° = 60^g también se comprueba.
-const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x), abs: Math.abs, arcsen: Math.asin, arccos: Math.acos, arctan: Math.atan, arccot: x => Math.PI / 2 - Math.atan(x), arcsec: x => Math.acos(1 / x)};
+const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x), abs: Math.abs, arcsen: Math.asin, arccos: Math.acos, arctan: Math.atan, arccot: x => Math.PI / 2 - Math.atan(x), arcsec: x => Math.acos(1 / x), arccsc: x => Math.asin(1 / x), vers: x => 1 - Math.cos(x), cov: x => 1 - Math.sin(x), exsec: x => 1 / Math.cos(x) - 1};
 export function valor(t, v = {}) {
   // 37^\circ=... en «=:» da el valor exacto de un ángulo que se redondea
   t = t.replace(/((?:\\theta|[A-Za-z])(?:_[a-z])?)'/g, (m, a) => a + "'" in v ? `(${v[a + "'"]})` : m); // x', v_a': otra letra, no minutos
-  t = t.replace(/\\text\{arcsec \}/g, '\\arcsec ').replace(/\d+\^\\circ/g, a => a in v ? `(${v[a]})` : a).replace(/(\d+\^\\circ)(\d+')/g, '($1+$2)');
+  t = t.replace(/\\text\{(arcsec|arccsc|vers|cov|exsec) \}/g, '\\$1 ').replace(/\d+\^\\circ/g, a => a in v ? `(${v[a]})` : a).replace(/(\d+\^\\circ)(\d+')/g, '($1+$2)');
   t = t.replace(/\|([^|]*)\|/g, '\\abs($1)').replace(/(?<![A-Za-z\\])[A-Z]{2}(?![A-Za-z])/g, a => a in v ? `«${a}»` : a).replace(/\\(sen|cos) n\\pi/g, '\\$1(n\\pi)').replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\[a-zA-Z]+|[A-Z]+|[a-z])_([a-zA-Z\d])/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\mp/g, '-').replace(/\\left|\\right|\\[ ,;]/g, ' ').replace(/^\s*\+/, '');
   const T = t.match(/«[^»]*»|\\[a-zA-Z]+|@\w|\d+(?:\.\d+)?|\S/g) || []; let i = 0;
   const U = {'@d': G, '@g': C, '@p': G / 60, '@q': G / 3600, '@m': C / 100, '@s': C / 1e4}, val = x => { if (!(x in v)) throw new Error('letra sin valor: ' + x); return v[x]; };
