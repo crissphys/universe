@@ -192,6 +192,28 @@ v: r :: módulo, la distancia al origen
 v: \theta :: argumento, el ángulo desde el eje real positivo
 v: \omega :: primera raíz de la unidad
 o: Antes de hallar el argumento, ubica el cuadrante de $z$. La tangente sola no distingue $z$ de $-z$.
+
+# fundamentales
+f: Cosecante y cotangente :: (\csc x+\cot x)(\csc x-\cot x)=1
+f: Mínimo con tangente y cotangente :: a\tan x+b\cot x\ge2\sqrt{ab} :: Si $a$, $b$ y $\tan x$ son positivos
+f: Límites de las potencias pares :: \frac1{2^{n-1}}\le\sen^{2n}x+\cos^{2n}x\le1 :: $n$ entero, con $n\ge1$
+
+# compuestos
+f: Suma y resta de cotangentes :: \cot\alpha\pm\cot\beta=\frac{\sen(\beta\pm\alpha)}{\sen\alpha\sen\beta}
+
+# doble
+f: Cuarta potencia degradada :: 8\sen^4x=3-4\cos2x+\cos4x\qquad8\cos^4x=3+4\cos2x+\cos4x
+f: Cuadrados de secante y cosecante :: \sec^2x+\csc^2x=4\csc^22x
+
+# triple
+f: Tangente con factor doble :: \tan3x=\tan x\cdot\frac{2\cos2x+1}{2\cos2x-1}
+
+# transformaciones
+f: Tres senos y su suma :: \sen x+\sen y+\sen z-\sen(x+y+z)=4\sen\frac{x+y}2\sen\frac{y+z}2\sen\frac{z+x}2
+f: Tres cosenos y su suma :: \cos x+\cos y+\cos z+\cos(x+y+z)=4\cos\frac{x+y}2\cos\frac{y+z}2\cos\frac{z+x}2
+
+# cosenos
+f: Agudo, recto u obtuso :: b^2+c^2-a^2=2bc\cos A :: Positivo si $A$ es agudo, $0$ si es recto y negativo si es obtuso
 `;
 export const figs = {
   verticales: {s: ['Elevación α', 10, 55, 37, '°'], f: t => ({p: {O: [0, 0], A: [6, 0], B: [6, 6 * T(t)]}, box: [-.3, -.3, 6.5, 8.6], h: 270, d: 'ground -.3,0 6.5,0; seg O B "" #b; seg A B "h" #a; lab O A "d"; right O A B; ang A O B "α"; dot O B'}), out: t => [['tan α', T(t)], ['h con d = 6', 6 * T(t)]]},

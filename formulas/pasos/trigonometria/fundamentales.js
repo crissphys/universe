@@ -1,6 +1,7 @@
 // Identidades fundamentales, paso a paso. El formato está en formulas/pasos.js
 import {pol} from '../../../assets/app/figura.js';
 import {viva, tr} from '../viva.js?v=2';
+import {G} from './sueltas.js';
 export const texto = String.raw`
 d: 0 :: Para cualquier ángulo $x$, el cuadrado del seno más el cuadrado del coseno da $1$:
 =: x=0.7
@@ -186,6 +187,35 @@ d: 13 :: Aquí la resta y el producto dan lo mismo:
 1: En el dibujo, el rectángulo mide $1$ de base y $\tan^2x$ de alto. Al quitar la parte de base $\cos^2x$, que tiene área $\sen^2x$, queda la de base $\sen^2x$.
 1: Con la cotangente y el coseno pasa igual. :: \cot^2x-\cos^2x=\cot^2x\,\cos^2x
 1: Comprobamos con $60^\circ$: $\tan^2x=3$ y $\sen^2x=\frac34$. :: 3-\frac34=\frac94\qquad3\cdot\frac34=\frac94
+
+d: 17 :: Con la cosecante y la cotangente pasa lo mismo que con la secante y la tangente:
+=: x=0.7
+1: Es una suma por una resta. Sale una [diferencia de cuadrados](difcuad). :: (\ca{\csc x}+\cc{\cot x})(\ca{\csc x}-\cc{\cot x})=\ca{\csc^2x}-\cc{\cot^2x}
+1: El cuadrado de la cosecante es [uno más el de la cotangente](concot). Por eso la resta da $1$. :: \ca{\csc^2x}-\cc{\cot^2x}=1
+1: En el dibujo, la altura mide $1$ y parte el diámetro en dos pedazos. Uno mide la suma y el otro, la resta. :: (\ca{\csc x}+\cc{\cot x})(\ca{\csc x}-\cc{\cot x})=1
+1: Si la suma vale $m$, la resta vale $\frac1m$. Al cambiar el ángulo, un pedazo crece y el otro se achica.
+1: Comprobamos con $30^\circ$. La cosecante es $2$ y la cotangente, $\sqrt3$. :: (2+\sqrt3)(2-\sqrt3)=4-3=1
+
+d: 18 :: Una tangente y una cotangente positivas no pueden ser pequeñas a la vez. Su suma tiene un mínimo:
+=: a=4; b=9; x=0.7
+1: Los dos términos son positivos, así que tienen raíz. Restamos las raíces y elevamos al cuadrado. Un cuadrado nunca es negativo. :: \left(\sqrt{a\tan x}-\sqrt{b\cot x}\right)^2\ge0
+1: Desarrollamos el [cuadrado de la resta](resta2). :: a\tan x-2\sqrt{a\tan x}\sqrt{b\cot x}+b\cot x\ge0
+1: La tangente por la cotangente [da 1](reciproca). El ángulo desaparece del término del medio. :: \sqrt{a\tan x}\sqrt{b\cot x}=\sqrt{ab}
+1: Pasamos ese término al otro lado. :: a\tan x+b\cot x\ge2\sqrt{ab}
+1: En el dibujo, la altura siempre mide $\sqrt{ab}$ y no puede pasar del radio, que es la mitad de la suma.
+1: Se llega al mínimo cuando los dos términos son iguales. Eso pasa si $\tan x=\sqrt{\frac ba}$.
+1: Comprobamos con $a=4$, $b=9$ y $\tan x=\frac32$. :: 4\cdot\frac32+9\cdot\frac23=6+6=12=2\sqrt{36}
+
+d: 19 :: Las potencias pares del seno y del coseno suman entre dos números fijos:
+=: x=0.7; n=3; u=Math.sin(.7)**2; v=Math.cos(.7)**2; t=Math.sin(.7)**2-.5
+1: Llamamos $u$ a $\sen^2x$ y $v$ a $\cos^2x$. Los dos están entre $0$ y $1$, y [suman 1](pitag). :: u+v=1
+1: Queremos saber entre qué números está esta suma. :: \sen^{2n}x+\cos^{2n}x=u^n+v^n
+1: Un número entre $0$ y $1$ no crece al multiplicarlo por sí mismo. Por eso la suma no pasa de $1$. :: u^n+v^n\le u+v
+1: Falta el mínimo. Como suman $1$, uno tiene $\frac12$ más algo y el otro, $\frac12$ menos lo mismo. :: u=\frac12+t\qquad v=\frac12-t
+1: Elevamos a la $n$ y sumamos. Los términos impares, como $t$ y $t^3$, se van. Quedan los pares, que no son negativos. Con $n=3$: :: \left(\frac12+t\right)^3+\left(\frac12-t\right)^3=\frac14+3t^2
+1: Lo menor se obtiene cuando $t$ es $0$. Ahí queda dos veces $\frac1{2^n}$. :: 2\cdot\frac1{2^n}=\frac1{2^{n-1}}
+1: Juntamos los dos límites. :: \frac1{2^{n-1}}\le\sen^{2n}x+\cos^{2n}x\le1
+1: Comprobamos con $45^\circ$ y $n=3$. Sale el mínimo. :: \sen^645^\circ+\cos^645^\circ=\frac18+\frac18=\frac14
 `;
 const R = Math.PI / 180, sen = t => Math.sin(t * R), cos = t => Math.cos(t * R), tan = t => Math.tan(t * R), Z = .01;
 const CIRC = [-1.6, -1.08, 1.9, 1.5], CUAD = [-.5, -.15, 1.5, 1.06];
@@ -244,5 +274,8 @@ const F = {
   14: viva([1, 1, 2, 2, 3, 3, 2, 4], (e, u) => { const t = 37, m = sen(t) / (sen(t) + cos(t)); return partes(m, {m: e === 4 ? '3/5' : 'sen x', n: e === 4 ? '4/5' : 'cos x', mm: e === 4 ? '9/25' : 'sen^2x', nn: e === 4 ? '16/25' : 'cos^2x', mn: e === 4 ? ['12/25'] : ['sen x', 'cos x'], nm: e === 4 ? ['12/25'] : ['sen x', 'cos x']}, e === 1 ? '' : e === 3 && tr(u) > .4 ? 'r' : 'mnr'); }, CUAD),
   15: viva([1, 1, 1, 2, 3, 3, 3, 3], (e, u) => { const t = 37, s = sen(t), c = cos(t), v = tr(u), k = s * c, y = 1 - k; return fin(caja(0, 0, s + c, 1) + (e > 1 ? caja(0, 0, s + c, y, '#c', 'sen^3x + cos^3x') : '') + (e === 2 && v > .6 ? `line 0,1 ${s + c},1 ~ #t; ` : caja(0, y, s + c, k, '#t')) + lado(0, s, 'sen x', '#a') + lado(s, s + c, 'cos x', '#b') + alto(0, y, '1 − sen x cos x', '#c') + alto(y, 1, 'sen x cos x', '#t')); }, [-.85, -.15, 1.5, 1.06]),
   16: viva([1, 1, 2, 2, 3, 4, 4, 4], (e, u) => { const t = 38, T = tan(t) ** 2, L = 1 + T, k = 1 / L, v = tr(u), n = e === 3 ? Math.floor(v * 2.99) : 2, dos = (x, y, c) => `txt ${x},${y + .065} "sec^2x" ${c}; txt ${x},${y - .065} "tan^2x" ${c}; `; return fin(caja(0, 0, 1, 1) + caja(0, T * k, k, k, '#c', '1') + (e > 1 && n > 0 ? caja(0, 0, 1, T * k, '#a') + (e === 4 ? '' : dos(k / 2, T * k / 2, '#a')) : '') + (e > 1 && n > 1 ? caja(k, 0, T * k, 1, '#b') + (e === 4 ? '' : dos(k + T * k / 2, T * k + k / 2, '#b')) : '') + (e === 4 ? `txt ${k + T * k / 2},${T * k / 2} "tan^4x"; ` : '') + lado(0, 1, 'sec^2x') + alto(0, T * k, 'tan^2x', '#a') + alto(T * k, 1, '1', '#c')); }, CUAD),
+  17: G.cot,
+  18: G.min,
+  19: G.pot,
 };
 export const figs = Object.values(F);

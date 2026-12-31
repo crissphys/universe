@@ -2,6 +2,7 @@
 import {pol} from '../../../assets/app/figura.js';
 import {viva, tr} from '../viva.js?v=2';
 import {esquina, ESQ, R, sen, cos, tan, txt} from './esquina.js?v=2';
+import {G} from './sueltas.js';
 export const texto = String.raw`
 d: 0 :: El seno del doble sale de medir el área de un mismo triángulo de dos maneras:
 =: x=0.5; S=Math.sin(1)/2
@@ -129,6 +130,26 @@ d: 12 :: Es el producto anterior con tres ángulos especiales:
 1: Los ángulos $160^\circ$ y $20^\circ$ suman $180^\circ$. [Tienen el mismo seno](suplem), porque sus puntos están a la misma altura. :: \sen160^\circ=\sen20^\circ
 1: Los dos senos [se cancelan](cancela). :: \cos20^\circ\cos40^\circ\cos80^\circ=\frac{\cancel{\sen20^\circ}}{8\cancel{\sen20^\circ}}=\frac18
 1: Comprobamos con los valores aproximados $0{,}9397$, $0{,}7660$ y $0{,}1736$. Su producto es casi $0{,}125$, que es $\frac18$.
+
+d: 13 :: Una cuarta potencia se cambia por cosenos sin potencias. Hay que degradar dos veces:
+=: x=0.7
+1: Partimos de la [degradación](degrada) del seno. :: 2\ca{\sen^2x}=1-\cos2x
+1: Elevamos al cuadrado los dos lados. A la derecha es el [cuadrado de una resta](resta2). :: 4\ca{\sen^4x}=1-2\cos2x+\cos^22x
+1: Multiplicamos por $2$, para poder degradar otra vez. :: 8\ca{\sen^4x}=2-4\cos2x+2\cos^22x
+1: Usamos la [degradación](degrada) con el ángulo $2x$. :: 2\cos^22x=1+\cos4x
+1: Reemplazamos y sumamos los números. :: 8\ca{\sen^4x}=3-4\cos2x+\cos4x
+1: Con el coseno se empieza en $1+\cos2x$. Solo cambia el signo del medio. :: 8\cb{\cos^4x}=3+4\cos2x+\cos4x
+1: Comprobamos el seno con $60^\circ$. :: 8\cdot\frac9{16}=\frac92\qquad3-4\cdot\left(-\frac12\right)-\frac12=\frac92
+
+d: 14 :: Estos dos cuadrados se juntan en uno solo, con el ángulo doble:
+=: x=0.7
+1: La secante y la cosecante son [recíprocas](reciproca) del coseno y del seno. :: \ca{\sec^2x}+\cb{\csc^2x}=\frac1{\cos^2x}+\frac1{\sen^2x}
+1: [Juntamos las fracciones](denom). :: \ca{\sec^2x}+\cb{\csc^2x}=\frac{\sen^2x+\cos^2x}{\sen^2x\cos^2x}
+1: Arriba [queda 1](pitag). :: \ca{\sec^2x}+\cb{\csc^2x}=\frac1{\sen^2x\cos^2x}
+1: Abajo aparece el [seno del doble](sendoble), elevado al cuadrado. :: 4\sen^2x\cos^2x=\sen^22x
+1: Lo reemplazamos. El $4$ pasa arriba. :: \ca{\sec^2x}+\cb{\csc^2x}=\frac4{\sen^22x}=4\csc^22x
+1: En el dibujo son los catetos de un triángulo rectángulo de altura $1$. Por [Pitágoras](pitagoras), la hipotenusa mide $2\csc2x$ si $x$ es agudo.
+1: Comprobamos con $45^\circ$. :: (\sqrt2)^2+(\sqrt2)^2=4=4\csc^290^\circ
 `;
 const XX = {ang: ['x', 'x']}, C2 = {...XX, ab: 'cos^2x', d1: 'sen x cos x', d2: 'sen x cos x', ar: 'sen^2x', ai: 'cos 2x', iz: 'sen 2x'}, T2 = {...XX, ab: '1', d1: 'tan x', d2: 'tan x', ar: 'tan^2x', ai: '1 − tan^2x', iz: '2 tan x'}, K2 = {...XX, ab: 'cot^2x', d1: 'cot x', d2: 'cot x', ar: '1', ai: 'cot^2x − 1', iz: '2 cot x'}, G30 = ['30°', '30°'];
 const CIR = [-1.3, -1.12, 1.5, 1.15], onda = u => Math.sin(2 * Math.PI * tr(u)), fin = (d, p = {}) => ({p, d: d.replace(/; $/, '')}), mov = (L, u) => { const t = 30 + 5 * onda(u); return esquina(5, L, t, t); };
@@ -163,5 +184,7 @@ const F = {
   10: viva([1, 1, 2, 3], (e, u) => e === 3 ? esquina(5, {ang: G30, ab: '3', d1: '√3', d2: '√3', ar: '1', ai: '2', iz: '2√3'}, 30, 30) : e === 2 ? mov(K2, u) : esquina(4, {...XX, d1: 'cot x', d2: 'cot x', ar: '1'}, 30, 30), ESQ),
   11: viva([1, 2, 3, 4, 4, 4, 4], (e, u) => { const v = tr(u), l = [18, 36, 72, 144].slice(0, e); if (e > 1) l[e - 1] = l[e - 2] * (1 + v); return rayos(l, ['x', '2x', '4x', '8x']); }, CIR),
   12: viva([1, 2, 3, 3, 3], (e, u) => rayos([20, 40, 80, 80 + (e === 1 ? 0 : e === 2 ? 80 * tr(u) : 80)].slice(0, e === 1 ? 3 : 4), ['20°', '40°', '80°', e === 2 && tr(u) < 1 ? '' : '160°'], e === 3), CIR),
+  13: G.cuarta,
+  14: G.seccsc,
 };
 export const figs = Object.values(F);

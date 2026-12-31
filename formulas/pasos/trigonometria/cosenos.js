@@ -2,6 +2,7 @@
 import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {foot, incenter, dist, lerp, mira, abc, sobre, abre, fin, hasta, onda, s} from './triangulo.js';
+import {G} from './sueltas.js';
 export const texto = String.raw`
 d: 0 :: Con dos lados y el ángulo que forman, sale el tercer lado. Es Pitágoras con una corrección:
 =: a=7; b=8; c=5; A=pi/3; h=8*Math.sin(pi/3); n=4
@@ -133,6 +134,14 @@ d: 12 :: El lado $a$ tiene dos partes: cuánto se diferencian $b$ y $c$, y cuán
 1: Lo ponemos. Queda $bc\sen A$, que es [dos veces el área](areados). :: 2\cb b\cc c\sen\ca A\tan\frac{\ca A}2=4S\tan\frac{\ca A}2
 1: Juntamos las dos partes. :: \ca a^2=(\cb b-\cc c)^2+4S\tan\frac{\ca A}2
 1: Comprobamos con $7$, $8$ y $5$. El área es $10\sqrt3$. :: (8-5)^2+4\cdot10\sqrt3\cdot\frac{\sqrt3}3=9+40=49
+
+d: 13 :: Sin calcular ningún ángulo se puede saber si es agudo, recto u obtuso:
+=: b=4; c=3; a=[Math.sqrt(13),5,Math.sqrt(37)]; A=[pi/3,pi/2,2*pi/3]
+1: Despejamos la suma de cuadrados del [teorema de cosenos](teocos). El denominador de siempre, $2bc$, es positivo. Entonces el signo lo pone el coseno. :: \cb b^2+\cc c^2-\ca a^2=2\cb b\cc c\cos\ca A
+1: Si $A$ es agudo, [su coseno es positivo](signoscuad). La resta también es positiva y $b^2+c^2$ es mayor que $a^2$.
+1: Si $A$ es recto, su coseno es $0$. Queda el [teorema de Pitágoras](pitagoras).
+1: Si $A$ es obtuso, su coseno es negativo. Entonces $a^2$ es mayor que $b^2+c^2$. Basta probar con el lado más grande, que está al frente del ángulo más grande.
+1: Comprobamos con $3$, $4$ y $5$. Es un triángulo rectángulo. :: 4^2+3^2=25=5^2
 `;
 const N = 'dot A B C; pts A B C; ', LA = 'seg B C "a" #a; seg A C "b" #b; seg A B "c" #c; ', ALT = 'seg C H #t; right C H B; ';
 const toca = P => { const I = incenter(P.A, P.B, P.C); return {...P, I, X: foot(I, P.B, P.C), Y: foot(I, P.C, P.A), Z: foot(I, P.A, P.B)}; };
@@ -213,5 +222,6 @@ const F = {
     if (e === 4) return fin({...q, M}, z + 'fill A K B #t; seg B K #t; seg A M #t; ang K A M "A/2" #t; ' + n); if (e === 5) return fin(q, 'fill A B C #t; seg A B "c" #c; seg A C "b" #b; seg B C "a" #a; ang B A C "A" #a; ' + n); if (e === 6) return fin(q, z + 'arc A 5 0 60 ~ !; seg B K #t; ' + n);
     return fin(q, `seg A B "5" #c; seg A C "8" #b; seg B C "7" #a; ang B A C "60°" #a; dot A B C; pts A B C; `);
   }, [-.6, -1, 8.6, 5.2]),
+  13: G.tipo,
 };
 export const figs = Object.values(F);

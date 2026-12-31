@@ -2,6 +2,7 @@
 import {pol} from '../../../assets/app/figura.js';
 import {viva, tr} from '../viva.js?v=2';
 import {esquina, ESQ, sen, cos, tan, txt} from './esquina.js?v=2';
+import {G} from './sueltas.js';
 export const texto = String.raw`
 d: 0 :: El seno del triple se escribe solo con el seno del ángulo:
 =: x=0.4
@@ -126,6 +127,14 @@ d: 11 :: El seno de cinco veces un ángulo tiene los mismos números:
 1: [Repartimos](reparte) y juntamos los que se parecen. :: 2(3\ca{\sen x}-4\ca{\sen^3x})(1-2\ca{\sen^2x})=6\ca{\sen x}-20\ca{\sen^3x}+16\ca{\sen^5x}
 1: Pasamos $\sen x$ al otro lado. Se resta uno de los seis. :: \sen5x=16\ca{\sen^5x}-20\ca{\sen^3x}+5\ca{\sen x}
 1: Comprobamos con $x=30^\circ$. :: 16\cdot\frac1{32}-20\cdot\frac18+5\cdot\frac12=\frac12=\sen150^\circ
+
+d: 12 :: La tangente del triple también se escribe como un producto:
+=: x=0.25
+1: La tangente es [seno entre coseno](cociente). :: \tan3x=\frac{\sen3x}{\cos3x}
+1: Usamos las formas [con el factor doble](factriple), arriba y abajo. :: \tan3x=\frac{\ca{\sen x}(2\cos2x+1)}{\cb{\cos x}(2\cos2x-1)}
+1: El seno entre el coseno vuelve a dar la tangente de $x$. :: \tan3x=\tan x\cdot\frac{2\cos2x+1}{2\cos2x-1}
+1: Entonces, si se conoce $\cos2x$, ya se sabe cuántas veces cabe $\tan x$ en $\tan3x$. :: \frac{\tan3x}{\tan x}=\frac{2\cos2x+1}{2\cos2x-1}
+1: Comprobamos con $15^\circ$. Su tangente es $2-\sqrt3$. :: (2-\sqrt3)\cdot\frac{\sqrt3+1}{\sqrt3-1}=1=\tan45^\circ
 `;
 const fin = (d, p = {}) => ({p, d: d.replace(/; $/, '')}), onda = u => Math.sin(2 * Math.PI * tr(u)), S = Math.sqrt(3);
 // El triple en el rectángulo de los ángulos compuestos: abajo va 2x y encima x
@@ -176,5 +185,6 @@ const F = {
   9: viva([1, 1, 1, 1, 1, 1, 1, 1, 2], (e, u) => e === 2 ? rectas(0, ['0°', '60°', '120°']) : rectas(7 + 3 * onda(u)), [-.75, -2.1, 2.2, 2.9]),
   10: viva([1, 1, 1, 2, 2, 2, 2, 2], (e, u) => rombo(14 + 2 * onda(u), 'cos', e), [-.1, -.25, 1.65, 1.35]),
   11: viva([1, 1, 1, 2, 2, 2, 2, 2], (e, u) => rombo(14 + 2 * onda(u), 'sen', e), [-.45, -.1, 1.6, 1.35]),
+  12: G.tan3,
 };
 export const figs = Object.values(F);

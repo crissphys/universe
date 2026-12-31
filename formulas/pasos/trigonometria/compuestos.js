@@ -2,6 +2,7 @@
 import {pol} from '../../../assets/app/figura.js';
 import {viva, tr} from '../viva.js?v=2';
 import {esquina, ESQ, R, sen, cos, tan, txt} from './esquina.js?v=2';
+import {G} from './sueltas.js';
 export const texto = String.raw`
 d: 1 :: El coseno de una resta y el de una suma salen de medir una misma cuerda de dos maneras. Con suma arriba, el signo de la derecha es menos:
 =: \alpha=1.9; \beta=0.5; a_=0; PQ=2*Math.sin(0.7)
@@ -164,6 +165,15 @@ d: 14 :: Son dos casos del ángulo auxiliar que salen seguido:
 1: Ponemos los valores [de 30°](n30). El $2$ se cancela en cada parte. :: 2\,\left(\frac{\sqrt3}2\sen x+\frac12\cos x\right)=\sqrt3\sen x+\cos x
 1: En el dibujo, los catetos son los números que multiplican al seno y al coseno. La hipotenusa sale afuera y el ángulo se suma.
 1: Comprobamos la primera con $x=45^\circ$. :: \sen45^\circ+\cos45^\circ=\sqrt2\qquad\sqrt2\sen90^\circ=\sqrt2
+
+d: 15 :: Dos cotangentes juntas se vuelven un solo seno arriba. Con resta, el orden es $\beta-\alpha$:
+=: \alpha=0.9; \beta=0.6
+1: Escribimos cada cotangente como [coseno entre seno](cociente). :: \cot\ca\alpha\pm\cot\cb\beta=\frac{\cos\ca\alpha}{\sen\ca\alpha}\pm\frac{\cos\cb\beta}{\sen\cb\beta}
+1: Las [juntamos en una fracción](denom). :: \cot\ca\alpha\pm\cot\cb\beta=\frac{\sen\cb\beta\cos\ca\alpha\pm\cos\cb\beta\sen\ca\alpha}{\sen\ca\alpha\sen\cb\beta}
+1: Arriba está el [seno de una suma o de una resta](sensuma). :: \sen\cb\beta\cos\ca\alpha\pm\cos\cb\beta\sen\ca\alpha=\sen(\cb\beta\pm\ca\alpha)
+1: Lo ponemos. En el dibujo, la suma es la base de un triángulo de altura $1$. :: \cot\ca\alpha\pm\cot\cb\beta=\frac{\sen(\cb\beta\pm\ca\alpha)}{\sen\ca\alpha\sen\cb\beta}
+1: Con la resta, los dos triángulos rectángulos están al mismo lado. La base es lo que uno tiene de más.
+1: Comprobamos la suma con $30^\circ$ y $60^\circ$. :: \sqrt3+\frac{\sqrt3}3=\frac{4\sqrt3}3\qquad\frac{\sen90^\circ}{\sen30^\circ\sen60^\circ}=\frac4{\sqrt3}
 `;
 const CIR = [-1.3, -1.12, 1.45, 1.15], TAN = {ab: '1', d1: 'tan α', d2: 'tan β', ar: 'tan α tan β'}, COT = {ab: 'cot α cot β', d1: 'cot β', d2: 'cot α', ar: '1'}, SEN = {ab: 'cos α cos β', d1: 'sen α cos β', d2: 'cos α sen β', ar: 'sen α sen β'};
 const fin = (d, p = {}) => ({p, d: d.replace(/; $/, '')}), caja = (x, y, a, h, c = '', n = '') => `fill ${x},${y} ${x + a},${y} ${x + a},${y + h} ${x},${y + h} ${c}; line ${x},${y} ${x + a},${y} ${x + a},${y + h} ${x},${y + h} ${x},${y} ${c}; ${txt([x + a / 2, y + h / 2], n, c)}`;
@@ -206,5 +216,6 @@ const F = {
   12: viva([1, 1, 2, 2, 2, 2, 3, 4], (e, u) => { const v = e === 3 ? 7 * onda(u) : 0; return e === 4 ? {...fin(`fill O A P #b; seg O A #b; seg A P #a; seg O P #c; right O A P; arc O .17 0 45 #t; ${txt([.27, .1], '45°', '#t')}${txt([.35, 0], '1', '#b', 's')}${txt([.7, .35], '1', '#a', 'e')}`, {O: [0, 0], A: [.7, 0], P: [.7, .7]}), box: ESQ} : esquina(5, e === 1 ? {r: ''} : {...TAN, ar: '', ai: '1 − tan α tan β', iz: 'tan α + tan β'}, 24 + v, 21 - v); }, ESQ),
   13: viva([1, 2, 2, 2, 2, 2, 3, 4], (e, u) => { const v = e === 3 ? onda(u) : 0; return e === 4 ? tres([30, 30, 30], ['30°', '30°', '30°']) : tres([32 + 7 * v, 27 - 9 * v, 31 + 2 * v], ['A', 'B', 'C'], e === 1 && u < .35 ? 2 : 3); }, [-.7, -.05, 1.4, 1.12]),
   14: viva([1, 1, 2, 3, 3, 3, 4], (e, u) => { const v = Math.max(.02, tr(u)); return e < 3 ? aux(20 * (e === 1 ? 1 : 1), .72, .72, ['1', '1', '√2', 'sen x', 'cos x', '√2 sen(x+45°)', '45°'], e === 1 ? 2 : 3) : e === 3 ? aux(22, .9, .52, ['√3', '1', '2', '√3 sen x', 'cos x', '2 sen(x+30°)', '30°'], 3) : aux(45 * v, .72, .72, ['1', '1', '√2', '', '', '', '45°'], 2); }, [-.85, -.12, 1.75, 1.05]),
+  15: G.sumc,
 };
 export const figs = Object.values(F);

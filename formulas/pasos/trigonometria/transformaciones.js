@@ -2,6 +2,7 @@
 import {pol} from '../../../assets/app/figura.js';
 import {viva, tr, rep} from '../viva.js?v=2';
 import {sen, cos, tan, txt} from './esquina.js?v=2';
+import {G} from './sueltas.js';
 export const texto = String.raw`
 d: 4 :: El producto de un seno por un coseno se cambia por una suma de dos senos:
 =: x=0.9; y=0.4
@@ -166,6 +167,26 @@ d: 15 :: Los cuadrados de los senos bien repartidos en media vuelta suman la mit
 1: Solo quedan los medios. :: \sum_{k=0}^{n-1}\sen^2\left(x+\frac{k\pi}n\right)=\frac n2
 1: Cada coseno al cuadrado es [uno menos el seno al cuadrado](pitag). Por eso los cosenos dan lo mismo. :: n-\frac n2=\frac n2
 1: Comprobamos con $n=3$ y $x=0^\circ$. :: \sen^20^\circ+\sen^260^\circ+\sen^2120^\circ=0+\frac34+\frac34=\frac32
+
+d: 16 :: Tres senos menos el seno de su suma forman un solo producto. Vale para cualquier trío de ángulos:
+=: x=0.5; y=0.8; z=1.1; D=Math.cos(-.15)-Math.cos(1.75)
+1: Juntamos los dos primeros con la fórmula [de suma a producto](sumprod). :: \sen x+\sen y=2\sen\frac{x+y}2\cos\frac{x-y}2
+1: Con los otros dos hacemos lo mismo, pero con la resta. :: \sen z-\sen(x+y+z)=-2\cos\frac{x+y+2z}2\sen\frac{x+y}2
+1: Los dos tienen $2\sen\frac{x+y}2$. Lo sacamos como [factor común](factor). Queda una resta, que llamamos $D$. :: D=\cos\frac{x-y}2-\cos\frac{x+y+2z}2
+1: La resta de cosenos [pasa a producto](sumprod). La mitad de la suma de esos ángulos es $\frac{z+x}2$ y la mitad de su resta, $\frac{y+z}2$. :: D=2\sen\frac{y+z}2\sen\frac{z+x}2
+1: Multiplicamos $D$ por lo que sacamos. :: \sen x+\sen y+\sen z-\sen(x+y+z)=4\sen\frac{x+y}2\sen\frac{y+z}2\sen\frac{z+x}2
+1: Si los ángulos suman $180^\circ$, el último seno es $0$. Entonces sale la [suma de los tres senos](sumasen3) de un triángulo.
+1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac{\sqrt3}2-0=\frac{3\sqrt3}2\qquad4\cdot\left(\frac{\sqrt3}2\right)^3=\frac{3\sqrt3}2
+
+d: 17 :: Con cosenos, el de la suma va con signo más:
+=: x=0.5; y=0.8; z=1.1; D=Math.cos(-.15)+Math.cos(1.75)
+1: Juntamos los dos primeros con la fórmula [de suma a producto](sumprod). :: \cos x+\cos y=2\cos\frac{x+y}2\cos\frac{x-y}2
+1: Juntamos los otros dos de la misma forma. :: \cos z+\cos(x+y+z)=2\cos\frac{x+y+2z}2\cos\frac{x+y}2
+1: Sacamos $2\cos\frac{x+y}2$ como [factor común](factor). Queda una suma, que llamamos $D$. :: D=\cos\frac{x-y}2+\cos\frac{x+y+2z}2
+1: La suma de cosenos [pasa a producto](sumprod). :: D=2\cos\frac{y+z}2\cos\frac{z+x}2
+1: Multiplicamos $D$ por lo que sacamos. :: \cos x+\cos y+\cos z+\cos(x+y+z)=4\cos\frac{x+y}2\cos\frac{y+z}2\cos\frac{z+x}2
+1: Si los ángulos suman $180^\circ$, el último coseno es $-1$ y sale la [suma de los tres cosenos](sumacos3) de un triángulo.
+1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac12-1=\frac12\qquad4\cdot\left(\frac12\right)^3=\frac12
 `;
 // El letrero de un punto de la circunferencia, siempre por fuera
 const fuera = (P, s, c) => txt([P[0] * 1.04, P[1] * 1.04], s, c, P[0] < -.3 ? 'w' : P[0] > .3 ? 'e' : P[1] < 0 ? 's' : 'n');
@@ -236,6 +257,8 @@ const F = {
   13: viva([1, 2, 3, 1, 1, 3, 3, 3, 3, 3, 4], (e, u) => e === 1 ? poli(7, 0, 1) : e === 4 ? poli(5, 0, 3, 1, nom('d_1', 'd_2')) : poli(7, 0, 3, e === 2 ? Math.max(.01, tr(u)) : 1, nom('d_1', 'd_2', 'd_3')), VU),
   14: viva([1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? rayos([36, 72], nom('tan θ', 'tan 2θ')) : rayos([60], nom('√3')), [-.4, -.1, 2.2, 3.2]),
   15: viva([1, 1, 1, 2, 2, 2, 3], (e, u) => e === 1 ? alturas([15 + 6 * onda(u), 75 + 6 * onda(u), 135 + 6 * onda(u)], nom('x', 'x+60°', 'x+120°')) : e === 2 ? reparto(30, 3, tr(u, .1, .7), nom('2x', '2x+120°', '2x+240°')) : alturas([0.001, 60, 120], nom('0°', '60°', '120°')), VU),
+  16: G.sen4,
+  17: G.cos4,
 };
 function alturasVuelta(u) { const m = Math.max(1, Math.ceil(7 * tr(u))); return fin(`seg -1.1,0 1.1,0 !; arc 0,0 1 0 180 !; ${rep(m, i => `sec 0,0 1 ${i * h} ${(i + 1) * h} ${['#a', '#b'][i % 2]}; ${txt(pol(.7, (i + .5) * h), 'θ', '#t')}`, '')}${rep(8, i => `seg 0,0 ${pol(1, i * h).join(',')} !; `, '')}`); }
 export const figs = Object.values(F);
