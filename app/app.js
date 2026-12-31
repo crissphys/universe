@@ -489,7 +489,7 @@ settle(); home(); if (!location.hash && pref.abre) history.replaceState(history.
 // Sin internet. Si hay una versión nueva, se cambia al salir de la app, nunca a media pregunta
 if (location.hostname !== 'localhost' || location.search === '?sw') navigator.serviceWorker?.register('/app/sw.js').catch(() => {});
 // El motor de ajedrez pesa: se baja una sola vez, con la app ya abierta, para jugar sin internet
-setTimeout(() => window.caches?.open('app-datos').then(async c => { const u = '/app/lib/lozza.js'; if (!await c.match(u)) await c.add(u); }).catch(() => {}), 8000);
+setTimeout(() => window.caches?.open('app-datos').then(async c => { for (const u of ['/app/lib/lozza.js', '/app/lib/stockfish-19-lite-single.js', '/app/lib/stockfish-19-lite-single.wasm']) if (!await c.match(u)) await c.add(u); }).catch(() => {}), 8000);
 { const had = !!navigator.serviceWorker?.controller; let nueva = false; navigator.serviceWorker?.addEventListener('controllerchange', () => { nueva = had; }); document.addEventListener('visibilitychange', () => { if (document.hidden && nueva && !RUN[at]) location.reload(); }); }
 keys(); setup(studied); // retoma el pomodoro en marcha
 // La U de carga se va cuando la primera pantalla ya está lista, ni antes ni después

@@ -5,7 +5,7 @@ const css = () => $('#css-jg') ? Promise.resolve() : new Promise((ok, no) => { c
 const v = (n, k) => n?.[k] ? `Récord ${n[k].toLocaleString('es-PE')}` : '', niv = n => n?.n > 1 ? `Vas en el nivel ${n.n}` : '';
 // id: [nombre, tono, frase, archivo, dibujo de 120 × 84]
 export const JUEGOS = {
-  ajedrez: ['Ajedrez', TONO.violeta, 'Solo, de a dos o por internet', 'ajedrez', '<path d="M34 78c0-22 8-30 20-41 3-3 4-7 3-10-6 5-12 7-18 10-5 2-7 8-13 7-6 0-11-7-9-14 2-9 9-15 14-24 4-10 10-17 19-20l2-13 14 12c25 2 40 23 40 52 0 17-3 27-3 41z" transform="translate(6 2) scale(.95)"/>'],
+  ajedrez: ['Ajedrez', TONO.violeta, 'Once rivales, un amigo o por internet', 'ajedrez', '<path d="M34 78c0-22 8-30 20-41 3-3 4-7 3-10-6 5-12 7-18 10-5 2-7 8-13 7-6 0-11-7-9-14 2-9 9-15 14-24 4-10 10-17 19-20l2-13 14 12c25 2 40 23 40 52 0 17-3 27-3 41z" transform="translate(6 2) scale(.95)"/>'],
   nova: ['Nova', TONO.coral, 'Trepa, impúlsate y cruza cuatro mundos', 'nova', '<path d="M46 14h28v7h7v28h-7v7H46v-7h-7V21h7zM46 60h28v10h7v8H67v-8H53v8H39v-8h7z"/><path class="n" d="M50 28h20v13H50z"/><path d="M54 31h4v6h-4zM63 31h4v6h-4z"/>'],
   horda: ['La horda', TONO.menta, 'Un toque: salta. Muerde y crece', 'horda', '<path d="M14 40c0-12 7-19 17-19s17 7 17 19v8h9v7H46v9h-7V55h-6v23h-8V66h-6v12h-8V52c-2-3-3-7-3-12z"/><path class="n" d="M31 33h6v7h-6zM41 33h5v7h-5zM31 45h14v4H31z"/><path d="M62 48c0-10 6-16 14-16s14 6 14 16v6h8v6H88v18h-7V67h-5v11h-7V60c-5-2-7-6-7-12z"/><path class="n" d="M76 42h5v6h-5zM84 42h4v6h-4zM76 52h12v3H76z"/>'],
   orbita: ['Órbita', TONO.azul, 'Rompe la cadena antes del agujero negro', 'orbita', '<circle cx="24" cy="22" r="11"/><circle cx="48" cy="17" r="11"/><circle cx="72" cy="20" r="11"/><circle cx="93" cy="34" r="11"/><circle cx="99" cy="58" r="11"/><path d="M40 78 52 46l12 32z"/>'],
@@ -25,7 +25,7 @@ export async function juega(root, [id, ...arg], H) {
   try { [M] = await Promise.all([import(`./juegos/${J[3]}.js`), css()]); } catch (e) { console.error(e); if (w.isConnected) root.innerHTML = `<div class="r-load">${FAIL}</div>`; return; } if (!w.isConnected) return;
   // Al salir de la pantalla se apaga lo que el juego dejó andando
   const h = {...H, cierra: f => al.push(f)}, mo = new MutationObserver(() => { if (!$('.jg', root)) { mo.disconnect(); al.splice(0).forEach(f => f()); } }); mo.observe(root, {childList: true});
-  if (J[3] === 'mesa' || id === 'ajedrez') { const {mesa} = await import('./juegos/duelo.js'), g = id === 'ajedrez' ? {...M.default, sello: M.sello} : M[id]; return mesa(root, {...g, tono: J[1]}, h, arg[0]); }
+  if (J[3] === 'mesa' || id === 'ajedrez') { const {mesa} = await import('./juegos/duelo.js'), g = id === 'ajedrez' ? {...M.default, sello: M.sello} : M[id]; return mesa(root, {...g, tono: J[1], niveles: id === 'cuatro' ? ['novato', 'facil', 'medio', 'dificil', 'experto', 'maestro'] : ['facil', 'medio', 'dificil']}, h, ...arg); }
   arcade(root, id, J, M, h);
 }
 // Marco de los juegos de una persona: volver, marcador, sonido y empezar de nuevo; niveles si los tiene

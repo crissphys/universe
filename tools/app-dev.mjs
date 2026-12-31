@@ -9,7 +9,9 @@ import { randomUUID, createHmac } from 'node:crypto';
 
 const ROOT = resolve(import.meta.dirname, '..'), PORT = +process.argv[2] || 5690, FILE = join(tmpdir(), 'universe-app-dev.json');
 let db = {}; try { db = JSON.parse(readFileSync(FILE, 'utf8')); } catch { /* primera vez */ }
-const SECRET = db.secret ||= randomUUID(), env = { SESSION_SECRET: SECRET, FIREBASE_DATABASE_URL: 'https://fb.local', FIREBASE_DATABASE_SECRET: 'x' }; let wait;
+// Un R2 en memoria, para las partidas por internet
+function cubo() { const M = new Map(); let n = 0; return {async get(k) { const o = M.get(k); return o ? {etag: o.e, json: async () => JSON.parse(o.v), text: async () => o.v} : null; }, async put(k, v, {onlyIf, customMetadata} = {}) { if (onlyIf?.etagMatches && M.get(k)?.e !== onlyIf.etagMatches) return null; M.set(k, {v, e: 'e' + ++n, u: new Date(), c: customMetadata}); return {etag: 'e' + n}; }, async delete(k) { for (const x of [k].flat()) M.delete(x); }, async list({prefix}) { return {objects: [...M].filter(x => x[0].startsWith(prefix)).map(([key, o]) => ({key, uploaded: o.u, customMetadata: o.c}))}; }}; }
+const SECRET = db.secret ||= randomUUID(), env = { SESSION_SECRET: SECRET, FIREBASE_DATABASE_URL: 'https://fb.local', FIREBASE_DATABASE_SECRET: 'x', RESUMENES_BUCKET: cubo() }; let wait;
 const real = globalThis.fetch;
 globalThis.fetch = async (u, init = {}) => {
   const url = new URL(u?.url || u); if (url.host !== 'fb.local') return real(u, init);
@@ -19,7 +21,7 @@ globalThis.fetch = async (u, init = {}) => {
   if (m === 'DELETE') delete o[last]; else o[last] = m === 'PATCH' ? { ...cur, ...body } : body; clearTimeout(wait); wait = setTimeout(() => writeFile(FILE, JSON.stringify(db)), 300); return new Response('{}');
 };
 const { onRequest } = await import('../functions/api/[[path]].js'), OWN = { reto: (await import('../functions/api/reto.js')).onRequest, partida: (await import('../functions/api/partida.js')).onRequest };
-const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', ico: 'image/x-icon', woff2: 'font/woff2', pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', webmanifest: 'application/manifest+json' };
+const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', wasm: 'application/wasm', ico: 'image/x-icon', woff2: 'font/woff2', pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', webmanifest: 'application/manifest+json' };
 const b64 = s => Buffer.from(s).toString('base64url');
 http.createServer(async (q, s) => {
   try {
