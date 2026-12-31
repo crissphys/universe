@@ -22,7 +22,8 @@ export function valor(t, v = {}) {
   const suma = () => { let r = prod(); while (T[i] === '+' || T[i] === '-') r = T[i++] === '+' ? r + prod() : r - prod(); return r; };
   const r = suma(); if (i < T.length) throw new Error('sobra ' + T[i]); return r;
 }
-const iguales = (t, v, at) => t.split('\\qquad').forEach(q => { const l = q.split('='); if (l.length < 2) return; let x; try { x = l.map(p => valor(p, v)); } catch (e) { return err(at, e.message, q); } n[1] += x.length - 1; if (x.some(y => !(Math.abs(y - x[0]) <= 1e-9 * Math.max(1, Math.abs(x[0]))))) err(at, 'no es igual', q, x); });
+// «P=(x, y)» no se evalúa: sus coordenadas se comprueban en otra línea. De «a=b, k entero» se evalúa la igualdad
+const iguales = (t, v, at) => t.split('\\qquad').forEach(q => { const z = q.split(/,\\[ ,]/)[0]; if (z !== q) { if (z.includes('=(')) return; q = z; } const l = q.split('='); if (l.length < 2) return; let x; try { x = l.map(p => valor(p, v)); } catch (e) { return err(at, e.message, q); } n[1] += x.length - 1; if (x.some(y => !(Math.abs(y - x[0]) <= 1e-9 * Math.max(1, Math.abs(x[0]))))) err(at, 'no es igual', q, x); });
 // la prueba se prueba: si acepta algo falso, no sirve
 for (const [t, ok] of [['\\frac{54}9=6', 1], ['\\frac{54}9=7', 0], ['54^\\circ=60^{g}', 1], ["1^\\circ=50'", 0], ['2\\sen(30^\\circ)=1', 1]]) { const [a, b] = t.split('=').map(x => valor(x)); if (Math.abs(a - b) < 1e-9 !== !!ok) err('comprobador', t); }
 const usa = new Set, cursos = {};
@@ -30,7 +31,7 @@ for (const me of HAY) {
   const [k, id] = me.split('/'), {texto, figs} = await import(`../formulas/pasos/${me}.js`), l = leer(texto), c = cursos[k] ||= await curso(k), x = c.l.find(x => x.id === id);
   if (l.length < x.f.length || figs.length !== l.length) err(me, 'faltan demostraciones', l.length, figs.length, 'de', x.f.length); if (new Set(l.orden).size !== l.length || l.orden.length !== l.length) err(me, 'número repetido'); if (/[–—]/.test(texto)) err(me, 'raya');
   Array.from(l, (d, j) => {
-    const f = d?.f || x.f[j], at = `${me} ${j}`; if (!d || !f) return err(at, 'sin demostración'); n[0]++; n[2] += d.s.length; const v = Object.fromEntries(Object.entries(d.n).map(([a, b]) => [a, new Function('pi', 'return ' + b)(Math.PI)]));
+    const f = d?.f || x.f[j], at = `${me} ${j}`; if (!d || !f) return err(at, 'sin demostración'); n[0]++; n[2] += d.s.length; const v = Object.fromEntries(Object.entries(d.n || {}).map(([a, b]) => [a, new Function('pi', 'return ' + b)(Math.PI)]));
     iguales(f[1], v, at + ' fórmula'); d.s.forEach(([t, ...e], i) => { if (!/[.:]$/.test(t)) err(at, 'paso sin cerrar', t); if (/\d\.\d/.test(t)) err(at, 'punto decimal', t); if (/\[[^\]]*\$[^\]]*\]\(/.test(t)) err(at, 'fórmula dentro del subrayado', t); e.forEach(q => iguales(q, v, `${at} paso ${i + 1}`)); for (const [, a] of t.matchAll(/\]\((\w+)\)/g)) TEMAS[a] ? usa.add(a) : err(at, 'tema que no existe', a); });
     const h = paso(d, f, j, j + 1, l.length); if (/katex-error|undefined/.test(h)) err(at, 'no compila', h.match(/title="([^"]*)"/)?.[1]);
     const F = figs[j], altos = new Set; if (F.pasos.length !== d.s.length) err(at, 'dibujos', F.pasos.length, 'pasos', d.s.length); for (let p = 1; p <= d.s.length; p++) for (let u = 0; u <= 1; u += 1 / 24) { try { const s = draw(F(p, u), 99, at); n[3]++; if (/NaN|undefined|Infinity/.test(s)) err(at, 'dibujo roto', p, u); altos.add(draw(F(p, u), -1)); } catch (e) { err(at, 'dibujo', p, u, e.message); break; } } if (altos.size > 1) err(at, 'cambia de alto', ...altos);

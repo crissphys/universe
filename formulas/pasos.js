@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -54,6 +54,14 @@ n37 :: Triángulo de 37° y 53° ::  :: Frente a $37^\circ$ el lado mide $3$, fr
 n16 :: Triángulo de 16° y 74° ::  :: Frente a $16^\circ$ el lado mide $7$, frente a $74^\circ$ mide $24$ y la hipotenusa mide $25$. // Los ángulos están redondeados.
 cruz :: Multiplicar en cruz ::  :: Si dos fracciones son iguales, el de arriba de una por el de abajo de la otra da lo mismo. // Si $\frac ab=\frac cd$, entonces $a\cdot d=c\cdot b$. // Es multiplicar los dos lados por $b$ y por $d$.
 cuadratica :: Ecuación de segundo grado :: algebra/cuadratica/f0 :: Si $ax^2+bx+c=0$, entonces: $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$. // El signo $\pm$ da dos soluciones: una con suma y otra con resta.
+plano :: Coordenadas de un punto ::  :: Dicen cómo llegar al punto desde el origen. // La primera, $x$, es cuánto avanza: positiva a la derecha y negativa a la izquierda. // La segunda, $y$, es cuánto sube: positiva hacia arriba y negativa hacia abajo.
+radiovector :: Radio vector :: trigonometria/cualquiera/f0 :: Es la distancia del origen al punto. Siempre es positiva. // Se halla con sus coordenadas: $r=\sqrt{x^2+y^2}$.
+senoplano :: Seno en el plano :: trigonometria/cualquiera/f1 :: Es la altura del punto entre su distancia al origen: $\sen\theta=\frac yr$. // El coseno usa el avance: $\cos\theta=\frac xr$.
+cosenoplano :: Coseno en el plano :: trigonometria/cualquiera/f2 :: Es el avance del punto entre su distancia al origen: $\cos\theta=\frac xr$.
+tanplano :: Tangente en el plano :: trigonometria/cualquiera/f3 :: Es la altura del punto entre su avance: $\tan\theta=\frac yx$.
+fracfrac :: Dividir entre una fracción ::  :: Es multiplicar por la fracción volteada. // Así: $\frac ab\div\frac cd=\frac ab\cdot\frac dc$.
+signos :: Signos al dividir ::  :: Si los dos números tienen el mismo signo, el resultado es positivo: $\frac{-4}{-2}=2$. // Si tienen signos distintos, es negativo: $\frac{-4}2=-2$. // Al multiplicar pasa lo mismo.
+signoscuad :: Signos en cada cuadrante ::  :: El seno tiene el signo de la altura $y$. Es positivo arriba. // El coseno tiene el signo del avance $x$. Es positivo a la derecha.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;
