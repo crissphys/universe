@@ -1,7 +1,7 @@
 // Lo que la web agrega a Trigonometría para cubrir el temario de la UNI. El formato está en assets/app/datos/formu/indice.js y cómo se une, en formulas/mas.js
 const T = t => Math.tan(t * Math.PI / 180), NS = [-.9, -.5, 0, .5, .7, .9];
 import {cuatro} from '../pasos/trigonometria/cuatro.js';
-export const TRAS = {verticales: 'notables', horizontales: 'radios', 'cuadrilateros-t': 'horizontales', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones', 'auxiliares-t': 'funciones'};
+export const TRAS = {verticales: 'notables', horizontales: 'radios', 'cuadrilateros-t': 'horizontales', 'complejos-t': 'transformacion', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones', 'auxiliares-t': 'funciones'};
 export const texto = String.raw`
 ## Razones trigonométricas
 # verticales :: Ángulos verticales :: ángulo de elevación depresión observación línea visual horizontal torre edificio altura distancia
@@ -167,6 +167,31 @@ f: Cualquier circunferencia en polares :: a^2=r^2+r_1^2-2r\,r_1\cos(\theta-\thet
 f: Circunferencia sobre el eje y :: r=2a\sen\theta :: Centro en la dirección $\frac\pi2$, a la distancia $a$, y radio $a$
 f: Cónicas con la directriz a la izquierda :: r=\frac{e\,d}{1-e\cos\theta} :: Foco en el origen y directriz $x=-d$, con $d>0$
 f: Cónicas con la directriz horizontal :: r=\frac{e\,d}{1+e\sen\theta}\qquad r=\frac{e\,d}{1-e\sen\theta} :: Directriz $y=d$ en la primera y $y=-d$ en la segunda
+# complejos-t :: Números complejos en trigonometría :: forma polar módulo argumento De Moivre Euler exponencial raíces de la unidad lugares geométricos plano complejo unidad imaginaria degradar
+w: $z=x+y\,i$, donde $x$ y $y$ son números reales y se cumple $i^2=-1$. $r=|z|$ es el módulo y $\theta=\arg(z)$ es el argumento. En la forma exponencial, $\theta$ va en radianes.
+f: Forma polar :: z=r(\cos\theta+i\sen\theta)\qquad r=\sqrt{x^2+y^2} :: $z\ne0$, con $x=r\cos\theta$ y $y=r\sen\theta$
+f: Producto en forma polar :: z_1z_2=r_1r_2\left(\cos(\theta_1+\theta_2)+i\sen(\theta_1+\theta_2)\right)
+f: Cociente en forma polar :: \frac{z_1}{z_2}=\frac{r_1}{r_2}\left(\cos(\theta_1-\theta_2)+i\sen(\theta_1-\theta_2)\right) :: $z_2\ne0$
+f: Fórmula de De Moivre :: z^n=r^n(\cos n\theta+i\sen n\theta) :: $n$ entero
+f: Raíces enésimas :: w_k=\sqrt[n]r\left(\cos\frac{\theta+2k\pi}n+i\sen\frac{\theta+2k\pi}n\right) :: $k=0,1,2,\dots,n-1$
+f: Suma de las raíces de la unidad :: 1+\omega+\omega^2+\cdots+\omega^{n-1}=0 :: $\omega=\cos\frac{2\pi}n+i\sen\frac{2\pi}n$, con $n\ge2$
+f: Fórmula de Euler :: e^{i\theta}=\cos\theta+i\sen\theta
+f: Coseno y seno con exponenciales :: \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2\qquad\sen\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}
+f: Potencia más su inversa :: z^n+\frac1{z^n}=2\cos n\theta\qquad z^n-\frac1{z^n}=2i\sen n\theta :: Si $|z|=1$
+f: Uno más un complejo de módulo 1 :: 1+\cos\theta+i\sen\theta=2\cos\frac\theta2\left(\cos\frac\theta2+i\sen\frac\theta2\right)
+f: Ángulo quíntuple :: \cos5\theta=16\cos^5\theta-20\cos^3\theta+5\cos\theta\qquad\sen5\theta=16\sen^5\theta-20\sen^3\theta+5\sen\theta
+f: Quinta potencia del coseno :: 16\cos^5\theta=\cos5\theta+5\cos3\theta+10\cos\theta
+f: Rectas vertical y horizontal :: \text{Re}(z)=a\qquad\text{Im}(z)=b :: $\text{Re}$ es la parte real e $\text{Im}$, la imaginaria
+f: Rayo :: \arg(z-z_0)=\theta :: Sale de $z_0$ con ángulo $\theta$, sin contar a $z_0$
+f: Circunferencia :: |z-z_0|=r :: Centro $z_0$ y radio $r$
+f: Mediatriz :: |z-z_1|=|z-z_2| :: $z_1\ne z_2$
+f: Elipse :: |z-z_1|+|z-z_2|=2a :: Focos $z_1$ y $z_2$, con $2a>|z_1-z_2|$
+f: Hipérbola :: |z-z_1|-|z-z_2|=\pm2a :: Focos $z_1$ y $z_2$, con $0<2a<|z_1-z_2|$
+v: i :: unidad imaginaria, $i^2=-1$
+v: r :: módulo, la distancia al origen
+v: \theta :: argumento, el ángulo desde el eje real positivo
+v: \omega :: primera raíz de la unidad
+o: Antes de hallar el argumento, ubica el cuadrante de $z$. La tangente sola no distingue $z$ de $-z$.
 `;
 export const figs = {
   verticales: {s: ['Elevación α', 10, 55, 37, '°'], f: t => ({p: {O: [0, 0], A: [6, 0], B: [6, 6 * T(t)]}, box: [-.3, -.3, 6.5, 8.6], h: 270, d: 'ground -.3,0 6.5,0; seg O B "" #b; seg A B "h" #a; lab O A "d"; right O A B; ang A O B "α"; dot O B'}), out: t => [['tan α', T(t)], ['h con d = 6', 6 * T(t)]]},
@@ -175,4 +200,5 @@ export const figs = {
   'inecuaciones-t': {s: ['Altura N', 0, 5, 3, '', ['−0,9', '−0,5', '0', '0,5', '0,7', '0,9'], 1], f: t => { const N = NS[t], a = Math.asin(N) * 180 / Math.PI, x = Math.sqrt(1 - N * N); return {p: {}, box: [-1.35, -1.2, 1.35, 1.2], h: 250, d: `axes; circ 0,0 1 !; seg -1.25,${N} 1.25,${N} ~ #c; txt 1.27,${N} "N" n #c; sec 0,0 1 ${a} ${180 - a} #t; arc 0,0 1 ${a} ${180 - a} #t; arc 0,0 1.015 ${a} ${180 - a} #t; seg 0,0 ${x},${N} #a; seg 0,0 ${-x},${N} #b; dot ${x},${N} ${-x},${N}`}; }, out: t => [['empieza en', Math.asin(NS[t]) * 180 / Math.PI, '°'], ['termina en', 180 - Math.asin(NS[t]) * 180 / Math.PI, '°']]},
   'sistemas-t': {s: ['Mitad de la resta', 5, 60, 30, '°'], f: t => { const P = g => [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)]; return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${P(60 + t)} #a; seg 0,0 ${P(60 - t)} #b; seg 0,0 ${P(60)} ~ #t; arc 0,0 .5 60 ${60 + t} #a; arc 0,0 .44 ${60 - t} 60 #b; dot ${P(60 + t)} ${P(60 - t)}; txt ${P(60 + t).map(v => v * 1.14)} "x" #a; txt ${P(60 - t).map(v => v * 1.14)} "y" #b`}; }, out: t => [['x + y', 120, '°'], ['x − y', 2 * t, '°'], ['x', 60 + t, '°'], ['y', 60 - t, '°']]},
   'auxiliares-t': {s: ['Ángulo x', 0, 360, 50, '°'], f: t => { const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180); return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${c},${s}; seg ${c},${s} ${c},0 ~; seg ${c},${s} 0,${s} ~; seg ${c},0 1,0 #a; seg 0,${s} 0,1 #b; dot ${c},${s}; txt ${(1 + c) / 2},-.03 "vers x" s #a; txt -.04,${(1 + s) / 2} "cov x" w #b`}; }, out: t => { const c = Math.cos(t * Math.PI / 180); return [['vers x', 1 - c], ['cov x', 1 - Math.sin(t * Math.PI / 180)], ['exsec x', Math.abs(c) < 1e-9 ? 'no existe' : 1 / c - 1]]; }},
+  'complejos-t': {s: ['Argumento θ', 10, 110, 40, '°'], f: t => { const P = k => [Math.cos(k * t * Math.PI / 180), Math.sin(k * t * Math.PI / 180)]; return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes Re Im; circ 0,0 1 !; seg 0,0 ${P(1)} #a; seg 0,0 ${P(2)} #b; seg 0,0 ${P(3)} #c; dot ${P(1)} ${P(2)} ${P(3)}; ${[['z', '#a'], ['z²', '#b'], ['z³', '#c']].map(([n, c], i) => `txt ${P(i + 1).map(v => v * 1.15)} "${n}" ${c}`).join('; ')}`}; }, out: t => [['Re z', Math.cos(t * Math.PI / 180)], ['Im z', Math.sin(t * Math.PI / 180)]]},
 };
