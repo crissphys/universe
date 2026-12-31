@@ -108,6 +108,10 @@
     'study.syl.s': ['Temas de admisión y CEPREUNI', 'Admission and CEPREUNI topics', 'Themen für Zulassung und CEPREUNI', 'Temas de admissão e CEPREUNI'],
     'study.form': ['Fórmulas', 'Formulas', 'Formeln', 'Fórmulas'],
     'study.form.s': ['Matemática, Física y Química con demostración', 'Math, Physics and Chemistry with proofs', 'Mathe, Physik und Chemie mit Beweisen', 'Matemática, Física e Química com demonstração'],
+    'study.mallas': ['Mallas UNI', 'UNI curricula', 'UNI-Studienpläne', 'Currículos UNI'],
+    'study.mallas.s': ['Los cursos de cada carrera, por ciclo', 'Every degree’s courses, by term', 'Kurse jedes Studiengangs, nach Semester', 'Disciplinas de cada curso, por ciclo'],
+    'study.uni': ['Mi ciclo en la UNI', 'My UNI term', 'Mein UNI-Semester', 'Meu ciclo na UNI'],
+    'study.uni.s': ['Tus clases y tu estudio en una semana', 'Classes and study in one week', 'Kurse und Lernen in einer Woche', 'Aulas e estudo em uma semana'],
     'study.games': ['Juegos', 'Games', 'Spiele', 'Jogos'],
     'study.games.s': ['Ajedrez con bot, 2048 y nueve más', 'Chess vs. a bot, 2048 and nine more', 'Schach gegen Bot, 2048 und neun weitere', 'Xadrez com bot, 2048 e mais nove'],
     'r.form': ['Buscar “{x}” en fórmulas', 'Search “{x}” in formulas', '„{x}“ in Formeln suchen', 'Buscar “{x}” em fórmulas'],
@@ -296,6 +300,8 @@
     ['/docentes-cepreuni', 'study.room', 'study.room.s', 'info', 'docentes profesores aulas salones guia horario'],
     ['/cepreuni/informacion', 'study.info', 'study.info.s', 'info', 'informacion cepreuni normas reglamento consejos estrategia'],
     ['/formulas', 'study.form', 'study.form.s', 'calc', 'formulas formulario formuverse demostracion leyes teoremas matematica aritmetica algebra geometria trigonometria fisica quimica economia razonamiento'],
+    ['/mallas', 'study.mallas', 'study.mallas.s', 'calc', 'mallas malla curricular curriculo plan de estudios cursos por ciclo carrera facultad fiis fic fim fiee fc faua figmm fiqt fip fia fieecs ingenieria'],
+    ['/planificador/uni', 'study.uni', 'study.uni.s', 'calc', 'horario uni universitario planificador ciclo clases cursos cachimbo semana estudiar en la uni'],
     ['/juegos', 'study.games', 'study.games.s', 'calc', 'juegos jugar ajedrez chess michi tres en raya cuatro en linea conecta 4 2048 burbujas cristales encaja bloques cometa snake serpiente nova horda zombis orbita zuma bot amigo descanso']
   ];
   var POPULAR = [0, 5, 7, 11];
