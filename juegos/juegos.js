@@ -43,7 +43,7 @@ if (!J) {
   // Ajedrez, cuatro en línea y michi
   async function mesa(o) {
     entra(); barra.hidden = true; esc.className = 'j-esc mesa'; esc.innerHTML = ''; let D, g;
-    try { const [d, M] = await Promise.all([import('./duelo.js?v=4'), import(`../assets/app/juegos/${J.f}.js?v=3`)]); D = d; g = {...(id === 'ajedrez' ? M.default : M[id]), sello: M.sello, elige: J.elige}; } catch (e) { console.error(e); return falla(); }
+    try { const [d, M] = await Promise.all([import('./duelo.js?v=4'), import(`../assets/app/juegos/${J.f}.js?v=4`)]); D = d; g = {...(id === 'ajedrez' ? M.default : M[id]), sello: M.sello, elige: J.elige}; } catch (e) { console.error(e); return falla(); }
     if (!caja.classList.contains('on')) return; const H = {azar: o.azar, back: salir, cierra: f => al.push(f), jugo: () => pinta()};
     if (o.ver) D.espia(esc, g, o.ver, H); else if (o.i) D.entra(esc, g, o.i, H); else D.duelo(esc, g, o, H); if (!chico.matches) caja.scrollIntoView({block: 'nearest'});
   }
