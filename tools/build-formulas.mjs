@@ -5,8 +5,11 @@ import {writeFileSync, readdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {RAIZ, pagina, mapa} from './pagina.mjs';
 const require = createRequire(import.meta.url); globalThis.katex = require('../assets/katex/katex.min.js'); { const M = require('node:module'), r = M._resolveFilename; M._resolveFilename = (n, ...a) => n === 'katex' ? require.resolve('../assets/katex/katex.min.js') : r(n, ...a); require('../assets/katex/mhchem.min.js'); }
-const {CURSOS, curso} = await import('../assets/app/datos/formu/indice.js'), {indice} = await import('../assets/app/formu-buscar.js'), {ficha, lista, repaso, portada, leyes, url, cuantas} = await import('../formulas/piezas.js');
-const all = await Promise.all(CURSOS.map(c => curso(c[0]))), css = ['/assets/katex/katex.min.css', '/formulas/formulas.css?v=3'], js = ['/formulas/formulas.js?v=3'], rutas = ['/formulas/']; let peso = 0, max = [0];
+const {CURSOS, curso} = await import('../assets/app/datos/formu/indice.js'), {indice} = await import('../assets/app/formu-buscar.js'), {ficha, lista, repaso, portada, leyes, url, cuantas} = await import('../formulas/piezas.js'), {HAY, leer: largas} = await import('../formulas/pasos.js');
+const all = await Promise.all(CURSOS.map(c => curso(c[0]))), css = ['/assets/katex/katex.min.css', '/formulas/formulas.css?v=4'], js = ['/formulas/formulas.js?v=4'], rutas = ['/formulas/'];
+// En la web, los temas con demostraciones largas las muestran en lugar de las cortas
+for (const me of HAY) { const [k, id] = me.split('/'), x = all.find(c => c.k === k).l.find(x => x.id === id); x.largo = largas((await import(`../formulas/pasos/${me}.js`)).texto).map(d => d.s.length); x.d = x.f.map(f => ({t: f[0]})); }
+let peso = 0, max = [0];
 const limpia = s => s.replace(/\$([^$]*)\$/g, (_, t) => t.replace(/\\[a-zA-Z]+|[{}\\]/g, '')).replace(/\s+/g, ' ').trim(), corta = s => s.length < 158 ? s : s.slice(0, s.lastIndexOf(' ', 154)).replace(/[,;:.]$/, '') + '…';
 pagina('/formulas/', {titulo: 'FormuVerse: fórmulas de Matemática, Física y Química', desc: 'Fórmulas de Aritmética, Álgebra, Geometría, Trigonometría, Física, Química y Economía para la UNI y CEPREUNI, con dibujos animados y demostración.', main: portada(all), css, js});
 for (const c of all) {

@@ -6,7 +6,8 @@ import {anima} from '../assets/app/anima.js';
 import {index} from '../assets/app/buscar.js';
 import {CLASES, buscar} from '../assets/app/formu-buscar.js';
 import {$, esc, plural, calm, read, write, script, json, icon, FAIL} from '../assets/app/util.js';
-import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js?v=3';
+import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js?v=4';
+import {HAY, TEMAS, leer as largas, paso} from './pasos.js?v=1';
 
 const main = $('#main'), {c: k, t: id} = main.dataset, SABE = 'universe_formulas', SAVED = 'formu_saved', LAST = 'formu_last', K = '/assets/katex/';
 const math = () => script(K + 'katex.min.js', 'katex').then(() => script(K + 'mhchem.min.js'));
@@ -28,10 +29,11 @@ const settle = root => { fit(root); document.fonts?.ready.then(() => root.isConn
 const cerca = new Set;
 let ancho = innerWidth, tarde; addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(tarde); tarde = setTimeout(() => !main.dataset.r ? fit(main) : cerca.forEach(fit), 150); });
 
-// Hoja con la explicación de un concepto que viene de otro tema
+// Hoja con la explicación de un concepto que viene de otro tema. Si su fórmula está en esta página, salta a su demostración
+let salta;
 function explica(c) {
-  let d = $('#co-d'); if (!d) { main.insertAdjacentHTML('beforeend', '<dialog class="co-d" id="co-d"></dialog>'); d = $('#co-d'); d.onclick = e => { if (e.target === d || e.target.closest('.x, a')) d.close(); }; }
-  const [k2, t2, f] = c.a.split('/'), n = CURSOS.find(u => u[0] === k2)?.[1]; d.setAttribute('aria-label', c.t);
+  let d = $('#co-d'); if (!d) { main.insertAdjacentHTML('beforeend', '<dialog class="co-d" id="co-d"></dialog>'); d = $('#co-d'); d.onclick = e => { const a = e.target.closest('a'); if (e.target === d || a || e.target.closest('.x')) d.close(); if (a?.pathname === location.pathname && salta) { e.preventDefault(); salta(a.hash); } }; }
+  const [k2, t2, f0] = c.a.split('/'), f = HAY.includes(`${k2}/${t2}`) ? f0.replace('f', 'd') : f0, n = CURSOS.find(u => u[0] === k2)?.[1]; d.setAttribute('aria-label', c.t);
   d.innerHTML = `<div class="co-i"><button type="button" class="x" aria-label="Cerrar">${icon('<path d="m6 6 12 12M18 6 6 18"/>')}</button>${n ? `<p class="crumb">${esc(n)}</p>` : ''}<h2>${esc(c.t)}</h2><ol class="co-l">${c.s.map(t => `<li>${bloque(t)}</li>`).join('')}</ol>${c.a ? `<a class="btn" href="${url(k2, t2)}${f ? '#' + f : ''}">Ver en ${esc(n)}</a>` : ''}</div>`;
   d.showModal(); settle(d);
 }
@@ -40,7 +42,8 @@ async function tema() {
   const me = `${k}/${id}`, save = $('[data-a="save"]'), saved = () => read(SAVED, []); write(LAST, me); save.setAttribute('aria-pressed', saved().includes(me));
   save.onclick = () => { const l = saved(), on = !l.includes(me); write(SAVED, on ? [me, ...l] : l.filter(y => y !== me)); save.setAttribute('aria-pressed', on); };
   settle(main);
-  const c = await curso(k), x = c.l.find(x => x.id === id), F = c.figs[id], s = F?.s, at = x.d.map(() => 0), ek = x.e.map(() => 0); let v = s?.[3], A;
+  const largo = HAY.includes(me) && import(`./pasos/${me}.js?v=1`), c = await curso(k), x = c.l.find(x => x.id === id); if (largo) x.d = [];
+  const F = c.figs[id], s = F?.s, at = x.d.map(() => 0), ek = x.e.map(() => 0); let v = s?.[3], A;
   const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
   // el valor se lee con una cifra decimal; solo se reescribe lo que cambia
   const say = w => { w = s[2] - s[1] >= 20 || s[6] ? Math.round(w) : +w.toFixed(1); if (w === v && say.on) return; v = w; say.on = true; put($('#fo-u'), medida(s, v)); const o = $('#fo-o'); if (!o) return; const l = F.out(v), d = o.children; if (d.length !== l.length) return void (o.innerHTML = salida(l)); l.forEach(([n, w, u], i) => { put(d[i].firstChild, String(n)); put(d[i].lastChild, String(dec(w)) + (u ? (u === '°' || u === '%' ? '' : ' ') + u : '')); }); };
@@ -58,21 +61,34 @@ async function tema() {
     ver(e, n - 1); pie(e, n, d.s.length);
   };
   const estep = j => { const e = $('#e' + j), d = x.e[j], n = ek[j]; $('.fd-f', e).innerHTML = '<div></div>'; vivo($('.fd-f div', e), u => c.esc[id][j](n, u), d.t, c.esc[id][j]); ver(e, n); pie(e, n + 1, d.s.length); };
-  const listo = (x.e.length || x.d.length ? math() : Promise.resolve()).then(async () => {
+  // Demostración larga: cada línea se queda escrita y debajo aparece la siguiente. El dibujo solo vuelve a empezar cuando cambia de escena.
+  let P, J = -1, N = 0;
+  const linea = (n, quieto) => {
+    const e = $('.pp'), l = e.querySelectorAll('li'), q = P.figs[J], f = $('.fd-f div', e), [a, b] = e.querySelectorAll('.fd-b button'), fin = n === l.length;
+    l.forEach((li, i) => { li.hidden = i >= n; li.classList.toggle('on', i === n - 1); }); fit(l[n - 1]);
+    if (!N || q.pasos[n - 1] !== q.pasos[N - 1]) { f.replaceWith(f.cloneNode()); vivo($('.fd-f div', e), u => q(n, u), x.f[J][0].replace(/\$/g, ''), q); } N = n;
+    $('.fd-b span', e).textContent = `${n} de ${l.length}`; a.disabled = n === 1; b.textContent = !fin ? 'Siguiente' : J + 1 < P.l.length ? 'Otra fórmula' : 'Repetir';
+    if (!quieto) l[n - 1].scrollIntoView({block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth'});
+  };
+  const abre = j => { if (j === J || !P?.l[j]) return; J = j; N = 0; $('.pp')?.remove(); $('#dem').insertAdjacentHTML('beforeend', paso(P.l[j], x.f[j], j)); $('#dem').querySelectorAll('[data-f]').forEach((b, i) => { b.setAttribute('aria-pressed', i === j); if (i === j) b.parentElement.scrollLeft = b.offsetLeft - b.parentElement.clientWidth / 2 + b.offsetWidth / 2; }); linea(1, true); settle($('.pp')); };
+  const listo = (largo ? Promise.all([largo, math()]).then(([m]) => { P = {l: largas(m.texto), figs: m.figs}; $('#dem').innerHTML = `<div class="f-gs" role="group" aria-label="Qué fórmula demostrar">${x.f.map((f, j) => `<button type="button" class="chip" data-f="${j}">${rich(f[0])}</button>`).join('')}</div>`; abre(0); }) : x.e.length || x.d.length ? math() : Promise.resolve()).then(async () => {
     const l = [...x.e.map((d, j) => () => { $('#esc').insertAdjacentHTML('beforeend', escena(d, j)); estep(j); }), ...x.d.map((d, j) => () => { $('#dem').insertAdjacentHTML('beforeend', demo(c, x, d, j)); step(j, 1); })];
     for (const f of l) { await new Promise(r => setTimeout(r)); f(); } settle(main); // por partes, para no trabar un celular lento
   });
   // Tres partes: fórmulas, demostraciones y conceptos; una a la vista
   const pes = $('.f-pes'), pon = p => { if (main.dataset.ver === p) return; main.dataset.ver = p; for (const b of pes.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.p === p); fit($(`.f-p[data-p="${p}"]`)); };
   pes.onclick = e => { const b = e.target.closest('button'); if (!b) return; pon(b.dataset.p); history.replaceState(null, '', location.pathname); if (pes.getBoundingClientRect().top <= 1) scrollTo(0, pes.offsetTop); };
-  const ir = h => { const e = /^#[a-z]\d*$/.test(h) && $(h), p = e?.closest('.f-p')?.dataset.p; if (p) pon(p); e?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); };
-  if (location.hash) ir(location.hash); listo.then(() => /^#[de]\d+$/.test(location.hash) && ir(location.hash), () => { $('#dem').innerHTML = FAIL; });
+  const ir = h => { if (largo && /^#d\d+$/.test(h)) { if (!P?.l[h.slice(2)]) return; pon('dem'); abre(+h.slice(2)); history.replaceState(null, '', h); } const e = /^#[a-z]\d*$/.test(h) && $(h), p = e?.closest('.f-p')?.dataset.p; if (p) pon(p); e?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); };
+  salta = ir; if (location.hash) ir(location.hash); listo.then(() => /^#[de]\d+$/.test(location.hash) && ir(location.hash), () => { $('#dem').innerHTML = FAIL; });
   main.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.co')) { e.preventDefault(); e.target.click(); } };
   main.onclick = e => {
-    const w0 = e.target.closest('.co'); if (w0) return explica(CONCEPTOS[w0.dataset.c]); if ('retry' in e.target.dataset) return location.reload();
+    const w0 = e.target.closest('.co'); if (w0) return explica(w0.dataset.p ? TEMAS[w0.dataset.p] : CONCEPTOS[w0.dataset.c]); if ('retry' in e.target.dataset) return location.reload();
     const h = e.target.closest('a[href^="#d"], a[href^="#e"]'); if (h) { e.preventDefault(); return void listo.then(() => { history.replaceState(null, '', h.hash); ir(h.hash); }); }
     const r = e.target.closest('.pr > summary')?.parentElement; if (r) { const q = x.q[r.dataset.j]; if (r.children.length === 1) math().then(() => { if (r.children.length > 1) return; r.insertAdjacentHTML('beforeend', `${leyenda([`$${x.f[r.dataset.j][1]}$`, ...q.s], x)}<ol${q.k === '=' ? ' class="sg"' : ''}>${pasos(q.s, `${me}/f${r.dataset.j}`)}</ol>`); requestAnimationFrame(() => settle(r)); }, () => r.insertAdjacentHTML('beforeend', FAIL)); return; }
     const b = e.target.closest('button'), a = b?.dataset.a, q = +b?.closest('[data-e]')?.dataset.e, w = +b?.closest('[data-d]')?.dataset.d; if (!b) return;
+    const sube = () => { const t = $('#dem').getBoundingClientRect().top + scrollY - pes.offsetHeight - 14; if (scrollY > t) scrollTo(0, t); };
+    if (b.dataset.f != null) { abre(+b.dataset.f); history.replaceState(null, '', '#d' + J); return sube(); }
+    if (b.dataset.n) { const n = N + +b.dataset.n, t = $('.pp').querySelectorAll('li').length; if (n <= t) return linea(n); if (J + 1 < P.l.length) { abre(J + 1); history.replaceState(null, '', '#d' + J); } else linea(1, true); return sube(); }
     if (b.dataset.k != null) { b.parentElement.querySelectorAll('button').forEach(t => t.setAttribute('aria-pressed', t === b)); return A.go(+b.dataset.k); }
     if (a === 'eprev') { ek[q]--; estep(q); } if (a === 'enext') { ek[q] = (ek[q] + 1) % x.e[q].s.length; estep(q); }
     if (a === 'dprev') step(w, at[w] - 1); if (a === 'dnext') step(w, at[w] % x.d[w].s.length + 1);

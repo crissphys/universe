@@ -1,0 +1,39 @@
+// Demostraciones largas: cada igualdad se comprueba con números, cada línea compila y cada dibujo existe. node tools/test-pasos.mjs
+import {createRequire} from 'node:module';
+import {readFileSync} from 'node:fs';
+globalThis.katex = createRequire(import.meta.url)('../assets/katex/katex.min.js');
+const {HAY, TEMAS, leer, paso} = await import('../formulas/pasos.js'), {curso} = await import('../assets/app/datos/formu/indice.js'), {draw} = await import('../assets/app/figura.js');
+let bad = 0, n = [0, 0, 0, 0]; const err = (...a) => { bad++; console.log('ERROR', ...a); };
+// Una expresión en TeX a su valor. Las unidades valen su medida en radianes, así 54° = 60^g también se comprueba.
+const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x)};
+export function valor(t, v = {}) {
+  t = t.replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/\\left|\\right|\\[ ,;]/g, ' ');
+  const T = t.match(/«[^»]*»|\\[a-zA-Z]+|@\w|\d+(?:\.\d+)?|\S/g) || []; let i = 0;
+  const U = {'@d': G, '@g': C, '@p': G / 60, '@q': G / 3600, '@m': C / 100, '@s': C / 1e4}, val = x => { if (!(x in v)) throw new Error('letra sin valor: ' + x); return v[x]; };
+  const arg = () => { if (T[i] === '{') { i++; const r = suma(); i++; return r; } const x = T[i]; if (/^\d/.test(x)) { if (x.length > 1) T[i] = x.slice(1); else i++; return +x[0]; } return atomo(); };
+  const atomo = () => {
+    const x = T[i++]; let r; if (x === undefined) throw new Error('falta algo'); if (x === '{') { if (T[i] === '}') { i++; r = 1; } else { r = suma(); if (T[i++] !== '}') throw new Error('llave'); } } else if (x === '(') { r = suma(); if (T[i++] !== ')') throw new Error('paréntesis'); }
+    else if (/^\d/.test(x)) r = +x; else if (x === '\\frac') { const a = arg(); r = a / arg(); } else if (x === '\\sqrt') r = Math.sqrt(arg()); else if (FUN[x.slice(1)]) { let e = 1; if (T[i] === '^') { i++; e = arg(); } r = FUN[x.slice(1)](atomo()) ** e; } else if (NOM[x.slice(1)]) r = NOM[x.slice(1)]; else if (/^@/.test(x)) return U[x]; else r = val(x.replace(/[«»]/g, ''));
+    for (;;) { if (T[i] === '^') { i++; r **= arg(); } else if (/^@/.test(T[i])) r *= U[T[i++]]; else return r; }
+  };
+  const prod = () => { let r = 1, neg = false; while (T[i] === '-') { i++; neg = !neg; } r = atomo(); for (;;) { const x = T[i]; if (x === '\\cdot') { i++; r *= atomo(); } else if (x === '\\div') { i++; r /= atomo(); } else if (x === undefined || /^[+\-})]$/.test(x)) return neg ? -r : r; else r *= atomo(); } };
+  const suma = () => { let r = prod(); while (T[i] === '+' || T[i] === '-') r = T[i++] === '+' ? r + prod() : r - prod(); return r; };
+  const r = suma(); if (i < T.length) throw new Error('sobra ' + T[i]); return r;
+}
+const iguales = (t, v, at) => t.split('\\qquad').forEach(q => { const l = q.split('='); if (l.length < 2) return; let x; try { x = l.map(p => valor(p, v)); } catch (e) { return err(at, e.message, q); } n[1] += x.length - 1; if (x.some(y => !(Math.abs(y - x[0]) <= 1e-9 * Math.max(1, Math.abs(x[0]))))) err(at, 'no es igual', q, x); });
+// la prueba se prueba: si acepta algo falso, no sirve
+for (const [t, ok] of [['\\frac{54}9=6', 1], ['\\frac{54}9=7', 0], ['54^\\circ=60^{g}', 1], ["1^\\circ=50'", 0], ['2\\sen(30^\\circ)=1', 1]]) { const [a, b] = t.split('=').map(x => valor(x)); if (Math.abs(a - b) < 1e-9 !== !!ok) err('comprobador', t); }
+const usa = new Set, cursos = {};
+for (const me of HAY) {
+  const [k, id] = me.split('/'), {texto, figs} = await import(`../formulas/pasos/${me}.js`), l = leer(texto), c = cursos[k] ||= await curso(k), x = c.l.find(x => x.id === id);
+  if (l.length !== x.f.length || figs.length !== l.length) err(me, 'faltan demostraciones', l.length, figs.length, 'de', x.f.length); if (/[–—]/.test(texto)) err(me, 'raya');
+  x.f.forEach((f, j) => {
+    const d = l[j], at = `${me} ${j}`; if (!d) return err(at, 'sin demostración'); n[0]++; n[2] += d.s.length; const v = Object.fromEntries(Object.entries(d.n).map(([a, b]) => [a, new Function('pi', 'return ' + b)(Math.PI)]));
+    iguales(f[1], v, at + ' fórmula'); d.s.forEach(([t, ...e], i) => { if (!/[.:]$/.test(t)) err(at, 'paso sin cerrar', t); if (/\d\.\d/.test(t)) err(at, 'punto decimal', t); e.forEach(q => iguales(q, v, `${at} paso ${i + 1}`)); for (const [, a] of t.matchAll(/\]\((\w+)\)/g)) TEMAS[a] ? usa.add(a) : err(at, 'tema que no existe', a); });
+    const h = paso(d, f, j); if (/katex-error|undefined/.test(h)) err(at, 'no compila', h.match(/title="([^"]*)"/)?.[1]);
+    const F = figs[j], altos = new Set; if (F.pasos.length !== d.s.length) err(at, 'dibujos', F.pasos.length, 'pasos', d.s.length); for (let p = 1; p <= d.s.length; p++) for (let u = 0; u <= 1; u += 1 / 24) { try { const s = draw(F(p, u), 99, at); n[3]++; if (/NaN|undefined|Infinity/.test(s)) err(at, 'dibujo roto', p, u); altos.add(draw(F(p, u), -1)); } catch (e) { err(at, 'dibujo', p, u, e.message); break; } } if (altos.size > 1) err(at, 'cambia de alto', ...altos);
+  });
+}
+for (const [k, {a, s}] of Object.entries(TEMAS)) { if (!usa.has(k)) err('tema sin usar', k); if (a) { const [q, id, f] = a.split('/'); if (!(cursos[q] ||= await curso(q)).l.find(x => x.id === id)?.f[f.slice(1)]) err('tema', k, 'no lleva a ninguna fórmula'); } if (s.some(t => t.split('$').length % 2 === 0)) err('tema', k, '$'); }
+const pz = readFileSync(new URL('../formulas/formulas.js', import.meta.url), 'utf8').match(/piezas\.js\?v=\d+/)[0]; if (!readFileSync(new URL('../formulas/pasos.js', import.meta.url), 'utf8').includes(pz)) err('pasos.js y formulas.js piden otra versión de piezas.js');
+console.log(`${n[0]} demostraciones, ${n[2]} pasos, ${n[1]} igualdades comprobadas con números, ${n[3]} cuadros; ${bad} errores`); process.exitCode = bad ? 1 : 0;
