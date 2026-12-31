@@ -3,15 +3,11 @@
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
 import {EXAMS, worth, round2, grade, nota, searchText, deskText, norm} from '/simulacrosuni/exams.js?v=20261224-sx62';
+import {VERSION, LETTERS, num, esc, cache, loadTest, addScript, ensureKatex, ensureChem, typeset, fitMath, fitOptions, fitFigures, questionHTML} from '/simulacrosuni/pregunta.js?v=20261230-sx65';
+import {tablero} from '/simulacrosuni/tablero.js?v=20261230-sx65';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
-const VERSION = '20261230-sx64';
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
-const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
-const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
-const ALPHA = ['a', 'b', 'c', 'd', 'e', 'f'];
-
 const root = document.getElementById('sx');
 const $ = (s, el = root) => el.querySelector(s);
 const $$ = (s, el = root) => [...el.querySelectorAll(s)];
@@ -28,11 +24,6 @@ function dropRecord(e, t) { if (db[e.id]) delete db[e.id][t.id]; save(); }
 addEventListener('storage', ev => { if (ev.key !== STORE) return; db = readStore(); if (current && record(current.e, current.t) && !record(current.e, current.t).end) paintNav(); else route(); });
 
 // ─── Formato ───
-const num = (v, d = 2) => {
-  const r = Math.round(v * 10 ** d) / 10 ** d;
-  const [i, f] = Math.abs(r).toFixed(d).split('.');
-  return (r < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f && +f ? ',' + f.replace(/0+$/, '') : '');
-};
 const pad = n => String(n).padStart(2, '0');
 const dur = t => t.minutes * 60000;
 function clock(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`; }
@@ -41,83 +32,8 @@ const hours = t => t.minutes % 60 ? span(dur(t)) : `${t.minutes / 60} h`;
 const when = ts => new Date(ts).toLocaleString('es-PE', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
 const remaining = (t, r) => r.start + dur(t) - Date.now();
 const nameOf = (e, t) => e.tests.length > 1 ? `${t.name} · ${e.short}` : e.title;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 
 // ─── Recursos ───
-// «a<b» dentro de una fórmula no es una etiqueta: sin escapar el <, el navegador borra el resto del texto.
-const safeMath = v => typeof v === 'string' ? v.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, m => m.replace(/</g, '&lt;')) : Array.isArray(v) ? v.map(safeMath) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, safeMath(x)])) : v;
-const cache = new Map();
-function loadTest(e, t) {
-  const k = e.id + '/' + t.id;
-  if (!cache.has(k)) cache.set(k, import(`${e.data}${t.id}.js?v=${VERSION}`).then(m => {
-    const d = m.default;
-    d.answers = [...atob(d.key)].reverse();
-    d.questions = d.questions.map(safeMath);
-    d.sectionOf = i => d.sections.find(s => i + 1 >= s[1] && i + 1 <= s[2]);
-    return d;
-  }));
-  return cache.get(k);
-}
-function addScript(src) { return new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.append(s); }); }
-let katexReady;
-function ensureKatex() {
-  if (!katexReady) {
-    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = KATEX + 'katex.min.css'; document.head.append(css);
-    katexReady = addScript(KATEX + 'katex.min.js').then(() => addScript(KATEX + 'contrib/auto-render.min.js')).catch(() => null);
-  }
-  return katexReady;
-}
-// Química: las fórmulas \ce{…} necesitan la extensión mhchem; solo se carga en las pruebas que la usan.
-let chemReady;
-function ensureChem(d) {
-  if (!d.questions.some(q => (q.q + (q.o || []).join('')).includes('\\ce{'))) return null;
-  return chemReady ||= ensureKatex().then(() => window.katex && addScript(KATEX + 'contrib/mhchem.min.js')).catch(() => null);
-}
-function typeset(el) {
-  if (!window.renderMathInElement) return;
-  window.renderMathInElement(el, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}], macros: {'\\sen': '\\operatorname{sen}'}, throwOnError: false});
-  // La coma o el punto tras una fórmula no deben quedar solos al inicio de la línea siguiente.
-  for (const k of el.querySelectorAll('.katex')) {
-    if (k.closest('.katex-display')) continue;
-    const host = k.parentElement.tagName === 'SPAN' && !k.parentElement.className && k.parentElement.childNodes.length === 1 ? k.parentElement : k;
-    const next = host.nextSibling, punct = next?.nodeType === 3 && next.data.match(/^[,.;:)?!]+/)?.[0];
-    if (!punct) continue;
-    host.classList.add('sx-nobr'); host.append(punct); next.data = next.data.slice(punct.length);
-  }
-}
-// En la primera visita las fuentes de KaTeX llegan después de componer: se vuelve a medir cuando están listas.
-function fitWithFonts(fit) {
-  fit();
-  if (document.fonts.status === 'loading') document.fonts.ready.then(fit);
-}
-// Una fórmula en bloque más ancha que la pantalla se reduce hasta 66 % (unos 13 px); si aún no cabe, se desplaza (CSS).
-function fitMath(scope) {
-  fitWithFonts(() => {
-    for (const k of $$('.katex-display', scope)) {
-      k.style.fontSize = '';
-      if (k.scrollWidth > k.clientWidth) k.style.fontSize = Math.max(.66, k.clientWidth / k.scrollWidth * .99) + 'em';
-    }
-  });
-}
-// Las fórmulas de las alternativas no se parten (CSS). Si una no cabe en su columna, el grupo pasa a lista;
-// si ni así cabe, todo el grupo se reduce por igual (hasta 80 %); si aún falta, esa fórmula se parte donde KaTeX lo permite y, en último caso, se desplaza.
-function fitOptions(scope) { fitWithFonts(() => fitOptionsNow(scope)); }
-function fitOptionsNow(scope) {
-  const over = b => b.scrollWidth > b.clientWidth + 2;
-  for (const t of $$('.sx-otext', scope)) { t.style.fontSize = ''; t.classList.remove('sx-otext--wrap'); }
-  for (const box of $$('.sx-opts--cols', scope)) if ($$('.sx-opt', box).some(over)) box.classList.replace('sx-opts--cols', 'sx-opts--list');
-  for (const box of $$('.sx-opts', scope)) {
-    const opts = $$('.sx-opt', box).filter(b => $('.sx-otext', b));
-    const fit = b => { const t = $('.sx-otext', b); return (b.clientWidth - (b.scrollWidth - t.scrollWidth)) / t.scrollWidth; };
-    const k = Math.min(1, ...opts.filter(over).map(fit));
-    if (k < 1) for (const b of opts) {
-      const t = $('.sx-otext', b);
-      if (fit(b) < .8) t.classList.add('sx-otext--wrap');
-      t.style.fontSize = Math.max(.8, k) + 'em';
-    }
-    for (const b of $$('.sx-opt', box)) b.classList.toggle('is-wide', over(b));
-  }
-}
 const statsCache = new Map();
 function loadStats(t) {
   if (!t.stats) return Promise.resolve(null);
@@ -139,6 +55,7 @@ function settleExpired() {
 
 // ─── Portada ───
 const ICON = {
+  lapiz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 19.500 6 14.500 16 4.500l3.500 3.500-10 10z"/></svg>',
   play: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5v9l7-4.5z"/></svg>',
   arrow: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>',
   back: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5"/></svg>',
@@ -276,59 +193,6 @@ function home() {
 }
 
 // ─── Pregunta ───
-// Todas las figuras son SVG dibujados en los datos de cada prueba (svgs).
-function figure(d, e, id, extra = '') {
-  return d.svgs?.[id] ? `<figure class="sx-fig sx-fig--svg ${extra}">${d.svgs[id]}</figure>` : '';
-}
-// Encuadre: el viewBox de cada figura se ajusta a lo que realmente está dibujado (trazos y rótulos) con un
-// margen fijo, sin cambiar la escala; así ningún trazo queda cortado ni sobra espacio en blanco.
-function fitFigures(scope) {
-  const PAD = 7;
-  for (const svg of scope.querySelectorAll('.sx-fig--svg svg:not([data-fit])')) {
-    const vb = svg.viewBox.baseVal, b = svg.getBBox();
-    if (!vb || !vb.width || !b.width) continue;
-    // getBBox también cuenta trazos recortados fuera del encuadre: solo se recorta, nunca se agranda el viewBox.
-    const x0 = Math.max(b.x, vb.x), y0 = Math.max(b.y, vb.y);
-    const x1 = Math.min(b.x + b.width, vb.x + vb.width), y1 = Math.min(b.y + b.height, vb.y + vb.height);
-    if (x1 <= x0 || y1 <= y0) continue;
-    const w = parseFloat(getComputedStyle(svg).getPropertyValue('--w')) || 420, k = w / vb.width;
-    const nw = x1 - x0 + 2 * PAD, nh = y1 - y0 + 2 * PAD;
-    // Figura pequeña: se amplía hasta 480 px de ancho o 220 px de alto, lo que llegue primero (en el celular la limita el 100 %).
-    const grow = Math.max(1, Math.min(480 / (nw * k), 220 / (nh * k)));
-    svg.setAttribute('viewBox', `${(x0 - PAD).toFixed(1)} ${(y0 - PAD).toFixed(1)} ${nw.toFixed(1)} ${nh.toFixed(1)}`);
-    svg.style.setProperty('--w', `${Math.round(nw * k * grow)}px`);
-    svg.dataset.fit = '';
-  }
-}
-const visible = html => html.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/\\[a-zA-Z]+/g, '').replace(/[{}\\()^_]/g, '').trim().length;
-const layoutOf = q => q.ofig ? 'letters' : q.cols === 1 ? 'list' : Math.max(...q.o.map(visible)) <= 16 ? 'cols' : 'list';
-function questionHTML(d, e, t, i, answer, review) {
-  const q = d.questions[i], s = d.sectionOf(i), key = d.answers[i], n = d.questions.length;
-  const items = q.items ? `<ol class="sx-items">${q.items.map((x, k) => `<li><span>${ROMAN[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
-  const list2 = q.list2 ? `<ol class="sx-items sx-items--alpha">${q.list2.map((x, k) => `<li><span>${ALPHA[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
-  const layout = layoutOf(q);
-  const opts = LETTERS.map((L, k) => {
-    const cls = ['sx-opt'];
-    if (answer === L) cls.push('is-picked');
-    if (review && !q.void && L === key) cls.push('is-key');
-    if (review && !q.void && answer === L && L !== key) cls.push('is-miss');
-    const body = layout === 'letters' ? '' : `<span class="sx-otext">${q.o[k]}</span>`;
-    return `<button type="button" class="${cls.join(' ')}" role="radio" aria-checked="${answer === L}" data-letter="${L}"${review ? ' disabled' : ''}><span class="sx-letter">${L}</span>${body}</button>`;
-  }).join('');
-  let verdict = '';
-  if (q.void) verdict = `<p class="sx-verdict is-void">${q.void}</p>`;
-  else if (review) {
-    const v = worth(t, i, d), pts = x => v && x ? ` · ${x > 0 ? '+' : ''}${num(x, 2)}` : '';
-    verdict = !answer ? `<p class="sx-verdict is-blank">Sin responder · Correcta: <b>${key}</b>${pts(v?.b)}</p>`
-      : answer === key ? `<p class="sx-verdict is-right">Correcta${pts(v?.c)}</p>`
-      : `<p class="sx-verdict is-wrong">Marcaste <b>${answer}</b> · Correcta: <b>${key}</b>${pts(v?.w)}</p>`;
-  }
-  return `<header class="sx-qhead"><span class="sx-qnum">${i + 1}<small>/${n}</small></span><span class="sx-subject">${s[0]}</span></header>
-    <div class="sx-stem">${q.q.replace(/\[\[(?:fig|svg):(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${list2}${q.after ? `<p class="sx-after">${q.after}</p>` : ''}
-    ${q.ofig ? figure(d, e, q.ofig, 'sx-fig--options') : ''}
-    <div class="sx-opts sx-opts--${layout}" role="radiogroup" aria-label="Alternativas de la pregunta ${i + 1}">${opts}</div>${review || q.void ? verdict : ''}`;
-}
-
 // ─── Confirmación ───
 function confirmBox({title, body, ok, cancel = 'Cancelar', danger = false}) {
   return new Promise(resolve => {
@@ -352,6 +216,8 @@ function confirmBox({title, body, ok, cancel = 'Cancelar', danger = false}) {
 
 // ─── Rendir ───
 let current = null; // {e, t, d}
+const enReto = () => { try { return !!JSON.parse(localStorage.getItem('universe_retos'))?.pend?.[location.hash.slice(1).split('/').slice(0, 2).join('/')]; } catch { return false; } };
+const T = tablero(() => !enReto()); // la pizarra de cada pregunta; queda guardada en este equipo
 function exam(e, t, d) {
   const r = record(e, t), n = d.questions.length;
   document.title = `${nameOf(e, t)} · UNIverse`;
@@ -376,6 +242,7 @@ function exam(e, t, d) {
     <nav class="sx-dock" aria-label="Moverse entre preguntas">
       <button type="button" class="sx-dockbtn" data-act="prev" aria-label="Anterior">${ICON.back}</button>
       <button type="button" class="sx-dockbtn sx-dockmid" data-act="navopen" aria-expanded="false">${ICON.grid}<span data-dockcount></span></button>
+      <button type="button" class="sx-dockbtn" data-act="tablero" aria-label="Pizarra">${ICON.lapiz}</button>
       <button type="button" class="sx-dockbtn" data-act="flag" aria-pressed="false" aria-label="Marcar para revisar">${ICON.flag}</button>
       <button type="button" class="sx-dockbtn sx-docknext" data-act="next">Siguiente ${ICON.arrow}</button>
     </nav>`;
@@ -391,7 +258,7 @@ function showQuestion(i, focus = true) {
     `<footer class="sx-qfoot"><button type="button" class="sx-link" data-act="clear"${r.answers[i] ? '' : ' hidden'}>Borrar respuesta</button></footer>`;
   typeset(card); fitMath(card); fitOptions(card); fitFigures(card);
   if (!reduced.matches && focus) card.animate([{opacity: 0, transform: `translateX(${dir * 10}px)`}, {opacity: 1, transform: 'none'}], {duration: 200, easing: 'cubic-bezier(.23,1,.32,1)'});
-  paintNav();
+  paintNav(); T.sigue(`${e.id}/${t.id}:${i}`, card);
   if (focus) { card.focus({preventScroll: true}); if (card.getBoundingClientRect().top < 0) scrollTo({top: scrollY + card.getBoundingClientRect().top - 84, behavior: reduced.matches ? 'auto' : 'smooth'}); }
 }
 function paintNav() {
@@ -437,6 +304,7 @@ async function results(e, t, d) {
   const stateOf = i => d.questions[i].void ? 'void' : !r.answers[i] ? 'blank' : r.answers[i] === d.answers[i] ? 'right' : 'wrong';
   const label = {right: 'correcta', wrong: 'incorrecta', blank: 'en blanco', void: 'anulada'};
   const sc = t.scoring, max = outOf(t, g);
+  let reto = ''; try { reto = JSON.parse(localStorage.getItem('universe_retos'))?.pend?.[`${e.id}/${t.id}`] || ''; } catch {}
   const pct = Math.max(0, Math.min(100, g.score / max * 100));
   root.innerHTML = `<a class="sx-back" href="#">${ICON.back}Simulacros</a>
     <section class="sx-score">
@@ -455,7 +323,8 @@ async function results(e, t, d) {
       <div class="sx-map">${d.questions.map((_, i) => `<button type="button" class="is-${stateOf(i)}" data-jump="${i}" aria-label="Pregunta ${i + 1}: ${label[stateOf(i)]}">${i + 1}</button>`).join('')}</div>
       <div class="sx-list">${d.questions.map((_, i) => `<article class="sx-card sx-card--review is-${stateOf(i)}" id="sx-q${i + 1}" data-state="${stateOf(i)}">${questionHTML(d, e, t, i, r.answers[i], true)}</article>`).join('')}</div>
     </section>
-    <div class="sx-again"><a class="sx-btn sx-btn--primary" href="#">Volver a los simulacros</a><button type="button" class="sx-btn" data-act="retake" data-exam="${e.id}" data-test="${t.id}">Volver a rendir</button></div>`;
+    <div class="sx-again"><a class="sx-btn sx-btn--primary" href="#">Volver a los simulacros</a><button type="button" class="sx-btn" data-act="retake" data-exam="${e.id}" data-test="${t.id}">Volver a rendir</button><a class="sx-btn" href="/simulacrosuni/retos/?s=${e.id}/${t.id}">Retar con este simulacro</a>${reto ? `<a class="sx-btn" href="/simulacrosuni/retos/?c=${reto}">Enviar mi resultado al reto</a>` : ''}</div>`;
+  T.hechas(`${e.id}/${t.id}:`).then(l => { for (const i of l) $(`#sx-q${i + 1}`)?.insertAdjacentHTML('beforeend', `<p class="sx-qfoot"><button type="button" class="sx-link" data-act="verpizarra" data-k="${e.id}/${t.id}:${i}">Ver mi pizarra</button></p>`); });
   // Por partes: componer las fórmulas de 100 preguntas de una vez congelaba la página.
   (async () => {
     let t0 = performance.now();
@@ -634,7 +503,7 @@ async function route() {
   settleExpired();
   const [eid, tid] = location.hash.slice(1).split('/');
   const e = EXAMS.find(x => x.id === eid), t = e?.tests.find(x => x.id === tid), r = t && record(e, t);
-  current = null; root.onclick = null;
+  current = null; root.onclick = null; T.cierra();
   document.documentElement.classList.remove('sx-lock');
   if (eid === Desk.GROUP.id) {
     const x = Desk.FINALS.find(f => f.id === tid);
@@ -719,11 +588,12 @@ root.addEventListener('click', async ev => {
     const mode = ok === 'public' || ok === 'anon' ? ok : undefined;
     if (mode) try { localStorage.setItem(MODE, mode); } catch {}
     setRecord(e, t, {start: Date.now(), answers: {}, flags: [], cur: 0, mode});
-    location.hash = `${e.id}/${t.id}`;
+    // Si se llegó con el enlace directo a esta prueba, la dirección no cambia y no hay hashchange.
+    if (location.hash === `#${e.id}/${t.id}`) route(); else location.hash = `${e.id}/${t.id}`;
   } else if (act === 'retake') {
     const ok = await confirmBox({title: '¿Volver a rendir?', body: 'Se borran tus respuestas y tu resultado de esta prueba.', ok: 'Borrar y volver', danger: true});
     if (!ok) return;
-    dropRecord(e, t);
+    dropRecord(e, t); T.borra(`${e.id}/${t.id}:`);
     location.hash = '';
     route();
   } else if (act === 'leave') {
@@ -742,13 +612,15 @@ root.addEventListener('click', async ev => {
     const r = record(current.e, current.t), f = new Set(r.flags || []);
     f.has(r.cur) ? f.delete(r.cur) : f.add(r.cur);
     r.flags = [...f]; setRecord(current.e, current.t, r); paintNav();
-  } else if (act === 'navopen') toggleNav();
+  } else if (act === 'tablero' && current) T.abre();
+  else if (act === 'verpizarra') T.abre(el.dataset.k, el.closest('.sx-card'), true);
+  else if (act === 'navopen') toggleNav();
   else if (act === 'navclose') toggleNav(false);
   else if (act === 'reload') location.reload();
 });
 // Teclado: A–E (o 1–5) marcan, ← → cambian de pregunta, Esc cierra la lista.
 document.addEventListener('keydown', ev => {
-  if (!current || ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector('dialog[open]')) return;
+  if (!current || ev.ctrlKey || ev.metaKey || ev.altKey || document.querySelector('dialog[open]') || ev.target.closest('.pz')) return;
   if (ev.target.closest('input,textarea,select,[contenteditable]')) return;
   const r = record(current.e, current.t); if (!r || r.end) return;
   const k = ev.key.toUpperCase(), idx = LETTERS.indexOf(k) >= 0 ? LETTERS.indexOf(k) : '12345'.indexOf(ev.key);

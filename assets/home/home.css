@@ -283,6 +283,7 @@ html[data-theme="light"] .qz-o .ok { --m: #0b7a45; } html[data-theme="light"] .q
 .chips a, .tabs button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 15px; white-space: nowrap; text-decoration: none; transition: border-color .16s ease, background-color .16s ease, color .16s ease, transform .14s var(--ease); }
 .chips a:active, .tabs button:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .chips a:hover, .tabs button:hover { border-color: rgba(var(--ink),.36); } }
+.t-par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; min-width: 0; } .t-par .t-past { padding-right: 18px; } .t-par .t-reto { background: var(--accent); color: var(--accent-ink); border-color: transparent; } .t-par .t-reto p { color: inherit; } @media (max-width: 380px) { .t-par .t-past { padding-left: 16px; padding-right: 12px; } .t-par h3 { font-size: 18px; } }
 .t-past { justify-content: flex-end; min-height: 150px; padding-right: 64px; background: var(--surface-2); }
 .t-past svg { position: absolute; right: 24px; top: 24px; width: 24px; height: 24px; transition: transform .2s var(--ease); }
 @media (hover: hover) and (pointer: fine) { .t-past:hover svg { transform: translate(3px, -3px); } }
