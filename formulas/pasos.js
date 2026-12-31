@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble', 'trigonometria/mitad'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble', 'trigonometria/mitad', 'trigonometria/triple'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -110,6 +110,14 @@ cosmitad :: Coseno de la mitad :: trigonometria/mitad/f1 :: Sale del coseno del 
 tanmitad :: Tangente de la mitad :: trigonometria/mitad/f3 :: No tiene raíz: $\tan\frac x2=\frac{\sen x}{1+\cos x}$. // También: $\tan\frac x2=\frac{1-\cos x}{\sen x}=\csc x-\cot x$.
 cotmitad :: Cotangente de la mitad :: trigonometria/mitad/f4 :: Es la tangente de la mitad volteada: $\cot\frac x2=\frac{1+\cos x}{\sen x}$. // Al separarla queda: $\cot\frac x2=\csc x+\cot x$.
 dostan :: Dos rectas que tocan a la circunferencia ::  :: Desde un punto de afuera salen dos rectas que tocan a la circunferencia, y miden lo mismo. // El dibujo es igual a los dos lados de la línea que va al centro. Por eso esa línea parte el ángulo por la mitad.
+sensen :: Producto de senos de una suma y una resta :: trigonometria/compuestos/f3 :: Al multiplicarlos queda una resta de cuadrados: $\sen(\alpha+\beta)\sen(\alpha-\beta)=\sen^2\alpha-\sen^2\beta$.
+coscos :: Producto de cosenos de una suma y una resta :: trigonometria/compuestos/f4 :: Al multiplicarlos queda una resta de cuadrados: $\cos(\alpha+\beta)\cos(\alpha-\beta)=\cos^2\alpha-\sen^2\beta$.
+sentriple :: Seno del triple :: trigonometria/triple/f0 :: Sale de sumar $2x$ y $x$: $\sen3x=3\sen x-4\sen^3x$.
+costriple :: Coseno del triple :: trigonometria/triple/f1 :: Sale de sumar $2x$ y $x$: $\cos3x=4\cos^3x-3\cos x$.
+tantriple :: Tangente del triple :: trigonometria/triple/f2 :: Con $t=\tan x$ es: $\tan3x=\frac{3t-t^3}{1-3t^2}$.
+factriple :: El triple como producto :: trigonometria/triple/f3 :: Para el seno: $\sen3x=\sen x(2\cos2x+1)$. // Para el coseno: $\cos3x=\cos x(2\cos2x-1)$.
+prodsen3 :: Tres senos que dan el triple :: trigonometria/triple/f4 :: Se multiplican así: $4\sen x\sen(60^\circ-x)\sen(60^\circ+x)=\sen3x$.
+prodcos3 :: Tres cosenos que dan el triple :: trigonometria/triple/f5 :: Se multiplican así: $4\cos x\cos(60^\circ-x)\cos(60^\circ+x)=\cos3x$.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;

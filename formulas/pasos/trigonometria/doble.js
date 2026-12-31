@@ -1,7 +1,7 @@
 // Ángulo doble, paso a paso. El formato está en formulas/pasos.js
 import {pol} from '../../../assets/app/figura.js';
 import {viva, tr} from '../viva.js?v=2';
-import {esquina, ESQ, R, sen, cos, tan, txt} from './esquina.js';
+import {esquina, ESQ, R, sen, cos, tan, txt} from './esquina.js?v=2';
 export const texto = String.raw`
 d: 0 :: El seno del doble sale de medir el área de un mismo triángulo de dos maneras:
 =: x=0.5; S=Math.sin(1)/2

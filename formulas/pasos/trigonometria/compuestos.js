@@ -1,7 +1,7 @@
 // Ángulos compuestos, paso a paso. El formato está en formulas/pasos.js
 import {pol} from '../../../assets/app/figura.js';
 import {viva, tr} from '../viva.js?v=2';
-import {esquina, ESQ, R, sen, cos, tan, txt} from './esquina.js';
+import {esquina, ESQ, R, sen, cos, tan, txt} from './esquina.js?v=2';
 export const texto = String.raw`
 d: 1 :: El coseno de una resta y el de una suma salen de medir una misma cuerda de dos maneras. Con suma arriba, el signo de la derecha es menos:
 =: \alpha=1.9; \beta=0.5; a_=0; PQ=2*Math.sin(0.7)
