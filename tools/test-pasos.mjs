@@ -7,7 +7,7 @@ let bad = 0, n = [0, 0, 0, 0]; const err = (...a) => { bad++; console.log('ERROR
 // Una expresión en TeX a su valor. Las unidades valen su medida en radianes, así 54° = 60^g también se comprueba.
 const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x)};
 export function valor(t, v = {}) {
-  t = t.replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/\\left|\\right|\\[ ,;]/g, ' ');
+  t = t.replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\?[a-zA-Z]+)_(\d)/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\left|\\right|\\[ ,;]/g, ' ');
   const T = t.match(/«[^»]*»|\\[a-zA-Z]+|@\w|\d+(?:\.\d+)?|\S/g) || []; let i = 0;
   const U = {'@d': G, '@g': C, '@p': G / 60, '@q': G / 3600, '@m': C / 100, '@s': C / 1e4}, val = x => { if (!(x in v)) throw new Error('letra sin valor: ' + x); return v[x]; };
   const arg = () => { if (T[i] === '{') { i++; const r = suma(); i++; return r; } const x = T[i]; if (/^\d/.test(x)) { if (x.length > 1) T[i] = x.slice(1); else i++; return +x[0]; } return atomo(); };

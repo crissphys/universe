@@ -4,7 +4,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -20,6 +20,15 @@ largo :: Longitud de la circunferencia ::  :: En toda circunferencia, el borde m
 reemplaza :: Reemplazar ::  :: Si dos expresiones valen lo mismo, una se puede poner en el lugar de la otra. // Sirve para que queden solo las letras que buscamos.
 divfrac :: Una fracción dividida entre un número ::  :: Media torta repartida entre $3$ da un sexto: $\frac12\div3=\frac1{2\cdot3}=\frac16$. // El número que divide pasa a multiplicar abajo: $\frac{\frac ab}{c}=\frac a{b\cdot c}$.
 factor :: Factor común ::  :: Si dos términos tienen la misma letra, se saca afuera: $10k-9k=(10-9)\,k$. // Es como contar: $10$ cajas menos $9$ cajas es $1$ caja.
+propor :: Cantidades proporcionales :: aritmetica/razones/f0 :: Dos cantidades son proporcionales si al duplicar una se duplica la otra, y al partirla a la mitad la otra también. // Entonces, la parte que tengo de una es igual a la parte que tengo de la otra.
+circulo :: Área del círculo ::  :: Partimos el círculo en muchas tajadas y las acomodamos una de cabeza y otra de pie. Se forma casi un rectángulo. // Su alto es el radio $R$ y su base es la mitad del borde, $\pi R$. // Entonces: $\pi R\cdot R=\pi R^2$.
+larco :: Longitud de arco :: trigonometria/arco/f0 :: Con el ángulo en radianes, el arco es el ángulo por el radio. // Se escribe: $L=\theta R$.
+sector :: Área del sector :: trigonometria/arco/f1 :: El sector es la misma parte del círculo que el ángulo es de la vuelta. // Se escribe: $A=\frac{\theta R^2}2$.
+ruedas :: Vueltas de una rueda :: trigonometria/arco/f4 :: En cada vuelta, el centro avanza una circunferencia de la rueda. // Si avanza $d$: $n=\frac d{2\pi r}$.
+difcuad :: Diferencia de cuadrados :: algebra/productos/f1 :: Multiplicamos una suma por su resta: $(R+r)(R-r)=R^2-Rr+rR-r^2$. // Los dos del medio se cancelan: $(R+r)(R-r)=R^2-r^2$. // Aquí la leemos al revés, para pasar de la resta al producto.
+reparte :: Repartir un producto ::  :: Lo de afuera multiplica a cada parte de adentro. // Por ejemplo: $\theta(R+r)=\theta R+\theta r$.
+resta2 :: Cuadrado de una resta :: algebra/productos/f0 :: Es multiplicar la resta por ella misma: $(n-1)(n-1)=n^2-n-n+1$. // Juntamos los dos del medio: $(n-1)^2=n^2-2n+1$.
+potencia :: Cuadrado de un producto ::  :: Elevar al cuadrado es multiplicar por sí mismo: $(2r)^2=2r\cdot2r$. // Juntamos los números y las letras: $2\cdot2\cdot r\cdot r=4r^2$.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = []; let d;

@@ -1,5 +1,6 @@
 // Sistemas de medida angular, paso a paso. El formato está en formulas/pasos.js
 import {pol} from '../../../assets/app/figura.js';
+import {viva, tr} from '../viva.js';
 export const texto = String.raw`
 d: 0 :: Un ángulo mide $S$ grados sexagesimales, $C$ grados centesimales y $R$ radianes. Entonces:
 =: S=54; C=60; R=3*pi/10; k=3/10; ángulo=3*pi/10; media vuelta=pi
@@ -105,9 +106,7 @@ v: k :: valor común de las razones
 1: Comprobamos con $54^\circ$ y $60^{g}$. Las tres cuentas dan $6$. :: \cb{60}-\ca{54}=\frac{\ca{54}}9=\frac{\cb{60}}{10}=6
 `;
 
-const O = [0, 0], A = [1, 0], P = pol(1, 54), PI = 180, seis = u => Math.min(6, Math.floor(u * 7)), tr = (u, a, b) => Math.max(0, Math.min(1, (u - a) / (b - a)));
-// f(n, u): escena del paso n en el instante u. pasos: qué escena toca en cada paso; si se repite, el dibujo sigue sin reiniciarse
-const viva = (pasos, f, caja, o = {}) => Object.assign((n, u) => ({box: caja, h: 230, ...o, ...f(pasos[n - 1], u)}), {viva: true, pasos, s: 4});
+const O = [0, 0], A = [1, 0], P = pol(1, 54), PI = 180, seis = u => Math.min(6, Math.floor(u * 7));
 const MEDIA = [-1.35, -.06, 1.35, 1.25], TODA = [-1.35, -1.3, 1.35, 1.3];
 const piso = `seg -1,0 A; dot O`, sect = (t, r = .42, c = '#a', n = '') => `sec O ${r} 0 ${t} ${c}; arc O ${r} 0 ${t} ${n && `"${n}"`} ${c}`, radio = t => `seg O ${pol(1, t)} #a`;
 const tajadas = (n, c = '!') => Array.from({length: Math.floor(n) + 1}, (_, i) => `seg O ${pol(1, 9 * i)} ${c}`).join('; ');
