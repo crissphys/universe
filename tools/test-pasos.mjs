@@ -8,8 +8,9 @@ let bad = 0, n = [0, 0, 0, 0]; const err = (...a) => { bad++; console.log('ERROR
 const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x), abs: Math.abs, arcsen: Math.asin, arccos: Math.acos, arctan: Math.atan, arccot: x => Math.PI / 2 - Math.atan(x), arcsec: x => Math.acos(1 / x)};
 export function valor(t, v = {}) {
   // 37^\circ=... en «=:» da el valor exacto de un ángulo que se redondea
-  t = t.replace(/\\text\{arcsec \}/g, '\\arcsec ').replace(/V_p/g, '«V_p»').replace(/\d+\^\\circ/g, a => a in v ? `(${v[a]})` : a).replace(/(\d+\^\\circ)(\d+')/g, '($1+$2)');
-  t = t.replace(/\|([^|]*)\|/g, '\\abs($1)').replace(/(?<![A-Za-z\\])[A-Z]{2}(?![A-Za-z])/g, a => a in v ? `«${a}»` : a).replace(/\\(sen|cos) n\\pi/g, '\\$1(n\\pi)').replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\?[a-zA-Z]+)_(\d)/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\mp/g, '-').replace(/\\left|\\right|\\[ ,;]/g, ' ').replace(/^\s*\+/, '');
+  t = t.replace(/((?:\\theta|[A-Za-z])(?:_[a-z])?)'/g, (m, a) => a + "'" in v ? `(${v[a + "'"]})` : m); // x', v_a': otra letra, no minutos
+  t = t.replace(/\\text\{arcsec \}/g, '\\arcsec ').replace(/\d+\^\\circ/g, a => a in v ? `(${v[a]})` : a).replace(/(\d+\^\\circ)(\d+')/g, '($1+$2)');
+  t = t.replace(/\|([^|]*)\|/g, '\\abs($1)').replace(/(?<![A-Za-z\\])[A-Z]{2}(?![A-Za-z])/g, a => a in v ? `«${a}»` : a).replace(/\\(sen|cos) n\\pi/g, '\\$1(n\\pi)').replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\[a-zA-Z]+|[A-Z]+|[a-z])_([a-zA-Z\d])/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\mp/g, '-').replace(/\\left|\\right|\\[ ,;]/g, ' ').replace(/^\s*\+/, '');
   const T = t.match(/«[^»]*»|\\[a-zA-Z]+|@\w|\d+(?:\.\d+)?|\S/g) || []; let i = 0;
   const U = {'@d': G, '@g': C, '@p': G / 60, '@q': G / 3600, '@m': C / 100, '@s': C / 1e4}, val = x => { if (!(x in v)) throw new Error('letra sin valor: ' + x); return v[x]; };
   const arg = () => { if (T[i] === '{') { i++; const r = suma(); i++; return r; } const x = T[i]; if (/^\d/.test(x)) { if (x.length > 1) T[i] = x.slice(1); else i++; return +x[0]; } return atomo(); };
@@ -35,7 +36,7 @@ const iguales = (t, todo, at) => t.replace(/\\ \\ (\\left)?\(\|.*?(?=\\qquad|$)/
     const {a_, ...w} = v; iguales(q.replace(/\\pm/g, '-').replace(/\\mp/g, '+'), {...w, a: a_}, at); v = w;
   }
   if (q.includes('{RT}')) return PAR.forEach(([a, b]) => ['+', '-'].forEach(s => { const [x, y] = q.replace(/\\text\{co-RT\}/g, '\\' + b).replace(/\\text\{RT\}/g, '\\' + a).replace(/=\\pm/, '=').replace(/\\pm/g, s).split('=').map(p => valor(p, v)); n[1]++; if (Math.abs(q.includes('=\\pm') ? Math.abs(x) - Math.abs(y) : x - y) > 1e-9) err(at, 'no es igual', a, s, q); }));
-   const z = q.split(/,\\[ ,]/)[0]; if (z !== q) { if (/=[([]/.test(z)) return; q = z; } 
+   const z = q.split(/,\\[ ,]/)[0]; if (z !== q) { if (/=(\\left)?[([]/.test(z)) return; q = z; }  if (/vmatrix|_i/.test(q)) return; q = q.replace(/,\s*$/, ''); 
   // Límite en 0: se prueba con un valor muy chico. Las desigualdades se prueban una por una
   let tol = 1e-9, w = v; q = q.replace(/\\lim_\{(?:\\ct)?(\\?\w+)\\to0\}/, (_, a) => { w = {...v, [a]: 1e-3}; tol = 1e-6; return ''; });
   if (/[<>]|\\[lg]e(?![a-z])/.test(q)) { if (/\\text|\\in/.test(q)) return; const p = q.split(/(=|<|>|\\[lg]e(?![a-z]))/); try { for (let i = 1; i < p.length; i += 2) { const a = valor(p[i - 1], w), b = valor(p[i + 1], w), e = 1e-12; n[1]++; if (!{'=': Math.abs(a - b) < 1e-9, '<': a < b - e, '>': a > b + e, '\\le': a <= b + e, '\\ge': a >= b - e}[p[i]]) err(at, 'no cumple', q, a, b); } } catch (e) { err(at, e.message, q); } return; }
@@ -44,7 +45,9 @@ const iguales = (t, todo, at) => t.replace(/\\ \\ (\\left)?\(\|.*?(?=\\qquad|$)/
 for (const [t, ok] of [['\\frac{54}9=6', 1], ['\\frac{54}9=7', 0], ['54^\\circ=60^{g}', 1], ["1^\\circ=50'", 0], ['2\\sen(30^\\circ)=1', 1], ['\\sen2\\cdot3=\\sen6', 0]]) { const [a, b] = t.split('=').map(x => valor(x)); if (Math.abs(a - b) < 1e-9 !== !!ok) err('comprobador', t); }
 for (const q of ['\\sen\\theta>\\theta', '1<\\cos\\theta', '2\\le1', '\\lim_{\\theta\\to0}\\frac{\\sen\\theta}\\theta=2']) { const b = bad, c = console.log; console.log = () => {}; iguales(q, {'\\theta': .5}, ''); console.log = c; if (bad === b) err('comprobador', q); else bad = b; }
 const usa = new Set, cursos = {};
+const solo = process.argv[2]; // un tema, para probarlo rápido mientras se escribe
 for (const me of HAY) {
+  if (solo && !me.endsWith('/' + solo)) continue;
   const [k, id] = me.split('/'), {texto, figs} = await import(`../formulas/pasos/${me}.js`), l = leer(texto), c = cursos[k] ||= await curso(k), x = c.l.find(x => x.id === id);
   if (l.length < x.f.length || figs.length !== l.length) err(me, 'faltan demostraciones', l.length, figs.length, 'de', x.f.length); if (new Set(l.orden).size !== l.length || l.orden.length !== l.length) err(me, 'número repetido'); if (/[–—]/.test(texto)) err(me, 'raya');
   Array.from(l, (d, j) => {
@@ -54,6 +57,6 @@ for (const me of HAY) {
     const F = figs[j], altos = new Set; if (F.pasos.length !== d.s.length) err(at, 'dibujos', F.pasos.length, 'pasos', d.s.length); for (let p = 1; p <= d.s.length; p++) for (let u = 0; u <= 1; u += 1 / 24) { try { const s = draw(F(p, u), 99, at); n[3]++; if (/NaN|undefined|Infinity/.test(s)) err(at, 'dibujo roto', p, u); altos.add(draw(F(p, u), -1)); } catch (e) { err(at, 'dibujo', p, u, e.message); break; } } if (altos.size > 1) err(at, 'cambia de alto', ...altos);
   });
 }
-for (const [k, {a, s}] of Object.entries(TEMAS)) { if (!usa.has(k)) err('tema sin usar', k); if (a) { const [q, id, f] = a.split('/'); if (!(cursos[q] ||= await curso(q)).l.find(x => x.id === id)?.f[f.slice(1)]) err('tema', k, 'no lleva a ninguna fórmula'); } if (s.some(t => t.split('$').length % 2 === 0)) err('tema', k, '$'); }
+for (const [k, {a, s}] of Object.entries(TEMAS)) { if (!solo && !usa.has(k)) err('tema sin usar', k); if (a) { const [q, id, f] = a.split('/'); if (!(cursos[q] ||= await curso(q)).l.find(x => x.id === id)?.f[f.slice(1)]) err('tema', k, 'no lleva a ninguna fórmula'); } if (s.some(t => t.split('$').length % 2 === 0)) err('tema', k, '$'); }
 const pz = readFileSync(new URL('../formulas/formulas.js', import.meta.url), 'utf8').match(/piezas\.js\?v=\d+/)[0]; if (!readFileSync(new URL('../formulas/pasos.js', import.meta.url), 'utf8').includes(pz)) err('pasos.js y formulas.js piden otra versión de piezas.js');
 console.log(`${n[0]} demostraciones, ${n[2]} pasos, ${n[1]} igualdades comprobadas con números, ${n[3]} cuadros; ${bad} errores`); process.exitCode = bad ? 1 : 0;

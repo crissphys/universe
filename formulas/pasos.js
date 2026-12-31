@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble', 'trigonometria/mitad', 'trigonometria/triple', 'trigonometria/transformaciones', 'trigonometria/identidades-triangulo', 'trigonometria/funciones', 'trigonometria/inversas', 'trigonometria/ecuaciones'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble', 'trigonometria/mitad', 'trigonometria/triple', 'trigonometria/transformaciones', 'trigonometria/identidades-triangulo', 'trigonometria/funciones', 'trigonometria/inversas', 'trigonometria/ecuaciones', 'trigonometria/senos', 'trigonometria/cosenos', 'trigonometria/radios', 'trigonometria/puntos', 'trigonometria/recta', 'trigonometria/circunferencia-a', 'trigonometria/parabola', 'trigonometria/elipse', 'trigonometria/hiperbola', 'trigonometria/transformacion'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -140,6 +140,50 @@ senarccos :: Seno y coseno de la otra inversa :: trigonometria/inversas/f6 :: Sa
 solsen :: Solución con seno :: trigonometria/ecuaciones/f0 :: Si $\sen x=N$, llamamos $V_p$ a $\arcsen N$. // Todas las soluciones son $x=n\pi+(-1)^nV_p$, con $n$ entero.
 solcos :: Solución con coseno :: trigonometria/ecuaciones/f1 :: Si $\cos x=N$, llamamos $V_p$ a $\arccos N$. // Todas las soluciones son $x=2n\pi\pm V_p$, con $n$ entero.
 soltan :: Solución con tangente :: trigonometria/ecuaciones/f2 :: Si $\tan x=N$, llamamos $V_p$ a $\arctan N$. // Todas las soluciones son $x=n\pi+V_p$, con $n$ entero.
+teosenos :: Teorema de senos :: trigonometria/senos/f0 :: En todo triángulo, cada lado entre el seno del ángulo del frente da lo mismo: $\frac a{\sen A}=\frac b{\sen B}=\frac c{\sen C}$. // Ese valor es el diámetro de la circunferencia que pasa por los tres vértices, $2R$.
+sumasen3 :: Suma de los tres senos :: trigonometria/identidades-triangulo/f0 :: En todo triángulo: $\sen A+\sen B+\sen C=4\cos\frac A2\cos\frac B2\cos\frac C2$.
+sumasenm :: Dos senos menos el tercero :: trigonometria/identidades-triangulo/f9 :: En todo triángulo: $\sen B+\sen C-\sen A=4\cos\frac A2\sen\frac B2\sen\frac C2$.
+teocos :: Teorema de cosenos :: trigonometria/cosenos/f0 :: Con dos lados y el ángulo que forman sale el tercero: $a^2=b^2+c^2-2bc\cos A$. // Es Pitágoras con una corrección. Si $A=90^\circ$, la corrección es $0$.
+cosconlados :: Coseno con los tres lados :: trigonometria/cosenos/f1 :: Es el teorema de cosenos, despejado: $\cos A=\frac{b^2+c^2-a^2}{2bc}$. // El lado que se resta es el que está al frente del ángulo.
+mitlados :: Seno y coseno de medio ángulo con los lados :: trigonometria/cosenos/f5 :: Con $p$ la mitad del perímetro: $\sen\frac A2=\sqrt{\frac{(p-b)(p-c)}{bc}}$. // Y el coseno: $\cos\frac A2=\sqrt{\frac{p(p-a)}{bc}}$.
+cotlados :: Cotangente con los lados y el área :: trigonometria/cosenos/f9 :: Con $S$ el área del triángulo: $\cot A=\frac{b^2+c^2-a^2}{4S}$.
+areados :: Área con dos lados y su ángulo :: trigonometria/radios/f0 :: Si la base es $c$, la altura es $b\sen A$. // Base por altura entre dos: $S=\frac{bc\sen A}2$.
+heron :: Fórmula de Herón :: trigonometria/radios/f1 :: Con los tres lados y la mitad del perímetro, $p$, sale el área: $S=\sqrt{p(p-a)(p-b)(p-c)}$. // Al cuadrado: $S^2=p(p-a)(p-b)(p-c)$.
+arearad :: Área con los radios :: trigonometria/radios/f2 :: Con la circunferencia que pasa por los vértices: $S=\frac{abc}{4R}$. // Con la que toca a los lados por dentro: $S=p\,r$. // Con la que toca al lado $a$ por fuera: $S=(p-a)\,r_a$.
+pmena :: El pedazo que sale de un vértice :: trigonometria/senos/f4 :: Desde $A$ hasta donde la circunferencia de adentro toca al lado hay $p-a$. // Con los ángulos: $p-a=4R\cos\frac A2\sen\frac B2\sen\frac C2$.
+pconr :: Semiperímetro con los ángulos :: trigonometria/senos/f2 :: La mitad del perímetro es: $p=4R\cos\frac A2\cos\frac B2\cos\frac C2$.
+radiosang :: Radios con los ángulos :: trigonometria/radios/f5 :: El de adentro: $r=(p-a)\tan\frac A2=4R\sen\frac A2\sen\frac B2\sen\frac C2$. // El de afuera, frente a $A$: $r_a=4R\sen\frac A2\cos\frac B2\cos\frac C2$. // En los otros, el seno le toca al ángulo del frente.
+cossuplem :: Coseno de lo que falta para 180° :: trigonometria/reduccion/f2 :: Los dos puntos están a la misma altura, uno a cada lado. // El avance cambia de signo: $\cos(180^\circ-\alpha)=-\cos\alpha$.
+pmedio :: Punto medio :: trigonometria/puntos/f1 :: Es el promedio de los dos extremos. // La primera coordenada: $\frac{x_1+x_2}2$. La segunda: $\frac{y_1+y_2}2$.
+divraz :: División en una razón :: trigonometria/puntos/f2 :: Si $P$ está entre $A$ y $B$ con $\frac{AP}{PB}=\frac mn$: $x=\frac{n\,x_1+m\,x_2}{m+n}$. // Los números van cruzados: el extremo más cercano pesa más.
+areadet :: Área con coordenadas :: trigonometria/puntos/f4 :: Si un vértice es el origen, el área es la mitad de $x_1y_2-x_2y_1$. // Es multiplicar en cruz las coordenadas de los otros dos y restar.
+pendiente :: Pendiente :: trigonometria/recta/f0 :: Dice cuánto sube una recta por cada paso que avanza: $m=\frac{y_2-y_1}{x_2-x_1}$. // Es la tangente del ángulo que forma con el eje $x$.
+distan :: Distancia entre dos puntos :: trigonometria/puntos/f0 :: El avance es la resta de las $x$ y la subida es la resta de las $y$. // Con Pitágoras: $AB=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$.
+puntopend :: Recta con punto y pendiente :: trigonometria/recta/f1 :: Si la recta pasa por $(x_1,y_1)$ con pendiente $m$: $y-y_1=m(x-x_1)$.
+pendord :: Recta con pendiente y ordenada :: trigonometria/recta/f2 :: Si corta al eje $y$ a la altura $b$ y su pendiente es $m$: $y=mx+b$.
+pendgen :: Pendiente en la ecuación general :: trigonometria/recta/f4 :: Al dejar sola la $y$ en $Ax+By+C=0$ queda: $y=-\frac ABx-\frac CB$. // La pendiente es $-\frac AB$.
+distrecta :: Distancia de un punto a una recta :: trigonometria/recta/f7 :: Se pone el punto en la ecuación y se divide entre la raíz: $d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}$.
+perpenrec :: Rectas perpendiculares :: trigonometria/recta/f6 :: Sus pendientes, multiplicadas, dan $-1$: $m_1m_2=-1$.
+circord :: Ecuación ordinaria :: trigonometria/circunferencia-a/f0 :: Todo punto de la circunferencia está a la distancia $r$ del centro $(h,k)$: $(x-h)^2+(y-k)^2=r^2$.
+circcan :: Circunferencia con centro en el origen :: trigonometria/circunferencia-a/f1 :: El avance y la subida son las coordenadas del punto: $x^2+y^2=r^2$.
+circgen :: Ecuación general de la circunferencia :: trigonometria/circunferencia-a/f2 :: Al desarrollar los cuadrados queda: $x^2+y^2+Dx+Ey+F=0$. // Los números salen del centro y del radio: $D=-2h$, $E=-2k$ y $F=h^2+k^2-r^2$.
+parabv :: Parábola :: trigonometria/parabola/f0 :: Cada punto está igual de lejos del foco que de la directriz. // Con eje vertical: $(x-h)^2=4p(y-k)$.
+radiofocal :: Radio focal :: trigonometria/parabola/f5 :: En $x^2=4py$, la distancia de un punto al foco es su altura más $p$: $y_1+p$.
+tancirc :: Tangente a la circunferencia :: trigonometria/circunferencia-a/f4 :: En el punto $(x_1,y_1)$ de $x^2+y^2=r^2$, la tangente es: $x_1x+y_1y=r^2$.
+tancircm :: Tangentes a la circunferencia con pendiente :: trigonometria/circunferencia-a/f7 :: Las rectas de pendiente $m$ que tocan a $x^2+y^2=r^2$ son: $y=mx\pm r\sqrt{1+m^2}$.
+hilo :: Suma de distancias a los focos :: trigonometria/elipse/f3 :: En todo punto de la elipse, las distancias a los dos focos suman lo mismo: $PF_1+PF_2=2a$. // Es el largo del hilo con el que se dibuja.
+relelip :: Relación en la elipse :: trigonometria/elipse/f2 :: En la punta de arriba se forma un triángulo rectángulo: $a^2=b^2+c^2$. // Despejando: $b^2=a^2-c^2$.
+elipec :: Ecuación de la elipse :: trigonometria/elipse/f0 :: Medida desde el centro, con los focos en horizontal: $\frac{u^2}{a^2}+\frac{v^2}{b^2}=1$. // Con centro $(h,k)$: $u=x-h$ y $v=y-k$.
+exc :: Excentricidad :: trigonometria/elipse/f4 :: Es la distancia del centro al foco entre la distancia del centro a la punta: $e=\frac ca$.
+radfocelip :: Radios focales de la elipse :: trigonometria/elipse/f8 :: Con el centro en el origen: $PF_1=a+ex$ y $PF_2=a-ex$.
+aplasta :: La elipse es un círculo aplastado :: trigonometria/elipse/f7 :: Si en un círculo de radio $a$ todas las alturas se multiplican por $\frac ba$, sale la elipse. // Al revés, multiplicar las alturas por $\frac ab$ la vuelve un círculo.
+hipdif :: Diferencia de distancias a los focos :: trigonometria/hiperbola/f3 :: En todo punto de la hipérbola, las distancias a los focos se diferencian en lo mismo: $|PF_1-PF_2|=2a$. // Los focos están más lejos del centro que las puntas: $c>a$.
+relhip :: Relación en la hipérbola :: trigonometria/hiperbola/f2 :: Aquí la mayor es $c$: $c^2=a^2+b^2$. // Despejando: $b^2=c^2-a^2$.
+hipec :: Ecuación de la hipérbola :: trigonometria/hiperbola/f0 :: Medida desde el centro, con los focos en horizontal: $\frac{u^2}{a^2}-\frac{v^2}{b^2}=1$. // La distancia larga sale $PF_1=a+\frac ca\,u$.
+asintota :: Asíntotas :: trigonometria/hiperbola/f4 :: Son las rectas a las que se pega la curva. Con el centro en el origen: $y=\pm\frac bax$.
+girox :: Giro de los ejes :: trigonometria/transformacion/f1 :: Con los ejes girados un ángulo $\theta$: $x=x'\cos\theta-y'\sen\theta$. // Y la altura: $y=x'\sen\theta+y'\cos\theta$.
+sinxy :: Ángulo que elimina el término xy :: trigonometria/transformacion/f3 :: Al girar, lo que acompaña a $x'y'$ es $B'=B\cos2\theta-(A-C)\sen2\theta$. // Es $0$ cuando $\cot2\theta=\frac{A-C}B$.
+invar :: Lo que no cambia al girar :: trigonometria/transformacion/f8 :: Aunque los ejes giren: $A'+C'=A+C$. // También: $B'^2-4A'C'=B^2-4AC$.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;
