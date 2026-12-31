@@ -187,6 +187,11 @@ inesen :: Seno mayor que un número :: trigonometria/inecuaciones-t/f0 :: Son lo
 senigual :: Senos iguales :: trigonometria/sistemas-t/f0 :: Dos ángulos con el mismo seno caen en el mismo punto o uno al frente del otro. // Entonces: $\alpha-\beta=2n\pi$ o $\alpha+\beta=(2n+1)\pi$.
 sumadif :: Suma y resta de dos ángulos :: trigonometria/sistemas-t/f4 :: Si sumamos $x+y$ con $x-y$ queda $2x$. Si los restamos queda $2y$. // Entonces: $x=\frac{s+d}2$ y $y=\frac{s-d}2$.
 exsecprod :: Exsecante con el verso :: trigonometria/auxiliares-t/f7 :: Al juntar la secante y el $1$ en una fracción, arriba queda el verso. // Entonces: $\text{exsec }x=\frac{1-\cos x}{\cos x}$.
+senocrece :: Dónde crece el seno :: trigonometria/funciones/f9 :: En la mitad derecha de la circunferencia, a mayor ángulo, mayor altura. // Entonces: si $-\frac\pi2\le a<b\le\frac\pi2$, $\sen a<\sen b$.
+coscrece :: Dónde decrece el coseno :: trigonometria/funciones/f10 :: De $0$ a $\pi$ el punto va hacia la izquierda y avanza cada vez menos. // Entonces: si $0\le a<b\le\pi$, $\cos a>\cos b$.
+arcosec :: Arcosecante y arcocosecante :: trigonometria/inversas/f14 :: Son las inversas de siempre, con el número volteado. // Entonces: $\text{arcsec }x=\arccos\frac1x$ y $\text{arccsc }x=\arcsen\frac1x$.
+arcsuma :: Arcoseno más arcocoseno :: trigonometria/inversas/f1 :: Son los dos ángulos agudos de un mismo triángulo rectángulo. // Entonces: $\arcsen x+\arccos x=\frac\pi2$.
+arcneg :: Inversas de un número negativo :: trigonometria/inversas/f3 :: El arcoseno cambia de signo. El arcocoseno se va al otro lado del eje $y$. // Entonces: $\arcsen(-x)=-\arcsen x$ y $\arccos(-x)=\pi-\arccos x$.
 rumbo :: Rumbo :: trigonometria/horizontales/f0 :: Un rumbo dice hacia dónde ir. La primera letra es norte o sur: hacia ahí se mira. // Luego se gira el ángulo hacia la segunda letra, que es este u oeste. // El ángulo va de $0^\circ$ a $90^\circ$.
 norteeste :: Cuánto al norte y cuánto al este :: trigonometria/horizontales/f0 :: El recorrido es la hipotenusa de un triángulo rectángulo. // Lo del norte está al lado del ángulo del rumbo: $d\cos\theta$. // Lo del este está al frente: $d\sen\theta$.
 entrerumbos :: Ángulo entre dos rumbos :: trigonometria/horizontales/f3 :: Los dos se miden desde la línea que va de norte a sur. // Si caen del mismo lado se restan. Si el norte queda en medio, se suman.

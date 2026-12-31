@@ -21,6 +21,22 @@ v: \theta :: ángulo de observación
 o: El ángulo de depresión se mide desde la horizontal hacia abajo, no desde la pared.
 
 ## Funciones
+# funciones
+t: Paridad y crecimiento :: Función :: Paridad :: Dónde crece
+-: $\sen x$ :: impar :: de $-\frac\pi2$ a $\frac\pi2$
+-: $\cos x$ :: par :: de $-\pi$ a $0$
+-: $\tan x$ :: impar :: en cada tramo
+-: $\cot x$ :: impar :: en ninguno, siempre decrece
+-: $\sec x$ :: par :: de $0$ a $\pi$, sin $\frac\pi2$
+-: $\csc x$ :: impar :: de $\frac\pi2$ a $\frac{3\pi}2$, sin $\pi$
+f: Función impar y función par :: \sen(-x)=-\sen x\qquad\cos(-x)=\cos x
+f: Dónde crece el seno :: \sen a<\sen b :: $-\frac\pi2\le a<b\le\frac\pi2$
+f: Dónde decrece el coseno :: \cos a>\cos b :: $0\le a<b\le\pi$
+f: La tangente crece :: \tan b-\tan a=\frac{\sen(b-a)}{\cos a\cos b} :: Es positivo si $-\frac\pi2<a<b<\frac\pi2$
+f: La cotangente decrece :: \cot a-\cot b=\frac{\sen(b-a)}{\sen a\sen b} :: Es positivo si $0<a<b<\pi$
+f: El seno no da saltos :: |\sen b-\sen a|\le|b-a| :: Para todo $a$ y $b$. Por eso es continua
+f: Periodo de una suma :: T=mT_1=nT_2 :: $m$ y $n$ son los menores enteros positivos que lo cumplen
+
 # auxiliares-t :: Verso, coverso y exsecante :: seno verso coseno verso versin vers cov exsec funciones trigonométricas auxiliares
 w: $x$ es cualquier ángulo. En la exsecante, $\cos x$ no puede ser $0$.
 f: Verso :: \text{vers }x=1-\cos x :: También se llama seno verso
@@ -37,6 +53,16 @@ f: Periodo :: T=2\pi :: Para las tres
 v: x :: ángulo
 v: T :: periodo
 o: El verso y el coverso nunca son negativos. La exsecante sí puede serlo, cuando el coseno es negativo.
+
+# inversas
+t: Arcosecante y arcocosecante :: Función :: Dominio :: Rango
+-: $\text{arcsec }x$ :: $\langle-\infty,-1]\cup[1,\infty\rangle$ :: $[0,\pi]-\left\{\frac\pi2\right\}$
+-: $\text{arccsc }x$ :: $\langle-\infty,-1]\cup[1,\infty\rangle$ :: $\left[-\frac\pi2,\frac\pi2\right]-\{0\}$
+f: Arcocosecante :: \text{arccsc }x=\arcsen\frac1x :: $|x|\ge1$
+f: Arcosecante y arcocosecante :: \text{arcsec }x+\text{arccsc }x=\frac\pi2 :: $|x|\ge1$
+f: Negativos en arcosecante y arcocosecante :: \text{arcsec}(-x)=\pi-\text{arcsec }x\qquad\text{arccsc}(-x)=-\text{arccsc }x :: $|x|\ge1$
+f: Arcocotangente con arcotangente :: \arccot x=\arctan\frac1x\qquad\arccot x=\arctan\frac1x+\pi :: La primera si $x>0$ y la segunda si $x<0$
+f: Cuáles crecen y cuáles decrecen :: \arcsen a<\arcsen b\qquad\arccos a>\arccos b :: $-1\le a<b\le1$
 
 ## Ecuaciones
 # inecuaciones-t :: Inecuaciones trigonométricas :: desigualdad mayor menor arco solución intervalo circunferencia seno coseno tangente comparar

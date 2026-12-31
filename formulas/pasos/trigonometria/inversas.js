@@ -146,6 +146,50 @@ d: 14 :: El arcosecante se cambia por un arcocoseno del número volteado:
 1: Las dos inversas usan el mismo tramo, de $0$ a $\pi$. Solo se quita $\frac\pi2$, porque ahí la secante no existe. Entonces es el mismo ángulo. :: \cb\alpha=\arccos\frac1x
 1: Un coseno [no pasa](acota) de $1$. Por eso $x$ debe valer $1$ o más, o bien $-1$ o menos. :: |x|\ge1
 1: Comprobamos con $x=2$. :: \sec60^\circ=2\qquad\arccos\frac12=60^\circ
+
+d: 15 :: El arcocosecante se cambia por un arcoseno del número volteado:
+=: x=2.5; \beta=Math.asin(0.4)
+1: Llamamos $\beta$ al arcocosecante de $x$. Es el ángulo que tiene cosecante $x$. :: \csc\ca\beta=x
+1: La cosecante es [uno entre el seno](reciproca). Volteamos los dos lados. :: \sen\ca\beta=\frac1x
+1: En el dibujo, la hipotenusa mide $x$ y el cateto que está al frente del ángulo mide $1$.
+1: Las dos inversas usan el mismo tramo, de $-\frac\pi2$ a $\frac\pi2$. Solo se quita el $0$, porque ahí la cosecante no existe. Es el mismo ángulo. :: \ca\beta=\arcsen\frac1x
+1: Un seno [no pasa](acota) de $1$. Por eso $x$ debe valer $1$ o más, o bien $-1$ o menos. :: |x|\ge1
+1: Comprobamos con $x=2$. :: \csc30^\circ=2\qquad\arcsen\frac12=30^\circ
+
+d: 16 :: El arcosecante y el arcocosecante del mismo número suman un ángulo recto:
+=: x=2.5
+1: Cambiamos las dos por [inversas del número volteado](arcosec). :: \text{arcsec }x=\arccos\frac1x\qquad\text{arccsc }x=\arcsen\frac1x
+1: Las sumamos. Las dos tienen el mismo número adentro. :: \text{arcsec }x+\text{arccsc }x=\arccos\frac1x+\arcsen\frac1x
+1: Un arcoseno y un arcocoseno del mismo número [suman](arcsuma) $\frac\pi2$. :: \arccos\frac1x+\arcsen\frac1x=\frac\pi2
+1: En el triángulo son los dos ángulos agudos. La hipotenusa mide $x$ y un cateto mide $1$.
+1: Comprobamos con $x=2$. :: \text{arcsec }2+\text{arccsc }2=60^\circ+30^\circ=90^\circ
+
+d: 17 :: Con un número negativo, cada una se comporta como la inversa que lleva dentro:
+=: x=2.5
+1: El arcosecante es un [arcocoseno](arcosec). Al voltear $-x$, el signo se queda. :: \text{arcsec}(-x)=\arccos\left(-\frac1x\right)
+1: El arcocoseno de un número negativo es [media vuelta menos el otro](arcneg). :: \arccos\left(-\frac1x\right)=\pi-\arccos\frac1x
+1: Lo escribimos otra vez como arcosecante. :: \text{arcsec}(-x)=\pi-\text{arcsec }x
+1: El arcocosecante es un arcoseno. Ese solo [cambia de signo](arcneg). :: \text{arccsc}(-x)=\arcsen\left(-\frac1x\right)=-\text{arccsc }x
+1: Comprobamos con $x=2$. :: \text{arcsec}(-2)=180^\circ-60^\circ=120^\circ\qquad\text{arccsc}(-2)=-30^\circ
+
+d: 18 :: El arcocotangente se cambia por un arcotangente, pero hay que mirar el signo:
+=: x=[0.8,-0.8]; \alpha=[Math.atan(1/0.8),Math.atan(-1/0.8)+pi]
+1: Llamamos $\alpha$ al arcocotangente de $x$. Está entre $0$ y $\pi$. La tangente es [la cotangente volteada](reciproca). :: \cot\ca\alpha=x\qquad\tan\ca\alpha=\frac1x
+1: Primer caso: $x$ es positivo. El ángulo está entre $0$ y $\frac\pi2$. Ese tramo también es del arcotangente, así que es el mismo ángulo. :: \ca\alpha=\arctan\frac1x
+1: Segundo caso: $x$ es negativo. Ahora $\alpha$ está entre $\frac\pi2$ y $\pi$. El arcotangente da un ángulo negativo.
+1: Los dos ángulos están en la misma recta, separados por [media vuelta](mediavuelta). Le sumamos $\pi$. :: \ca\alpha=\arctan\frac1x+\pi
+1: Para $x=0$ no se puede voltear. El arcocotangente de $0$ es $\frac\pi2$.
+1: Comprobamos con $x=1$ y con $x=-1$. :: \arccot1=\arctan1=45^\circ\qquad\arccot(-1)=\arctan(-1)+180^\circ=135^\circ
+
+d: 19 :: Una inversa crece o decrece igual que la función en el tramo que usa:
+=: a=-0.4; b=0.7
+1: Tomamos dos números, $a$ menor que $b$, y los ponemos como alturas en la circunferencia.
+1: El arcoseno usa la mitad derecha. Ahí, si subimos, [el ángulo aumenta](senocrece). El número mayor tiene el ángulo mayor. :: \arcsen a<\arcsen b
+1: Para el arcocoseno, los números son avances. El que está más a la derecha tiene [el ángulo menor](coscrece). :: \arccos a>\arccos b
+1: El arcotangente también crece. El arcocotangente decrece, porque es $\frac\pi2$ menos el arcotangente. :: \arctan a<\arctan b\qquad\arccot a>\arccot b
+1: Esto sirve en las inecuaciones. Al aplicar arcoseno o arcotangente, la desigualdad queda igual. Al aplicar arcocoseno o arcocotangente, se voltea.
+1: Comprobamos el arcoseno con $-\frac12$ y $\frac12$. :: \arcsen\left(-\frac12\right)=-30^\circ\qquad\arcsen\frac12=30^\circ
+1: Con los mismos números, el arcocoseno va al revés. :: \arccos\left(-\frac12\right)=120^\circ\qquad\arccos\frac12=60^\circ
 `;
 const fin = (d, p = {}) => ({p, d: d.replace(/; $/, '')}), onda = u => Math.sin(2 * Math.PI * tr(u)), VU = [-1.35, -1.18, 1.35, 1.18], TR = [-.55, -.2, 1.65, 1.15], B1 = [-.55, -.62, 1.45, 1.128];
 const lado = (P, s, c) => txt([P[0] * 1.04, P[1] * 1.04], s, c, P[0] < -.25 ? 'w' : P[0] > .25 ? 'e' : P[1] < 0 ? 's' : 'n');
@@ -164,6 +208,7 @@ const tan2 = (a, b, L = {}) => ({...esquina(5, {ab: '1', d1: 'x', d2: 'y', iz: '
 // Cuadrícula de 6 por 5: arctan 1/2 y encima arctan 1/3
 const cuad = v => fin(Array.from({length: 7}, (_, i) => `seg ${i},0 ${i},5 !; `).join('') + Array.from({length: 6}, (_, i) => `seg 0,${i} 6,${i} !; `).join('') + `fill O A B #a; seg O A #a; seg A B #a; seg O B #a; ${v > .3 ? 'fill O B C #b; seg B C #b; seg O C #b; right O B C; ' : ''}arc O 1.1 0 26.57 #a; ${v > .3 ? 'arc O 1.5 26.57 45 #b; ' : ''}dot O A B${v > .3 ? ' C' : ''}; ${txt([3, 0], '1/2', '#a', 's')}${v > .3 ? txt([3.6, 2.6], '1/3', '#b') + txt([4.8, 5.05], '45°', '', 'n') : ''}`, {O: [0, 0], A: [6, 0], B: [6, 3], C: [5, 5]});
 const abanico = v => { const l = [0, 45, 45 + AT(2), 180], O = [3, .3]; return fin(`seg -.6,.3 6.6,.3 !; ${[0, 1, 2].map(i => { const f = Math.max(.01, Math.min(1, v * 3 - i)); return v * 3 > i ? `sec O 3.4 ${l[i]} ${l[i] + (l[i + 1] - l[i]) * f} ${['#a', '#b', '#c'][i]}; seg O ${pol(3.4, l[i] + (l[i + 1] - l[i]) * f, O).join(',')}; ${f === 1 ? txt(pol(2.2, (l[i] + l[i + 1]) / 2, O), ['arctan 1', 'arctan 2', 'arctan 3'][i], ['#a', '#b', '#c'][i]) : ''}` : ''; }).join('')}seg O 6.4,.3; dot O; `, {O}); };
+const brazo = (t, n, c) => { const P = pol(1, t); return `seg 0,0 ${P.join(',')} ${c}; dot ${P.join(',')}; ${lado(P, n, c)}`; };
 const F = {
   0: viva([1, 2, 3, 3, 3, 4, 5, 6], (e, u) => {
     const t = 40 * onda(u) + 20; if (e === 1) return circ('sen', [[30, '30°'], [150, '150°']], 0, 'seg -1.2,.5 1.2,.5 ~ #c; '); if (e === 2) return circ('sen', []);
@@ -184,5 +229,10 @@ const F = {
   12: viva([1, 2, 3, 3, 4, 5], (e, u) => e < 4 ? rect(1, .75 + .2 * onda(u), ['1', 'x', ''], [e > 1 ? 'α' : '', '']) : e === 4 ? {...circ('sen', [[-31, ''], [-59, '']]), box: [-1.9, -1.285, 2.3, 1.285]} : rect(1, Math.sqrt(3), ['1', '√3', '2'], ['60°', '30°']), TR),
   13: viva([1, 1, 1, 1, 2, 2, 2], (e, u) => e === 1 ? cuad(tr(u)) : abanico(tr(u)), [-.6, 0, 6.6, 5]),
   14: viva([1, 1, 1, 2, 2, 3], (e, u) => e === 1 ? (t => rect(cos(t), sen(t), ['1', '', 'x'], ['α']))(58 + 6 * onda(u)) : e === 2 ? {...circ('cos', [[90 + 70 * onda(u), 'α']]), box: [-1.9, -1.285, 2.3, 1.285]} : rect(1, Math.sqrt(3), ['1', '√3', '2'], ['60°']), TR),
+  15: viva([1, 1, 1, 2, 2, 3], (e, u) => e === 1 ? (t => rect(cos(t), sen(t), ['', '1', 'x'], ['β']))(35 + 6 * onda(u)) : e === 2 ? {...circ('sen', [[70 * onda(u), 'β']]), box: [-1.9, -1.285, 2.3, 1.285]} : rect(Math.sqrt(3), 1, ['√3', '1', '2'], ['30°']), TR),
+  16: viva([1, 2, 2, 2, 3], (e, u) => e < 3 ? (t => rect(cos(t), sen(t), ['1', '', 'x'], ['α', 'β']))(55 + 6 * onda(u) * (e === 2)) : rect(1, Math.sqrt(3), ['1', '√3', '2'], ['60°', '30°']), TR),
+  17: viva([1, 2, 2, 3, 4], (e, u) => { const t = 45 + 22 * onda(u); return e === 1 ? circ('cos', [[45, 'α', '1/x']]) : e === 2 ? circ('cos', [[t, 'α', '1/x'], [180 - t, 'π−α', '−1/x']]) : e === 3 ? circ('sen', [[t, 'β', '1/x'], [-t, '−β', '−1/x']]) : tr(u) < .5 ? circ('cos', [[60, '60°', '1/2'], [120, '120°', '−1/2']]) : circ('sen', [[30, '30°', '1/2'], [-30, '−30°', '−1/2']]); }, VU),
+  18: viva([1, 2, 3, 4, 5, 6], (e, u) => { const t = 45 + 25 * onda(u), linea = a => `seg ${pol(1.2, a).join(',')} ${pol(1.2, a + 180).join(',')} ~; `; return e === 1 ? fin(`axes; circ 0,0 1 !; sec 0,0 1 0 180 #t; arc 0,0 1 0 180 #t; ` + brazo(90 + 60 * onda(u), 'α', '#a')) : e === 2 ? circ('tan', [[t, 'α']]) : e === 3 ? circ('tan', [[t - 90, 'arctan']], 1, brazo(t + 90, 'α', '#b')) : e === 4 ? circ('tan', [[-50, '']], 1, linea(-50) + brazo(130, 'α', '#b') + `arc 0,0 .35 -50 ${-50 + 180 * Math.max(.02, tr(u))} #c; ${txt([.2, .36], 'π', '#c', 'ne')}`) : e === 5 ? circ('tan', [[85 * Math.max(.05, tr(u)), '']]) : circ('tan', [[45, '45°'], [-45, '−45°']], 1, brazo(135, '135°', '#c')); }, VU),
+  19: viva([1, 2, 3, 4, 5, 6, 7], (e, u) => { const w = .08 * onda(u), A = -.4 + w, B = .7 - w, an = Math.asin, ac = Math.acos, l = (y, s, c) => `seg -1.25,${y} 1.25,${y} ~ ${c}; ${txt([-1.27, y], s, c, 'w')}`; return e === 1 ? fin('axes; circ 0,0 1 !; ' + l(A, 'a', '#a') + l(B, 'b', '#b')) : e === 2 || e === 5 ? circ('sen', [[an(A) / R, '', 'a'], [an(B) / R, '', 'b']]) : e === 3 ? circ('cos', [[ac(A) / R, '', 'a'], [ac(B) / R, '', 'b']]) : e === 4 ? circ('tan', [[AT(A), ''], [AT(B), '']], 1, `seg 1,-1.1 1,1.1 !; ${txt([1.04, A], 'a', '#a', 'e')}${txt([1.04, B], 'b', '#b', 'e')}seg 0,0 1,${A} #a; seg 0,0 1,${B} #b; `) : e === 6 ? circ('sen', [[-30, '−30°', '−1/2'], [30, '30°', '1/2']]) : circ('cos', [[120, '120°', '−1/2'], [60, '60°', '1/2']]); }, VU),
 };
 export const figs = Object.values(F);

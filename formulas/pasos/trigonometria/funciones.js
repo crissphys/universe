@@ -81,6 +81,75 @@ d: 7 :: Una mezcla de cuadrados y producto también es una onda. Por eso se sabe
 1: Dividimos entre $2$ y sumamos la parte fija. Esa parte es la línea del medio. :: \frac{a+c-k}2\le y\le\frac{a+c+k}2
 1: En el dibujo están los números $a=5$, $b=3$ y $c=1$. La línea del medio está en $3$ y la onda se aleja $\frac52$. :: k=\sqrt{3^2+(1-5)^2}=5\qquad\frac{5+1-5}2=\frac12\qquad\frac{5+1+5}2=\frac{11}2
 1: Comprobamos con $a=1$, $b=0$ y $c=0$. Queda solo el cuadrado del seno, que va de $0$ a $1$. :: \frac{1-1}2=0\qquad\frac{1+1}2=1
+
+d: 8 :: Al cambiar el signo de $x$, una curva se voltea y la otra se queda igual:
+=: x=0.9
+1: En la circunferencia, $x$ gira para un lado y $-x$ para el otro. Las alturas son opuestas y los avances son [iguales](negativos). :: \sen(-x)=-\sen x\qquad\cos(-x)=\cos x
+1: En la curva del seno, si un punto está arriba a la derecha, su pareja está abajo a la izquierda. Los une una recta que pasa por el centro. Una función así se llama impar.
+1: En la curva del coseno, las dos parejas están a la misma altura. El eje $y$ parte la curva en dos mitades iguales. Una función así se llama par.
+1: La tangente divide un impar entre un par. El signo se queda, así que es impar. :: \tan(-x)=\frac{-\sen x}{\cos x}=-\tan x
+1: Las demás son [las volteadas](reciproca) y conservan la paridad. La secante es par. La cosecante y la cotangente son impares. :: \sec(-x)=\frac1{\cos x}=\sec x\qquad\csc(-x)=\frac1{-\sen x}=-\csc x
+1: Comprobamos con $30^\circ$ y $60^\circ$. :: \sen(-30^\circ)=-\frac12\qquad\cos(-60^\circ)=\frac12
+
+d: 9 :: Que una función crezca quiere decir que, al ir a la derecha, la curva sube:
+=: a=-0.5; b=0.9
+1: Tomamos dos ángulos, $a$ y $b$, entre $-\frac\pi2$ y $\frac\pi2$. El mayor es $b$. Queremos ver si $\sen b-\sen a$ es positivo.
+1: Pasamos la resta [a producto](sumprod). :: \sen b-\sen a=2\cos\frac{a+b}2\sen\frac{b-a}2
+1: El ángulo del coseno está en medio de los dos. Queda entre $-\frac\pi2$ y $\frac\pi2$, donde [el coseno es positivo](signoscuad). :: \cos\frac{a+b}2>0
+1: El ángulo del seno es la mitad de lo que los separa. Está entre $0$ y $\frac\pi2$. Su seno también es positivo. :: \sen\frac{b-a}2>0
+1: Un producto de positivos es positivo. El seno de $b$ es mayor. :: \sen b-\sen a>0
+1: En el tramo siguiente, de $\frac\pi2$ a $\frac{3\pi}2$, el coseno de en medio es negativo. Ahí el seno decrece.
+1: Comprobamos con $-30^\circ$, $30^\circ$ y $90^\circ$. :: \sen(-30^\circ)=-\frac12<\sen30^\circ=\frac12<\sen90^\circ=1
+
+d: 10 :: El coseno baja durante toda la primera media vuelta:
+=: a=0.6; b=2
+1: Tomamos $a$ y $b$ entre $0$ y $\pi$. El mayor es $b$. Restamos los cosenos y pasamos [a producto](sumprod). :: \cos a-\cos b=2\sen\frac{a+b}2\sen\frac{b-a}2
+1: El primer ángulo está en medio de los dos, entre $0$ y $\pi$. Ahí [el seno es positivo](signoscuad). :: \sen\frac{a+b}2>0
+1: El segundo es la mitad de lo que los separa, entre $0$ y $\frac\pi2$. También es positivo. :: \sen\frac{b-a}2>0
+1: La resta es positiva. El coseno del menor es más grande. :: \cos a>\cos b
+1: Desde $\pi$ hasta $2\pi$ el seno de en medio es negativo. Ahí el coseno crece.
+1: Comprobamos con $0^\circ$, $60^\circ$ y $180^\circ$. :: \cos0^\circ=1>\cos60^\circ=\frac12>\cos180^\circ=-1
+
+d: 11 :: La tangente siempre sube, en cada tramo entre dos verticales:
+=: a=-0.4; b=0.8
+1: Escribimos las tangentes con [senos y cosenos](cociente). :: \tan b-\tan a=\frac{\sen b}{\cos b}-\frac{\sen a}{\cos a}
+1: Las juntamos en [una fracción](denom). :: \tan b-\tan a=\frac{\sen b\cos a-\cos b\sen a}{\cos a\cos b}
+1: Arriba se formó el [seno de una resta](sensuma). :: \sen b\cos a-\cos b\sen a=\sen(b-a)
+1: Si $a$ y $b$ están entre $-\frac\pi2$ y $\frac\pi2$, los dos cosenos [son positivos](signoscuad). :: \cos a\cos b>0
+1: La separación $b-a$ está entre $0$ y $\pi$. Su seno es positivo. Entonces la resta de tangentes también lo es. :: \tan b-\tan a>0
+1: Esto vale dentro de un mismo tramo. Si hay una vertical entre los dos ángulos, puede fallar. Por ejemplo, $135^\circ$ es mayor que $45^\circ$, pero su tangente es menor. :: \tan45^\circ=1>\tan135^\circ=-1
+1: Comprobamos con $0^\circ$ y $60^\circ$. :: \tan60^\circ-\tan0^\circ=\sqrt3\qquad\frac{\sen60^\circ}{\cos0^\circ\cos60^\circ}=\sqrt3
+
+d: 12 :: La cotangente hace lo contrario. Siempre baja:
+=: a=0.6; b=2
+1: Escribimos las cotangentes con [cosenos y senos](cociente). Restamos al revés, la de $a$ menos la de $b$. :: \cot a-\cot b=\frac{\cos a}{\sen a}-\frac{\cos b}{\sen b}
+1: Las juntamos en [una fracción](denom). :: \cot a-\cot b=\frac{\sen b\cos a-\cos b\sen a}{\sen a\sen b}
+1: Arriba está el [seno de una resta](sensuma). :: \sen b\cos a-\cos b\sen a=\sen(b-a)
+1: Si $a$ y $b$ están entre $0$ y $\pi$, sus senos son positivos. La separación también tiene seno positivo. :: \cot a-\cot b=\frac{\sen(b-a)}{\sen a\sen b}>0
+1: Entonces la cotangente del menor es más grande. :: \cot a>\cot b
+1: Comprobamos con $45^\circ$ y $90^\circ$. :: \cot45^\circ-\cot90^\circ=1-0=1\qquad\frac{\sen45^\circ}{\sen45^\circ\sen90^\circ}=1
+
+d: 13 :: Una función continua no da saltos: si $x$ se mueve muy poco, la altura también:
+=: a=0.4; b=1.1
+1: Queremos comparar cuánto cambia el seno con cuánto cambia el ángulo. Pasamos la resta [a producto](sumprod). :: \sen b-\sen a=2\cos\frac{a+b}2\sen\frac{b-a}2
+1: Quitamos los signos con el [valor absoluto](absoluto). :: |\sen b-\sen a|=2\left|\cos\frac{a+b}2\right|\left|\sen\frac{b-a}2\right|
+1: Un coseno, sin su signo, [no pasa](acota) de $1$. Si lo cambiamos por $1$, el producto solo puede crecer o quedar igual. :: |\sen b-\sen a|\le2\left|\sen\frac{b-a}2\right|
+1: El seno de un ángulo, sin su signo, tampoco pasa [del arco](arcosp). :: \left|\sen\frac{b-a}2\right|\le\frac{|b-a|}2
+1: El $2$ se cancela. :: |\sen b-\sen a|\le|b-a|
+1: Si $b$ se acerca a $a$, el lado derecho se hace tan pequeño como queramos. El izquierdo también. Por eso la curva del seno no tiene cortes.
+1: El coseno es la misma curva corrida, así que tampoco los tiene. Las otras cuatro son divisiones. Solo se cortan donde lo de abajo es $0$, y esos puntos no están en su dominio.
+1: Comprobamos con $a=0$ y $b=30^\circ$, que en radianes es $\frac\pi6$. :: |\sen30^\circ-\sen0^\circ|=\frac12\le\frac\pi6
+
+d: 14 :: Al sumar dos ondas, el resultado repite cuando las dos repiten a la vez:
+=: T=2*pi; T_1=pi; T_2=2*pi/3; m=2; n=3; x=0.4
+1: Tomamos $y=\sen2x+\sen3x$. Hallamos el [periodo](periodo) de cada parte. :: T_1=\frac{2\pi}2=\pi\qquad T_2=\frac{2\pi}3
+1: La primera repite en $T_1$, en $2T_1$, en $3T_1$ y así. La segunda repite en los múltiplos de $T_2$.
+1: Buscamos el primer lugar donde coinciden. Dos periodos de la primera miden lo mismo que tres de la segunda. :: 2\cdot\pi=3\cdot\frac{2\pi}3=2\pi
+1: Al avanzar esa distancia, las dos ondas están como al inicio. Su suma también. :: \sen(2(x+2\pi))+\sen(3(x+2\pi))=\sen2x+\sen3x
+1: En general, $T$ es el menor múltiplo común de los dos periodos. :: T=mT_1=nT_2
+1: Si no hay múltiplo común, la suma no se repite. Pasa con $\sen x+\sen(\sqrt2x)$.
+1: Cuidado, porque a veces la suma repite antes. $\sen^2x$ y $\cos^2x$ tienen periodo $\pi$, pero sumados dan siempre $1$. Hay que revisar si [algo se simplifica](pitag). :: \sen^2x+\cos^2x=1
+1: Comprobamos con $x=30^\circ$ y una vuelta más. :: \sen60^\circ+\sen90^\circ=\sen780^\circ+\sen1170^\circ=\frac{\sqrt3}2+1
 `;
 const PI = Math.PI, onda = u => Math.sin(2 * PI * tr(u)), mix = (a, b, v) => a + (b - a) * v, X1 = 2 * PI, MARCAS = 'seg 0,-.12 0,.12 !; ' + [PI / 2, PI, 3 * PI / 2, X1].map(x => `seg ${x},-.12 ${x},.12 !; `).join('');
 const fin = (d, f = {}) => ({p: {}, f, xy: true, d: d.replace(/; $/, '')});
@@ -95,6 +164,12 @@ const punto = (f, x, c = '') => `seg ${x},0 ${x},${f(x)} ${c}; dot ${x},${f(x)};
 const tang = (B, u, d = '') => { const T = PI / B, r = []; for (let i = 0; i * T <= 6.4; i++) r.push(i); const f = x => Math.tan(B * x), h = Math.atan(2.4) / B; return fin(eje(-.12) + r.map(i => (i * T + T / 2 < 6.6 ? `seg ${i * T + T / 2},-2.5 ${i * T + T / 2},2.5 ~; ` : '') + `curve f ${Math.max(0, i * T - h)} ${Math.min(6.6, i * T + h)} ${i % 2 ? '#b' : '#a'}; `).join('') + d, {f}); };
 const doble = (g, v, B = 1) => fin(eje() + 'curve g 0 6.283 ~; curve f 0 6.283 #a; ', {f: x => mix(Math.sin(B * x), g(x), v), g: x => Math.sin(B * x)});
 const BX = [-.3, -2.5, 7.1, 3.4], BC = [-.3, -2.5, 7.1, 2.5], B1 = [-.3, -1.6, 7.1, 1.6], h7 = x => 3 + (3 * Math.sin(2 * x) - 4 * Math.cos(2 * x)) / 2;
+// Ejes con el cero en medio, para ver la paridad
+const SIM = `seg -3.6,0 3.6,0 !; seg 0,-2.5 0,2.5 !; `, BS = [-3.7, -2.6, 3.7, 2.6], BR = [-1.9, -1.9, 6.6, 1.6], BT = [-1.9, -2.9, 5, 2.9];
+// Dos ángulos a y b en un tramo de la curva y sus alturas: se separan y se acercan. l: ángulos fijos
+const crece = (f, [p, q], u, e, l) => { const o = (q - p) * (.18 + .1 * onda(u)), z = l || [(p + q) / 2 - o, (p + q) / 2 + o], N = l ? l.map(t => Math.round(t * 180 / PI) + '°'.replace('-', '−')) : ['a', 'b'], m = (p + q) / 2; return fin(`seg -1.8,0 6.5,0 !; seg 0,-1.5 0,1.5 !; curve f -1.7 6.4 !; curve f ${p} ${q} #a; ` + z.map((t, i) => `seg ${t},0 ${t},${f(t) || .001} ${['#b', '#c', '#t'][i]}; dot ${t},${f(t)}; ${txt([t, 0], N[i], ['#b', '#c', '#t'][i], f(t) < 0 ? 'n' : 's')}`).join('') + (e === 2 ? `seg ${m},.12 ${m},-1.2 ~ #t; ${txt([m, -1.22], '(a+b)/2', '#t', 's')}` : '') + [p, q].map(t => `seg ${t},-1.3 ${t},1.3 ~; `).join(''), {f}); };
+// Lo mismo entre dos verticales. p: dónde empieza el tramo
+const pasa = (f, p, u, e, l) => { const o = PI * (.17 + .08 * onda(u)), z = l || [p + PI / 2 - o, p + PI / 2 + o], h = Math.atan(2.7), d = p ? [-h, h] : [PI / 2 - h, PI / 2 + h]; return fin(`seg -1.8,0 4.9,0 !; seg 0,-2.7 0,2.7 !; curve f ${d[0]} ${d[1]} #a; curve f ${d[0] + PI} ${Math.min(4.9, d[1] + PI)} ${e === 4 ? '#a' : '!'}; ${[p, p + PI].map(t => `seg ${t},-2.7 ${t},2.7 ~; `).join('')}` + z.map((t, i) => `seg ${t},0 ${t},${Math.abs(f(t)) < .01 ? .01 : f(t)} ${['#b', '#c'][i]}; dot ${t},${f(t)}; ${txt([t, 0], l ? Math.round(t * 180 / PI) + '°' : 'ab'[i], ['#b', '#c'][i], f(t) < 0 ? 'n' : 's')}`).join(''), {f}); };
 const F = {
   0: viva([1, 2, 3, 4, 5, 6, 7], (e, u) => {
     const v = M(u), L = [[1, 1, 0, 0], [2, 1, 0, 0], [2, 2, 0, 0], [2, 2, 1, 0], [2, 2, 1, 1], [-2, 2, 1, 1]];
@@ -155,5 +230,27 @@ const F = {
     if (e === 3) return fin(E + `curve f 0 6.283 #a; ${alto(3, '3', '#c')}${alto(5.5, '11/2', '#b')}${alto(.5, '1/2', '#b')}`, f);
     return fin(E + `curve f 0 6.283 #a; ${alto(1, '1', '#b')}`, {f: z => Math.sin(z) ** 2});
   }, [-.3, -1.8, 7.1, 5.8]),
+  8: viva([1, 2, 3, 4, 5, 6], (e, u) => {
+    const x = e === 6 ? PI / 6 : .5 + 1.2 * (.5 - .5 * Math.cos(2 * PI * tr(u))), g = [0, Math.sin, Math.cos, Math.tan, z => 1 / Math.cos(z), Math.sin][e === 1 ? 1 : e === 2 ? 1 : e - 1], w = e === 4 || e === 5 ? Math.min(1.1, x) : x, par = g(w) === g(-w), P = `dot ${w},${g(w)} ${-w},${g(-w)}; seg ${w},0 ${w},${g(w)} #b; seg ${-w},0 ${-w},${g(-w)} #c; ${txt([w, 0], e === 6 ? '30°' : 'x', '#b', 's')}${txt([-w, 0], e === 6 ? '−30°' : '−x', '#c', g(-w) < 0 ? 'n' : 's')}`;
+    return fin(SIM + (e === 4 || e === 5 ? `curve f -1.2 1.2 #a; seg ${PI / 2},-2.6 ${PI / 2},2.6 ~; seg ${-PI / 2},-2.6 ${-PI / 2},2.6 ~; ` : 'curve f -3.4 3.4 #a; ') + (par ? `seg ${w},${g(w)} ${-w},${g(-w)} ~; ` : `seg ${w},${g(w)} ${-w},${g(-w)} ~; `) + P, {f: g});
+  }, BS),
+  9: viva([1, 2, 2, 2, 3, 4, 5], (e, u) => crece(Math.sin, e < 4 ? [-PI / 2, PI / 2] : e === 4 ? [PI / 2, 3 * PI / 2] : [-PI / 2, PI / 2], u, e, e === 5 ? [-PI / 6, PI / 6, PI / 2] : null), BR),
+  10: viva([1, 2, 2, 3, 4, 5], (e, u) => crece(Math.cos, e === 4 ? [PI, 2 * PI] : [0, PI], u, e, e === 5 ? [0, PI / 3, PI] : null), BR),
+  11: viva([1, 2, 2, 2, 3, 4, 5], (e, u) => pasa(Math.tan, -PI / 2, u, e, e === 4 ? [PI / 4, 3 * PI / 4] : e === 5 ? [0, PI / 3] : null), BT),
+  12: viva([1, 2, 2, 2, 3, 5], (e, u) => pasa(z => 1 / Math.tan(z), 0, u, e, e === 5 ? [PI / 4, PI / 2] : null), BT),
+  13: viva([1, 2, 2, 2, 3, 4, 5, 6], (e, u) => {
+    const v = M(u), a = .4, b = e === 4 ? 1.5 - 1.08 * v : e === 6 ? PI / 6 : 1.5, A = e === 6 ? 0 : a, f = e === 5 ? z => Math.cos(z) : Math.sin;
+    if (e === 5) return tang(1, u);
+    return fin(eje() + `curve f 0 6.283 #a; seg ${A},0 ${A + (b - A) * (e < 3 ? Math.max(.02, v) : 1)},0 #b; seg ${b},${f(A)} ${b},${f(A) + (f(b) - f(A)) * (e === 1 ? Math.max(.02, v) : 1)} #c; seg ${A},${f(A)} ${b},${f(A)} ~; seg ${A},0 ${A},${f(A)} ~; seg ${b},0 ${b},${f(A)} ~; dot ${A},${f(A)} ${b},${f(b)}; ${b - A > .4 ? txt([(A + b) / 2, -.1], e === 6 ? 'π/6' : 'b−a', '#b', 's') + txt([b + .08, (f(A) + f(b)) / 2], e === 6 ? '1/2' : 'sen b−sen a', '#c', 'e') : ''}`, {f});
+  }, BC),
+  14: viva([1, 2, 3, 4, 4, 5, 6, 7], (e, u) => {
+    const v = M(u), p = z => Math.sin(2 * z), q = z => Math.sin(3 * z), s = z => p(z) + q(z), dos = 'curve p 0 6.283 #b; curve q 0 6.283 #c; ';
+    if (e === 1) return fin(eje() + dos, {p, q});
+    if (e === 2 || e === 3) return fin(eje() + dos + tramo(PI, -1.35, 2, e === 2 ? u : 1).replace(/#c/g, '#b') + tramo(X1 / 3, -1.8, 3, e === 2 ? u : 1).replace(/#b/g, '#c') + (e === 3 ? `seg ${X1},-2 ${X1},1.2 #t; ${txt([X1, 1.2], 'T', '#t', 'n')}` : ''), {p, q});
+    if (e === 4) return fin(eje() + `curve p 0 6.283 ~; curve q 0 6.283 ~; curve s 0 ${Math.max(.05, X1 * v)} #a; `, {p, q, s});
+    if (e === 5) return fin(eje() + `curve s 0 ${Math.max(.05, X1 * v)} #a; `, {s: z => Math.sin(z) + Math.sin(Math.SQRT2 * z)});
+    if (e === 6) return fin(eje() + `curve p 0 6.283 #b; curve q 0 6.283 #c; ${alto(1, '1', '#a')}`, {p: z => Math.sin(z) ** 2, q: z => Math.cos(z) ** 2});
+    return fin(eje() + `curve s 0 6.283 #a; ${punto(s, PI / 6, '#b')}${txt([PI / 6, -.12], '30°', '#b', 's')}`, {s});
+  }, BC),
 };
 export const figs = Object.values(F);
