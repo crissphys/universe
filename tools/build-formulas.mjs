@@ -5,12 +5,13 @@ import {writeFileSync, readdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {RAIZ, pagina, mapa} from './pagina.mjs';
 const require = createRequire(import.meta.url); globalThis.katex = require('../assets/katex/katex.min.js'); { const M = require('node:module'), r = M._resolveFilename; M._resolveFilename = (n, ...a) => n === 'katex' ? require.resolve('../assets/katex/katex.min.js') : r(n, ...a); require('../assets/katex/mhchem.min.js'); }
-const {CURSOS, curso} = await import('../assets/app/datos/formu/indice.js'), {indice} = await import('../assets/app/formu-buscar.js'), {ficha, lista, portada, leyes, url, cuantas} = await import('../formulas/piezas.js');
-const all = await Promise.all(CURSOS.map(c => curso(c[0]))), css = ['/assets/katex/katex.min.css', '/formulas/formulas.css?v=2'], js = ['/formulas/formulas.js?v=2'], rutas = ['/formulas/']; let peso = 0, max = [0];
+const {CURSOS, curso} = await import('../assets/app/datos/formu/indice.js'), {indice} = await import('../assets/app/formu-buscar.js'), {ficha, lista, repaso, portada, leyes, url, cuantas} = await import('../formulas/piezas.js');
+const all = await Promise.all(CURSOS.map(c => curso(c[0]))), css = ['/assets/katex/katex.min.css', '/formulas/formulas.css?v=3'], js = ['/formulas/formulas.js?v=3'], rutas = ['/formulas/']; let peso = 0, max = [0];
 const limpia = s => s.replace(/\$([^$]*)\$/g, (_, t) => t.replace(/\\[a-zA-Z]+|[{}\\]/g, '')).replace(/\s+/g, ' ').trim(), corta = s => s.length < 158 ? s : s.slice(0, s.lastIndexOf(' ', 154)).replace(/[,;:.]$/, '') + '…';
 pagina('/formulas/', {titulo: 'FormuVerse: fórmulas de Matemática, Física y Química', desc: 'Fórmulas de Aritmética, Álgebra, Geometría, Trigonometría, Física, Química y Economía para la UNI y CEPREUNI, con dibujos animados y demostración.', main: portada(all), css, js});
 for (const c of all) {
-  pagina(url(c.k), {titulo: `Formulario de ${c.n}: todas las fórmulas`, desc: corta(`Fórmulas de ${c.n} para la UNI y CEPREUNI con demostración: ${c.l.map(x => x.t.toLowerCase()).join(', ')}.`), main: lista(c), css, js}); rutas.push(url(c.k));
+  pagina(url(c.k), {titulo: `Formulario de ${c.n}: fórmulas por temas`, desc: corta(`Fórmulas de ${c.n} para la UNI y CEPREUNI con demostración: ${c.l.map(x => x.t.toLowerCase()).join(', ')}.`), main: lista(c), css, js}); rutas.push(url(c.k));
+  pagina(url(c.k, 'repaso'), {titulo: `Repaso de ${c.n}: hoja de fórmulas para imprimir`, desc: corta(`Todas las fórmulas de ${c.n} en una hoja: tápalas para recordarlas o imprímela.`), main: repaso(c), css, js}); rutas.push(url(c.k, 'repaso'));
   c.l.forEach((x, i) => { const n = pagina(url(c.k, x.id), {titulo: `${x.t}: fórmulas y demostraciones de ${c.n}`, desc: corta(`Fórmulas de ${x.t} (${c.n}): ${x.f.map(f => limpia(f[0]).toLowerCase()).join(', ') || limpia(x.w)}.`), main: ficha(c, i), css, js}); peso += n; if (n > max[0]) max = [n, c.k, x.id]; rutas.push(url(c.k, x.id)); });
 }
 const r3 = i => [i.clase, i.k2, i.x.id, i.a, i.n || i.x.t, i.f || '', cuantas(i.x), i.t, i.m, i.d || '', i.p || 0];

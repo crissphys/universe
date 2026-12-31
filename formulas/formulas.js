@@ -6,7 +6,7 @@ import {anima} from '../assets/app/anima.js';
 import {index} from '../assets/app/buscar.js';
 import {CLASES, buscar} from '../assets/app/formu-buscar.js';
 import {$, esc, plural, calm, read, write, script, json, icon, FAIL} from '../assets/app/util.js';
-import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js?v=2';
+import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js?v=3';
 
 const main = $('#main'), {c: k, t: id} = main.dataset, SABE = 'universe_formulas', SAVED = 'formu_saved', LAST = 'formu_last', K = '/assets/katex/';
 const math = () => script(K + 'katex.min.js', 'katex').then(() => script(K + 'mhchem.min.js'));
@@ -26,7 +26,7 @@ const fit = root => {
 };
 const settle = root => { fit(root); document.fonts?.ready.then(() => root.isConnected && fit(root)); };
 const cerca = new Set;
-let ancho = innerWidth, tarde; addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(tarde); tarde = setTimeout(() => id || !k ? fit(main) : cerca.forEach(fit), 150); });
+let ancho = innerWidth, tarde; addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(tarde); tarde = setTimeout(() => !main.dataset.r ? fit(main) : cerca.forEach(fit), 150); });
 
 // Hoja con la explicación de un concepto que viene de otro tema
 function explica(c) {
@@ -60,10 +60,13 @@ async function tema() {
   const estep = j => { const e = $('#e' + j), d = x.e[j], n = ek[j]; $('.fd-f', e).innerHTML = '<div></div>'; vivo($('.fd-f div', e), u => c.esc[id][j](n, u), d.t, c.esc[id][j]); ver(e, n); pie(e, n + 1, d.s.length); };
   const listo = (x.e.length || x.d.length ? math() : Promise.resolve()).then(async () => {
     const l = [...x.e.map((d, j) => () => { $('#esc').insertAdjacentHTML('beforeend', escena(d, j)); estep(j); }), ...x.d.map((d, j) => () => { $('#dem').insertAdjacentHTML('beforeend', demo(c, x, d, j)); step(j, 1); })];
-    for (const f of l) { await new Promise(r => setTimeout(r)); f(); } settle($('.f-mas')); // por partes, para no trabar un celular lento
+    for (const f of l) { await new Promise(r => setTimeout(r)); f(); } settle(main); // por partes, para no trabar un celular lento
   });
-  const ir = h => { const e = /^#[a-z]\d*$/.test(h) && $(h); e?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); };
-  listo.then(() => /^#[de]\d+$/.test(location.hash) && ir(location.hash), () => { $('#dem').innerHTML = FAIL; });
+  // Tres partes: fórmulas, demostraciones y conceptos; una a la vista
+  const pes = $('.f-pes'), pon = p => { if (main.dataset.ver === p) return; main.dataset.ver = p; for (const b of pes.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.p === p); fit($(`.f-p[data-p="${p}"]`)); };
+  pes.onclick = e => { const b = e.target.closest('button'); if (!b) return; pon(b.dataset.p); history.replaceState(null, '', location.pathname); if (pes.getBoundingClientRect().top <= 1) scrollTo(0, pes.offsetTop); };
+  const ir = h => { const e = /^#[a-z]\d*$/.test(h) && $(h), p = e?.closest('.f-p')?.dataset.p; if (p) pon(p); e?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); };
+  if (location.hash) ir(location.hash); listo.then(() => /^#[de]\d+$/.test(location.hash) && ir(location.hash), () => { $('#dem').innerHTML = FAIL; });
   main.onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.co')) { e.preventDefault(); e.target.click(); } };
   main.onclick = e => {
     const w0 = e.target.closest('.co'); if (w0) return explica(CONCEPTOS[w0.dataset.c]); if ('retry' in e.target.dataset) return location.reload();
@@ -99,6 +102,12 @@ async function mias() {
   const fila = r => { const t = T.get(r); return t ? `<a href="/formulas/${t[0]}/"><span><b>${esc(t[1])}</b><small>${esc(t[2])}</small></span></a>` : ''; }, parte = (n, l) => l ? `<h2>${n}</h2><nav class="fo-l" aria-label="${n}">${l}</nav>` : '';
   e.innerHTML = parte('Sigue con', fila(last)) + parte('Guardadas', sv.map(fila).join(''));
 }
+// Los temas de un curso: se filtran por grupo y dicen cuántas fórmulas ya se saben
+function temas() {
+  if (location.hash.startsWith('#t-')) { const a = $(`a[data-t="${CSS.escape(location.hash.slice(3))}"]`); if (a) return location.replace(a.href); } // enlaces de antes
+  const gs = $('.f-gs'); gs.onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of gs.children) x.setAttribute('aria-pressed', x === b); for (const s of main.querySelectorAll('.f-g')) s.hidden = !!b.dataset.g && s.dataset.g !== b.dataset.g; fit(main); b.scrollIntoView({block: 'nearest', inline: 'center', behavior: calm.matches ? 'auto' : 'smooth'}); };
+  const sabe = read(SABE); for (const a of main.querySelectorAll('.f-g a')) { const n = sabe[`${k}/${a.dataset.t}`]?.length; if (n) $('small', a).textContent += `, sabes ${n}`; }
+}
 // La hoja de un curso: índice que sigue la lectura, repaso y lo que ya se sabe ({'algebra/cuadratica': [0, 3]})
 function hoja() {
   const barra = $('.f-barra'), ind = $('#ind'), ss = [...main.querySelectorAll('.ht')], rep = $('[data-a="rep"]'), clave = s => `${k}/${s.dataset.t}`; let sabe = read(SABE);
@@ -123,4 +132,4 @@ function hoja() {
 function azar() {
   let l; $('[data-a="otra"]').onclick = async e => { const b = e.currentTarget, D = $('#ley'); try { l = l?.length ? l : (await json('/formulas/leyes.json')).filter(x => x[0] !== $('#ley-a').getAttribute('href')).sort(() => Math.random() - .5); } catch { b.textContent = 'Sin conexión, reintenta'; return; } b.textContent = 'Otra ley'; const [u, h] = l.pop(); D.innerHTML = h; $('#ley-a').href = u; fit(D); if (!calm.matches) D.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 220, easing: 'cubic-bezier(.23, 1, .32, 1)'}); };
 }
-if (id) tema(); else { busca(); if (k) hoja(); else { settle(main); mias(); azar(); } }
+if (id) tema(); else { busca(); if (main.dataset.r) hoja(); else if (k) { settle(main); temas(); } else { settle(main); mias(); azar(); } }
