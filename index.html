@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/home/home.css?v=20261230-fv">
+<link rel="stylesheet" href="/assets/home/home.css?v=20261230-fv2">
 <script>
 /* idioma y sesión antes del primer pintado: evita ver el texto o la cuenta equivocados un instante */
 (function(d){var L=['es','en','de','pt'],s=null;try{s=localStorage.getItem('universe_lang');var th=localStorage.getItem('universe_theme');d.dataset.theme=th==='light'?'light':'dark';if(localStorage.getItem('universe_auth_token'))d.dataset.auth='1'}catch(e){}
@@ -27,8 +27,8 @@ if(L.indexOf(s)<0){s='es';var n=navigator.languages||[navigator.language||'es'];
 d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.classList.add('js')})(document.documentElement);
 </script>
 <script src="/universe-ui/auth.js?v=20261110" defer></script>
-<script src="/assets/home/home.js?v=20261230-fv" defer></script>
-<script src="/assets/home/formu.js?v=1" defer></script>
+<script src="/assets/home/home.js?v=20261230-fv3" defer></script>
+<script src="/assets/home/formu.js?v=2" defer></script>
 <script src="/assets/home/blackhole.js?v=20261201" defer></script>
   <script src="/planificador/focus.js?v=20261121c" defer></script>
 <link rel="stylesheet" href="/assets/theme/slots.css?v=20261222">
@@ -82,19 +82,12 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
 
   <div class="wrap">
     <section class="sec sec-fv" id="formuverse" aria-labelledby="p-fv">
-      <div class="fv">
-        <div>
-          <h2 class="fv-t" id="p-fv"><a href="/formulas">FormuVerse</a></h2>
-          <p class="fv-s" data-i18n="fv.line">Cada fórmula con su dibujo y su demostración</p>
-          <p class="fv-n"><span><b>1978</b><i data-i18n="fv.f" style="font-style:normal">fórmulas</i></span><span><b>154</b><i data-i18n="fv.t" style="font-style:normal">temas</i></span></p>
-          <a class="btn" href="/formulas"><span data-i18n="fv.go">Explorar fórmulas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-        </div>
-        <div class="fv-d">
-          <svg id="fv-g" viewBox="0 0 580 280" role="slider" tabindex="0" aria-label="Ángulo del círculo trigonométrico" aria-valuemin="0" aria-valuemax="360" data-i18n-aria="fv.g"><path class="e" d="M12 140H562M132 18V262M292 18V262"/><circle class="ap" cx="132" cy="140" r="104"/><path class="ap" id="fv-w" d=""/><path class="s" id="fv-v" d=""/><path class="g" id="fv-l" d=""/><path id="fv-a" d=""/><path id="fv-r" d=""/><path class="c" id="fv-c" d=""/><path class="s" id="fv-s" d=""/><circle class="p" id="fv-p" r="10"/><circle class="q" id="fv-q" r="8"/></svg>
-          <p class="fv-v" aria-hidden="true"><span>θ = <b id="fv-t"></b></span><span class="s">sen θ = <b id="fv-sen"></b></span><span class="c">cos θ = <b id="fv-cos"></b></span></p>
-        </div>
-        <nav class="fv-c" aria-label="Cursos de FormuVerse" data-i18n-aria="lib.courses"><a href="/formulas/algebra">Álgebra</a><a href="/formulas/aritmetica">Aritmética</a><a href="/formulas/geometria">Geometría</a><a href="/formulas/trigonometria">Trigonometría</a><a href="/formulas/fisica">Física</a><a href="/formulas/quimica">Química</a><a href="/formulas/razonamiento">Razonamiento</a><a href="/formulas/economia">Economía</a></nav>
-      </div>
+      <article class="tile fv">
+        <h2 id="p-fv"><a href="/formulas">FormuVerse</a></h2>
+        <p data-i18n="fv.line">Cada fórmula con su dibujo y su demostración</p>
+        <svg id="fv-g" viewBox="0 0 580 280" role="slider" tabindex="0" aria-label="Ángulo del círculo trigonométrico" aria-valuemin="0" aria-valuemax="360" data-i18n-aria="fv.g"><path class="e" d="M12 140H562M132 18V262M292 18V262"/><circle class="ap" cx="132" cy="140" r="104"/><path class="ap" id="fv-w" d=""/><path class="s" id="fv-v" d=""/><path class="g" id="fv-l" d=""/><path id="fv-a" d=""/><path id="fv-r" d=""/><path class="c" id="fv-c" d=""/><path class="s" id="fv-s" d=""/><circle class="p" id="fv-p" r="10"/><circle class="q" id="fv-q" r="8"/></svg>
+        <a class="go" href="/formulas"><span data-i18n="fv.go">Explorar fórmulas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </article>
     </section>
     <section class="sec" id="cepreuni" aria-labelledby="p-cepre">
       <h2 class="sec-t" id="p-cepre">CEPREUNI</h2>

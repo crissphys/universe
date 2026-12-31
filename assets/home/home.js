@@ -107,8 +107,6 @@
     'study.syl': ['Temario', 'Syllabus', 'Themenplan', 'Temário'],
     'study.syl.s': ['Temas de admisión y CEPREUNI', 'Admission and CEPREUNI topics', 'Themen für Zulassung und CEPREUNI', 'Temas de admissão e CEPREUNI'],
     'fv.line': ['Cada fórmula con su dibujo y su demostración', 'Every formula with its drawing and proof', 'Jede Formel mit Zeichnung und Beweis', 'Cada fórmula com seu desenho e sua demonstração'],
-    'fv.f': ['fórmulas', 'formulas', 'Formeln', 'fórmulas'],
-    'fv.t': ['temas', 'topics', 'Themen', 'temas'],
     'fv.go': ['Explorar fórmulas', 'Explore formulas', 'Formeln entdecken', 'Explorar fórmulas'],
     'fv.g': ['Ángulo del círculo trigonométrico', 'Unit circle angle', 'Winkel am Einheitskreis', 'Ângulo do círculo trigonométrico'],
     'games.line': ['Contra el bot, un amigo o un rival por internet.', 'Against the bot, a friend or an online rival.', 'Gegen den Bot, Freunde oder online.', 'Contra o bot, um amigo ou um rival online.'],
@@ -699,7 +697,7 @@
   var reveal = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('pre'); reveal.unobserve(e.target); } });
   }, { rootMargin: '99999px 0px -8% 0px' });
-  $$('.sec-t, .sec-l, .tile, .links li').forEach(function (el, i) {
+  $$('.sec-t, .sec-l, .tile:not(.fv), .links li').forEach(function (el, i) {
     if (el.getBoundingClientRect().top < innerHeight) return;
     if (el.matches('.tile')) el.style.setProperty('--i', i % 2);
     el.classList.add('pre'); reveal.observe(el);
