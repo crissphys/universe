@@ -9,7 +9,9 @@ import { randomUUID, createHmac } from 'node:crypto';
 
 const ROOT = resolve(import.meta.dirname, '..'), PORT = +process.argv[2] || 5720, FILE = join(tmpdir(), 'universe-web-dev.json');
 let db = {}; try { db = JSON.parse(readFileSync(FILE, 'utf8')); } catch { /* primera vez */ }
-const SECRET = db.secret ||= randomUUID(), env = { SESSION_SECRET: SECRET, FIREBASE_DATABASE_URL: 'https://fb.local', FIREBASE_DATABASE_SECRET: 'x' }; let wait;
+// R2 de mentira, en memoria
+export function cubo() { const M = new Map(); let n = 0; return {async get(k) { const o = M.get(k); return o ? {etag: o.e, json: async () => JSON.parse(o.v), text: async () => o.v} : null; }, async put(k, v, {onlyIf} = {}) { if (onlyIf?.etagMatches && M.get(k)?.e !== onlyIf.etagMatches) return null; M.set(k, {v, e: 'e' + ++n}); return {etag: 'e' + n}; }, async delete(k) { M.delete(k); }}; }
+const SECRET = db.secret ||= randomUUID(), env = { SESSION_SECRET: SECRET, FIREBASE_DATABASE_URL: 'https://fb.local', FIREBASE_DATABASE_SECRET: 'x', RESUMENES_BUCKET: cubo() }; let wait;
 const real = globalThis.fetch;
 globalThis.fetch = async (u, init = {}) => {
   const url = new URL(u?.url || u); if (url.host !== 'fb.local') return real(u, init);

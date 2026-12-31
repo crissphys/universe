@@ -108,6 +108,8 @@
     'study.syl.s': ['Temas de admisión y CEPREUNI', 'Admission and CEPREUNI topics', 'Themen für Zulassung und CEPREUNI', 'Temas de admissão e CEPREUNI'],
     'study.form': ['Fórmulas', 'Formulas', 'Formeln', 'Fórmulas'],
     'study.form.s': ['Matemática, Física y Química con demostración', 'Math, Physics and Chemistry with proofs', 'Mathe, Physik und Chemie mit Beweisen', 'Matemática, Física e Química com demonstração'],
+    'study.games': ['Juegos', 'Games', 'Spiele', 'Jogos'],
+    'study.games.s': ['Ajedrez con bot, 2048 y nueve más', 'Chess vs. a bot, 2048 and nine more', 'Schach gegen Bot, 2048 und neun weitere', 'Xadrez com bot, 2048 e mais nove'],
     'r.form': ['Buscar “{x}” en fórmulas', 'Search “{x}” in formulas', '„{x}“ in Formeln suchen', 'Buscar “{x}” em fórmulas'],
     'study.room': ['Guía de aulas', 'Classroom guide', 'Raumführer', 'Guia de salas'],
     'study.room.s': ['Docentes, salones y horarios', 'Teachers, rooms and timetables', 'Lehrkräfte, Räume und Zeiten', 'Professores, salas e horários'],
@@ -293,7 +295,8 @@
     ['/temariouni', 'study.syl', 'study.syl.s', 'plan', 'temario temas silabo contenidos admision cepreuni'],
     ['/docentes-cepreuni', 'study.room', 'study.room.s', 'info', 'docentes profesores aulas salones guia horario'],
     ['/cepreuni/informacion', 'study.info', 'study.info.s', 'info', 'informacion cepreuni normas reglamento consejos estrategia'],
-    ['/formulas', 'study.form', 'study.form.s', 'calc', 'formulas formulario formuverse demostracion leyes teoremas matematica aritmetica algebra geometria trigonometria fisica quimica economia razonamiento']
+    ['/formulas', 'study.form', 'study.form.s', 'calc', 'formulas formulario formuverse demostracion leyes teoremas matematica aritmetica algebra geometria trigonometria fisica quimica economia razonamiento'],
+    ['/juegos', 'study.games', 'study.games.s', 'calc', 'juegos jugar ajedrez chess michi tres en raya cuatro en linea conecta 4 2048 burbujas cristales encaja bloques cometa snake serpiente nova horda zombis orbita zuma bot amigo descanso']
   ];
   var POPULAR = [0, 5, 7, 11];
   // claro / oscuro: se guarda por equipo

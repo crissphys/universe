@@ -1,0 +1,20 @@
+// Genera /juegos: portada y una página por juego. node tools/build-juegos.mjs   Las escenas de juegos/img salen de capturas del juego real.
+import {pagina, mapa} from './pagina.mjs';
+import {JUEGOS, GRUPOS, img, mandos} from '../juegos/lista.js';
+const css = ['/juegos/juegos.css'], js = ['/juegos/juegos.js'], rutas = ['/juegos/'], orden = GRUPOS.flatMap(g => g[1]);
+const datos = (n, d, u) => `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'VideoGame', name: n, description: d, url: 'https://universetostudy.com' + u, inLanguage: 'es', gamePlatform: 'Web', playMode: JUEGOS[u.split('/')[2]].de ? ['SinglePlayer', 'MultiPlayer'] : 'SinglePlayer', offers: {'@type': 'Offer', price: 0, priceCurrency: 'PEN'}})}</script>`;
+pagina('/juegos/', {titulo: 'Juegos gratis: ajedrez, 2048, cuatro en línea y más', desc: 'Once juegos gratis para el descanso entre estudio y estudio: ajedrez contra el bot, cuatro en línea, michi, 2048, burbujas, plataformas y más. Sin descargar nada.', salto: 'Saltar a los juegos', css, js, main: `<main id="main" class="wrap j-hub">
+    <header class="j-hero"><h1>Juegos<span class="h1-sub">Once para el descanso, en la computadora o el celular</span></h1></header>
+    <div class="j-cart">
+      <div class="j-list">${GRUPOS.map(([t, l]) => `<section><h2>${t}</h2><ul>${l.map(id => { const J = JUEGOS[id]; return `<li><a href="/juegos/${id}/" data-id="${id}" style="--tone:${J.c}">${img(id)}<b>${J.t}</b><span>${J.s}</span><i></i></a></li>`; }).join('')}</ul></section>`).join('')}</div>
+      <div class="j-vista" aria-hidden="true"><div>${orden.map((id, i) => img(id, '', i > 0).replace('<img', `<img data-id="${id}"${i ? '' : ' class="on"'}`)).join('')}</div></div>
+    </div>
+  </main>`});
+for (const id of orden) { const J = JUEGOS[id], u = `/juegos/${id}/`, i = orden.indexOf(id), otros = [1, 2, 3, 4].map(k => orden[(i + k) % orden.length]); rutas.push(u);
+  pagina(u, {titulo: `${J.t}: juega gratis`, desc: J.d, css, js, salto: 'Saltar al juego', head: datos(J.t, J.d, u), main: `<main id="main" class="wrap j-pag" data-j="${id}" style="--tone:${J.c}${J.forma ? `;--forma:${J.forma}` : ''}">
+    <header class="j-cab"><a class="crumb" href="/juegos/">Juegos</a><h1>${J.t}<span class="h1-sub">${J.s}</span></h1></header>
+    <section class="j-caja" aria-label="${J.t}"><div class="j-barra" hidden></div><div class="j-esc">${img(id, `Partida de ${J.t}`, false)}<button type="button" class="j-play" data-ya aria-label="Jugar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l11-6.500z" fill="currentColor"/></svg></button></div></section>
+    <aside class="j-lado"><div id="mandos">${mandos(id)}</div><h2>Cómo se juega</h2><dl class="j-como">${J.como.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></aside>
+    <nav class="j-otros" aria-label="Más juegos"><h2>Más juegos</h2><ul>${otros.map(o => `<li><a href="/juegos/${o}/">${img(o)}<b>${JUEGOS[o].t}</b><span>${JUEGOS[o].s}</span></a></li>`).join('')}</ul></nav>
+  </main>`}); }
+mapa('/juegos/', rutas); console.log(rutas.length, 'páginas de juegos');
