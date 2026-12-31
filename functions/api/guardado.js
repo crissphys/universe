@@ -1,6 +1,6 @@
 /* El avance de la web en la cuenta, en R2: avance/<usuario>. GET → {d: {clave: {v: texto, t}}, e}. PUT {d: solo lo que cambió, e} → {d, e}; 409 si otro equipo escribió antes.
    Pide la sesión firmada de [[path]].js. Lo junta assets/app/nube.js. */
-const TOPE = 15e5, CLAVES = ['plan', 'uni', 'mallas', 'juegos', 'practica', 'retos'];
+const TOPE = 15e5, CLAVES = ['plan', 'uni', 'mallas', 'formulas', 'juegos', 'practica', 'retos'];
 export const json = (d, status = 200) => new Response(JSON.stringify(d), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'}});
 const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 export async function quien(request, env) {

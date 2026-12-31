@@ -6,9 +6,9 @@ import {anima} from '../assets/app/anima.js';
 import {index} from '../assets/app/buscar.js';
 import {CLASES, buscar} from '../assets/app/formu-buscar.js';
 import {$, esc, plural, calm, read, write, script, json, icon, FAIL} from '../assets/app/util.js';
-import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js';
+import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js?v=2';
 
-const main = $('#main'), {c: k, t: id} = main.dataset, SAVED = 'formu_saved', LAST = 'formu_last', K = '/assets/katex/';
+const main = $('#main'), {c: k, t: id} = main.dataset, SABE = 'universe_formulas', SAVED = 'formu_saved', LAST = 'formu_last', K = '/assets/katex/';
 const math = () => script(K + 'katex.min.js', 'katex').then(() => script(K + 'mhchem.min.js'));
 // En los datos, \\qquad separa fórmulas hermanas: cada una va en su renglón. Una ancha primero se achica un poco; si no basta, pasa de línea solo después de un signo igual o una flecha, nunca en medio de una suma.
 // Se mide todo junto y se cambia todo junto: medir y cambiar de una en una obliga a recalcular la página cada vez.
@@ -25,7 +25,8 @@ const fit = root => {
   chica(p.map(e => { const li = e.closest('li'), c = getComputedStyle(li), a = Math.max(0, ...[...e.querySelectorAll('.base')].map(b => b.getBoundingClientRect().width)); return [e, a ? (li.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight)) / a : 1, parseFloat(getComputedStyle(e).fontSize)]; }), .7);
 };
 const settle = root => { fit(root); document.fonts?.ready.then(() => root.isConnected && fit(root)); };
-let ancho = innerWidth, tarde; addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(tarde); tarde = setTimeout(() => fit(main), 150); });
+const cerca = new Set;
+let ancho = innerWidth, tarde; addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(tarde); tarde = setTimeout(() => id || !k ? fit(main) : cerca.forEach(fit), 150); });
 
 // Hoja con la explicación de un concepto que viene de otro tema
 function explica(c) {
@@ -81,7 +82,7 @@ function busca() {
   const carga = () => ix ||= Promise.all([json('/formulas/buscar.json'), math()]).then(([d]) => { const l = d.filter(r => !solo || r[1] === solo).map(([clase, k2, id, a, n, f, u, t, m, d, p]) => ({clase, k2, id, a, n, f, u, t, m, d, p: p || undefined, c: CURSOS.find(c => c[0] === k2)[1]})); return {l, ix: index(l, {temas: [], cursos: {}})}; }).catch(e => { ix = null; throw e; });
   const hallado = i => `<a href="${url(i.k2, i.id)}${i.a && '#' + i.a}"${i.clase === 'letra' ? ' class="le"' : ''}>${i.clase === 'letra' ? `<i>${tex(i.f)}</i>` : ''}<span><b>${rich(i.n)}</b>${i.clase === 'formula' ? i.f.split('\\qquad').slice(0, 2).map(f => `<span class="ecu">${tex(f, true)}</span>`).join('') : ''}<small>${i.clase === 'tema' ? `${esc(i.c)}, ${i.u}` : `${esc(i.m)}, ${esc(i.c)}`}</small></span></a>`;
   const pinta = async () => {
-    const t = q.value.trim(); H.hidden = !!t; if (!t) { R.innerHTML = $('#fo-n').textContent = ''; return; }
+    const t = q.value.trim(); H.hidden = !!t; if (t && k && R.getBoundingClientRect().top < 0) scrollTo(0, scrollY + R.getBoundingClientRect().top - 90); if (!t) { R.innerHTML = $('#fo-n').textContent = ''; return; }
     let I; try { I = await carga(); } catch { R.innerHTML = FAIL; return; } if (q.value.trim() !== t) return;
     const l = buscar(I, t), hay = CLASES.map(([k, n]) => [k, n, l.filter(i => i.clase === k)]).filter(c => c[2].length); if (!hay.some(c => c[0] === ver)) ver = '';
     const filas = (n, l) => `<nav class="fo-l" aria-label="${n}">${l.map(hallado).join('')}</nav>`, chip = (k, n, x) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === ver}">${n}${x ? `<i>${x}</i>` : ''}</button>`;
@@ -98,4 +99,28 @@ async function mias() {
   const fila = r => { const t = T.get(r); return t ? `<a href="/formulas/${t[0]}/"><span><b>${esc(t[1])}</b><small>${esc(t[2])}</small></span></a>` : ''; }, parte = (n, l) => l ? `<h2>${n}</h2><nav class="fo-l" aria-label="${n}">${l}</nav>` : '';
   e.innerHTML = parte('Sigue con', fila(last)) + parte('Guardadas', sv.map(fila).join(''));
 }
-if (id) tema(); else { settle(main); busca(); mias(); }
+// La hoja de un curso: índice que sigue la lectura, repaso y lo que ya se sabe ({'algebra/cuadratica': [0, 3]})
+function hoja() {
+  const barra = $('.f-barra'), ind = $('#ind'), ss = [...main.querySelectorAll('.ht')], rep = $('[data-a="rep"]'), clave = s => `${k}/${s.dataset.t}`; let sabe = read(SABE);
+  const pinta = (s, marca) => { const l = sabe[clave(s)] || [], t = s.querySelectorAll('li'); if (marca) t.forEach((e, j) => e.classList.toggle('ok', l.includes(j))); $(`a[data-t="${s.dataset.t}"] small`, ind).textContent = l.length ? `${l.length}/${t.length}` : ''; };
+  const cuenta = () => { const n = ss.reduce((n, s) => n + (sabe[clave(s)]?.length || 0), 0); $('#rp').textContent = n ? `Sabes ${n} de ${main.dataset.n}. Toca para ver.` : 'Recuerda la fórmula y toca para comprobarla.'; };
+  const todo = () => { sabe = read(SABE); ss.forEach(s => pinta(s, true)); cuenta(); }; todo(); addEventListener('universe:sync', todo);
+  const boton = li => { let b = $('.hb', li); if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'chip hb'; li.append(b); } b.textContent = li.classList.contains('ok') ? 'Volver a tapar' : 'Ya la sé'; };
+  const tapa = on => { main.classList.toggle('rep', on); rep.setAttribute('aria-pressed', on); $('#rp').hidden = !on; for (const li of main.querySelectorAll('.ht li')) { const v = $('.hv', li); li.classList.remove('ver'); if (on) { v.tabIndex = 0; v.setAttribute('role', 'button'); v.setAttribute('aria-label', 'Ver la fórmula'); if (li.classList.contains('ok')) boton(li); } else { v.removeAttribute('tabindex'); v.removeAttribute('role'); v.removeAttribute('aria-label'); $('.hb', li)?.remove(); } } };
+  const mira = v => { const li = v.closest('li'); if (!main.classList.contains('rep') || li.classList.contains('ok')) return; if (li.classList.toggle('ver')) { v.removeAttribute('aria-label'); boton(li); fit(li); } else { v.setAttribute('aria-label', 'Ver la fórmula'); $('.hb', li)?.remove(); } };
+  main.addEventListener('click', e => {
+    const v = e.target.closest('.hv'); if (v) return mira(v); if (e.target.closest('.f-ind a')) return ind.matches(':popover-open') && ind.hidePopover(); const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.a === 'rep') return tapa(!main.classList.contains('rep')); if (b.dataset.a === 'print') { fit(main); return print(); }
+    if (b.classList.contains('hb')) { const li = b.closest('li'), s = li.closest('.ht'), j = +li.dataset.j, c = clave(s), on = li.classList.toggle('ok'); sabe = read(SABE); sabe[c] = on ? [...new Set([...(sabe[c] || []), j])] : (sabe[c] || []).filter(x => x !== j); if (!sabe[c].length) delete sabe[c]; write(SABE, sabe); li.classList.remove('ver'); if (on) boton(li); else { b.remove(); $('.hv', li).focus(); } pinta(s); cuenta(); }
+  });
+  main.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.hv')) { e.preventDefault(); mira(e.target); } });
+  // solo se mide lo que está por verse: son cientos de fórmulas
+  const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting && !cerca.has(e.target)) { cerca.add(e.target); settle(e.target); } }), {rootMargin: '900px'}); ss.forEach(s => io.observe(s));
+  let ya; const espia = new IntersectionObserver(l => { for (const e of l) if (e.isIntersecting && e.target !== ya) { ya = e.target; $('[aria-current]', ind)?.removeAttribute('aria-current'); const a = $(`a[data-t="${ya.dataset.t}"]`, ind); a.setAttribute('aria-current', 'true'); if (scrollY > 300) write(LAST, clave(ya)); if (ind.scrollHeight > ind.clientHeight) ind.scrollTop = a.offsetTop - ind.clientHeight / 2; } }, {rootMargin: '-25% 0px -70%'}); ss.forEach(s => espia.observe(s));
+  new IntersectionObserver(([e]) => barra.classList.toggle('fija', !e.isIntersecting && e.boundingClientRect.top < 0)).observe($('.f-cs')); const c = $('.f-cs'), a = $('.f-cs [aria-current]'); c.scrollLeft = a.offsetLeft - c.offsetLeft - (c.clientWidth - a.offsetWidth) / 2;
+}
+// Portada: otra ley sin salir de la página
+function azar() {
+  let l; $('[data-a="otra"]').onclick = async e => { const b = e.currentTarget, D = $('#ley'); try { l = l?.length ? l : (await json('/formulas/leyes.json')).filter(x => x[0] !== $('#ley-a').getAttribute('href')).sort(() => Math.random() - .5); } catch { b.textContent = 'Sin conexión, reintenta'; return; } b.textContent = 'Otra ley'; const [u, h] = l.pop(); D.innerHTML = h; $('#ley-a').href = u; fit(D); if (!calm.matches) D.animate([{opacity: 0, transform: 'translateY(8px)'}, {opacity: 1, transform: 'none'}], {duration: 220, easing: 'cubic-bezier(.23, 1, .32, 1)'}); };
+}
+if (id) tema(); else { busca(); if (k) hoja(); else { settle(main); mias(); azar(); } }

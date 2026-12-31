@@ -31,11 +31,11 @@ export const escena = (d, j) => `<section class="f-sec fd" id="e${j}" data-e="${
 export const demo = (c, x, d, j) => `<section class="f-sec fd" id="d${j}" data-d="${j}"><h2>${rich(d.t)}</h2><div class="fd-q">${bloque(d.q)}${leyenda([d.q, ...d.s], x)}</div><h3 class="fd-k">Demostración:</h3><div class="fd-c"><div class="fd-i">${c.figs[`${x.id}.${j + 1}`] ? '<div class="fd-f"><div></div></div>' : ''}${botones('d')}</div><ol aria-live="polite">${pasos(d.s)}</ol></div></section>`;
 
 export function ficha(c, i) {
-  const x = c.l[i], F = c.figs[x.id], s = F?.s, near = (d, t) => c.l[i + d] ? `<a href="${url(c.k, c.l[i + d].id)}" rel="${d < 0 ? 'prev' : 'next'}"><small>${t}</small>${esc(c.l[i + d].t)}</a>` : '<span></span>';
+  const x = c.l[i], F = c.figs[x.id], s = F?.s, near = (d, t) => c.l[i + d] ? `<a href="${url(c.k, c.l[i + d].id)}" rel="${d < 0 ? 'prev' : 'next'}"><small>${t}</small><b>${esc(c.l[i + d].t)}</b>${c.l[i + d].f[0] ? `<span class="ecu" aria-hidden="true">${tex(c.l[i + d].f[0][1].split('\\qquad')[0])}</span>` : ''}</a>` : '<span></span>';
   const H = s ? Math.max(...Array.from({length: 13}, (_, k) => draw(F.f(s[5] || s[6] ? Math.min(s[2], s[1] + Math.round((s[2] - s[1]) * k / 12)) : s[1] + (s[2] - s[1]) * k / 12), -1))) : 0;
   const ctl = !s || s[0] === 'Escena' ? '' : s[5] ? `<div class="tabs f-op" role="group" aria-label="${esc(s[0])}">${s[5].map((t, j) => `<button type="button" class="chip" data-k="${s[1] + j}" aria-pressed="${s[1] + j === s[3]}">${esc(t)}</button>`).join('')}</div>` : `<p class="fz"><span>${esc(s[0])}</span><b id="fo-u">${medida(s, s[3])}</b></p>`;
   return `<main id="main" class="wrap f-tema${F ? '' : ' sin'}" data-c="${c.k}" data-t="${x.id}">
-    <header class="f-hero"><p class="crumbs"><a class="crumb" href="/formulas/">Fórmulas</a> <a class="crumb" href="${url(c.k)}">${esc(c.n)}</a></p><h1>${esc(x.t)}<span class="h1-sub">Fórmulas de ${esc(c.n)} con demostración</span></h1></header>
+    <header class="f-hero"><p class="crumbs"><a class="crumb" href="/formulas/">Fórmulas</a> <a class="crumb" href="${url(c.k)}">${esc(c.n)}</a></p><h1>${esc(x.t)}<span class="h1-sub">Fórmulas de ${esc(c.n)} con demostración</span></h1>${x.f.length ? `<a class="f-solo" href="${url(c.k)}#t-${x.id}">Ver solo las fórmulas${FLECHA}</a>` : ''}</header>
     <div class="f-cols"><aside class="f-fig" aria-label="Figura">${F ? `<div id="fo-f"${s ? ` style="aspect-ratio:320/${H}"` : ''}>${draw(s ? F.f(s[3]) : F(), 99, x.t)}</div>${ctl}${F.out ? `<dl class="fo" id="fo-o">${salida(F.out(s[3]))}</dl>` : ''}` : ''}<div class="f-act">${x.e.length ? '<a class="btn" href="#e0">Conceptos</a>' : ''}${x.d.length ? `<a class="btn${x.e.length ? ' ghost' : ''}" href="#d0">Demostración</a>` : ''}<button class="btn ghost fo-s" type="button" data-a="save" aria-label="Guardar" aria-pressed="false">${CORAZON}</button></div></aside>
     <div class="f-txt"><div class="fw">${bloque(x.w)}</div>
     ${x.f.length ? `<section class="f-frs" aria-label="Fórmulas">${x.f.map((f, j) => fila(c, x, f, j)).join('\n')}</section>` : ''}
@@ -46,25 +46,36 @@ export function ficha(c, i) {
     <nav class="f-near" aria-label="Más de ${esc(c.n)}">${near(-1, 'Anterior')}${near(1, 'Siguiente')}</nav></div>
   </main>`;
 }
-const busca = (ph, donde) => `<form class="search f-busca" role="search" data-c="${donde}"><div class="search-box"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg><label class="sr-only" for="q">${ph}</label><input id="q" type="search" placeholder="${ph}" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="search"></div></form><p class="sr-only" id="fo-n" role="status"></p><div id="fo-r"></div>`;
-const carta = (c, x) => { const F = c.figs[x.id] || c.figs[x.id + '.1'] || c.esc[x.id] && (() => c.esc[x.id][0](1, .6)); return `<a class="fc" href="${url(c.k, x.id)}"><span class="fc-t" aria-hidden="true">${F ? draw(first(F)) : x.f[0] ? `<span class="ecu">${tex(x.f[0][1].split('\\qquad')[0])}</span>` : ''}</span><b>${esc(x.t)}</b><small>${cuantas(x)}</small></a>`; };
+const busca = (ph, donde) => `<form class="search f-busca" role="search" data-c="${donde}"><div class="search-box"><svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg><label class="sr-only" for="q">${ph}</label><input id="q" type="search" placeholder="${donde ? 'Buscar' : ph}" maxlength="80" autocomplete="off" spellcheck="false" enterkeyhint="search"></div></form>`, RES = '<p class="sr-only" id="fo-n" role="status"></p><div id="fo-r"></div>';
 const PORTADA = {aritmetica: 'interes', algebra: 'cuadratica', geometria: 'rectangulo', trigonometria: 'circunferencia-t', fisica: 'parabolico', quimica: 'enlace', economia: 'demanda', razonamiento: 'relojes'}, suma = c => c.l.reduce((n, x) => n + x.f.length, 0);
-const ancla = g => g.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const ancla = g => g.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-'), sinMath = h => h.replace(/<span class="katex-mathml">.*?<\/math><\/span>/gs, '');
+const dibujo = (c, x) => { const F = c.figs[x.id] || c.figs[x.id + '.1'] || c.esc[x.id] && (() => c.esc[x.id][0](1, .6)); return F ? draw(first(F)) : ''; };
+const LISTO = icon('<path d="m5 12.500 4.500 4.500L19 7.500"/>');
+// Una fórmula de la hoja: nombre y fórmula, nada más. El nombre lleva a su demostración.
+const renglon = (c, x, [n, l, cond], j) => `<li data-j="${j}"><h4><a href="${url(c.k, x.id)}#f${j}">${rich(n)}</a>${LISTO}</h4><div class="hv">${l.split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('')}</div>${cond ? `<p>${rich(cond)}</p>` : ''}</li>`;
+const hoja = (c, x) => `<section class="ht" id="t-${x.id}" data-t="${x.id}"><header><h3><a href="${url(c.k, x.id)}">${esc(x.t)}</a></h3><a class="ht-v" href="${url(c.k, x.id)}">${x.tb.length ? 'Tablas y demostración' : 'Con demostración'}${FLECHA}</a><span class="ht-d" aria-hidden="true">${dibujo(c, x)}</span></header><ul>${x.f.map((f, j) => renglon(c, x, f, j)).join('\n')}</ul></section>`;
+// El curso es su formulario entero: índice a un lado, todas las fórmulas a la vista
 export function lista(c) {
-  const gs = [...new Set(c.l.map(x => x.g))];
-  return `<main id="main" class="wrap f-lista">
-    <header class="f-hero"><a class="crumb" href="/formulas/">Fórmulas</a><h1>${esc(c.n)}<span class="h1-sub">Fórmulas de ${esc(c.n)} por tema</span></h1><p class="stats"><span>${suma(c)}</span>fórmulas<i></i><span>${c.l.length}</span>temas</p></header>
+  const gs = [...new Set(c.l.map(x => x.g))], n = suma(c);
+  return `<main id="main" class="wrap f-curso" data-c="${c.k}" data-n="${n}">
+    <header class="f-hero"><a class="crumb" href="/formulas/">Fórmulas</a><h1>${esc(c.n)}<span class="h1-sub">Formulario de ${esc(c.n)}: ${n} fórmulas en ${c.l.length} temas</span></h1></header>
     <nav class="f-cs" aria-label="Cambiar de curso">${CURSOS.map(([k, n]) => `<a class="chip" href="${url(k)}"${k === c.k ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('')}</nav>
-    ${busca(`Buscar en ${c.n}`, c.k)}
-    <div id="fo-h">${gs.length > 2 ? `<nav class="jump" aria-label="Partes del curso">${gs.map(g => `<a href="#${ancla(g)}">${esc(g)}</a>`).join('')}</nav>` : ''}
-    ${gs.map(g => `<section class="fg-s" id="${ancla(g)}"><h2>${esc(g)}</h2><div class="fcs">${c.l.filter(x => x.g === g).map(x => carta(c, x)).join('\n')}</div></section>`).join('\n')}</div>
+    <div class="f-barra"><div class="f-barra-i"><button type="button" class="btn ghost f-tem" popovertarget="ind">Temas</button>${busca(`Buscar en ${c.n}`, c.k)}<button type="button" class="btn ghost f-imp" data-a="print">Imprimir</button><button type="button" class="btn f-rep" data-a="rep" aria-pressed="false">Repasar</button></div><p class="f-rp" id="rp" role="status" hidden></p></div>
+    ${RES}
+    <div id="fo-h" class="f-hoja"><nav class="f-ind" id="ind" popover aria-label="Temas de ${esc(c.n)}">${gs.map(g => `<h2>${esc(g)}</h2>${c.l.filter(x => x.g === g).map(x => `<a href="#t-${x.id}" data-t="${x.id}">${esc(x.t)}<small></small></a>`).join('')}`).join('')}</nav>
+    <div class="hs">${gs.map(g => `<h2 class="hg" id="${ancla(g)}">${esc(g)}</h2>${c.l.filter(x => x.g === g).map(x => hoja(c, x)).join('\n')}`).join('\n')}</div></div>
   </main>`;
 }
+// Una ley con su dibujo, para la portada. Las demás van en leyes.json
+export const ley = (c, x, j) => { const L = LEYES[`${x.id}/${j}`], d = c.dib[x.id]?.[j]; return `<div class="fl-d" aria-hidden="true">${draw(typeof d === 'function' ? d(.6) : d, 99)}</div><div class="fl-t"><h2>${rich(L[0])}</h2><p>${sinMath(rich(L[1]))}</p>${x.f[j][1].split('\\qquad').map(t => `<div class="ecu">${sinMath(tex(t, true))}</div>`).join('')}<small>${esc(x.t)}, ${esc(c.n)}</small></div>`; };
+export const leyes = all => all.flatMap(c => c.l.flatMap(x => x.f.flatMap((_, j) => LEYES[`${x.id}/${j}`] && c.dib[x.id]?.[j] ? [[url(c.k, x.id) + '#f' + j, ley(c, x, j)]] : [])));
 export function portada(all) {
-  const n = all.reduce((s, c) => s + suma(c), 0);
+  const n = all.reduce((s, c) => s + suma(c), 0), [u, h] = leyes(all).find(l => l[0].endsWith('/senos/#f0'));
   return `<main id="main" class="wrap f-lista">
-    <header class="f-hero"><h1>Formu<em>Verse</em><span class="h1-sub">Fórmulas de Matemática, Física y Química con demostración</span></h1><p class="stats"><span>${n.toLocaleString('es-PE')}</span>fórmulas<i></i><span>${all.reduce((s, c) => s + c.l.length, 0)}</span>temas</p></header>
+    <div class="f-ini"><div><header class="f-hero"><h1>Formu<em>Verse</em><span class="h1-sub">${n.toLocaleString('es-PE')} fórmulas de Matemática, Física y Química con demostración</span></h1></header>
     ${busca('Busca PV=nRT, Pitágoras, pH…', '')}
-    <div id="fo-h"><nav class="fcs cus" aria-label="Cursos">${all.map(c => `<a class="fc" href="${url(c.k)}"><span class="fc-t" aria-hidden="true">${draw(first(c.figs[PORTADA[c.k]]))}</span><b>${esc(c.n)}</b><small>${suma(c)} fórmulas</small></a>`).join('\n')}</nav><div id="fo-mias"></div></div>
+    <nav class="f-cus" aria-label="Formularios por curso">${all.map(c => `<a href="${url(c.k)}"><span aria-hidden="true">${draw(first(c.figs[PORTADA[c.k]]))}</span><b>${esc(c.n)}<small>${suma(c)} fórmulas</small></b></a>`).join('\n')}</nav></div>
+    <section class="f-ley" aria-label="Una ley al azar"><div id="ley" aria-live="polite">${h}</div><div class="fl-b"><button type="button" class="btn" data-a="otra">Otra ley</button><a class="btn ghost" id="ley-a" href="${u}">Demostración</a></div></section></div>
+    ${RES}<div id="fo-h"><div id="fo-mias"></div></div>
   </main>`;
 }

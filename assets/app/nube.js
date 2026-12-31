@@ -1,12 +1,12 @@
 // El avance en la cuenta: lo que cambia aquí sube y lo que cambió en otro equipo baja. Sin sesión no hace nada. Servidor: functions/api/guardado.js.
-export const CLAVES = {plan: 'universe-plan-v4', uni: 'universe-plan-uni', mallas: 'universe-mallas', juegos: 'universe_juegos', practica: 'universe_practica', retos: 'universe_retos'}, MARCA = 'universe_nube';
+export const CLAVES = {plan: 'universe-plan-v4', uni: 'universe-plan-uni', mallas: 'universe-mallas', formulas: 'universe_formulas', juegos: 'universe_juegos', practica: 'universe_practica', retos: 'universe_retos'}, MARCA = 'universe_nube';
 const J = s => { try { return JSON.parse(s) || {}; } catch { return {}; } }, une = (a = [], b = []) => [...new Set([...a, ...b])], mayor = (a = {}, b = {}) => { const o = {...a}; for (const k in b) o[k] = typeof b[k] === 'number' ? Math.max(+o[k] || 0, b[k]) : b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) ? mayor(o[k] || {}, b[k]) : o[k] ?? b[k]; return o; };
 export const huella = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = h * 33 + s.charCodeAt(i) | 0; return s ? s.length + '.' + h : ''; };
 // Los dos equipos cambiaron: a es lo de aquí y b lo de la cuenta. Lo que se suma se suma; de dos planes queda el más avanzado.
 export function junta(c, a, b) {
   if (!a) return b; if (!b) return a; const x = J(a), y = J(b); let r;
   if (c === 'plan' || c === 'uni') { const n = p => [(p.blocks || []).filter(q => q.done).length, (p.blocks || []).length], [m, k] = [n(x), n(y)]; return k[0] > m[0] || k[0] === m[0] && k[1] > m[1] ? b : a; }
-  if (c === 'mallas') { r = {...y}; for (const k in x) r[k] = une(x[k], y[k]); } else if (c === 'juegos') r = mayor(x, y);
+  if (c === 'mallas' || c === 'formulas') { r = {...y}; for (const k in x) r[k] = une(x[k], y[k]); } else if (c === 'juegos') r = mayor(x, y);
   else if (c === 'retos') r = {...y, ...x, r: {...y.r, ...x.r}, pend: {...y.pend, ...x.pend}, m: [...(x.m || []), ...(y.m || []).filter(q => !(x.m || []).some(z => z.i === q.i))].sort((p, q) => q.f - p.f).slice(0, 40)};
   else { const [n, v] = (x.t || 0) >= (y.t || 0) ? [x, y] : [y, x]; r = {...v, ...n, days: mayor(x.days, y.days), wrong: {...v.wrong, ...n.wrong}, best: Math.max(x.best || 0, y.best || 0)}; }
   return JSON.stringify(r);
