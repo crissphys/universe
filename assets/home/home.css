@@ -365,6 +365,8 @@ html[data-pending] body { opacity: 0; animation: show 0s 2s forwards; }
 .loop-tile { flex: none; width: var(--tw); height: var(--th); display: grid; place-items: center; transition: transform .25s var(--ease), opacity .25s; opacity: .78; }
 .loop-tile img { display: block; width: auto; max-width: 80%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .lg-youtube { height: 34px; } .lg-linktree { height: 30px; } .lg-whatsapp { height: 70px; } .lg-tiktok { height: 62px; }
+/* los logos son blancos con transparencia; en claro pasan a negro (igual que theme.css) */
+html[data-theme="light"] .loop-tile img { filter: brightness(0); }
 .loop:hover .loop-track, .loop:focus-within .loop-track { animation-play-state: paused; }
 @keyframes loop-right { from { transform: translateX(-33.3333%); } to { transform: translateX(0); } }
 @media (max-width: 639px) { .loop { --tw: 150px; --th: 68px; --gap: 8px; } .lg-youtube { height: 26px; } .lg-linktree { height: 24px; } .lg-whatsapp { height: 56px; } .lg-tiktok { height: 50px; } }
