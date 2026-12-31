@@ -3,171 +3,171 @@ import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {pol, fin, hasta, s, trazo, lerp} from './triangulo.js';
 export const texto = String.raw`
-d: 0 :: Un número complejo también es un punto del plano. Por eso se puede decir con una distancia y un ángulo:
+d: 0 :: La forma polar de un complejo usa una distancia y un ángulo en lugar de dos coordenadas:
 =: i={re:0,im:1}; x=3; y=4; r=5; \theta=Math.atan2(4,3); z={re:3,im:4}
-1: El número tiene una parte real, $x$, y una parte imaginaria, $y$. Dibujamos el punto $(x,\ y)$. :: z=x+y\,i
-1: Su distancia al origen se llama módulo y la escribimos $r$. Sale con [Pitágoras](pitagoras). :: r=\sqrt{x^2+y^2}
-1: El ángulo desde la parte positiva del eje real se llama argumento y lo escribimos $\theta$. El avance es [el coseno por la distancia](cosenoplano). :: x=r\cos\theta
-1: La altura es [el seno por la distancia](senoplano). :: y=r\sen\theta
-1: Ponemos los dos en el número. :: z=r\cos\theta+i\,r\sen\theta
+1: Un número complejo tiene una parte real, $x$, y una parte imaginaria, $y$. Con ellas se dibuja como el punto $(x,\ y)$. :: z=x+y\,i
+1: Su distancia al origen se llama módulo, $r$. Sale con [Pitágoras](pitagoras). :: r=\sqrt{x^2+y^2}
+1: El ángulo desde la parte positiva del eje real se llama argumento, $\theta$. Con los dos se escribe el [avance](cosenoplano). :: x=r\cos\theta
+1: Y también la [altura](senoplano). :: y=r\sen\theta
+1: [Reemplazamos](reemplaza) los dos en el número. :: z=r\cos\theta+i\,r\sen\theta
 1: Sacamos $r$ como [factor común](factor). :: z=r(\cos\theta+i\sen\theta)
-1: El argumento no es único. Si sumamos [vueltas completas](vueltas), llegamos al mismo punto. El $0$ no tiene argumento.
+1: Al sumar [vueltas completas](vueltas) al argumento se llega al mismo punto. El $0$ no tiene argumento.
 
-d: 1 :: Al multiplicar dos complejos, las distancias se multiplican y los ángulos se suman:
+d: 1 :: Al multiplicar dos complejos, los módulos se multiplican y los argumentos se suman:
 =: i={re:0,im:1}; r_1=2; r_2=1.5; \theta_1=0.6; \theta_2=0.9; z_1={re:2*Math.cos(.6),im:2*Math.sin(.6)}; z_2={re:1.5*Math.cos(.9),im:1.5*Math.sin(.9)}
 1: Escribimos los dos números en su [forma polar](formapolar). :: z_1=r_1(\cos\theta_1+i\sen\theta_1) :: z_2=r_2(\cos\theta_2+i\sen\theta_2)
-1: Juntamos las distancias adelante. Falta multiplicar los paréntesis. :: z_1z_2=r_1r_2(\cos\theta_1+i\sen\theta_1)(\cos\theta_2+i\sen\theta_2)
-1: [Repartimos](reparte). El último producto tiene $i^2$, que vale $-1$. Va con los términos sin $i$ y resta. :: \cos\theta_1\cos\theta_2-\sen\theta_1\sen\theta_2
+1: Los módulos son números reales y pasan adelante. Falta el producto de los paréntesis. :: z_1z_2=r_1r_2(\cos\theta_1+i\sen\theta_1)(\cos\theta_2+i\sen\theta_2)
+1: Al [repartir](reparte), el último término lleva $i^2$, que vale $-1$. Queda con los que no tienen $i$, y resta. :: \cos\theta_1\cos\theta_2-\sen\theta_1\sen\theta_2
 1: Ese es el [coseno de la suma](cosresta). :: \cos\theta_1\cos\theta_2-\sen\theta_1\sen\theta_2=\cos(\theta_1+\theta_2)
-1: Los otros dos términos llevan $i$. Juntos son el [seno de la suma](sensuma). :: \sen\theta_1\cos\theta_2+\cos\theta_1\sen\theta_2=\sen(\theta_1+\theta_2)
-1: Armamos el resultado. :: z_1z_2=r_1r_2\left(\cos(\theta_1+\theta_2)+i\sen(\theta_1+\theta_2)\right)
-1: En el dibujo, multiplicar por $z_2$ es girar $z_1$ un ángulo $\theta_2$ y estirarlo $r_2$ veces.
+1: Los otros dos términos llevan $i$. Forman el [seno de la suma](sensuma). :: \sen\theta_1\cos\theta_2+\cos\theta_1\sen\theta_2=\sen(\theta_1+\theta_2)
+1: Juntamos la parte real y la imaginaria. :: z_1z_2=r_1r_2\left(\cos(\theta_1+\theta_2)+i\sen(\theta_1+\theta_2)\right)
+1: En el dibujo, multiplicar por $z_2$ gira a $z_1$ un ángulo $\theta_2$ y lo estira $r_2$ veces.
 
-d: 2 :: Dividir deshace lo que hizo la multiplicación:
+d: 2 :: Al dividir dos complejos, los módulos se dividen y los argumentos se restan:
 =: i={re:0,im:1}; r_1=2; r_2=1.5; \theta_1=1.5; \theta_2=0.9; z_1={re:2*Math.cos(1.5),im:2*Math.sin(1.5)}; z_2={re:1.5*Math.cos(.9),im:1.5*Math.sin(.9)}; r=2/1.5; \theta=0.6
-1: Buscamos un número que, multiplicado por $z_2$, dé $z_1$. Llamamos $r$ a su módulo y $\theta$ a su argumento. :: z_1=z_2\cdot r(\cos\theta+i\sen\theta)
+1: Dividir es buscar el número que, multiplicado por $z_2$, da $z_1$. Llamamos $r$ a su módulo y $\theta$ a su argumento. :: z_1=z_2\cdot r(\cos\theta+i\sen\theta)
 1: Al [multiplicar complejos](prodpolar), los módulos se multiplican. :: r_2\,r=r_1
 1: Despejamos el módulo. $r_2$ no es $0$. :: r=\frac{r_1}{r_2}
 1: Los argumentos se suman. :: \theta_2+\theta=\theta_1
 1: Despejamos el argumento. :: \theta=\theta_1-\theta_2
-1: Armamos el número que buscábamos. :: \frac{z_1}{z_2}=\frac{r_1}{r_2}\left(\cos(\theta_1-\theta_2)+i\sen(\theta_1-\theta_2)\right)
+1: Con ese módulo y ese argumento se escribe el resultado. :: \frac{z_1}{z_2}=\frac{r_1}{r_2}\left(\cos(\theta_1-\theta_2)+i\sen(\theta_1-\theta_2)\right)
 
-d: 3 :: Elevar a una potencia es repetir el mismo giro:
+d: 3 :: La fórmula de De Moivre: elevar un complejo a una potencia es repetir el mismo giro.
 =: i={re:0,im:1}; r=1.2; \theta=0.7; n=3; z={re:1.2*Math.cos(.7),im:1.2*Math.sin(.7)}
-1: Partimos de la [forma polar](formapolar). :: z=r(\cos\theta+i\sen\theta)
-1: Multiplicamos $z$ por sí mismo. En el [producto](prodpolar), el ángulo se suma y el módulo se multiplica. :: z^2=r^2(\cos2\theta+i\sen2\theta)
-1: Multiplicamos otra vez por $z$. Se suma otro $\theta$ y se multiplica por otro $r$. :: z^3=r^3(\cos3\theta+i\sen3\theta)
-1: Cada vez pasa lo mismo. Con $n$ factores hay $n$ giros iguales. :: z^n=r^n(\cos n\theta+i\sen n\theta)
-1: Si el exponente es negativo, [dividimos](divpolar) $1$ entre la potencia. El módulo se invierte y el ángulo cambia de signo. La fórmula es la misma. :: \frac1{z^n}=\frac1{r^n}(\cos(-n\theta)+i\sen(-n\theta))
-1: Si $r$ es $1$, el punto no se aleja ni se acerca. Solo gira. :: (\cos\theta+i\sen\theta)^n=\cos n\theta+i\sen n\theta
+1: Partimos de la [forma polar](formapolar), porque en ella multiplicar es sumar ángulos. :: z=r(\cos\theta+i\sen\theta)
+1: En el [producto](prodpolar) de $z$ por sí mismo, el módulo se multiplica y el argumento se suma. :: z^2=r^2(\cos2\theta+i\sen2\theta)
+1: Cada multiplicación por $z$ agrega otro $r$ y otro $\theta$. :: z^3=r^3(\cos3\theta+i\sen3\theta)
+1: Con $n$ factores, el módulo es $r^n$ y el argumento, $n$ veces $\theta$. :: z^n=r^n(\cos n\theta+i\sen n\theta)
+1: Con exponente negativo se [divide](divpolar) $1$ entre la potencia. El módulo se invierte y el ángulo cambia de signo, así que la fórmula es la misma. :: \frac1{z^n}=\frac1{r^n}(\cos(-n\theta)+i\sen(-n\theta))
+1: Si $r$ es $1$, el punto solo gira. :: (\cos\theta+i\sen\theta)^n=\cos n\theta+i\sen n\theta
 
-d: 4 :: Todo complejo que no es $0$ tiene $n$ raíces enésimas, repartidas en una circunferencia:
+d: 4 :: Todo complejo distinto de $0$ tiene $n$ raíces enésimas, repartidas en una circunferencia:
 =: i={re:0,im:1}; r=8; \theta=0.9; n=3; k=1; w_k={re:2*Math.cos((.9+2*pi)/3),im:2*Math.sin((.9+2*pi)/3)}; w={re:2*Math.cos((.9+2*pi)/3),im:2*Math.sin((.9+2*pi)/3)}; z={re:8*Math.cos(.9),im:8*Math.sin(.9)}; \rho=2; \phi=(.9+2*pi)/3
-1: Buscamos los números $w$ que cumplen $w^n=z$. Los escribimos con un módulo $\rho$ y un argumento $\phi$. :: w=\rho(\cos\phi+i\sen\phi)
-1: Elevamos con la [fórmula de De Moivre](moivre). Debe salir $z$. :: \rho^n(\cos n\phi+i\sen n\phi)=r(\cos\theta+i\sen\theta)
-1: Los módulos son iguales. $\rho$ es una distancia, así que es la raíz positiva. :: \rho^n=r\qquad\rho=\sqrt[n]r
-1: Los dos ángulos miran al mismo punto. Pueden diferir en [vueltas completas](vueltas). :: n\phi=\theta+2k\pi
+1: Buscamos los números $w$ que cumplen $w^n=z$. De cada uno faltan el módulo $\rho$ y el argumento $\phi$. :: w=\rho(\cos\phi+i\sen\phi)
+1: Elevamos $w$ con la [fórmula de De Moivre](moivre) y lo igualamos a $z$. :: \rho^n(\cos n\phi+i\sen n\phi)=r(\cos\theta+i\sen\theta)
+1: Los módulos tienen que ser iguales. $\rho$ es una distancia, así que es la raíz positiva. :: \rho^n=r\qquad\rho=\sqrt[n]r
+1: Los argumentos llegan al mismo punto, así que pueden diferir en [vueltas completas](vueltas). :: n\phi=\theta+2k\pi
 1: Dividimos entre $n$. :: \phi=\frac{\theta+2k\pi}n
-1: Cada vez que $k$ sube $1$, el ángulo avanza $\frac{2\pi}n$. Con $k=n$ ya dimos la vuelta y se repite la primera raíz. Por eso son $n$. :: w_k=\sqrt[n]r\left(\cos\frac{\theta+2k\pi}n+i\sen\frac{\theta+2k\pi}n\right)
-1: Todas están a la misma distancia y separadas por el mismo ángulo. Si $n$ es $3$ o más, forman un polígono regular.
+1: Cuando $k$ sube $1$, el ángulo avanza $\frac{2\pi}n$. Con $k=n$ se completa la vuelta y se repite la primera raíz. Por eso son $n$. :: w_k=\sqrt[n]r\left(\cos\frac{\theta+2k\pi}n+i\sen\frac{\theta+2k\pi}n\right)
+1: Todas están a la misma distancia del origen y separadas por el mismo ángulo. Desde $n=3$ son los vértices de un polígono regular.
 
-d: 5 :: Las raíces de $1$ se equilibran alrededor del origen, y su suma es $0$:
+d: 5 :: La suma de las raíces enésimas de $1$ es $0$:
 =: i={re:0,im:1}; n=5; \omega={re:Math.cos(2*pi/5),im:Math.sin(2*pi/5)}; S=0
-1: Son las [raíces enésimas](raicesn) de $1$. La primera es $1$ y la siguiente es $\omega$. Cada una sale de la anterior al multiplicar por $\omega$. :: \omega=\cos\frac{2\pi}n+i\sen\frac{2\pi}n
-1: Al multiplicar $n$ veces se completa la vuelta. :: \omega^n=1
-1: Llamamos $S$ a la suma. Escribimos el caso de cinco raíces. :: S=1+\omega+\omega^2+\omega^3+\omega^4
-1: Multiplicamos la suma por $\omega$. Todos los puntos giran al lugar del siguiente. :: \omega S=\omega+\omega^2+\omega^3+\omega^4+\omega^5
-1: El último término es $1$. Son los mismos números, así que la suma no cambió. :: \omega S=S
-1: Pasamos todo a la izquierda y [sacamos S](factor). :: (\omega-1)S=0
-1: $\omega$ no es $1$. Entonces la suma tiene que ser $0$. Con cualquier $n$ desde $2$ se hace igual. :: 1+\omega+\omega^2+\omega^3+\omega^4=0
-1: La parte real también suma $0$. Así aparecen igualdades solo con cosenos. :: 1+\cos\frac{2\pi}5+\cos\frac{4\pi}5+\cos\frac{6\pi}5+\cos\frac{8\pi}5=0
+1: La primera [raíz](raicesn) de $1$ es $1$ y la siguiente es $\omega$. Cada una sale de la anterior al multiplicar por $\omega$. :: \omega=\cos\frac{2\pi}n+i\sen\frac{2\pi}n
+1: Después de $n$ multiplicaciones se completa la vuelta. :: \omega^n=1
+1: Llamamos $S$ a la suma. La escribimos con cinco raíces. :: S=1+\omega+\omega^2+\omega^3+\omega^4
+1: Multiplicamos por $\omega$ para ver qué le hace el giro: cada punto pasa al lugar del siguiente. :: \omega S=\omega+\omega^2+\omega^3+\omega^4+\omega^5
+1: El último término, $\omega^5$, es $1$. Son los mismos cinco números, así que la suma no cambia. :: \omega S=S
+1: Pasamos todo a la izquierda y sacamos $S$ como [factor](factor). :: (\omega-1)S=0
+1: $\omega$ no es $1$, así que el otro factor tiene que ser $0$. Con cualquier $n$ desde $2$ se hace igual. :: 1+\omega+\omega^2+\omega^3+\omega^4=0
+1: Si un complejo es $0$, su parte real es $0$. De ahí sale una suma solo con cosenos. :: 1+\cos\frac{2\pi}5+\cos\frac{4\pi}5+\cos\frac{6\pi}5+\cos\frac{8\pi}5=0
 
-d: 6 :: Una potencia de $e$ con exponente imaginario es un punto de la circunferencia de radio $1$:
+d: 6 :: La fórmula de Euler: $e$ con exponente imaginario es un punto de la circunferencia de radio $1$.
 =: i={re:0,im:1}; e=Math.E; \theta=1; n=1000
-1: El número $e^x$ es el valor al que se acerca $\left(1+\frac xn\right)^n$ cuando $n$ crece. Con un exponente imaginario usamos lo mismo. :: e^{i\theta}\approx\left(1+\frac{i\theta}n\right)^n
-1: Miramos el punto $1+\frac{i\theta}n$. Está $1$ a la derecha y muy poco hacia arriba. Su altura es $\frac\theta n$.
-1: Cuando $n$ es grande, ese ángulo es muy pequeño y casi igual a [su tangente](arcosp), que es $\frac\theta n$.
-1: Al [elevar a la n](moivre), el ángulo se suma $n$ veces. Cada vez se acerca más a $\theta$. :: n\cdot\frac\theta n=\theta
-1: Falta el módulo. Es la hipotenusa del triángulo pequeño, elevada a la $n$. :: \left(\sqrt{1+\frac{\theta^2}{n^2}}\right)^n
-1: Con $n^2$ factores iguales a $1+\frac{\theta^2}{n^2}$ se llega cerca de un número fijo, $e^{\theta^2}$. Aquí solo hay $\frac n2$ factores. Es la raíz $2n$ de ese número, y se acerca a $1$.
-1: El punto termina a distancia $1$ y con ángulo $\theta$. Por su [forma polar](formapolar), ya sabemos cuál es. :: e^{i\theta}=\cos\theta+i\sen\theta
-1: Entonces todo complejo se puede escribir muy corto, con su módulo y su argumento: $z=r\,e^{i\theta}$.
+1: $e^x$ es el número al que se acerca $\left(1+\frac xn\right)^n$ cuando $n$ crece. Esa definición también sirve con un exponente imaginario. :: e^{i\theta}\approx\left(1+\frac{i\theta}n\right)^n
+1: Hay que elevar el punto $1+\frac{i\theta}n$, que avanza $1$ y sube $\frac\theta n$. Para eso buscamos su ángulo y su módulo.
+1: Si $n$ es grande, el ángulo es muy pequeño y casi igual a [su tangente](arcosp), $\frac\theta n$.
+1: Al [elevar a la n](moivre), ese ángulo se suma $n$ veces y se acerca a $\theta$. :: n\cdot\frac\theta n=\theta
+1: El módulo es la hipotenusa del triángulo pequeño, elevada a la $n$. :: \left(\sqrt{1+\frac{\theta^2}{n^2}}\right)^n
+1: $n^2$ factores iguales a $1+\frac{\theta^2}{n^2}$ se acercan a un número fijo, $e^{\theta^2}$. Aquí solo hay $\frac n2$ factores, que son la raíz $2n$ de ese número, y se acercan a $1$.
+1: El punto termina con módulo $1$ y argumento $\theta$. Lo escribimos en [forma polar](formapolar). :: e^{i\theta}=\cos\theta+i\sen\theta
+1: Con un módulo cualquiera, todo complejo se escribe $z=r\,e^{i\theta}$.
 
-d: 7 :: El coseno y el seno se pueden escribir con potencias de $e$:
+d: 7 :: El coseno y el seno, con potencias de $e$:
 =: i={re:0,im:1}; e=Math.E; \theta=0.8
-1: Partimos de la [fórmula de Euler](euler). :: e^{i\theta}=\cos\theta+i\sen\theta
-1: La escribimos con $-\theta$. El coseno queda igual y [el seno cambia de signo](negativos). :: e^{-i\theta}=\cos\theta-i\sen\theta
-1: Los dos puntos son reflejo uno del otro en el eje real. Al sumarlos, las alturas se anulan. :: e^{i\theta}+e^{-i\theta}=2\cos\theta
+1: La [fórmula de Euler](euler) tiene a los dos juntos. Hace falta otra igualdad para separarlos. :: e^{i\theta}=\cos\theta+i\sen\theta
+1: Con $-\theta$, el coseno queda igual y [el seno cambia de signo](negativos). :: e^{-i\theta}=\cos\theta-i\sen\theta
+1: Los dos puntos son reflejo uno del otro en el eje real. Al sumarlos, las alturas se cancelan. :: e^{i\theta}+e^{-i\theta}=2\cos\theta
 1: Dividimos entre $2$. :: \cos\theta=\frac{e^{i\theta}+e^{-i\theta}}2
-1: Si los restamos, se van los avances. :: e^{i\theta}-e^{-i\theta}=2i\sen\theta
+1: Al restarlos se cancelan los avances. :: e^{i\theta}-e^{-i\theta}=2i\sen\theta
 1: Dividimos entre $2i$. :: \sen\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}
 
-d: 8 :: Cuando el módulo es $1$, un número y su inverso se juntan muy bien:
+d: 8 :: Un complejo de módulo $1$ sumado o restado con su inverso:
 =: i={re:0,im:1}; \theta=0.8; n=3; z={re:Math.cos(.8),im:Math.sin(.8)}
-1: Como el módulo es $1$, el número solo tiene ángulo. :: z=\cos\theta+i\sen\theta
-1: Su inverso tiene el [ángulo contrario](divpolar) y también módulo $1$. :: \frac1z=\cos\theta-i\sen\theta
+1: Como el módulo es $1$, el número se escribe solo con su ángulo. :: z=\cos\theta+i\sen\theta
+1: Su inverso tiene módulo $1$ y el [ángulo contrario](divpolar). :: \frac1z=\cos\theta-i\sen\theta
 1: Elevamos los dos con la [fórmula de De Moivre](moivre). :: z^n=\cos n\theta+i\sen n\theta :: \frac1{z^n}=\cos n\theta-i\sen n\theta
-1: Los sumamos. Las partes con $i$ se van. :: z^n+\frac1{z^n}=2\cos n\theta
-1: Los restamos. Ahora se van los cosenos. :: z^n-\frac1{z^n}=2i\sen n\theta
-1: Sirve para problemas como este: si $z+\frac1z=1$, entonces $2\cos\theta=1$ y $\theta$ puede ser $60^\circ$. Ya podemos hallar cualquier potencia.
+1: Al sumarlos, las partes con $i$ se cancelan. :: z^n+\frac1{z^n}=2\cos n\theta
+1: Al restarlos se cancelan los cosenos. :: z^n-\frac1{z^n}=2i\sen n\theta
+1: Si un problema da $z+\frac1z=1$, entonces $2\cos\theta=1$ y $\theta$ puede ser $60^\circ$. Con ese ángulo se halla cualquier potencia.
 
-d: 9 :: Esta suma se convierte en un producto. Es útil cuando hay que elevarla o dividirla:
+d: 9 :: La suma $1+\cos\theta+i\sen\theta$, escrita como módulo y argumento:
 =: i={re:0,im:1}; \theta=1.2
-1: Dibujamos $1$ y $\cos\theta+i\sen\theta$. Los dos están a distancia $1$ del origen. Su suma es la otra esquina de un rombo.
-1: La diagonal de un rombo parte el ángulo por la mitad. Por eso el argumento de la suma es $\frac\theta2$. Ahora lo vemos con fórmulas.
+1: $1$ y $\cos\theta+i\sen\theta$ están a una distancia $1$ del origen. Su suma es la otra esquina de un rombo.
+1: La diagonal de un rombo parte el ángulo por la mitad, así que el argumento de la suma es $\frac\theta2$. Para hallar el módulo pasamos todo a ese ángulo.
 1: Uno más el coseno es [dos veces el coseno de la mitad](cosmitad), al cuadrado. :: 1+\cos\theta=2\cos^2\frac\theta2
 1: El seno se escribe con [el ángulo doble](sendoble). :: \sen\theta=2\sen\frac\theta2\cos\frac\theta2
-1: Ponemos los dos en la suma. :: 1+\cos\theta+i\sen\theta=2\cos^2\frac\theta2+2i\sen\frac\theta2\cos\frac\theta2
+1: [Reemplazamos](reemplaza) los dos en la suma. :: 1+\cos\theta+i\sen\theta=2\cos^2\frac\theta2+2i\sen\frac\theta2\cos\frac\theta2
 1: Sacamos $2\cos\frac\theta2$ como [factor común](factor). :: 1+\cos\theta+i\sen\theta=2\cos\frac\theta2\left(\cos\frac\theta2+i\sen\frac\theta2\right)
 1: Si $\theta$ está entre $-180^\circ$ y $180^\circ$, el factor $2\cos\frac\theta2$ es positivo y es el módulo.
 
-d: 10 :: De Moivre da las fórmulas de cualquier múltiplo del ángulo. Lo hacemos con cinco veces:
+d: 10 :: El coseno y el seno de $5\theta$, a partir de la fórmula de De Moivre:
 =: i={re:0,im:1}; \theta=0.7; c=Math.cos(.7); s=Math.sin(.7)
-1: Escribimos $c$ en lugar de $\cos\theta$ y $s$ en lugar de $\sen\theta$. Usamos la [fórmula de De Moivre](moivre) con $n=5$. :: (c+i\,s)^5=\cos5\theta+i\sen5\theta
-1: Desarrollamos la [quinta potencia](binomio). :: (c+is)^5=c^5+5c^4(is)+10c^3(is)^2+10c^2(is)^3+5c(is)^4+(is)^5
-1: Las potencias de $i$ se repiten cada cuatro. :: i^2=-1\qquad i^3=-i\qquad i^4=1\qquad i^5=i
-1: Los términos sin $i$ forman el coseno. :: \cos5\theta=c^5-10c^3s^2+5cs^4
-1: Los términos con $i$ forman el seno. :: \sen5\theta=5c^4s-10c^2s^3+s^5
+1: Con $n=5$, la [fórmula de De Moivre](moivre) tiene de un lado los múltiplos y del otro una potencia. Escribimos $c$ por $\cos\theta$ y $s$ por $\sen\theta$. :: (c+i\,s)^5=\cos5\theta+i\sen5\theta
+1: Desarrollamos esa [quinta potencia](binomio). :: (c+is)^5=c^5+5c^4(is)+10c^3(is)^2+10c^2(is)^3+5c(is)^4+(is)^5
+1: Las potencias de $i$ se repiten cada cuatro. Con ellas se sabe qué términos son reales. :: i^2=-1\qquad i^3=-i\qquad i^4=1\qquad i^5=i
+1: Dos complejos iguales tienen la misma parte real. Los términos sin $i$ son el coseno. :: \cos5\theta=c^5-10c^3s^2+5cs^4
+1: También tienen la misma parte imaginaria. Los términos con $i$ son el seno. :: \sen5\theta=5c^4s-10c^2s^3+s^5
 1: Para dejar solo cosenos usamos la [identidad pitagórica](pitag). :: s^2=1-c^2
-1: Reemplazamos en el coseno. :: \cos5\theta=c^5-10c^3(1-c^2)+5c(1-c^2)^2
+1: [Reemplazamos](reemplaza) en el coseno. :: \cos5\theta=c^5-10c^3(1-c^2)+5c(1-c^2)^2
 1: [Repartimos](reparte) y juntamos los términos iguales. :: \cos5\theta=16c^5-20c^3+5c
-1: En el seno reemplazamos $c^2=1-s^2$. Sale con los mismos números. :: \sen5\theta=16s^5-20s^3+5s
+1: En el seno se reemplaza $c^2=1-s^2$. :: \sen5\theta=16s^5-20s^3+5s
 
-d: 11 :: Las exponenciales convierten una potencia en una suma de cosenos sin potencias:
+d: 11 :: Una potencia del coseno, convertida en una suma de cosenos sin potencias:
 =: i={re:0,im:1}; e=Math.E; \theta=0.7
-1: Partimos del [coseno con exponenciales](cosexp). :: 2\cos\theta=e^{i\theta}+e^{-i\theta}
-1: Elevamos a la quinta. A la derecha usamos la [quinta potencia](binomio). Los exponentes se suman y bajan de dos en dos. :: 32\cos^5\theta=e^{5i\theta}+5e^{3i\theta}+10e^{i\theta}+10e^{-i\theta}+5e^{-3i\theta}+e^{-5i\theta}
-1: Los términos de los extremos tienen exponentes contrarios. Juntos dan un coseno. :: e^{5i\theta}+e^{-5i\theta}=2\cos5\theta
-1: Con los del medio pasa lo mismo. :: 5e^{3i\theta}+5e^{-3i\theta}=10\cos3\theta :: 10e^{i\theta}+10e^{-i\theta}=20\cos\theta
+1: El [coseno con exponenciales](cosexp) es una suma de dos términos, que se puede elevar. :: 2\cos\theta=e^{i\theta}+e^{-i\theta}
+1: En la [quinta potencia](binomio), los exponentes se suman y bajan de dos en dos. :: 32\cos^5\theta=e^{5i\theta}+5e^{3i\theta}+10e^{i\theta}+10e^{-i\theta}+5e^{-3i\theta}+e^{-5i\theta}
+1: Los términos de los extremos tienen exponentes contrarios. Cada par así es [un coseno](cosexp). :: e^{5i\theta}+e^{-5i\theta}=2\cos5\theta
+1: Los otros dos pares también. :: 5e^{3i\theta}+5e^{-3i\theta}=10\cos3\theta :: 10e^{i\theta}+10e^{-i\theta}=20\cos\theta
 1: Sumamos los tres pares. :: 32\cos^5\theta=2\cos5\theta+10\cos3\theta+20\cos\theta
 1: Dividimos entre $2$. :: 16\cos^5\theta=\cos5\theta+5\cos3\theta+10\cos\theta
 
-d: 12 :: Una condición sobre $z$ dibuja una figura en el plano. Las más simples son las rectas:
+d: 12 :: Las condiciones sobre la parte real o la imaginaria dibujan rectas:
 =: i={re:0,im:1}; a=2; b=3; x=2; y=3; z={re:2,im:3}
-1: Escribimos $z=x+y\,i$. Su parte real es $x$. La condición dice que el avance siempre es $a$. :: \text{Re}(z)=x=a
-1: La altura $y$ puede ser cualquiera. El punto sube y baja, y dibuja una [recta vertical](horiver).
-1: La parte imaginaria es $y$. Ahora la altura siempre es $b$. :: \text{Im}(z)=y=b
-1: El avance puede ser cualquiera. Sale una recta horizontal.
+1: En $z=x+y\,i$, la parte real es $x$. La condición dice que el avance siempre es $a$. :: \text{Re}(z)=x=a
+1: La altura puede ser cualquiera, así que el punto dibuja una [recta vertical](horiver).
+1: La parte imaginaria es $y$. Esta condición dice que la altura siempre es $b$. :: \text{Im}(z)=y=b
+1: El avance puede ser cualquiera, y sale una recta horizontal.
 
-d: 13 :: Si lo que se fija es el argumento, sale un rayo:
+d: 13 :: Una condición sobre el argumento dibuja un rayo:
 =: i={re:0,im:1}; z_0={re:1,im:1}; \theta=pi/4; z={re:3,im:3}; x=3; y=3; x_0=1; y_0=1
-1: La resta $z-z_0$ es la flecha que va de $z_0$ hasta $z$. Lleva el avance y la subida entre los dos. :: z-z_0=(x-x_0)+(y-y_0)\,i
-1: Su argumento es el ángulo de esa flecha con la horizontal. La condición dice que siempre es $\theta$. :: \arg(z-z_0)=\theta
+1: La resta $z-z_0$ es la flecha que va de $z_0$ hasta $z$: tiene el avance y la subida entre los dos. :: z-z_0=(x-x_0)+(y-y_0)\,i
+1: Su argumento es el ángulo de esa flecha con la horizontal. La condición lo deja fijo. :: \arg(z-z_0)=\theta
 1: $z$ puede estar cerca o lejos de $z_0$, pero siempre en la misma dirección. Dibuja un rayo.
-1: El punto $z_0$ no entra. Ahí la flecha mide $0$ y no tiene ángulo.
-1: Hacia el otro lado el ángulo sería $\theta+\pi$. Por eso no sale la recta completa.
+1: $z_0$ no pertenece al rayo, porque ahí la flecha mide $0$ y no tiene ángulo.
+1: Hacia el otro lado el argumento es $\theta+\pi$. Por eso no sale la recta completa.
 
-d: 14 :: El módulo de una resta es una distancia. Si es siempre la misma, sale una circunferencia:
+d: 14 :: Una condición sobre el módulo de una resta dibuja una circunferencia:
 =: i={re:0,im:1}; x=5; y=5; x_0=2; y_0=1; r=5; z={re:5,im:5}; z_0={re:2,im:1}
 1: La resta $z-z_0$ es la flecha de $z_0$ hasta $z$. :: z-z_0=(x-x_0)+(y-y_0)\,i
-1: Su módulo es el largo de la flecha. Es la [distancia entre los dos puntos](distan). :: |z-z_0|=\sqrt{(x-x_0)^2+(y-y_0)^2}
-1: Todos los puntos que están a la distancia $r$ de $z_0$ forman una circunferencia. :: |z-z_0|=r
-1: Si elevamos al cuadrado, aparece la [ecuación ordinaria](circord). :: (x-x_0)^2+(y-y_0)^2=r^2
-1: Con $<$ en lugar de $=$ salen los puntos de adentro. Con $>$ salen los de afuera.
+1: El módulo es el largo de la flecha, o sea, la [distancia entre los dos puntos](distan). :: |z-z_0|=\sqrt{(x-x_0)^2+(y-y_0)^2}
+1: Los puntos que están a una distancia $r$ de $z_0$ forman una circunferencia con centro en $z_0$. :: |z-z_0|=r
+1: Al elevar al cuadrado aparece su [ecuación ordinaria](circord). :: (x-x_0)^2+(y-y_0)^2=r^2
+1: Con $<$ en lugar de $=$ salen los puntos de adentro, y con $>$, los de afuera.
 
-d: 15 :: Estar a la misma distancia de dos puntos obliga a caminar por una recta:
+d: 15 :: Los puntos que están a la misma distancia de otros dos dibujan una recta:
 =: i={re:0,im:1}; z_1={re:-2,im:0}; z_2={re:2,im:0}; z={re:0,im:3}; x=0; y=3
-1: $|z-z_1|$ es la distancia de $z$ a $z_1$. $|z-z_2|$ es la distancia a $z_2$. La condición dice que son iguales. :: |z-z_1|=|z-z_2|
-1: El triángulo que forman los tres puntos es [isósceles](isosceles).
-1: Su altura [cae en el medio](alturaiso) de la base. Entonces $z$ siempre está en la perpendicular que pasa por el punto medio. Esa recta es la mediatriz.
-1: Lo vemos con números. Ponemos $z_1=-2$ y $z_2=2$, y elevamos al cuadrado las dos distancias. :: (x+2)^2+y^2=(x-2)^2+y^2
-1: Desarrollamos. Se van $x^2$, $4$ y $y^2$. :: 4x=-4x
-1: Entonces $x$ tiene que ser $0$. Es el eje imaginario, que corta por la mitad al segmento. :: x=0
+1: $|z-z_1|$ es la distancia de $z$ a $z_1$, y $|z-z_2|$, la distancia a $z_2$. La condición las iguala. :: |z-z_1|=|z-z_2|
+1: Con dos lados iguales, el triángulo de los tres puntos es [isósceles](isosceles).
+1: Su altura [cae en el medio](alturaiso) de la base. Por eso $z$ siempre está en la perpendicular que pasa por el punto medio, que es la mediatriz.
+1: También sale con coordenadas. Con $z_1=-2$ y $z_2=2$, igualamos las dos distancias al cuadrado. :: (x+2)^2+y^2=(x-2)^2+y^2
+1: Al desarrollar se cancelan $x^2$, $4$ y $y^2$. :: 4x=-4x
+1: Solo se cumple con $x=0$: es el eje imaginario, que corta por la mitad al segmento. :: x=0
 
-d: 16 :: Si lo fijo es la suma de las distancias a dos puntos, sale una elipse:
+d: 16 :: Si la suma de las distancias a dos puntos es fija, sale una elipse:
 =: i={re:0,im:1}; z_1={re:-3,im:0}; z_2={re:3,im:0}; z={re:0,im:4}; a=5; c=3; b=4
-1: Los módulos son las distancias de $z$ a $z_1$ y a $z_2$. Su suma no cambia. Es [la condición de la elipse](hilo). :: |z-z_1|+|z-z_2|=2a
-1: Los focos son $z_1$ y $z_2$. Entre ellos hay una distancia de $2c$. :: |z_1-z_2|=2c
-1: El camino por $z$ no puede ser más corto que ir derecho de un foco al otro. Por eso $2a$ debe ser mayor que $2c$. :: 2a>|z_1-z_2|
+1: Los módulos son las distancias de $z$ a $z_1$ y a $z_2$. Que su suma no cambie es [la condición de la elipse](hilo). :: |z-z_1|+|z-z_2|=2a
+1: $z_1$ y $z_2$ son los focos, y entre ellos hay $2c$. :: |z_1-z_2|=2c
+1: El camino que pasa por $z$ no puede ser más corto que ir directo de un foco al otro. Por eso $2a$ debe ser mayor que $2c$. :: 2a>|z_1-z_2|
 1: El semieje menor sale con la [relación de la elipse](relelip). :: b^2=a^2-c^2
-1: Si $2a$ es igual a $2c$, la elipse se aplasta y queda el segmento entre los focos. Si es menor, no hay ningún punto.
+1: Si $2a$ es igual a $2c$, solo queda el segmento entre los focos. Si es menor, ningún punto cumple la condición.
 
-d: 17 :: Si lo fijo es la resta de las distancias, sale una hipérbola:
+d: 17 :: Si la diferencia de las distancias a dos puntos es fija, sale una hipérbola:
 =: i={re:0,im:1}; z_1={re:-5,im:0}; z_2={re:5,im:0}; z={re:5,im:16/3}; a=3; c=5; b=4
-1: Los módulos son las distancias a los dos focos. Ahora no cambia [su diferencia](hipdif). :: |z-z_1|-|z-z_2|=\pm2a
-1: Con el signo más, $z$ está más lejos de $z_1$. Es la rama que está cerca de $z_2$.
+1: Los módulos son las distancias a los dos focos. Que su diferencia no cambie es [la condición de la hipérbola](hipdif). :: |z-z_1|-|z-z_2|=\pm2a
+1: Con el signo más, $z$ está más lejos de $z_1$. Es la rama que rodea a $z_2$.
 1: Con el signo menos sale la otra rama.
-1: Dos lados de un triángulo se diferencian en menos que el tercero. Por eso $2a$ debe ser menor que la distancia entre los focos. :: 2a<|z_1-z_2|
+1: La diferencia de dos lados de un triángulo es menor que el tercero. Por eso $2a$ debe ser menor que la distancia entre los focos. :: 2a<|z_1-z_2|
 1: El otro semieje sale con la [relación de la hipérbola](relhip). :: b^2=c^2-a^2
 `;
 const CU = [-1.75, -1.35, 1.75, 1.35], O = '0,0', ej = 'axes Re Im; ', uno = ej + 'circ 0,0 1 !; ', q = (r, t) => s(pol(r, t)), c5 = Math.PI / 180;

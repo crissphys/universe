@@ -72,7 +72,7 @@ d: 6 :: El valor absoluto dobla hacia arriba las partes negativas de la onda:
 1: No repite antes. La curva toca el $0$ solo donde el seno es $0$, una vez en cada media vuelta.
 1: Cuando $x$ avanza $T$, el ángulo $Bx$ aumenta $BT$, porque [al repartir](reparte) $B(x+T)=Bx+BT$. Ese aumento debe ser media vuelta. :: |\cb B|\,T=\pi
 1: [Dividimos los dos lados](lados) entre $|B|$. :: T=\frac\pi{|\cb B|}
-1: Con el coseno, la secante y la cosecante pasa igual. La tangente y la cotangente ya repetían en media vuelta y conservan su periodo.
+1: El coseno, la secante y la cosecante también. La tangente y la cotangente ya repetían en media vuelta y conservan su periodo.
 
 d: 7 :: El seno y el coseno cambian a la vez y no se ve hasta dónde llega la suma. Para saberlo la convertimos en una sola onda:
 =: a=5; b=3; c=1; k=5; x=0.3; S=Math.sin(0.6); C=Math.cos(0.6); y=5*Math.sin(0.3)**2+3*Math.sin(0.3)*Math.cos(0.3)+Math.cos(0.3)**2
@@ -141,7 +141,7 @@ d: 13 :: Una función continua no da saltos: si $x$ se mueve muy poco, la altura
 1: Interesa cuánto cambió, no si subió o bajó. Tomamos [valor absoluto](absoluto). :: |\sen b-\sen a|=2\left|\cos\frac{a+b}2\right|\left|\sen\frac{b-a}2\right|
 1: El valor absoluto del coseno [no pasa de 1](acota). Si ponemos $1$ en su lugar, el lado derecho queda igual o crece. :: |\sen b-\sen a|\le2\left|\sen\frac{b-a}2\right|
 1: En la circunferencia, la altura de un punto es más corta que [el arco](arcosp) que lo lleva hasta ahí. Por eso el seno no pasa de su ángulo en radianes. :: \left|\sen\frac{b-a}2\right|\le\frac{|b-a|}2
-1: Lo ponemos y el $2$ [se cancela](cancela). :: |\sen b-\sen a|\le|b-a|
+1: [Reemplazamos](reemplaza) y el $2$ [se cancela](cancela). :: |\sen b-\sen a|\le|b-a|
 1: Al acercar $b$ hacia $a$, el lado derecho se hace tan pequeño como queramos. El izquierdo es todavía menor, así que la altura no puede saltar.
 1: El coseno es la misma curva corrida. Las otras cuatro son divisiones de estas dos y solo se cortan donde lo de abajo es $0$, que no está en su dominio.
 

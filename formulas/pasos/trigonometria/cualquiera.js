@@ -6,21 +6,21 @@ d: 0 :: El radio vector es la distancia del origen a un punto $P$. Se halla con 
 =: x=-3; y=4; r=5
 v: x :: cuánto avanza $P$ a la derecha
 v: y :: cuánto sube $P$
-1: Dibujamos un ángulo $\theta$ en posición normal: su vértice está en el origen y empieza en el lado derecho del eje $x$. Gira en contra de las agujas del reloj.
+1: Un ángulo está en posición normal si su vértice es el origen y empieza en el lado derecho del eje $x$. Gira en contra de las agujas del reloj.
 1: Marcamos un punto $P$ en el lado donde termina el ángulo. Sus [coordenadas](plano) son $x$ e $y$.
 1: La distancia del origen a $P$ se llama radio vector y mide $r$. Como es una distancia, siempre es positiva.
-1: Desde $P$ bajamos una línea vertical hasta el eje $x$. Se forma un triángulo rectángulo, y su hipotenusa es $r$.
+1: Bajamos una vertical desde $P$ hasta el eje $x$. Así $r$ queda como hipotenusa de un triángulo rectángulo.
 1: En este dibujo $P$ está a la izquierda, así que $x$ es negativo: $x=-3$. El cateto es una longitud y mide $3$. Al elevar al cuadrado, el signo no importa. :: (-3)^2=9=3^2
 1: Por eso podemos usar el [teorema de Pitágoras](pitagoras) con las coordenadas, aunque sean negativas. :: \cc r^2=\cb x^2+\ca y^2
-1: Sacamos la raíz. Tomamos solo la positiva, porque $r$ es una distancia. :: \cc r=\sqrt{\cb x^2+\ca y^2}
-1: Movemos $P$ por todo el plano. El triángulo cambia de lugar, pero la cuenta es la misma.
+1: Sacamos la raíz positiva, porque $r$ es una distancia. :: \cc r=\sqrt{\cb x^2+\ca y^2}
+1: En los otros cuadrantes el triángulo cambia de lugar, pero la cuenta es la misma.
 
 d: 1 :: Si $P(x,\ y)$ está en el lado final del ángulo $\theta$ y su distancia al origen es $r$, entonces:
 =: x=-3; y=4; r=5; y_1=2.4; r_1=3; \theta=Math.atan2(4,-3)
-1: Empezamos con un ángulo agudo. En el triángulo, el [cateto opuesto](catetos) es la altura $y$ y la hipotenusa es $r$. El [seno](seno) es la división de los dos.
+1: Con un ángulo agudo hay un triángulo. El [cateto opuesto](catetos) es la altura $y$, la hipotenusa es $r$ y el [seno](seno) es la división de los dos.
 1: No importa qué punto del lado final elijamos. Con otro punto sale un triángulo [semejante](semejanza) y la división no cambia. :: \frac{\ca y}{\cc r}=\frac{\ca{y_1}}{\cc{r_1}}
-1: Si el ángulo pasa de $90^\circ$, ya no cabe en un triángulo rectángulo. Pero el punto $P$ sigue teniendo una altura $y$ y una distancia $r$.
-1: Por eso se acordó usar la misma división para todos los ángulos. En los agudos da lo mismo que ya conocíamos. :: \sen\ct\theta=\frac{\ca y}{\cc r}
+1: Si el ángulo pasa de $90^\circ$ ya no cabe en un triángulo rectángulo. Pero $P$ sigue teniendo una altura $y$ y una distancia $r$.
+1: Por eso el seno de cualquier ángulo se define con esa división. En los agudos da lo que ya conocíamos. :: \sen\ct\theta=\frac{\ca y}{\cc r}
 1: Si $P$ está debajo del eje $x$, su altura $y$ es negativa. Como $r$ es positivo, el seno también sale negativo.
 1: La cosecante es el inverso del seno. :: \csc\ct\theta=\frac1{\sen\ct\theta}=\frac1{\,\frac{\ca y}{\cc r}\,}
 1: Al dividir $1$ [entre una fracción](invierte), la fracción se voltea. :: \csc\ct\theta=\frac{\cc r}{\ca y}
@@ -28,9 +28,9 @@ d: 1 :: Si $P(x,\ y)$ está en el lado final del ángulo $\theta$ y su distancia
 
 d: 2 :: Si $P(x,\ y)$ está en el lado final del ángulo $\theta$ y su distancia al origen es $r$, entonces:
 =: x=-3; y=4; r=5; x_1=-1.8; r_1=3; \theta=Math.atan2(4,-3)
-1: Empezamos con un ángulo agudo. En el triángulo, el [cateto adyacente](catetos) es el avance $x$ y la hipotenusa es $r$. El [coseno](coseno) es la división de los dos.
+1: Con un ángulo agudo, el [cateto adyacente](catetos) es el avance $x$, la hipotenusa es $r$ y el [coseno](coseno) es la división de los dos.
 1: Con otro punto del mismo lado sale un triángulo [semejante](semejanza). La división no cambia. :: \frac{\cb x}{\cc r}=\frac{\cb{x_1}}{\cc{r_1}}
-1: Si el ángulo pasa de $90^\circ$, el punto $P$ sigue teniendo un avance $x$ y una distancia $r$. Usamos la misma división. :: \cos\ct\theta=\frac{\cb x}{\cc r}
+1: Si el ángulo pasa de $90^\circ$, $P$ sigue teniendo un avance $x$ y una distancia $r$. El coseno de cualquier ángulo se define con esa división. :: \cos\ct\theta=\frac{\cb x}{\cc r}
 1: Si $P$ está a la izquierda del eje $y$, su avance $x$ es negativo. Entonces el coseno también sale negativo.
 1: La secante es el inverso del coseno. :: \sec\ct\theta=\frac1{\cos\ct\theta}=\frac1{\,\frac{\cb x}{\cc r}\,}
 1: Al dividir $1$ [entre una fracción](invierte), la fracción se voltea. :: \sec\ct\theta=\frac{\cc r}{\cb x}
@@ -38,11 +38,11 @@ d: 2 :: Si $P(x,\ y)$ está en el lado final del ángulo $\theta$ y su distancia
 
 d: 3 :: La tangente y la cotangente usan solo las coordenadas del punto $P(x,\ y)$:
 =: x=-3; y=4; r=5; \theta=Math.atan2(4,-3)
-1: Empezamos con un ángulo agudo. El opuesto es la altura $y$ y el adyacente es el avance $x$. La [tangente](tangente) es la división de los dos.
-1: También se puede ver con el seno y el coseno. Los dividimos. :: \frac{\sen\ct\theta}{\cos\ct\theta}=\frac{\ \frac{\ca y}{\cc r}\ }{\frac{\cb x}{\cc r}}
+1: Con un ángulo agudo, el opuesto es la altura $y$, el adyacente es el avance $x$ y la [tangente](tangente) es la división de los dos.
+1: La misma división sale del seno y el coseno, que ya están definidos para todos los ángulos. :: \frac{\sen\ct\theta}{\cos\ct\theta}=\frac{\ \frac{\ca y}{\cc r}\ }{\frac{\cb x}{\cc r}}
 1: Dividir entre una fracción es [multiplicar por ella volteada](fracfrac). :: \frac{\sen\ct\theta}{\cos\ct\theta}=\frac{\ca y}{\cc r}\cdot\frac{\cc r}{\cb x}
-1: Arriba y abajo está $r$: [se cancela](cancela). Queda la misma división. :: \frac{\sen\ct\theta}{\cos\ct\theta}=\frac{\ca y}{\cancel{\cc r}}\cdot\frac{\cancel{\cc r}}{\cb x}=\frac{\ca y}{\cb x}
-1: La usamos para todos los ángulos. Dice cuánto sube el lado final por cada unidad que avanza. :: \tan\ct\theta=\frac{\ca y}{\cb x}
+1: $r$ está arriba y abajo: [se cancela](cancela). :: \frac{\sen\ct\theta}{\cos\ct\theta}=\frac{\ca y}{\cancel{\cc r}}\cdot\frac{\cancel{\cc r}}{\cb x}=\frac{\ca y}{\cb x}
+1: Así queda definida la tangente de cualquier ángulo. Dice cuánto sube el lado final por cada unidad que avanza. :: \tan\ct\theta=\frac{\ca y}{\cb x}
 1: Si $P$ cae sobre el eje $y$, su avance es $0$. No se puede dividir entre $0$: la tangente no existe.
 1: La cotangente es el inverso de la tangente. Volteamos [la fracción](invierte). :: \cot\ct\theta=\frac1{\,\frac{\ca y}{\cb x}\,}=\frac{\cb x}{\ca y}
 1: Si $P$ cae sobre el eje $x$, su altura es $0$. Ahí la cotangente no existe.
@@ -51,7 +51,7 @@ d: 7 :: El signo de cada razón depende solo del cuadrante donde termina el áng
 f: Signos en cada cuadrante :: \sen\theta>0\ \text{en I y II}\qquad\cos\theta>0\ \text{en I y IV}\qquad\tan\theta>0\ \text{en I y III}
 =: x=-3; y=-4; r=5; \theta=Math.atan2(-4,-3)
 1: Los ejes parten el plano en cuatro cuadrantes. Se cuentan desde arriba a la derecha y en contra de las agujas del reloj.
-1: Las razones se forman con $x$, $y$ y $r$. El [radio vector](radiovector) $r$ siempre es positivo. Entonces el signo lo ponen $x$ e $y$.
+1: Las razones se forman con $x$, $y$ y $r$. El [radio vector](radiovector) siempre es positivo, así que el signo lo ponen $x$ e $y$.
 1: El [seno](senoplano) es $\frac yr$: tiene el signo de $y$. Arriba del eje $x$ la altura es positiva. Son los cuadrantes I y II.
 1: Debajo del eje $x$ la altura es negativa. En III y IV el seno es negativo.
 1: El [coseno](cosenoplano) es $\frac xr$: tiene el signo de $x$. A la derecha es positivo, en I y IV. A la izquierda es negativo, en II y III.
@@ -61,8 +61,8 @@ f: Signos en cada cuadrante :: \sen\theta>0\ \text{en I y II}\qquad\cos\theta>0\
 
 d: 8 :: Si el ángulo termina justo sobre un eje, no hay triángulo. Sus razones salen de las coordenadas:
 f: Ángulos de 0°, 90°, 180° y 270° :: \sen90^\circ=1\qquad\cos90^\circ=0\qquad\sen180^\circ=0\qquad\cos180^\circ=-1
-1: Estos ángulos terminan sobre un eje. No se forma un triángulo, pero el punto $P$ sí tiene $x$, $y$ y $r$.
-1: Elegimos $P$ a distancia $1$ del origen, para que dividir entre $r$ no cambie nada. Entonces [el seno](senoplano) es $y$ y [el coseno](cosenoplano) es $x$.
+1: Estos ángulos terminan sobre un eje. No se forma un triángulo, pero el punto $P$ sí tiene $x$, $y$ y $r$, y con ellos se definen las razones.
+1: El tamaño de $r$ no cambia las divisiones. Elegimos $r=1$, y así [el seno](senoplano) es $y$ y [el coseno](cosenoplano) es $x$.
 1: En $0^\circ$ el punto está a la derecha: $P(1,\ 0)$. :: \sen0^\circ=\frac01=0\qquad\cos0^\circ=\frac11=1
 1: En $90^\circ$ el punto está arriba: $P(0,\ 1)$. :: \sen90^\circ=\frac11=1\qquad\cos90^\circ=\frac01=0
 1: En $180^\circ$ el punto está a la izquierda: $P(-1,\ 0)$. :: \sen180^\circ=\frac01=0\qquad\cos180^\circ=\frac{-1}1=-1
@@ -85,12 +85,11 @@ v: k :: vueltas completas de diferencia
 
 d: 5 :: Si conocemos la distancia $r$ y el ángulo $\theta$, las coordenadas del punto son:
 =: x=-3; y=4; r=5; \theta=Math.atan2(4,-3)
-1: Sabemos qué tan lejos está $P$ del origen y hacia dónde. Queremos sus [coordenadas](plano) $x$ e $y$.
-1: Para $x$ usamos [el coseno](cosenoplano), porque junta $x$ con $r$. :: \cos\ct\theta=\frac{\cb x}{\cc r}
+1: Sabemos qué tan lejos está $P$ del origen y hacia dónde. Buscamos una razón que junte cada [coordenada](plano) con $r$.
+1: El [coseno](cosenoplano) junta $x$ con $r$. :: \cos\ct\theta=\frac{\cb x}{\cc r}
 1: Multiplicamos por $r$ [en cada lado](lados). A la derecha [se cancela](cancela). :: \cc r\,\cos\ct\theta=\cancel{\cc r}\cdot\frac{\cb x}{\cancel{\cc r}}=\cb x
-1: Para $y$ usamos [el seno](senoplano), porque junta $y$ con $r$. :: \sen\ct\theta=\frac{\ca y}{\cc r}
+1: El [seno](senoplano) junta $y$ con $r$. :: \sen\ct\theta=\frac{\ca y}{\cc r}
 1: Multiplicamos por $r$ en cada lado y se cancela. :: \cc r\,\sen\ct\theta=\cancel{\cc r}\cdot\frac{\ca y}{\cancel{\cc r}}=\ca y
-1: Primero va el avance y después la altura. :: P=(\cc r\,\cos\ct\theta,\ \cc r\,\sen\ct\theta)
 1: Sirve en los cuatro cuadrantes. No hay que agregar signos, porque el seno y el coseno [ya los traen](signoscuad).
 
 d: 6 :: Si $P(x,\ y)$ está en el lado final de $\theta$, el punto que queda al frente, al otro lado del origen, es:
@@ -99,7 +98,7 @@ d: 6 :: Si $P(x,\ y)$ está en el lado final de $\theta$, el punto que queda al 
 1: Giramos media vuelta más, o sea $180^\circ$. El lado queda en la misma recta, pero apunta al otro lado.
 1: Marcamos ahí el punto $P'$, a la misma distancia $r$. Su ángulo es $\theta+180^\circ$.
 1: Trazamos las dos líneas verticales. Los triángulos son iguales: tienen la misma hipotenusa y el mismo ángulo en el origen. Sus catetos miden lo mismo.
-1: Solo cambia el lado: izquierda por derecha y arriba por abajo. Las dos coordenadas cambian de signo. :: P'=(-x,\ -y)
+1: Solo cambia el lado: izquierda por derecha y arriba por abajo. Las dos coordenadas cambian de signo. :: P'=(-\cb x,\ -\ca y)
 1: Hallamos [el seno y el coseno](senoplano) del nuevo ángulo. Los dos cambian de signo. :: \sen(\ct\theta+180^\circ)=\frac{-\ca y}{\cc r}=-\sen\ct\theta\qquad\cos(\ct\theta+180^\circ)=\frac{-\cb x}{\cc r}=-\cos\ct\theta
 1: En [la tangente](tanplano) cambian los dos signos a la vez, y [menos entre menos da más](signos). Queda igual. :: \tan(\ct\theta+180^\circ)=\frac{-\ca y}{-\cb x}=\frac{\ca y}{\cb x}=\tan\ct\theta
 `;
@@ -140,7 +139,7 @@ export const figs = [
     const v = tr(u), P = pol(1, 30), fin = {1: 30 * v + Z, 2: 30 + 360 * v, 3: 390 + 360 * v, 4: 750, 5: 750, 6: 30 - 360 * v, 7: 750}[e], cab = e === 1 ? fin : e === 2 || e === 3 || e === 6 ? fin : 30;
     return {p: {O: [0, 0], P, F: pol(1, cab)}, d: `axes; ${e > 1 && e !== 6 ? 'arc O .16 0 30 #t; txt .8,.2 "θ" #t; ' : ''}line ${e === 6 ? vuelta(Math.min(-Z, fin)) : vuelta(e === 1 ? fin : Math.max(31, fin))} #${e === 1 ? 't' : 'a'}; seg O F; dot F${e === 1 ? '; ' + (v > .8 ? 'txt .8,.2 "θ" #t' : 'dot O') : '; dot P; txt 1.02,.6 "P"'}${e === 2 && v === 1 ? '; txt -.72,.5 "θ+360°" #a' : (e === 3 && v === 1) || (e > 3 && e !== 6) ? `; txt -.95,.5 "${e === 3 ? 'θ+720°' : 'α'}" #a` : e === 6 && v === 1 ? '; txt -.72,-.5 "θ−360°" #a' : ''}`};
   }, CAJA),
-  viva([1, 2, 2, 3, 3, 4, 5], (e, u) => { const v = tr(u); return e === 5 ? plano(G + 200 * v, 'xy') : plano(G, e === 1 ? 'r' : v < .3 && e < 4 ? 'r' : e === 2 ? 'xr' : e === 3 ? 'yr' : 'xyr'); }, CAJA),
+  viva([1, 2, 2, 3, 3, 5], (e, u) => { const v = tr(u); return e === 5 ? plano(G + 200 * v, 'xy') : plano(G, e === 1 ? 'r' : v < .3 && e < 4 ? 'r' : e === 2 ? 'xr' : e === 3 ? 'yr' : 'xyr'); }, CAJA),
   viva([1, 2, 3, 4, 5, 5, 5], (e, u) => {
     const v = tr(u), a = pol(1, G), b = pol(1, G + 180), g = pol(1, G + 180 * (e === 2 ? v : 1));
     const p = {O: [0, 0], P: a, M: [a[0], 0], Q: b, N: [b[0], 0], X: g}, ini = `axes; seg O P #c; txt ${pol(.55, G - 16)} "r" #c; dot P; txt ${pol(1.15, G)} "P"; arc O .2 0 ${G} "θ" #t`;

@@ -4,177 +4,177 @@ import {txt} from './esquina.js?v=2';
 import {foot, lerp, fin, hasta, onda, s} from './triangulo.js';
 import {cuatro, rodea} from './cuatro.js';
 export const texto = String.raw`
-d: 0 :: Un cuadrilátero se corta en dos triángulos, y de los triángulos ya sabemos el área:
+d: 0 :: El área con los cuatro lados y dos ángulos opuestos:
 =: a=8; b=4.5; c=5.5; d=4.5; A=1.4835298641951802; B=1.0771052962732672; C=2.159214823620333; D=1.563335323090806; S=28.225271203650305; p=11.25; d_1=7.080302517767046; d_2=8.830333318859974; m=4.498113623337428; n=2.582188894429618; x=4.958897237569965; y=3.8714360812900095; R=4.020204900000401; r=2.508912995880027; \theta=1.1264668040421064; k=33.75
 1: Los lados van en orden: $a$, $b$, $c$ y $d$. El ángulo $A$ está entre $d$ y $a$. El ángulo $C$ está al frente, entre $b$ y $c$.
-1: Trazamos la diagonal $BD$. Quedan dos triángulos.
-1: El primero tiene los lados $a$ y $d$ y el ángulo $A$. Con [dos lados y su ángulo](areados) sale su área. :: \frac{ad\sen A}2
-1: El segundo tiene los lados $b$ y $c$ y el ángulo $C$. :: \frac{bc\sen C}2
-1: Los dos triángulos cubren todo el cuadrilátero. Sumamos. :: S=\frac{ad\sen A}2+\frac{bc\sen C}2
-1: Con la otra diagonal, $AC$, sale lo mismo usando los ángulos $B$ y $D$. :: S=\frac{ab\sen B}2+\frac{cd\sen D}2
+1: Para un triángulo ya hay fórmula de área. Trazamos la diagonal $BD$ y el cuadrilátero queda partido en dos.
+1: El primero tiene los lados $a$ y $d$, que forman el ángulo $A$. Usamos el [área con dos lados](areados). :: \frac{ad\sen A}2
+1: En el segundo, $b$ y $c$ forman el ángulo $C$. :: \frac{bc\sen C}2
+1: Los dos cubren todo el cuadrilátero. :: S=\frac{ad\sen A}2+\frac{bc\sen C}2
+1: La otra diagonal, $AC$, separa los ángulos $B$ y $D$. Da la misma área con ellos. :: S=\frac{ab\sen B}2+\frac{cd\sen D}2
 
-d: 1 :: Si conocemos las diagonales y el ángulo que forman, no hacen falta los lados:
+d: 1 :: El área con las dos diagonales y el ángulo que forman:
 =: a=8; b=4.5; c=5.5; d=4.5; A=1.4835298641951802; B=1.0771052962732672; C=2.159214823620333; D=1.563335323090806; S=28.225271203650305; p=11.25; d_1=7.080302517767046; d_2=8.830333318859974; m=4.498113623337428; n=2.582188894429618; x=4.958897237569965; y=3.8714360812900095; R=4.020204900000401; r=2.508912995880027; \theta=1.1264668040421064; k=33.75
-1: Las diagonales se cortan en un punto. A $d_1$ la parte en $m$ y $n$, y a $d_2$ la parte en $x$ y $y$. :: d_1=m+n\qquad d_2=x+y
-1: Quedan cuatro triángulos. Todos tienen un ángulo en el corte: es $\theta$ o es $180^\circ-\theta$. Los dos tienen [el mismo seno](suplem). :: \sen(180^\circ-\theta)=\sen\theta
-1: Sumamos las áreas de los cuatro, cada una con [dos lados y su ángulo](areados). :: S=\frac{mx\sen\theta}2+\frac{xn\sen\theta}2+\frac{ny\sen\theta}2+\frac{ym\sen\theta}2
-1: Todos tienen $\frac{\sen\theta}2$. Lo sacamos como [factor común](factor). :: S=\frac{\sen\theta}2(mx+xn+ny+ym)
-1: Ese paréntesis es un producto ya [repartido](reparte). :: mx+xn+ny+ym=(m+n)(x+y)
-1: Los paréntesis son las diagonales completas. :: S=\frac{d_1d_2\sen\theta}2
+1: Las diagonales se cortan en un punto, que parte a $d_1$ en $m$ y $n$, y a $d_2$ en $x$ e $y$. :: d_1=m+n\qquad d_2=x+y
+1: Quedan cuatro triángulos. En el punto de corte, su ángulo es $\theta$ o $180^\circ-\theta$, y los dos tienen [el mismo seno](suplem). :: \sen(180^\circ-\theta)=\sen\theta
+1: De cada uno conocemos [dos lados y su ángulo](areados). Sumamos las cuatro áreas. :: S=\frac{mx\sen\theta}2+\frac{xn\sen\theta}2+\frac{ny\sen\theta}2+\frac{ym\sen\theta}2
+1: $\frac{\sen\theta}2$ está en las cuatro. Sale como [factor común](factor). :: S=\frac{\sen\theta}2(mx+xn+ny+ym)
+1: Lo de adentro es lo que queda al [repartir](reparte) este producto. :: mx+xn+ny+ym=(m+n)(x+y)
+1: Los dos factores son las diagonales completas. :: S=\frac{d_1d_2\sen\theta}2
 
-d: 2 :: También alcanza con los cuatro lados y el ángulo de las diagonales:
+d: 2 :: El área con los cuatro lados y el ángulo de las diagonales:
 =: a=8; b=4.5; c=5.5; d=4.5; A=1.4835298641951802; B=1.0771052962732672; C=2.159214823620333; D=1.563335323090806; S=28.225271203650305; p=11.25; d_1=7.080302517767046; d_2=8.830333318859974; m=4.498113623337428; n=2.582188894429618; x=4.958897237569965; y=3.8714360812900095; R=4.020204900000401; r=2.508912995880027; \theta=1.1264668040421064; k=33.75
-1: Otra vez las diagonales quedan partidas en $m$, $n$, $x$ y $y$. En esta figura, el ángulo $\theta$ es agudo y mira a los lados $b$ y $d$. A los lados $a$ y $c$ los mira $180^\circ-\theta$.
-1: Usamos el [teorema de cosenos](teocos) en los triángulos de $b$ y de $d$. :: b^2=x^2+n^2-2xn\cos\theta :: d^2=m^2+y^2-2my\cos\theta
-1: En los de $a$ y $c$ el coseno [cambia de signo](cossuplem), así que ahora suma. :: a^2=m^2+x^2+2mx\cos\theta :: c^2=n^2+y^2+2ny\cos\theta
-1: Sumamos $a^2$ con $c^2$ y restamos $b^2$ y $d^2$. Los cuadrados de los pedazos se van. :: a^2+c^2-b^2-d^2=2(mx+ny+xn+my)\cos\theta
-1: Ese paréntesis ya lo conocemos: es [el producto de las diagonales](areadiag). :: a^2+c^2-b^2-d^2=2d_1d_2\cos\theta
-1: Despejamos el producto. :: d_1d_2=\frac{a^2+c^2-b^2-d^2}{2\cos\theta}
-1: Lo ponemos en el [área con las diagonales](areadiag). El seno entre el coseno [es la tangente](cociente). :: S=\frac{a^2+c^2-b^2-d^2}4\tan\theta
-1: Si el ángulo agudo mira a los otros lados, la resta sale al revés. El valor absoluto sirve para los dos casos. :: S=\frac{|a^2+c^2-b^2-d^2|}4\tan\theta
-1: Si las diagonales son perpendiculares, la resta es $0$ y la tangente no existe. Ahí se usa el producto de las diagonales.
+1: Llamamos $m$, $n$, $x$ e $y$ a las partes de las diagonales. El ángulo agudo $\theta$ mira a los lados $b$ y $d$, y $180^\circ-\theta$ mira a $a$ y $c$.
+1: Cada lado cierra un triángulo con dos de esas partes. El [teorema de cosenos](teocos) da los que miran a $\theta$. :: b^2=x^2+n^2-2xn\cos\theta :: d^2=m^2+y^2-2my\cos\theta
+1: En los de $a$ y $c$ el ángulo es el suplemento, y el coseno [cambia de signo](cossuplem). :: a^2=m^2+x^2+2mx\cos\theta :: c^2=n^2+y^2+2ny\cos\theta
+1: Sumamos $a^2$ con $c^2$ y restamos $b^2$ y $d^2$. Los cuadrados de las partes se cancelan y los productos se suman. :: a^2+c^2-b^2-d^2=2(mx+ny+xn+my)\cos\theta
+1: Ese paréntesis es [el producto de las diagonales](areadiag). :: a^2+c^2-b^2-d^2=2d_1d_2\cos\theta
+1: Lo despejamos, porque el área lo necesita. :: d_1d_2=\frac{a^2+c^2-b^2-d^2}{2\cos\theta}
+1: [Reemplazamos](reemplaza) en el [área con las diagonales](areadiag). El seno entre el coseno [es la tangente](cociente). :: S=\frac{a^2+c^2-b^2-d^2}4\tan\theta
+1: Si el ángulo agudo mira a $a$ y $c$, la resta sale al revés. El valor absoluto sirve para los dos casos. :: S=\frac{|a^2+c^2-b^2-d^2|}4\tan\theta
+1: Con diagonales perpendiculares la resta es $0$ y la tangente no existe. Ahí se usa el producto de las diagonales.
 
-d: 3 :: Con los cuatro lados no basta, porque el cuadrilátero se puede deformar. Hace falta un dato más: la suma de dos ángulos opuestos.
+d: 3 :: Con los cuatro lados no basta, porque el cuadrilátero se puede deformar. La fórmula de Bretschneider agrega la suma de dos ángulos opuestos:
 =: a=8; b=4.5; c=5.5; d=4.5; A=1.4835298641951802; B=1.0771052962732672; C=2.159214823620333; D=1.563335323090806; S=28.225271203650305; p=11.25; d_1=7.080302517767046; d_2=8.830333318859974; m=4.498113623337428; n=2.582188894429618; x=4.958897237569965; y=3.8714360812900095; R=4.020204900000401; r=2.508912995880027; \theta=1.1264668040421064; k=33.75
-1: Partimos del [área con dos ángulos opuestos](areaopu) y la multiplicamos por $4$. :: 4S=2ad\sen A+2bc\sen C
-1: La diagonal $BD$ es lado de los dos triángulos. La escribimos dos veces con el [teorema de cosenos](teocos). :: a^2+d^2-2ad\cos A=b^2+c^2-2bc\cos C
-1: Dejamos los cosenos a la derecha. :: a^2+d^2-b^2-c^2=2ad\cos A-2bc\cos C
-1: Llamamos $k$ a lo que está a la izquierda. :: k=a^2+d^2-b^2-c^2
-1: Elevamos al cuadrado las dos ecuaciones y las sumamos. Con cada ángulo aparece $\sen^2+\cos^2$, que [vale 1](pitag). :: 16S^2+k^2=4a^2d^2+4b^2c^2-8abcd(\cos A\cos C-\sen A\sen C)
+1: En el [área con dos ángulos opuestos](areaopu) hay senos. La multiplicamos por $4$ para quitar las fracciones. :: 4S=2ad\sen A+2bc\sen C
+1: Falta relacionar esos ángulos con los lados. La diagonal $BD$ está en los dos triángulos, y el [teorema de cosenos](teocos) la da de dos maneras. :: a^2+d^2-2ad\cos A=b^2+c^2-2bc\cos C
+1: Dejamos los cosenos a la derecha, en el mismo orden que los senos del área. :: a^2+d^2-b^2-c^2=2ad\cos A-2bc\cos C
+1: Llamamos $k$ a la parte izquierda, que solo tiene lados. :: k=a^2+d^2-b^2-c^2
+1: Un seno y un coseno del mismo ángulo se simplifican al cuadrado. Elevamos las dos ecuaciones y las sumamos: en cada ángulo aparece $\sen^2+\cos^2$, que [vale 1](pitag). :: 16S^2+k^2=4a^2d^2+4b^2c^2-8abcd(\cos A\cos C-\sen A\sen C)
 1: Ese paréntesis es el [coseno de una suma](cosresta). :: 16S^2+k^2=4a^2d^2+4b^2c^2-8abcd\cos(A+C)
-1: Escribimos ese coseno con [la mitad del ángulo](cosdoble). :: \cos(A+C)=2\cos^2\frac{A+C}2-1
-1: Al reemplazar aparece $+8abcd$. Con los otros dos términos forma el [cuadrado de una suma](suma2). :: 16S^2+k^2=4(ad+bc)^2-16abcd\cos^2\frac{A+C}2
-1: Miramos aparte $4(ad+bc)^2-k^2$. Es una [diferencia de cuadrados](difcuad). :: 4(ad+bc)^2-k^2=(2ad+2bc-k)(2ad+2bc+k)
-1: En el primer paréntesis, los términos se juntan en [dos cuadrados](resta2). :: 2ad+2bc-k=(b+c)^2-(a-d)^2
-1: En el segundo pasa lo mismo. :: 2ad+2bc+k=(a+d)^2-(b-c)^2
-1: Cada uno es otra diferencia de cuadrados. El primero da dos factores. :: (b+c-a+d)(b+c+a-d)=4(p-a)(p-d)
-1: El segundo da los otros dos. Es así porque $a+b+c+d=2p$. :: (a+d-b+c)(a+d+b-c)=4(p-b)(p-c)
-1: Juntamos todo. :: 16S^2=16(p-a)(p-b)(p-c)(p-d)-16abcd\cos^2\frac{A+C}2
-1: Dividimos entre $16$. Para tener el área solo falta sacar la raíz. :: S^2=(p-a)(p-b)(p-c)(p-d)-abcd\cos^2\frac{A+C}2
-1: Deformamos el cuadrilátero sin cambiar sus lados. Lo que se resta es menor cuando $A+C$ se acerca a $180^\circ$. Ahí el área es la más grande.
+1: Lo pasamos a [la mitad del ángulo](cosdoble) para que aparezca un cuadrado perfecto. :: \cos(A+C)=2\cos^2\frac{A+C}2-1
+1: Al [reemplazar](reemplaza) sale $+8abcd$, que completa el [cuadrado de una suma](suma2). :: 16S^2+k^2=4(ad+bc)^2-16abcd\cos^2\frac{A+C}2
+1: Al pasar $k^2$ queda $4(ad+bc)^2-k^2$. Es una [diferencia de cuadrados](difcuad). :: 4(ad+bc)^2-k^2=(2ad+2bc-k)(2ad+2bc+k)
+1: En el primer factor, los términos forman [dos cuadrados](resta2). :: 2ad+2bc-k=(b+c)^2-(a-d)^2
+1: En el segundo, otros dos. :: 2ad+2bc+k=(a+d)^2-(b-c)^2
+1: Cada uno es otra diferencia de cuadrados. Como $a+b+c+d=2p$, a cada factor le falta dos veces un lado para ser $2p$. :: (b+c-a+d)(b+c+a-d)=4(p-a)(p-d)
+1: El segundo da los otros dos lados. :: (a+d-b+c)(a+d+b-c)=4(p-b)(p-c)
+1: [Reemplazamos](reemplaza) los cuatro factores. :: 16S^2=16(p-a)(p-b)(p-c)(p-d)-16abcd\cos^2\frac{A+C}2
+1: Dividimos entre $16$. El área es la raíz de esto. :: S^2=(p-a)(p-b)(p-c)(p-d)-abcd\cos^2\frac{A+C}2
+1: Si deformamos el cuadrilátero sin cambiar sus lados, solo cambia lo que se resta. Es $0$ cuando $A+C$ mide $180^\circ$, y ahí el área es la más grande.
 
-d: 4 :: Cuando los cuatro vértices están en una circunferencia, los ángulos opuestos quedan amarrados:
+d: 4 :: Si los cuatro vértices están en una circunferencia, los ángulos opuestos suman $180^\circ$:
 =: a=8; b=3; c=5; d=5; A=1.0471975511965976; B=1.3338926890073286; C=2.0943951023931953; D=1.807699964582465; S=23.81569860407206; p=10.5; d_1=7.857142857142858; d_2=6.999999999999999; m=5.714285714285714; n=2.1428571428571432; x=3.4285714285714284; y=3.5714285714285707; R=4.041451884327381; r=2.268161771816387; \theta=2.0943951023931957
-1: El ángulo $A$ mira al arco que va de $B$ a $D$ por el lado de $C$. [Mide la mitad](central) de ese arco.
-1: El ángulo $C$ mira al arco que falta. También mide la mitad del suyo.
-1: Los dos arcos juntos dan la vuelta completa. :: A+C=\frac{360^\circ}2=180^\circ
+1: El ángulo $A$ mira al arco de $B$ a $D$ que pasa por $C$. [Mide la mitad](central) de ese arco.
+1: El ángulo $C$ mira al arco que falta, y mide la mitad de él.
+1: Los dos arcos completan la vuelta, así que los ángulos suman la mitad. :: A+C=\frac{360^\circ}2=180^\circ
 1: Por eso tienen [el mismo seno](suplem). :: \sen C=\sen(180^\circ-A)=\sen A
-1: Lo usamos en el [área con dos ángulos opuestos](areaopu). :: S=\frac{ad\sen A}2+\frac{bc\sen A}2
+1: Con eso, el [área con dos ángulos opuestos](areaopu) queda con un solo seno. :: S=\frac{ad\sen A}2+\frac{bc\sen A}2
 1: Sacamos el [factor común](factor). :: S=\frac{(ad+bc)\sen A}2
 
-d: 5 :: En una circunferencia, los cuatro lados sí bastan para hallar el área:
+d: 5 :: La fórmula de Brahmagupta: en una circunferencia, los cuatro lados bastan para hallar el área.
 =: a=8; b=3; c=5; d=5; A=1.0471975511965976; B=1.3338926890073286; C=2.0943951023931953; D=1.807699964582465; S=23.81569860407206; p=10.5; d_1=7.857142857142858; d_2=6.999999999999999; m=5.714285714285714; n=2.1428571428571432; x=3.4285714285714284; y=3.5714285714285707; R=4.041451884327381; r=2.268161771816387; \theta=2.0943951023931957
-1: Partimos de la [fórmula de Bretschneider](bretsch). :: S^2=(p-a)(p-b)(p-c)(p-d)-abcd\cos^2\frac{A+C}2
-1: Los vértices están en una circunferencia. Entonces los ángulos opuestos [suman 180°](opuestos). :: \frac{A+C}2=90^\circ
-1: El coseno de $90^\circ$ es $0$, y todo lo que se restaba desaparece. :: abcd\cos^2\frac{A+C}2=0
+1: La [fórmula de Bretschneider](bretsch) vale para cualquier cuadrilátero, pero usa dos ángulos. :: S^2=(p-a)(p-b)(p-c)(p-d)-abcd\cos^2\frac{A+C}2
+1: Con los vértices en una circunferencia, los ángulos opuestos [suman 180°](opuestos). :: \frac{A+C}2=90^\circ
+1: El coseno de $90^\circ$ es $0$, así que no se resta nada. :: abcd\cos^2\frac{A+C}2=0
 1: Sacamos la raíz. :: S=\sqrt{(p-a)(p-b)(p-c)(p-d)}
 1: Si el lado $b$ se encoge hasta $0$, queda un triángulo y la fórmula se vuelve la de [Herón](heron).
 
-d: 6 :: Con los cuatro lados también salen los ángulos:
+d: 6 :: El coseno de un ángulo del cuadrilátero inscrito, solo con los lados:
 =: a=8; b=3; c=5; d=5; A=1.0471975511965976; B=1.3338926890073286; C=2.0943951023931953; D=1.807699964582465; S=23.81569860407206; p=10.5; d_1=7.857142857142858; d_2=6.999999999999999; m=5.714285714285714; n=2.1428571428571432; x=3.4285714285714284; y=3.5714285714285707; R=4.041451884327381; r=2.268161771816387; \theta=2.0943951023931957
-1: Trazamos la diagonal $BD$. Es lado de dos triángulos, uno con el ángulo $A$ y otro con $C$.
-1: La escribimos dos veces con el [teorema de cosenos](teocos). :: a^2+d^2-2ad\cos A=b^2+c^2-2bc\cos C
+1: Trazamos la diagonal $BD$, que es lado de dos triángulos: uno con el ángulo $A$ y otro con $C$.
+1: El [teorema de cosenos](teocos) la da de dos maneras. Quedan dos cosenos que no conocemos. :: a^2+d^2-2ad\cos A=b^2+c^2-2bc\cos C
 1: Los ángulos opuestos [suman 180°](opuestos), así que sus cosenos son [contrarios](cossuplem). :: \cos C=-\cos A
-1: Reemplazamos. Ahora solo hay un ángulo. :: a^2+d^2-2ad\cos A=b^2+c^2+2bc\cos A
+1: [Reemplazamos](reemplaza) y queda un solo ángulo. :: a^2+d^2-2ad\cos A=b^2+c^2+2bc\cos A
 1: Juntamos lo que tiene $\cos A$ a la derecha. :: a^2+d^2-b^2-c^2=2(ad+bc)\cos A
-1: Despejamos. Arriba van con más los dos lados que forman el ángulo. :: \cos A=\frac{a^2+d^2-b^2-c^2}{2(ad+bc)}
+1: Despejamos. Arriba suman los dos lados que forman el ángulo y restan los otros dos. :: \cos A=\frac{a^2+d^2-b^2-c^2}{2(ad+bc)}
 
-d: 7 :: Las fórmulas de medio ángulo se parecen mucho a las del triángulo:
+d: 7 :: El seno y el coseno de medio ángulo, en un cuadrilátero inscrito:
 =: a=8; b=3; c=5; d=5; A=1.0471975511965976; B=1.3338926890073286; C=2.0943951023931953; D=1.807699964582465; S=23.81569860407206; p=10.5; d_1=7.857142857142858; d_2=6.999999999999999; m=5.714285714285714; n=2.1428571428571432; x=3.4285714285714284; y=3.5714285714285707; R=4.041451884327381; r=2.268161771816387; \theta=2.0943951023931957
-1: Empezamos por el [coseno con los lados](coscuad). :: \cos A=\frac{a^2+d^2-b^2-c^2}{2(ad+bc)}
-1: Uno menos el coseno es [dos veces el seno de la mitad](senmitad), al cuadrado. :: 2\sen^2\frac A2=1-\cos A
-1: Hacemos la resta con el [mismo número abajo](denom). :: 1-\cos A=\frac{2ad+2bc-a^2-d^2+b^2+c^2}{2(ad+bc)}
-1: Arriba hay [dos cuadrados](resta2). :: 1-\cos A=\frac{(b+c)^2-(a-d)^2}{2(ad+bc)}
-1: Es una [diferencia de cuadrados](difcuad). Los factores son $2(p-a)$ y $2(p-d)$, porque $a+b+c+d=2p$. :: (b+c)^2-(a-d)^2=4(p-a)(p-d)
-1: Reemplazamos y dividimos entre $2$. :: \sen^2\frac A2=\frac{(p-a)(p-d)}{ad+bc}
-1: Medio ángulo $A$ es agudo, así que la raíz va con más. :: \sen\frac A2=\sqrt{\frac{(p-a)(p-d)}{ad+bc}}
-1: Uno más el coseno es [dos veces el coseno de la mitad](cosmitad), al cuadrado. Arriba salen los otros dos lados. :: 2\cos^2\frac A2=\frac{(a+d)^2-(b-c)^2}{2(ad+bc)}
-1: Repetimos los mismos pasos. :: \cos\frac A2=\sqrt{\frac{(p-b)(p-c)}{ad+bc}}
+1: Los lados dan el [coseno del ángulo entero](coscuad). :: \cos A=\frac{a^2+d^2-b^2-c^2}{2(ad+bc)}
+1: Para pasar a la mitad usamos que uno menos el coseno es [dos veces el seno de la mitad](senmitad), al cuadrado. :: 2\sen^2\frac A2=1-\cos A
+1: Hacemos la resta con el [mismo denominador](denom). :: 1-\cos A=\frac{2ad+2bc-a^2-d^2+b^2+c^2}{2(ad+bc)}
+1: Los seis términos de arriba forman [dos cuadrados](resta2). :: 1-\cos A=\frac{(b+c)^2-(a-d)^2}{2(ad+bc)}
+1: La [diferencia de cuadrados](difcuad) da dos factores. A cada uno le falta dos veces un lado para ser $2p$. :: (b+c)^2-(a-d)^2=4(p-a)(p-d)
+1: [Reemplazamos](reemplaza) y dividimos entre $2$. :: \sen^2\frac A2=\frac{(p-a)(p-d)}{ad+bc}
+1: Medio ángulo $A$ es agudo, así que tomamos la raíz positiva. :: \sen\frac A2=\sqrt{\frac{(p-a)(p-d)}{ad+bc}}
+1: Para el coseno usamos que uno más el coseno es [dos veces el coseno de la mitad](cosmitad), al cuadrado. :: 2\cos^2\frac A2=\frac{(a+d)^2-(b-c)^2}{2(ad+bc)}
+1: La diferencia de cuadrados da ahora los otros dos lados. :: \cos\frac A2=\sqrt{\frac{(p-b)(p-c)}{ad+bc}}
 
-d: 8 :: La tangente sale de dividir las dos fórmulas anteriores:
+d: 8 :: La tangente de medio ángulo, en un cuadrilátero inscrito:
 =: a=8; b=3; c=5; d=5; A=1.0471975511965976; B=1.3338926890073286; C=2.0943951023931953; D=1.807699964582465; S=23.81569860407206; p=10.5; d_1=7.857142857142858; d_2=6.999999999999999; m=5.714285714285714; n=2.1428571428571432; x=3.4285714285714284; y=3.5714285714285707; R=4.041451884327381; r=2.268161771816387; \theta=2.0943951023931957
-1: Partimos del [seno y el coseno](mediocuad) de medio ángulo. :: \sen\frac A2=\sqrt{\frac{(p-a)(p-d)}{ad+bc}}\qquad\cos\frac A2=\sqrt{\frac{(p-b)(p-c)}{ad+bc}}
-1: Dividimos el seno [entre el coseno](cociente). $ad+bc$ se va. :: \tan\frac A2=\sqrt{\frac{(p-a)(p-d)}{(p-b)(p-c)}}
-1: Arriba van los dos lados que forman el ángulo. Abajo van los otros dos.
+1: Los dos [medios ángulos](mediocuad) tienen el mismo denominador. :: \sen\frac A2=\sqrt{\frac{(p-a)(p-d)}{ad+bc}}\qquad\cos\frac A2=\sqrt{\frac{(p-b)(p-c)}{ad+bc}}
+1: Por eso, al dividir el seno [entre el coseno](cociente), $ad+bc$ se cancela. :: \tan\frac A2=\sqrt{\frac{(p-a)(p-d)}{(p-b)(p-c)}}
+1: Arriba quedan los dos lados que forman el ángulo, y abajo los otros dos.
 
-d: 9 :: Las diagonales de un cuadrilátero inscriptible también dependen solo de los lados:
+d: 9 :: Las diagonales de un cuadrilátero inscrito, solo con los lados:
 =: a=8; b=3; c=5; d=5; A=1.0471975511965976; B=1.3338926890073286; C=2.0943951023931953; D=1.807699964582465; S=23.81569860407206; p=10.5; d_1=7.857142857142858; d_2=6.999999999999999; m=5.714285714285714; n=2.1428571428571432; x=3.4285714285714284; y=3.5714285714285707; R=4.041451884327381; r=2.268161771816387; \theta=2.0943951023931957
-1: La diagonal $d_2$ está frente al ángulo $A$. Usamos el [teorema de cosenos](teocos). :: d_2^2=a^2+d^2-2ad\cos A
-1: Conocemos ese [coseno con los lados](coscuad). Lo reemplazamos. :: d_2^2=a^2+d^2-\frac{ad(a^2+d^2-b^2-c^2)}{ad+bc}
-1: Ponemos todo sobre [el mismo número](denom). Lo que tiene $ad(a^2+d^2)$ se va. :: d_2^2=\frac{bc(a^2+d^2)+ad(b^2+c^2)}{ad+bc}
-1: [Repartimos](reparte) lo de arriba. Quedan cuatro términos. :: a^2bc+bcd^2+ab^2d+ac^2d
-1: Los agrupamos de dos en dos y sacamos [factores](factor). :: ac(ab+cd)+bd(ab+cd)=(ac+bd)(ab+cd)
-1: Queda la primera diagonal. :: d_2^2=\frac{(ac+bd)(ab+cd)}{ad+bc}
-1: Para $d_1$ hacemos lo mismo con el ángulo $B$, que está entre $a$ y $b$. Es como cambiar $b$ por $d$ en la fórmula. :: d_1^2=\frac{(ac+bd)(ad+bc)}{ab+cd}
+1: La diagonal $d_2$ está frente al ángulo $A$ en un triángulo de lados $a$ y $d$. Usamos el [teorema de cosenos](teocos). :: d_2^2=a^2+d^2-2ad\cos A
+1: Ese [coseno se conoce con los lados](coscuad). Lo reemplazamos. :: d_2^2=a^2+d^2-\frac{ad(a^2+d^2-b^2-c^2)}{ad+bc}
+1: Con el [mismo denominador](denom), $ad(a^2+d^2)$ se cancela. :: d_2^2=\frac{bc(a^2+d^2)+ad(b^2+c^2)}{ad+bc}
+1: Buscamos escribir lo de arriba como producto. Primero [repartimos](reparte). :: a^2bc+bcd^2+ab^2d+ac^2d
+1: De $a^2bc$ y $ac^2d$ sale $ac$, y de los otros dos sale $bd$. Queda el mismo paréntesis, que es [factor común](factor). :: ac(ab+cd)+bd(ab+cd)=(ac+bd)(ab+cd)
+1: Ponemos ese producto arriba. :: d_2^2=\frac{(ac+bd)(ab+cd)}{ad+bc}
+1: $d_1$ está frente al ángulo $B$, que está entre $a$ y $b$. La cuenta es la misma con $b$ y $d$ intercambiados. :: d_1^2=\frac{(ac+bd)(ad+bc)}{ab+cd}
 
-d: 10 :: Si multiplicamos o dividimos las dos diagonales, casi todo se cancela:
+d: 10 :: Los teoremas de Ptolomeo y de Viette: el producto y la división de las diagonales.
 =: a=8; b=3; c=5; d=5; A=1.0471975511965976; B=1.3338926890073286; C=2.0943951023931953; D=1.807699964582465; S=23.81569860407206; p=10.5; d_1=7.857142857142858; d_2=6.999999999999999; m=5.714285714285714; n=2.1428571428571432; x=3.4285714285714284; y=3.5714285714285707; R=4.041451884327381; r=2.268161771816387; \theta=2.0943951023931957
-1: Partimos de las [dos diagonales](diagcic) al cuadrado. :: d_1^2=\frac{(ac+bd)(ad+bc)}{ab+cd}\qquad d_2^2=\frac{(ac+bd)(ab+cd)}{ad+bc}
-1: Las multiplicamos. $ab+cd$ y $ad+bc$ [se cancelan](cancela). :: d_1^2d_2^2=(ac+bd)^2
+1: Las [dos diagonales](diagcic) tienen los mismos paréntesis, pero en distinto lugar. :: d_1^2=\frac{(ac+bd)(ad+bc)}{ab+cd}\qquad d_2^2=\frac{(ac+bd)(ab+cd)}{ad+bc}
+1: Al multiplicarlas, $ab+cd$ y $ad+bc$ [se cancelan](cancela). :: d_1^2d_2^2=(ac+bd)^2
 1: Sacamos la raíz. Es el teorema de Ptolomeo: el producto de las diagonales es la suma de los productos de los lados opuestos. :: d_1d_2=ac+bd
-1: Ahora las dividimos. Se va $ac+bd$ y los otros factores quedan al cuadrado. :: \frac{d_1^2}{d_2^2}=\frac{(ad+bc)^2}{(ab+cd)^2}
+1: Al dividirlas se cancela $ac+bd$, y los otros quedan al cuadrado. :: \frac{d_1^2}{d_2^2}=\frac{(ad+bc)^2}{(ab+cd)^2}
 1: Sacamos la raíz. Es el teorema de Viette. :: \frac{d_1}{d_2}=\frac{ad+bc}{ab+cd}
-1: Para recordarlo: $d_1$ sale de $A$ y de $C$. Arriba van los productos de los lados que se juntan en esos dos vértices.
+1: $d_1$ sale de $A$ y de $C$. Arriba están los productos de los lados que se juntan en esos dos vértices.
 
-d: 11 :: El radio de la circunferencia sale de escribir el área dos veces:
+d: 11 :: El radio de la circunferencia que pasa por los cuatro vértices:
 =: a=8; b=3; c=5; d=5; A=1.0471975511965976; B=1.3338926890073286; C=2.0943951023931953; D=1.807699964582465; S=23.81569860407206; p=10.5; d_1=7.857142857142858; d_2=6.999999999999999; m=5.714285714285714; n=2.1428571428571432; x=3.4285714285714284; y=3.5714285714285707; R=4.041451884327381; r=2.268161771816387; \theta=2.0943951023931957
-1: La diagonal $d_1$ corta al cuadrilátero en dos triángulos. Los dos están en la misma circunferencia de radio $R$.
-1: El área del que tiene los lados $a$ y $b$ sale con [dos lados y su ángulo](areados). :: \frac{ab\sen B}2
-1: Por el [teorema de senos](teosenos), el seno de $B$ es el lado del frente entre el diámetro. :: \sen B=\frac{d_1}{2R}\qquad\frac{ab\sen B}2=\frac{ab\,d_1}{4R}
-1: Con el otro triángulo pasa lo mismo. Sumamos los dos. :: S=\frac{ab\,d_1}{4R}+\frac{cd\,d_1}{4R}=\frac{(ab+cd)d_1}{4R}
-1: Con la otra diagonal los lados se juntan de otra manera. :: S=\frac{(ad+bc)d_2}{4R}
-1: Multiplicamos las dos áreas. :: S^2=\frac{(ab+cd)(ad+bc)d_1d_2}{16R^2}
-1: El producto de las diagonales lo da [Ptolomeo](ptolomeo). :: S^2=\frac{(ab+cd)(ad+bc)(ac+bd)}{16R^2}
+1: La diagonal $d_1$ separa dos triángulos que están en la misma circunferencia, de radio $R$. Escribiremos sus áreas con $R$.
+1: En el de lados $a$ y $b$ usamos el [área con dos lados](areados). :: \frac{ab\sen B}2
+1: El [teorema de senos](teosenos) cambia el seno de $B$ por el lado del frente entre el diámetro. :: \sen B=\frac{d_1}{2R}\qquad\frac{ab\sen B}2=\frac{ab\,d_1}{4R}
+1: El otro triángulo da $\frac{cd\,d_1}{4R}$. Sumamos los dos. :: S=\frac{ab\,d_1}{4R}+\frac{cd\,d_1}{4R}=\frac{(ab+cd)d_1}{4R}
+1: La otra diagonal separa los lados de otra manera. :: S=\frac{(ad+bc)d_2}{4R}
+1: Multiplicamos las dos áreas para que aparezca el producto de las diagonales, que se conoce con los lados. :: S^2=\frac{(ab+cd)(ad+bc)d_1d_2}{16R^2}
+1: [Reemplazamos](reemplaza) con el teorema de [Ptolomeo](ptolomeo). :: S^2=\frac{(ab+cd)(ad+bc)(ac+bd)}{16R^2}
 1: Despejamos $R$. :: R=\frac{\sqrt{(ab+cd)(ac+bd)(ad+bc)}}{4S}
 
-d: 12 :: Ahora la circunferencia está adentro y toca a los cuatro lados:
+d: 12 :: El teorema de Pitot y el área de un cuadrilátero con una circunferencia adentro:
 =: a=4.383507185188421; b=4.606450745682412; c=3.880591267297398; d=3.6576477068034063; A=1.3962634015954636; B=1.5707963267948963; C=1.308996938995747; D=2.007128639793479; S=16.528196904971637; p=8.264098452485818; d_1=6.358814647007455; d_2=5.198577368091016; m=3.037356348569178; n=3.3214582984382774; x_0=3.175537111966589; y_0=2.0230402561244265; R=3.1794073235037277; r=2.0; \theta=1.5659009227547207; x=2.38350718518842; y=2.0000000000000004; z=2.6064507456824115; w=1.2741405216149864
-1: Desde cada vértice salen dos tramos hasta donde los lados tocan a la circunferencia. Esos dos tramos [miden lo mismo](dostan).
-1: Llamamos $x$, $y$, $z$ y $w$ a los tramos que salen de $A$, $B$, $C$ y $D$. Cada lado tiene dos. :: a=x+y\qquad c=z+w
-1: Los otros dos lados usan los mismos tramos. :: b=y+z\qquad d=w+x
-1: En las dos sumas están los cuatro tramos. Es el teorema de Pitot. :: a+c=x+y+z+w=b+d
-1: Para el área unimos el centro con los vértices. Salen cuatro triángulos. En cada uno la base es un lado y la altura es $r$, porque el radio cae [en ángulo recto](tocap).
+1: La circunferencia toca a los cuatro lados. Desde cada vértice salen dos tramos hasta ella, que [miden lo mismo](dostan).
+1: Llamamos $x$, $y$, $z$ y $w$ a los tramos de $A$, $B$, $C$ y $D$. Cada lado se forma con dos. :: a=x+y\qquad c=z+w
+1: Los otros dos lados usan los mismos cuatro tramos. :: b=y+z\qquad d=w+x
+1: Por eso las dos sumas de lados opuestos son iguales. Es el teorema de Pitot. :: a+c=x+y+z+w=b+d
+1: Para el área unimos el centro con los vértices. Quedan cuatro triángulos que tienen un lado de base y a $r$ de altura, porque el radio cae [en ángulo recto](tocap).
 1: Sumamos las [cuatro áreas](areatri). :: S=\frac{ar}2+\frac{br}2+\frac{cr}2+\frac{dr}2
 1: Sacamos $r$ y queda la mitad del perímetro. :: S=\frac{a+b+c+d}2\,r=p\,r
 
-d: 13 :: De Pitot sale una relación entre dos ángulos opuestos:
+d: 13 :: La relación entre los medios ángulos opuestos, cuando hay una circunferencia adentro:
 =: a=4.383507185188421; b=4.606450745682412; c=3.880591267297398; d=3.6576477068034063; A=1.3962634015954636; B=1.5707963267948963; C=1.308996938995747; D=2.007128639793479; S=16.528196904971637; p=8.264098452485818; d_1=6.358814647007455; d_2=5.198577368091016; m=3.037356348569178; n=3.3214582984382774; x_0=3.175537111966589; y_0=2.0230402561244265; R=3.1794073235037277; r=2.0; \theta=1.5659009227547207; x=2.38350718518842; y=2.0000000000000004; z=2.6064507456824115; w=1.2741405216149864
-1: En un cuadrilátero circunscriptible vale [Pitot](pitot). Lo ordenamos como dos restas. :: a-d=b-c
-1: Elevamos al cuadrado [los dos lados](resta2). :: a^2+d^2-2ad=b^2+c^2-2bc
-1: Trazamos la diagonal $BD$ y la escribimos dos veces con el [teorema de cosenos](teocos). :: a^2+d^2-2ad\cos A=b^2+c^2-2bc\cos C
-1: A esta ecuación le restamos la anterior. Los cuadrados se van. :: 2ad(1-\cos A)=2bc(1-\cos C)
+1: Por [Pitot](pitot), $a+c=b+d$. Lo ordenamos con los lados que se juntan en $A$ de un lado y los de $C$ del otro. :: a-d=b-c
+1: El teorema de cosenos lleva cuadrados, así que elevamos [los dos lados](resta2). :: a^2+d^2-2ad=b^2+c^2-2bc
+1: La diagonal $BD$ da otra igualdad con los mismos cuadrados, por el [teorema de cosenos](teocos). :: a^2+d^2-2ad\cos A=b^2+c^2-2bc\cos C
+1: Al restarle la anterior, los cuadrados se cancelan. :: 2ad(1-\cos A)=2bc(1-\cos C)
 1: Uno menos el coseno es [dos veces el seno de la mitad](senmitad), al cuadrado. :: 4ad\sen^2\frac A2=4bc\sen^2\frac C2
 1: Dividimos entre $4$ y sacamos la raíz. Los medios ángulos son agudos, así que todo es positivo. :: \sqrt{ad}\sen\frac A2=\sqrt{bc}\sen\frac C2
 
-d: 14 :: En un cuadrilátero circunscriptible, la fórmula de Bretschneider se simplifica mucho:
+d: 14 :: El área de un cuadrilátero con una circunferencia adentro, con sus lados y dos ángulos opuestos:
 =: a=4.383507185188421; b=4.606450745682412; c=3.880591267297398; d=3.6576477068034063; A=1.3962634015954636; B=1.5707963267948963; C=1.308996938995747; D=2.007128639793479; S=16.528196904971637; p=8.264098452485818; d_1=6.358814647007455; d_2=5.198577368091016; m=3.037356348569178; n=3.3214582984382774; x_0=3.175537111966589; y_0=2.0230402561244265; R=3.1794073235037277; r=2.0; \theta=1.5659009227547207; x=2.38350718518842; y=2.0000000000000004; z=2.6064507456824115; w=1.2741405216149864
 1: Por [Pitot](pitot), dos lados opuestos juntos son la mitad del perímetro. :: p=a+c=b+d
-1: Si a $p$ le quitamos un lado, queda el que está al frente. :: p-a=c\qquad p-c=a
-1: Con el otro par pasa igual. :: p-b=d\qquad p-d=b
-1: El producto de Bretschneider se vuelve el producto de los lados. :: (p-a)(p-b)(p-c)(p-d)=abcd
-1: Lo ponemos en la [fórmula de Bretschneider](bretsch). :: S^2=abcd-abcd\cos^2\frac{A+C}2
-1: Sacamos $abcd$ y usamos la [identidad pitagórica](pitag). :: S^2=abcd\sen^2\frac{A+C}2
-1: Sacamos la raíz. $\frac{A+C}2$ está entre $0^\circ$ y $180^\circ$, donde el seno es positivo. :: S=\sqrt{abcd}\sen\frac{A+C}2
+1: Al quitarle un lado a $p$ queda el opuesto. :: p-a=c\qquad p-c=a
+1: El otro par da lo mismo. :: p-b=d\qquad p-d=b
+1: Así, el producto de la fórmula de Bretschneider es el de los cuatro lados. :: (p-a)(p-b)(p-c)(p-d)=abcd
+1: [Reemplazamos](reemplaza) en la [fórmula de Bretschneider](bretsch). :: S^2=abcd-abcd\cos^2\frac{A+C}2
+1: Sacamos $abcd$. Uno menos el coseno al cuadrado es el [seno al cuadrado](pitag). :: S^2=abcd\sen^2\frac{A+C}2
+1: $\frac{A+C}2$ está entre $0^\circ$ y $180^\circ$, donde el seno es positivo. :: S=\sqrt{abcd}\sen\frac{A+C}2
 
-d: 15 :: Bicéntrico quiere decir que tiene las dos circunferencias, una por adentro y otra por afuera:
+d: 15 :: Un cuadrilátero bicéntrico tiene las dos circunferencias, una por adentro y otra por afuera:
 =: a=5.0389130156227715; b=3.583032078557962; c=3.233077424454266; d=4.6889583615190755; A=1.2217304763960306; B=1.4835298641951806; C=1.9198621771937623; D=1.6580627893946123; S=16.543980880154074; p=8.271990440077037; d_1=5.922975719956154; d_2=5.58703693946413; m=3.9743763623050055; n=1.9485993576511489; x=3.0369896468408646; y=2.5500472926232653; R=2.972800262489789; r=2.0; \theta=1.586193227091982; x_1=2.8562960134842292; y_1=2.1826170021385427; z_1=1.4004150764194196; w_1=1.8326623480348465
-1: Como tiene una circunferencia adentro, vale su [área con los lados](areacirc). :: S=\sqrt{abcd}\sen\frac{A+C}2
-1: Como tiene una afuera, los ángulos opuestos [suman 180°](opuestos). :: \sen\frac{A+C}2=\sen90^\circ=1
+1: Por tener una adentro, vale su [área con los lados](areacirc). :: S=\sqrt{abcd}\sen\frac{A+C}2
+1: Por tener una afuera, los ángulos opuestos [suman 180°](opuestos). :: \sen\frac{A+C}2=\sen90^\circ=1
 1: El área queda solo con los lados. :: S=\sqrt{abcd}
-1: Para el ángulo, medio $C$ es lo que le falta a medio $A$ para llegar a $90^\circ$. Por eso su seno [es un coseno](cofuncion). :: \sen\frac C2=\cos\frac A2
-1: Lo ponemos en la relación de [los medios ángulos](mediopitot). :: \sqrt{ad}\sen\frac A2=\sqrt{bc}\cos\frac A2
-1: Dividimos entre el coseno y entre $\sqrt{ad}$. :: \tan\frac A2=\sqrt{\frac{bc}{ad}}
+1: Para el ángulo, medio $C$ es lo que le falta a medio $A$ para $90^\circ$. Su seno [es un coseno](cofuncion). :: \sen\frac C2=\cos\frac A2
+1: [Reemplazamos](reemplaza) en la relación de [los medios ángulos](mediopitot), y queda solo $A$. :: \sqrt{ad}\sen\frac A2=\sqrt{bc}\cos\frac A2
+1: Dividimos entre el coseno y entre $\sqrt{ad}$ para tener la tangente. :: \tan\frac A2=\sqrt{\frac{bc}{ad}}
 
-d: 16 :: En un paralelogramo bastan dos lados y el ángulo de las diagonales:
+d: 16 :: El área de un paralelogramo con dos lados y el ángulo de las diagonales:
 =: a=6.4; b=3.757658845611187; m=4.346262762420146; n=2.941088233970549; \alpha=1.0181675848365277; S=21.76
 1: Las diagonales de un paralelogramo se cortan en su punto medio. Llamamos $m$ y $n$ a las mitades.
-1: Con esos pedazos se forman triángulos. El ángulo agudo $\alpha$ mira al lado menor, $b$. Usamos el [teorema de cosenos](teocos). :: b^2=m^2+n^2-2mn\cos\alpha
+1: El ángulo agudo $\alpha$ mira al lado menor, $b$. Usamos el [teorema de cosenos](teocos) en ese triángulo. :: b^2=m^2+n^2-2mn\cos\alpha
 1: Al lado mayor, $a$, lo mira $180^\circ-\alpha$. Ahí el coseno [cambia de signo](cossuplem). :: a^2=m^2+n^2+2mn\cos\alpha
-1: Restamos. Los cuadrados se van. :: a^2-b^2=4mn\cos\alpha
-1: El área son [cuatro triángulos](areadiag) con el mismo seno. Todos miden lo mismo. :: S=4\cdot\frac{mn\sen\alpha}2=2mn\sen\alpha
-1: De la resta sale $2mn$. :: 2mn=\frac{a^2-b^2}{2\cos\alpha}
-1: Lo ponemos en el área. El seno entre el coseno [es la tangente](cociente). :: S=\frac{a^2-b^2}2\tan\alpha
-1: Si $b$ es el lado mayor, la resta va al revés. Por eso se pone valor absoluto. Si son iguales es un rombo, sus diagonales son perpendiculares y se usa el producto de ellas.
+1: Al restar, los cuadrados se cancelan. :: a^2-b^2=4mn\cos\alpha
+1: El área son [cuatro triángulos](areadiag) de lados $m$ y $n$, y los cuatro tienen el mismo seno. :: S=4\cdot\frac{mn\sen\alpha}2=2mn\sen\alpha
+1: Las mitades no son dato. Despejamos $2mn$ de la resta. :: 2mn=\frac{a^2-b^2}{2\cos\alpha}
+1: [Reemplazamos](reemplaza) en el área. El seno entre el coseno [es la tangente](cociente). :: S=\frac{a^2-b^2}2\tan\alpha
+1: Si $b$ es el mayor, la resta va al revés y por eso se pone valor absoluto. Si son iguales es un rombo, sus diagonales son perpendiculares y se usa el producto de ellas.
 `;
 const LA = 'seg A B "a" #a; seg B C "b" #b; seg C D "c" #c; seg D A "d" #t; ', LN = 'poly A B C D; ', N = 'dot A B C D; pts A B C D; ', BX = [-.8, -1.1, 9, 5.8];
 const G = cuatro(8, 4.5, 5.5, 4.5, 85), K = cuatro(8, 3, 5, 5, 60), RE = {A: [0, 0], B: [4, 0], C: [4, 3], D: [0, 3]}, RO = {A: [0, 3], B: [4, 0], C: [8, 3], D: [4, 6]};

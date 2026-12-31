@@ -5,24 +5,24 @@ import {esquina, ESQ, R, sen, cos, txt} from './esquina.js?v=2';
 export const texto = String.raw`
 d: 0 :: La función inversa hace el camino al revés: le damos el valor y nos devuelve el ángulo:
 =: x=0.6; \theta=Math.asin(0.6)
-1: Un mismo seno lo tienen varios ángulos. Si solo nos dicen que el seno es $\frac12$, no sabemos [cuál de los dos](suplem) es. :: \sen30^\circ=\sen150^\circ=\frac12
-1: Para que haya una sola respuesta, nos quedamos con un tramo donde ningún seno se repite: de $-\frac\pi2$ a $\frac\pi2$. En el dibujo es la mitad derecha.
+1: Una función debe dar una sola respuesta, pero un mismo seno lo tienen varios ángulos. Si solo dicen que el seno es $\frac12$, no sabemos [cuál de los dos](suplem) es. :: \sen30^\circ=\sen150^\circ=\frac12
+1: Por eso nos quedamos con un tramo donde ningún seno se repite: de $-\frac\pi2$ a $\frac\pi2$. En el dibujo es la mitad derecha.
 1: El arcoseno de $x$ es el ángulo de ese tramo que tiene seno $x$. :: \ct\theta=\arcsen x\ \Rightarrow\ \sen\ct\theta=x
 1: [Reemplazamos](reemplaza) $\theta$ en la segunda. Sirve si $x$ está entre $-1$ y $1$, porque un seno [no sale de ahí](acota). :: \sen(\arcsen x)=x
-1: Ahora al revés. Empezamos con un ángulo del tramo, sacamos su seno y regresamos al mismo ángulo. :: \arcsen(\sen\ct\theta)=\ct\theta
+1: Al revés también funciona, si el ángulo está en el tramo: sacamos su seno y regresamos a él. :: \arcsen(\sen\ct\theta)=\ct\theta
 1: Si el ángulo no está en el tramo, no regresamos a él. Llegamos al ángulo del tramo que tiene el mismo seno. :: \arcsen(\sen150^\circ)=\arcsen\frac12=30^\circ
-1: Con el coseno el tramo es otro: de $0$ a $\pi$, la mitad de arriba. Con la tangente es de $-\frac\pi2$ a $\frac\pi2$, sin los extremos.
+1: Con el coseno, en ese tramo se repetirían valores. El suyo va de $0$ a $\pi$, la mitad de arriba. Con la tangente es de $-\frac\pi2$ a $\frac\pi2$, sin los extremos.
 
 d: 1 :: El arcoseno y el arcocoseno del mismo número siempre suman un ángulo recto:
 =: x=0.6; \theta=Math.asin(0.6)
 1: Llamamos $\theta$ al [arcoseno](arcos) de $x$. :: \ct\theta=\arcsen x\ \Rightarrow\ \sen\ct\theta=x
-1: En un triángulo rectángulo con hipotenusa $1$, el lado frente a $\theta$ mide $x$. El otro ángulo agudo es [lo que falta](complem) para $90^\circ$.
+1: Dibujamos un triángulo rectángulo con hipotenusa $1$, para que el lado frente a $\theta$ mida justo $x$. El otro ángulo agudo es [lo que falta](complem) para $90^\circ$.
 1: El coseno de ese otro ángulo es [el mismo número](cofuncion). :: \cos\left(\frac\pi2-\ct\theta\right)=\sen\ct\theta=x
-1: Falta ver que está en el tramo del arcocoseno. Como $\theta$ va de $-\frac\pi2$ a $\frac\pi2$, el otro va de $0$ a $\pi$. Sí está, aunque $x$ sea negativo.
-1: Entonces ese ángulo es el [arcocoseno](arcos) de $x$. :: \arccos x=\frac\pi2-\ct\theta
-1: Sumamos los dos. $\theta$ se va. :: \arcsen x+\arccos x=\ct\theta+\frac\pi2-\ct\theta=\frac\pi2
+1: Para que sea el arcocoseno debe estar en su tramo. Como $\theta$ va de $-\frac\pi2$ a $\frac\pi2$, el otro va de $0$ a $\pi$. Está dentro, aunque $x$ sea negativo.
+1: Tiene coseno $x$ y está en el tramo: es el [arcocoseno](arcos) de $x$. :: \arccos x=\frac\pi2-\ct\theta
+1: Sumamos los dos y $\theta$ se cancela. :: \arcsen x+\arccos x=\ct\theta+\frac\pi2-\ct\theta=\frac\pi2
 
-d: 2 :: Con la tangente y la cotangente pasa lo mismo:
+d: 2 :: La tangente y la cotangente de sus arcos:
 =: x=0.6; \alpha=Math.atan(0.6)
 1: Llamamos $\alpha$ al [arcotangente](arcos) de $x$. :: \ca\alpha=\arctan x\ \Rightarrow\ \tan\ca\alpha=x
 1: En un triángulo rectángulo con catetos $x$ y $1$, el ángulo frente a $x$ es $\alpha$. El otro ángulo agudo es [lo que falta](complem) para $90^\circ$.
@@ -40,33 +40,33 @@ d: 3 :: Con un número negativo, el arcoseno y el arcotangente cambian de signo.
 
 d: 4 :: Dos arcotangentes se juntan en uno. A veces hay que corregir con media vuelta:
 =: x=0.6; y=0.5; \alpha=Math.atan(0.6); \beta=Math.atan(0.5)
-1: Llamamos $\alpha$ y $\beta$ a los dos [arcotangentes](arcos). :: \tan\ca\alpha=x\qquad\tan\cb\beta=y
+1: Un arcotangente es un ángulo, y para sumar ángulos ya tenemos fórmula. Llamamos $\alpha$ y $\beta$ a los dos [arcotangentes](arcos). :: \tan\ca\alpha=x\qquad\tan\cb\beta=y
 1: Usamos la [tangente de una suma](tansuma). :: \tan(\ca\alpha+\cb\beta)=\frac{x+y}{1-xy}
-1: En el dibujo se leen los dos pedazos: la altura es $x+y$ y arriba queda $1-xy$.
-1: El arcotangente solo devuelve ángulos entre $-\frac\pi2$ y $\frac\pi2$. Hay que ver si la suma está ahí. Si los dos son positivos, está cuando $\beta$ es menor que [lo que le falta](complem) a $\alpha$ para $90^\circ$. :: \cb\beta<\frac\pi2-\ca\alpha
+1: En el dibujo se leen los dos tramos: la altura es $x+y$ y arriba queda $1-xy$.
+1: Falta saber si $\alpha+\beta$ es justo el ángulo que devuelve el arcotangente, que solo da ángulos entre $-\frac\pi2$ y $\frac\pi2$. Si los dos son positivos, lo es cuando $\beta$ no completa [los 90°](complem). :: \cb\beta<\frac\pi2-\ca\alpha
 1: Las tangentes guardan el mismo orden. La del complemento es $\frac1x$. Al multiplicar por $x$ sale la condición. :: y<\frac1x\ \Rightarrow\ xy<1
 1: Entonces, si $xy<1$, la suma está en el tramo. Si uno es negativo también, porque cada uno mide menos de $\frac\pi2$ y tiran a lados contrarios. :: \arctan x+\arctan y=\arctan\frac{x+y}{1-xy}
 1: Si $xy>1$, la suma se sale del tramo. La tangente es igual cada [media vuelta](mediavuelta), así que se corrige con $\pi$: se suma si los dos son positivos y se resta si son negativos.
 
 d: 5 :: El doble de un arcotangente es la suma de dos iguales:
 =: x=0.6
-1: Escribimos el doble como una suma. :: 2\arctan x=\arctan x+\arctan x
+1: Escribimos el doble como una suma, porque para sumar ya hay fórmula. :: 2\arctan x=\arctan x+\arctan x
 1: Usamos la [suma de arcotangentes](sumarctan) con $y=x$. :: \arctan x+\arctan x=\arctan\frac{x+x}{1-x\cdot x}
-1: Juntamos arriba y abajo. :: 2\arctan x=\arctan\frac{2x}{1-x^2}
+1: Efectuamos arriba y abajo. :: 2\arctan x=\arctan\frac{2x}{1-x^2}
 1: La condición de la suma era que el producto fuera menor que $1$. Aquí el producto es $x^2$. :: x^2<1\ \Rightarrow\ |x|<1
 1: En el dibujo los dos ángulos son iguales. Si cada uno pasa de $45^\circ$, juntos pasan de $90^\circ$ y se salen del tramo.
 
 d: 6 :: El seno de un arcocoseno sale con Pitágoras, sin hallar el ángulo:
 =: x=0.6; \alpha=Math.acos(0.6); \beta=Math.asin(0.6)
 1: Llamamos $\alpha$ al [arcocoseno](arcos) de $x$. :: \cb\alpha=\arccos x\ \Rightarrow\ \cos\cb\alpha=x
-1: Dibujamos un triángulo rectángulo con hipotenusa $1$. El cateto [pegado al ángulo](catetos) mide $x$.
+1: Dibujamos un triángulo rectángulo con hipotenusa $1$, para que el cateto [pegado al ángulo](catetos) mida $x$.
 1: El otro cateto sale con [Pitágoras](pitagoras). Ese cateto es el seno. :: \sen^2\cb\alpha=1-x^2
 1: [Quitamos el cuadrado](raizpm). Tomamos el positivo, porque $\alpha$ está entre $0$ y $\pi$ y ahí el seno no es negativo. :: \sen(\arccos x)=\sqrt{1-x^2}
 1: Ahora llamamos $\beta$ al arcoseno de $x$. Su seno es $x$ y su coseno sale igual. También es positivo, porque está en la mitad derecha. :: \cos(\arcsen x)=\sqrt{1-x^2}
 
 d: 7 :: El seno y el coseno de un arcotangente se leen en un triángulo:
 =: x=0.6; \alpha=Math.atan(0.6)
-1: Llamamos $\alpha$ al [arcotangente](arcos) de $x$. Es un cateto entre el otro, y $x$ se puede escribir como $\frac x1$. :: \tan\ca\alpha=\frac x1
+1: Llamamos $\alpha$ al [arcotangente](arcos) de $x$. La tangente es un cateto entre el otro, así que escribimos $x$ como $\frac x1$. :: \tan\ca\alpha=\frac x1
 1: Dibujamos un triángulo rectángulo. El cateto [opuesto](catetos) mide $x$ y el adyacente mide $1$.
 1: La hipotenusa sale con [Pitágoras](pitagoras). :: \sqrt{1^2+x^2}=\sqrt{1+x^2}
 1: El [seno](seno) es el opuesto entre la hipotenusa. :: \sen(\arctan x)=\frac x{\sqrt{1+x^2}}
@@ -76,14 +76,14 @@ d: 7 :: El seno y el coseno de un arcotangente se leen en un triángulo:
 d: 8 :: La tangente de un arcoseno se lee en el mismo tipo de triángulo:
 =: x=0.6; \alpha=Math.asin(0.6)
 1: Llamamos $\alpha$ al [arcoseno](arcos) de $x$. :: \ca\alpha=\arcsen x\ \Rightarrow\ \sen\ca\alpha=x
-1: Dibujamos un triángulo rectángulo con hipotenusa $1$ y cateto opuesto $x$.
+1: Dibujamos un triángulo rectángulo con hipotenusa $1$, para que el cateto opuesto mida $x$.
 1: El otro cateto es [el coseno del arcoseno](senarccos). :: \cos\ca\alpha=\sqrt{1-x^2}
 1: La tangente es [el seno entre el coseno](cociente). :: \tan(\arcsen x)=\frac x{\sqrt{1-x^2}}
 1: $x$ no puede ser $1$ ni $-1$, porque abajo quedaría $0$.
 
 d: 9 :: El doble de un arcoseno y el de un arcocoseno salen de las fórmulas del ángulo doble:
 =: x=0.6; \alpha=Math.asin(0.6); \beta=Math.acos(0.6)
-1: Llamamos $\alpha$ al [arcoseno](arcos) de $x$. Su coseno [ya lo conocemos](senarccos). :: \sen\ca\alpha=x\qquad\cos\ca\alpha=\sqrt{1-x^2}
+1: Llamamos $\alpha$ al [arcoseno](arcos) de $x$. Para el seno del doble hacen falta su seno y [su coseno](senarccos). :: \sen\ca\alpha=x\qquad\cos\ca\alpha=\sqrt{1-x^2}
 1: Usamos el [seno del doble](sendoble). :: \sen(2\ca\alpha)=2\sen\ca\alpha\cos\ca\alpha=2x\sqrt{1-x^2}
 1: $2\alpha$ es el arcoseno de eso solo si está en el tramo. Por eso $\alpha$ no puede pasar de $45^\circ$, y $x$ no puede pasar de $\frac{\sqrt2}2$. :: 2\arcsen x=\arcsen\left(2x\sqrt{1-x^2}\right)
 1: Ahora llamamos $\beta$ al arcocoseno de $x$ y usamos el [coseno del doble](cosdoble). :: \cos(2\cb\beta)=2\cos^2\cb\beta-1=2x^2-1
@@ -95,13 +95,13 @@ d: 10 :: El triple de un arcoseno sale del seno del triple:
 1: Usamos el [seno del triple](sentriple). :: \sen(3\ca\alpha)=3\sen\ca\alpha-4\sen^3\ca\alpha=3x-4x^3
 1: $3\alpha$ es el arcoseno de eso solo si está en el tramo, que llega hasta $90^\circ$. Entonces $\alpha$ no puede pasar de $30^\circ$. :: 3\cdot30^\circ=90^\circ
 1: El seno de $30^\circ$ es [un medio](n30). Por eso $x$ va de $-\frac12$ a $\frac12$.
-1: Con esa condición, tomamos el arcoseno. :: 3\arcsen x=\arcsen(3x-4x^3)
+1: Con esa condición, $3\alpha$ es el arcoseno. :: 3\arcsen x=\arcsen(3x-4x^3)
 
 d: 11 :: Dos arcosenos positivos se juntan con el seno de una suma:
 =: x=0.6; y=0.5; \alpha=Math.asin(0.6); \beta=Math.asin(0.5)
-1: Llamamos $\alpha$ y $\beta$ a los dos [arcosenos](arcos). [Sus cosenos](senarccos) salen con una raíz. :: \sen\ca\alpha=x\qquad\cos\ca\alpha=\sqrt{1-x^2}\qquad\sen\cb\beta=y\qquad\cos\cb\beta=\sqrt{1-y^2}
+1: Llamamos $\alpha$ y $\beta$ a los dos [arcosenos](arcos). Para el seno de la suma hacen falta también [sus cosenos](senarccos). :: \sen\ca\alpha=x\qquad\cos\ca\alpha=\sqrt{1-x^2}\qquad\sen\cb\beta=y\qquad\cos\cb\beta=\sqrt{1-y^2}
 1: Usamos el [seno de una suma](sensuma). :: \sen(\ca\alpha+\cb\beta)=x\sqrt{1-y^2}+y\sqrt{1-x^2}
-1: En el dibujo, esos son los dos pedazos de la derecha. Juntos dan la altura de la izquierda.
+1: En el dibujo, esos son los dos tramos de la derecha. Juntos dan la altura de la izquierda.
 1: Falta ver que la suma no pase de $\frac\pi2$. La condición $x^2+y^2\le1$ se puede escribir así. :: x\le\sqrt{1-y^2}
 1: Eso dice que el seno de $\alpha$ no pasa del coseno de $\beta$, que es [el seno de lo que le falta](cofuncion) a $\beta$ para $90^\circ$. :: \sen\ca\alpha\le\sen\left(\frac\pi2-\cb\beta\right)
 1: En ese tramo, a más ángulo hay más seno. Entonces los ángulos guardan el mismo orden. :: \ca\alpha\le\frac\pi2-\cb\beta\ \Rightarrow\ \ca\alpha+\cb\beta\le\frac\pi2
@@ -121,12 +121,12 @@ d: 13 :: Hay arcotangentes de números sencillos que juntos dan un ángulo exact
 1: Arriba hay $\frac56$ y abajo también. :: \frac{\frac12+\frac13}{1-\frac16}=\frac{\frac56}{\frac56}=1
 1: El ángulo con tangente $1$ es [el de 45°](n45). :: \arctan\frac12+\arctan\frac13=\arctan1=\frac\pi4
 1: En el dibujo, sobre una cuadrícula, el ángulo de abajo sube $1$ cada $2$. El de encima completa la diagonal de un cuadrado.
-1: Para la segunda juntamos $2$ y $3$. Su producto pasa de $1$ y los dos son positivos, así que [se suma](sumarctan) $\pi$. :: \arctan2+\arctan3=\arctan\frac{2+3}{1-6}+\pi=\arctan(-1)+\pi=\frac{3\pi}4
+1: En la segunda, el producto de $2$ y $3$ pasa de $1$. Por eso [se suma](sumarctan) $\pi$. :: \arctan\frac{2+3}{1-6}+\pi=\arctan(-1)+\pi=\frac{3\pi}4
 1: Agregamos el que falta, que es $\frac\pi4$. Los tres completan media vuelta. :: \arctan1+\arctan2+\arctan3=\frac\pi4+\frac{3\pi}4=\pi
 
 d: 14 :: El arcosecante se cambia por un arcocoseno del número volteado:
 =: x=2.5; \alpha=Math.acos(0.4)
-1: Llamamos $\alpha$ al arcosecante de $x$. Es el ángulo que tiene secante $x$. :: \sec\cb\alpha=x
+1: Llamamos $\alpha$ al arcosecante de $x$, o sea, al ángulo que tiene secante $x$. :: \sec\cb\alpha=x
 1: La secante es [uno entre el coseno](reciproca). Volteamos los dos lados. :: \cos\cb\alpha=\frac1x
 1: En el dibujo, la hipotenusa mide $x$ y el cateto pegado al ángulo mide $1$.
 1: Las dos inversas usan el mismo tramo, de $0$ a $\pi$. Solo se quita $\frac\pi2$, porque ahí la secante no existe. Entonces es el mismo ángulo. :: \cb\alpha=\arccos\frac1x
@@ -134,7 +134,7 @@ d: 14 :: El arcosecante se cambia por un arcocoseno del número volteado:
 
 d: 15 :: El arcocosecante se cambia por un arcoseno del número volteado:
 =: x=2.5; \beta=Math.asin(0.4)
-1: Llamamos $\beta$ al arcocosecante de $x$. Es el ángulo que tiene cosecante $x$. :: \csc\ca\beta=x
+1: Llamamos $\beta$ al arcocosecante de $x$, o sea, al ángulo que tiene cosecante $x$. :: \csc\ca\beta=x
 1: La cosecante es [uno entre el seno](reciproca). Volteamos los dos lados. :: \sen\ca\beta=\frac1x
 1: En el dibujo, la hipotenusa mide $x$ y el cateto que está al frente del ángulo mide $1$.
 1: Las dos inversas usan el mismo tramo, de $-\frac\pi2$ a $\frac\pi2$. Solo se quita el $0$, porque ahí la cosecante no existe. Es el mismo ángulo. :: \ca\beta=\arcsen\frac1x
@@ -142,8 +142,8 @@ d: 15 :: El arcocosecante se cambia por un arcoseno del número volteado:
 
 d: 16 :: El arcosecante y el arcocosecante del mismo número suman un ángulo recto:
 =: x=2.5
-1: Cambiamos las dos por [inversas del número volteado](arcosec). :: \text{arcsec }x=\arccos\frac1x\qquad\text{arccsc }x=\arcsen\frac1x
-1: Las sumamos. Las dos tienen el mismo número adentro. :: \text{arcsec }x+\text{arccsc }x=\arccos\frac1x+\arcsen\frac1x
+1: Las cambiamos por [inversas del número volteado](arcosec), que sí sabemos sumar. :: \text{arcsec }x=\arccos\frac1x\qquad\text{arccsc }x=\arcsen\frac1x
+1: Las dos tienen el mismo número adentro. :: \text{arcsec }x+\text{arccsc }x=\arccos\frac1x+\arcsen\frac1x
 1: Un arcoseno y un arcocoseno del mismo número [suman](arcsuma) $\frac\pi2$. :: \arccos\frac1x+\arcsen\frac1x=\frac\pi2
 1: En el triángulo son los dos ángulos agudos. La hipotenusa mide $x$ y un cateto mide $1$.
 
@@ -158,7 +158,7 @@ d: 18 :: El arcocotangente se cambia por un arcotangente, pero hay que mirar el 
 =: x=[0.8,-0.8]; \alpha=[Math.atan(1/0.8),Math.atan(-1/0.8)+pi]
 1: Llamamos $\alpha$ al arcocotangente de $x$. Está entre $0$ y $\pi$. La tangente es [la cotangente volteada](reciproca). :: \cot\ca\alpha=x\qquad\tan\ca\alpha=\frac1x
 1: Primer caso: $x$ es positivo. El ángulo está entre $0$ y $\frac\pi2$. Ese tramo también es del arcotangente, así que es el mismo ángulo. :: \ca\alpha=\arctan\frac1x
-1: Segundo caso: $x$ es negativo. Ahora $\alpha$ está entre $\frac\pi2$ y $\pi$. El arcotangente da un ángulo negativo.
+1: Segundo caso: $x$ es negativo. Ahora $\alpha$ está entre $\frac\pi2$ y $\pi$, pero el arcotangente da un ángulo negativo.
 1: Los dos ángulos están en la misma recta, separados por [media vuelta](mediavuelta). Le sumamos $\pi$. :: \ca\alpha=\arctan\frac1x+\pi
 1: Para $x=0$ no se puede voltear. El arcocotangente de $0$ es $\frac\pi2$.
 
@@ -168,7 +168,7 @@ d: 19 :: Una inversa crece o decrece igual que la función en el tramo que usa:
 1: El arcoseno usa la mitad derecha. Ahí, si subimos, [el ángulo aumenta](senocrece). El número mayor tiene el ángulo mayor. :: \arcsen a<\arcsen b
 1: Para el arcocoseno, los números son avances. El que está más a la derecha tiene [el ángulo menor](coscrece). :: \arccos a>\arccos b
 1: El arcotangente también crece. El arcocotangente decrece, porque es $\frac\pi2$ menos el arcotangente. :: \arctan a<\arctan b\qquad\arccot a>\arccot b
-1: Esto sirve en las inecuaciones. Al aplicar arcoseno o arcotangente, la desigualdad queda igual. Al aplicar arcocoseno o arcocotangente, se voltea.
+1: Por eso, en una inecuación, al aplicar arcoseno o arcotangente la desigualdad queda igual. Al aplicar arcocoseno o arcocotangente, se voltea.
 `;
 const fin = (d, p = {}) => ({p, d: d.replace(/; $/, '')}), onda = u => Math.sin(2 * Math.PI * tr(u)), VU = [-1.35, -1.18, 1.35, 1.18], TR = [-.55, -.2, 1.65, 1.15], B1 = [-.55, -.62, 1.45, 1.128];
 const lado = (P, s, c) => txt([P[0] * 1.04, P[1] * 1.04], s, c, P[0] < -.25 ? 'w' : P[0] > .25 ? 'e' : P[1] < 0 ? 's' : 'n');

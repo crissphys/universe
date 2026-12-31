@@ -5,31 +5,31 @@ export const texto = String.raw`
 d: 4 :: Sumar vueltas completas no cambia ninguna razón. RT quiere decir cualquiera de las seis: seno, coseno, tangente y sus inversas.
 =: x=3; y=4; r=5; k=2; \alpha=Math.atan2(4,3)
 v: k :: cuántas vueltas, un número entero
-1: Dibujamos un ángulo $\alpha$ y un punto $P(x,\ y)$ en su lado final, a distancia $r$ del origen.
+1: Las razones de un ángulo se definen con un punto $P(x,\ y)$ de su lado final, a distancia $r$ del origen. Basta con ver si ese punto cambia.
 1: Le sumamos [una vuelta completa](vuelta), $360^\circ$. El lado gira y regresa al mismo lugar.
-1: Con otra vuelta pasa lo mismo. Podemos dar $k$ vueltas y el lado siempre termina ahí. Si $k$ es negativo, las vueltas son al revés.
-1: Como el punto $P$ no cambió, tampoco cambian $x$, $y$ ni $r$. Entonces [el seno y el coseno](senoplano) salen iguales. :: \sen(360^\circ k+\ct\alpha)=\frac{\ca y}{\cc r}=\sen\ct\alpha\qquad\cos(360^\circ k+\ct\alpha)=\frac{\cb x}{\cc r}=\cos\ct\alpha
-1: Las otras cuatro razones se forman con los mismos tres números. También quedan iguales. :: \tan(360^\circ k+\ct\alpha)=\frac{\ca y}{\cb x}=\tan\ct\alpha
+1: Podemos dar $k$ vueltas y el lado siempre termina ahí. Si $k$ es negativo, las vueltas son al revés.
+1: $P$ es el mismo, así que tampoco cambian $x$, $y$ ni $r$. Por eso [el seno y el coseno](senoplano) salen iguales. :: \sen(360^\circ k+\ct\alpha)=\frac{\ca y}{\cc r}=\sen\ct\alpha\qquad\cos(360^\circ k+\ct\alpha)=\frac{\cb x}{\cc r}=\cos\ct\alpha
+1: Las otras cuatro razones se forman con los mismos tres números. :: \tan(360^\circ k+\ct\alpha)=\frac{\ca y}{\cb x}=\tan\ct\alpha
 1: Por eso, si un ángulo pasa de $360^\circ$, le quitamos las vueltas. En $1110^\circ$ entran $3$ vueltas y sobran $30^\circ$. :: 1110^\circ=360^\circ\cdot3+30^\circ
 1: Si el ángulo es negativo, le sumamos vueltas hasta que sea positivo. :: -300^\circ+360^\circ=60^\circ
 
 d: 3 :: Un ángulo negativo gira a favor de las agujas del reloj. Sus razones se relacionan con las del positivo:
 =: x=3; y=4; r=5; \alpha=Math.atan2(4,3)
-1: Dibujamos el ángulo $\alpha$, que gira en contra de las agujas del reloj. Marcamos su punto $P(x,\ y)$ a distancia $r$.
-1: El ángulo $-\alpha$ gira lo mismo, pero hacia el otro lado. Marcamos su punto $P'$ a la misma distancia $r$.
+1: El ángulo $\alpha$ gira en contra de las agujas del reloj. Marcamos su punto $P(x,\ y)$ a distancia $r$.
+1: El ángulo $-\alpha$ gira lo mismo hacia el otro lado. Marcamos su punto $P'$ a la misma distancia, para poder comparar las coordenadas.
 1: Trazamos las líneas verticales. Los dos triángulos tienen la misma hipotenusa y el mismo ángulo en el origen: [son iguales](congru).
 1: $P'$ avanza lo mismo que $P$, pero está debajo del eje. Solo cambia el signo de la altura. :: P'=(\cb x,\ -\ca y)
 1: [El seno](senoplano) es la altura entre $r$. Cambia de signo. :: \sen(-\ct\alpha)=\frac{-\ca y}{\cc r}=-\sen\ct\alpha
 1: [El coseno](cosenoplano) es el avance entre $r$. Queda igual. :: \cos(-\ct\alpha)=\frac{\cb x}{\cc r}=\cos\ct\alpha
-1: [La tangente](tanplano) es la altura entre el avance. Cambia de signo, porque cambió la altura. :: \tan(-\ct\alpha)=\frac{-\ca y}{\cb x}=-\tan\ct\alpha
+1: [La tangente](tanplano) es la altura entre el avance. Cambia de signo, porque solo cambió la altura. :: \tan(-\ct\alpha)=\frac{-\ca y}{\cb x}=-\tan\ct\alpha
 
 d: 5 :: Si dos ángulos suman una vuelta completa, $\alpha+\beta=360^\circ$, entonces:
 =: x=-3; y=4; r=5; \alpha=Math.atan2(4,-3); \beta=2*pi-Math.atan2(4,-3)
 1: Dibujamos el ángulo $\alpha$ y el punto $P$ de su lado final.
 1: El ángulo $\beta$ es lo que falta para completar la vuelta. :: \ct\alpha+\beta=360^\circ
 1: Restamos $\alpha$ [en cada lado](lados) para dejar sola a $\beta$. :: \beta=360^\circ-\ct\alpha
-1: Ahora dibujamos $\beta$ desde el eje $x$. Como [la vuelta completa se puede quitar](vueltas), termina en el mismo lugar que $-\alpha$. :: \sen\beta=\sen(-\ct\alpha)\qquad\cos\beta=\cos(-\ct\alpha)
-1: Usamos lo que sabemos de los [ángulos negativos](negativos). El seno cambia de signo. :: \sen\beta=-\sen\ct\alpha
+1: Dibujamos $\beta$ desde el eje $x$. Como [la vuelta completa se puede quitar](vueltas), termina en el mismo lugar que $-\alpha$. :: \sen\beta=\sen(-\ct\alpha)\qquad\cos\beta=\cos(-\ct\alpha)
+1: En un [ángulo negativo](negativos) el seno cambia de signo. :: \sen\beta=-\sen\ct\alpha
 1: Multiplicamos cada lado por $-1$ para dejar solo el seno de $\alpha$. :: \sen\ct\alpha=-\sen\beta
 1: El coseno de un ángulo negativo queda igual. :: \cos\beta=\cos(-\ct\alpha)=\cos\ct\alpha
 1: La tangente cambia de signo, como el seno. :: \tan\beta=\tan(-\ct\alpha)=-\tan\ct\alpha\qquad\tan\ct\alpha=-\tan\beta
@@ -38,7 +38,7 @@ d: 2 :: Dos ángulos son suplementarios si suman $180^\circ$. Sus senos son igua
 =: x=3; y=4; r=5; \alpha=Math.atan2(4,3)
 1: Dibujamos el ángulo $\alpha$ y su punto $P(x,\ y)$ a distancia $r$. Bajamos la línea vertical hasta el eje.
 1: Para ubicar $180^\circ-\alpha$ giramos hasta $180^\circ$ y regresamos $\alpha$. Queda un ángulo $\alpha$ con el lado izquierdo del eje.
-1: Ahí marcamos el punto $P'$, a la misma distancia $r$, y bajamos su línea vertical.
+1: Ahí marcamos el punto $P'$, a la misma distancia $r$, para comparar sus coordenadas con las de $P$.
 1: Los dos triángulos tienen la misma hipotenusa y el mismo ángulo en el origen: [son iguales](congru). Sus catetos miden lo mismo.
 1: $P'$ tiene la misma altura que $P$, pero está a la izquierda. Solo cambia el signo del avance. :: P'=(-\cb x,\ \ca y)
 1: [El seno](senoplano) es la altura entre $r$. Queda igual. :: \sen(180^\circ-\ct\alpha)=\frac{\ca y}{\cc r}=\sen\ct\alpha
@@ -46,7 +46,7 @@ d: 2 :: Dos ángulos son suplementarios si suman $180^\circ$. Sus senos son igua
 
 d: 0 :: Con $180^\circ$ o $360^\circ$, cada razón conserva su nombre. Solo puede cambiar el signo:
 =: x=3; y=4; r=5; \alpha=Math.atan2(4,3)
-1: Dibujamos un ángulo agudo $\alpha$ y su punto $P(x,\ y)$ a distancia $r$. De ahí salen sus razones. :: \sen\ct\alpha=\frac{\ca y}{\cc r}\qquad\cos\ct\alpha=\frac{\cb x}{\cc r}
+1: Las razones del ángulo agudo $\alpha$ salen de su punto $P(x,\ y)$. Vamos a ver dónde queda ese punto con los otros ángulos. :: \sen\ct\alpha=\frac{\ca y}{\cc r}\qquad\cos\ct\alpha=\frac{\cb x}{\cc r}
 1: El punto de $180^\circ-\alpha$ es [el reflejo](reflejo) de $P$ en el eje $y$. La altura queda y el avance cambia de signo. :: \sen(180^\circ-\ct\alpha)=\frac{\ca y}{\cc r}=\sen\ct\alpha\qquad\cos(180^\circ-\ct\alpha)=\frac{-\cb x}{\cc r}=-\cos\ct\alpha
 1: El punto de $180^\circ+\alpha$ está [al frente](mediavuelta), a media vuelta de $P$. Cambian los dos signos. :: \sen(180^\circ+\ct\alpha)=\frac{-\ca y}{\cc r}=-\sen\ct\alpha\qquad\cos(180^\circ+\ct\alpha)=\frac{-\cb x}{\cc r}=-\cos\ct\alpha
 1: El punto de $360^\circ-\alpha$ es [el reflejo](reflejo) de $P$ en el eje $x$. Solo la altura cambia de signo. :: \sen(360^\circ-\ct\alpha)=\frac{-\ca y}{\cc r}=-\sen\ct\alpha\qquad\cos(360^\circ-\ct\alpha)=\frac{\cb x}{\cc r}=\cos\ct\alpha
@@ -58,7 +58,7 @@ d: 0 :: Con $180^\circ$ o $360^\circ$, cada razón conserva su nombre. Solo pued
 d: 1 :: Con $90^\circ$ o $270^\circ$, la razón cambia a su cofunción: seno con coseno, tangente con cotangente y secante con cosecante.
 =: x=3; y=4; r=5; \alpha=Math.atan2(4,3)
 1: Dibujamos un ángulo agudo $\alpha$ y su punto $P(x,\ y)$. En su triángulo, el cateto echado mide $x$ y el parado mide $y$.
-1: Giramos todo el triángulo $90^\circ$. El punto llega a $P'$, que está en el ángulo $90^\circ+\alpha$.
+1: Giramos todo el triángulo $90^\circ$. El punto llega a $P'$, que está en el ángulo $90^\circ+\alpha$, y los lados no cambian de tamaño.
 1: Al girar, el cateto que estaba echado queda parado, y el que estaba parado queda echado. Ahora la altura mide $x$.
 1: $P'$ sube $x$ y avanza $y$ hacia la izquierda. Las dos coordenadas se intercambiaron. :: P'=(-\ca y,\ \cb x)
 1: Hallamos [el seno y el coseno](senoplano) con esas coordenadas. :: \sen(90^\circ+\ct\alpha)=\frac{\cb x}{\cc r}=\cos\ct\alpha\qquad\cos(90^\circ+\ct\alpha)=\frac{-\ca y}{\cc r}=-\sen\ct\alpha
@@ -70,12 +70,12 @@ d: 1 :: Con $90^\circ$ o $270^\circ$, la razón cambia a su cofunción: seno con
 
 d: 7 :: Reducir es cambiar un ángulo grande por uno agudo que ya conocemos. Lo hacemos con tres ejemplos:
 f: Reducir un ángulo :: \tan675^\circ=-1\qquad\cos240^\circ=-\frac12\qquad\sen150^\circ=\frac12
-1: Empezamos con $\tan675^\circ$. Pasa de $360^\circ$, así que primero [le quitamos una vuelta](vueltas). :: 675^\circ-360^\circ=315^\circ\qquad\tan675^\circ=\tan315^\circ
-1: Vemos en qué cuadrante cae. $315^\circ$ está entre $270^\circ$ y $360^\circ$: es el IV.
-1: Medimos el ángulo agudo que forma con el eje $x$. Le faltan $45^\circ$ para llegar a $360^\circ$. :: 315^\circ=360^\circ-45^\circ
+1: $\tan675^\circ$ pasa de $360^\circ$, así que primero [le quitamos una vuelta](vueltas). :: 675^\circ-360^\circ=315^\circ\qquad\tan675^\circ=\tan315^\circ
+1: $315^\circ$ está entre $270^\circ$ y $360^\circ$: cae en el cuadrante IV.
+1: El ángulo agudo es el que forma con el eje $x$. Le faltan $45^\circ$ para llegar a $360^\circ$. :: 315^\circ=360^\circ-45^\circ
 1: Con $360^\circ$ [el nombre no cambia](conserva). En el cuadrante IV [la tangente es negativa](signoscuad), así que ponemos el signo menos. :: \tan315^\circ=-\tan45^\circ=-1
-1: Seguimos con $\cos240^\circ$. Pasa $60^\circ$ de $180^\circ$ y cae en el III, donde el coseno es negativo. :: \cos240^\circ=\cos(180^\circ+60^\circ)=-\cos60^\circ=-\frac12
-1: Ahora $\sen150^\circ$. Le faltan $30^\circ$ para llegar a $180^\circ$ y cae en el II, donde el seno es positivo. :: \sen150^\circ=\sen(180^\circ-30^\circ)=\sen30^\circ=\frac12
+1: $\cos240^\circ$ pasa $60^\circ$ de $180^\circ$ y cae en el III, donde el coseno es negativo. :: \cos240^\circ=\cos(180^\circ+60^\circ)=-\cos60^\circ=-\frac12
+1: A $\sen150^\circ$ le faltan $30^\circ$ para llegar a $180^\circ$ y cae en el II, donde el seno es positivo. :: \sen150^\circ=\sen(180^\circ-30^\circ)=\sen30^\circ=\frac12
 1: También se puede medir desde el eje $y$. Con $90^\circ$ [el nombre cambia](cofuncion), pero el resultado es el mismo. :: \sen150^\circ=\sen(90^\circ+60^\circ)=\cos60^\circ=\frac12
 
 d: 6 :: Si $n$ es un número entero, $n\pi$ son $n$ medias vueltas. Entonces:

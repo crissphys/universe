@@ -3,168 +3,168 @@ import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {pol, foot, lerp, dist, fin, hasta, onda, s, linea} from './triangulo.js';
 export const texto = String.raw`
-d: 0 :: La pendiente dice qué tan inclinada está una recta. Es lo que sube por cada paso que avanza:
+d: 0 :: La pendiente mide la inclinación de una recta: cuánto sube por cada unidad que avanza.
 =: x_1=1; y_1=1; x_2=7; y_2=5; m=2/3; \theta=Math.atan(2/3)
-1: Nos paramos en un punto de la recta. Avanzamos un paso a la derecha y vemos cuánto hay que subir para volver a ella. Eso es la pendiente, $m$.
-1: Con dos puntos cualesquiera también se sabe. Entre $A$ y $B$ el avance y la subida son [dos restas](distan). :: x_2-x_1\qquad y_2-y_1
-1: Repartimos la subida entre los pasos que avanzamos. :: m=\frac{y_2-y_1}{x_2-x_1}
-1: No importa qué puntos escojamos. Todos los triángulos que se arman sobre la recta tienen los mismos ángulos. Son [semejantes](semejanza) y la división sale igual. :: \frac46=\frac23
+1: Desde un punto de la recta avanzamos una unidad a la derecha. Lo que hay que subir para volver a ella es la pendiente, $m$.
+1: Con dos puntos cualesquiera, el avance y la subida son [dos restas](distan). :: x_2-x_1\qquad y_2-y_1
+1: Para saber cuánto toca a cada unidad de avance, repartimos la subida entre el avance. :: m=\frac{y_2-y_1}{x_2-x_1}
+1: El resultado no depende de los puntos. Los triángulos que se forman sobre la recta tienen los mismos ángulos: son [semejantes](semejanza) y la división sale igual. :: \frac46=\frac23
 1: La recta forma un ángulo $\theta$ con el eje $x$. El avance es paralelo al eje, así que el triángulo tiene [ese mismo ángulo](paralelas).
-1: En el triángulo, la subida es el cateto opuesto y el avance el adyacente. Su división es [la tangente](tangente). :: m=\tan\theta=\frac{y_2-y_1}{x_2-x_1}
-1: Si la recta baja, la subida es negativa. La pendiente sale negativa, y $\theta$ pasa de $90^\circ$, donde la tangente también es negativa.
-1: Si la recta es vertical, no hay avance. Habría que dividir entre $0$ y eso no se puede. Una recta vertical no tiene pendiente.
+1: En él, la subida es el cateto opuesto y el avance, el adyacente. Su división es [la tangente](tangente). :: m=\tan\theta=\frac{y_2-y_1}{x_2-x_1}
+1: Si la recta baja, la subida es negativa y la pendiente también. $\theta$ pasa de $90^\circ$, donde la tangente es negativa.
+1: Si la recta es vertical, el avance es $0$ y no se puede dividir. Una recta vertical no tiene pendiente.
 
-d: 1 :: Con un punto y la pendiente ya se puede escribir toda la recta:
+d: 1 :: La ecuación de una recta con un punto y la pendiente:
 =: x_1=1; y_1=1; m=2/3; x=7; y=5
-1: Conocemos un punto fijo, $(x_1,\ y_1)$, y la pendiente. Con eso solo hay una recta posible.
-1: Llamamos $(x,\ y)$ a cualquier otro punto de esa recta. Puede moverse por toda ella.
-1: Desde el punto fijo hasta el que se mueve, la [pendiente](pendiente) siempre es $m$. :: \frac{y-y_1}{x-x_1}=m
-1: Multiplicamos los dos lados por el avance. Así desaparece la división. :: y-y_1=m\,(x-x_1)
-1: Escrita así, también se cumple en el punto fijo: los dos lados valen $0$. La fracción no servía ahí, porque era $0$ entre $0$.
-1: Si un punto no está en la recta, su pendiente con el fijo es otra y la igualdad falla.
+1: Por un punto fijo, $(x_1,\ y_1)$, y con una inclinación dada pasa una sola recta. Su ecuación es la condición que cumplen todos sus puntos.
+1: Llamamos $(x,\ y)$ a cualquier otro punto, que puede moverse por toda la recta.
+1: Entre los dos puntos, la [pendiente](pendiente) siempre es $m$. :: \frac{y-y_1}{x-x_1}=m
+1: Multiplicamos los dos lados por el avance para quitar la división. :: y-y_1=m\,(x-x_1)
+1: Escrita así también incluye al punto fijo, donde los dos lados valen $0$. La fracción no servía ahí, porque quedaba $0$ entre $0$.
+1: Un punto que no está en la recta tiene otra pendiente con el fijo, y no cumple la igualdad.
 
-d: 2 :: Si el punto conocido está en el eje $y$, la ecuación queda más corta:
+d: 2 :: La ecuación de una recta con la pendiente y su corte con el eje $y$:
 =: m=2/3; b=1; x=6; y=5
-1: La recta corta al eje $y$ en un punto. Ahí el avance es $0$ y la altura se llama $b$. El punto es $(0,\ b)$.
-1: Usamos la forma con [punto y pendiente](puntopend). El punto es $(0,\ b)$. :: y-b=m\,(x-0)
-1: Restar $0$ no cambia nada. Pasamos $b$ al otro lado. :: y=mx+b
-1: Se lee así: partimos de la altura $b$ y subimos $m$ por cada paso.
+1: El punto donde la recta corta al eje $y$ tiene avance $0$. A su altura la llamamos $b$. :: (0,\ b)
+1: Es un punto conocido, así que usamos la forma [punto y pendiente](puntopend). :: y-b=m\,(x-0)
+1: Despejamos $y$. :: y=mx+b
+1: $b$ es la altura de partida, y $m$ es lo que sube por cada unidad de avance.
 1: Si cambia $b$, la recta sube o baja sin girar. Si cambia $m$, gira alrededor de $(0,\ b)$.
 
-d: 3 :: Cuando se conocen los puntos donde la recta corta a los ejes:
+d: 3 :: La ecuación de una recta con sus cortes con los dos ejes:
 =: a=6; b=4; x=3; y=2; m=-2/3
-1: La recta corta al eje $x$ en $(a,\ 0)$ y al eje $y$ en $(0,\ b)$. Ninguno es el origen.
-1: Calculamos la [pendiente](pendiente) entre esos dos puntos. :: m=\frac{b-0}{0-a}=-\frac ba
-1: La altura en el eje $y$ es $b$. Usamos la [forma con pendiente](pendord). :: y=-\frac ba\,x+b
-1: Pasamos el término con $x$ a la izquierda. :: \frac ba\,x+y=b
+1: La recta corta al eje $x$ en $(a,\ 0)$ y al eje $y$ en $(0,\ b)$. No pasa por el origen, así que $a$ y $b$ no son $0$.
+1: Con esos dos puntos hallamos la [pendiente](pendiente). :: m=\frac{b-0}{0-a}=-\frac ba
+1: Y $b$ es el corte con el eje $y$. Usamos la [forma con pendiente](pendord). :: y=-\frac ba\,x+b
+1: Buscamos que $a$ y $b$ queden cada uno con su letra. Pasamos el término con $x$ a la izquierda. :: \frac ba\,x+y=b
 1: Dividimos todo entre $b$. :: \frac{x}a+\frac yb=1
-1: Cada fracción dice qué parte de su corte lleva el punto. Una baja lo que la otra sube, y juntas siempre completan $1$.
+1: Al mover el punto, una fracción baja lo que la otra sube, y juntas siempre dan $1$.
 
-d: 4 :: Todas las rectas caben en esta forma, incluso las verticales:
+d: 4 :: La forma general sirve para todas las rectas, incluso las verticales:
 =: A=2; B=3; C=-12; x=3; y=2; m=-2/3
-1: Cualquier ecuación de una recta se puede ordenar con todo a un lado. Quedan un número con $x$, otro con $y$ y otro solo. :: Ax+By+C=0
-1: Para ver la pendiente, dejamos sola la $y$. Primero pasamos lo demás. :: By=-Ax-C
-1: Dividimos entre $B$. Para eso no puede ser $0$. :: y=-\frac AB\,x-\frac CB
-1: Es la forma [con pendiente y ordenada](pendord). Lo que acompaña a $x$ es la pendiente. :: m=-\frac AB
-1: Si $B$ es $0$, la $y$ no aparece. Queda $x$ igual a un número: una recta vertical, que no tiene pendiente.
-1: Si multiplicamos toda la ecuación por un número, la recta es la misma. La pendiente no cambia, porque [se cancela](cancela). :: -\frac{5A}{5B}=-\frac AB
+1: Ordenamos la ecuación con todo a un lado: un número por $x$, otro por $y$ y otro solo. :: Ax+By+C=0
+1: Para ver la pendiente despejamos $y$. Pasamos lo demás. :: By=-Ax-C
+1: Si $B$ no es $0$, dividimos entre $B$. :: y=-\frac AB\,x-\frac CB
+1: Es la forma [con pendiente y ordenada](pendord), y el número que multiplica a $x$ es la pendiente. :: m=-\frac AB
+1: Si $B$ es $0$, queda $x$ igual a un número. Es una recta vertical, que no tiene pendiente.
+1: Al multiplicar toda la ecuación por un número, la recta es la misma y su pendiente también, porque el número [se cancela](cancela). :: -\frac{5A}{5B}=-\frac AB
 
-d: 5 :: Dos rectas son paralelas cuando suben al mismo ritmo:
+d: 5 :: Dos rectas son paralelas cuando tienen la misma pendiente:
 =: \theta=Math.atan(2/3); m_1=2/3; m_2=2/3
-1: Dos rectas paralelas no se juntan nunca. Al cortar al eje $x$, forman con él [el mismo ángulo](paralelas).
+1: Dos rectas paralelas forman [el mismo ángulo](paralelas) con el eje $x$.
 1: La [pendiente](pendiente) es la tangente de ese ángulo. :: m_1=\tan\theta\qquad m_2=\tan\theta
-1: El mismo ángulo da la misma tangente. :: m_1=m_2
-1: Al revés también vale. La tangente no se repite entre $0^\circ$ y $180^\circ$. Si las pendientes son iguales, los ángulos también, y las rectas son paralelas.
-1: Si además pasan por un mismo punto, no son dos: es la misma recta.
-1: Las verticales son paralelas entre sí, pero no tienen pendiente. Se reconocen porque las dos se escriben solo con $x$.
+1: El mismo ángulo tiene la misma tangente. :: m_1=m_2
+1: También vale al revés. Entre $0^\circ$ y $180^\circ$ la tangente no se repite, así que pendientes iguales dan ángulos iguales.
+1: Si además tienen un punto en común, son la misma recta.
+1: Las verticales son paralelas entre sí, pero no tienen pendiente. En su ecuación solo aparece $x$.
 
-d: 6 :: Dos rectas forman un ángulo recto cuando sus pendientes, multiplicadas, dan menos uno:
+d: 6 :: Dos rectas son perpendiculares cuando el producto de sus pendientes es $-1$:
 =: u=3; v=2; m_1=2/3; m_2=-3/2
-1: Movemos las dos rectas sin girarlas hasta que se corten en el origen. Sus pendientes no cambian.
-1: En la primera, avanzamos $u$ y subimos $v$. Esa es su [pendiente](pendiente). :: m_1=\frac vu
-1: Giramos ese triángulo $90^\circ$ alrededor del origen. La recta cae justo sobre la otra.
-1: Al girar, lo que era avance se vuelve subida. Lo que era subida se vuelve avance, pero hacia la izquierda, con signo menos. :: m_2=\frac u{-v}=-\frac uv
-1: Multiplicamos las dos. Todo [se cancela](cancela) menos el signo. :: m_1m_2=\frac vu\cdot\left(-\frac uv\right)=-1
-1: Al revés también vale. Si el producto es $-1$, la segunda pendiente es exactamente la de la recta girada. Entonces forman $90^\circ$.
-1: Una horizontal y una vertical también son perpendiculares, pero la vertical no tiene pendiente. Ese caso se ve directamente.
+1: Llevamos las dos rectas al origen sin girarlas. Su inclinación no cambia, y su pendiente tampoco.
+1: En la primera avanzamos $u$ y subimos $v$. :: m_1=\frac vu
+1: Como las rectas son perpendiculares, al girar ese triángulo $90^\circ$ la primera cae sobre la segunda.
+1: Con el giro, el avance $u$ se vuelve subida, y la subida $v$ se vuelve avance hacia la izquierda, con signo menos. :: m_2=\frac u{-v}=-\frac uv
+1: Al multiplicarlas, todo [se cancela](cancela) menos el signo. :: m_1m_2=\frac vu\cdot\left(-\frac uv\right)=-1
+1: También vale al revés. Si el producto es $-1$, la segunda pendiente es la de la recta girada, y forman $90^\circ$.
+1: Una horizontal y una vertical también son perpendiculares, pero ahí no se usa el producto, porque la vertical no tiene pendiente.
 
-d: 7 :: La distancia de un punto a una recta es el camino más corto, el que llega en ángulo recto:
+d: 7 :: La distancia de un punto a una recta es el camino más corto, el perpendicular:
 =: A=3; B=4; C=-12; x_0=6; y_0=5; Y=-6/4; d=26/5; PQ=26/4; H=5; \theta=Math.atan(-3/4)
-1: Desde $P=(x_0,\ y_0)$ trazamos la perpendicular a la recta. Queremos su medida, $d$.
-1: Ese camino va en diagonal y es difícil de medir. Bajamos en vertical, que es fácil. Llegamos a la recta en $Q$, con la misma $x_0$. Llamamos $Y$ a su altura. :: Ax_0+BY+C=0
+1: Desde $P=(x_0,\ y_0)$ trazamos la perpendicular a la recta. Buscamos su medida, $d$.
+1: Ese camino va en diagonal. En vertical es más fácil de medir: bajamos hasta la recta y llegamos a $Q$, que tiene la misma $x_0$ y una altura $Y$. :: Ax_0+BY+C=0
 1: Despejamos la altura de $Q$. :: Y=-\frac{Ax_0+C}B
-1: La bajada es la resta de las alturas. La ponemos en [una sola fracción](denom). :: y_0-Y=\frac{Ax_0+By_0+C}B
-1: Una distancia no es negativa. Usamos [valor absoluto](absoluto). :: PQ=\frac{|Ax_0+By_0+C|}{|B|}
-1: Ahora buscamos cuánto se acorta al ir en diagonal. La recta tiene [pendiente](pendgen) $-\frac AB$. Dibujamos sobre ella un triángulo de catetos $|B|$ y $|A|$. Su hipotenusa sale con [Pitágoras](pitagoras). :: H=\sqrt{A^2+B^2}
-1: Ese triángulo y el de $P$ tienen los lados perpendiculares. Sus [ángulos son iguales](perpend), así que son [semejantes](semejanza). El camino corto es a la bajada como $|B|$ es a la hipotenusa. :: \frac d{PQ}=\frac{|B|}{\sqrt{A^2+B^2}}
-1: Multiplicamos. $|B|$ [se cancela](cancela). :: d=\frac{|Ax_0+By_0+C|}{|B|}\cdot\frac{|B|}{\sqrt{A^2+B^2}}
-1: Queda la fórmula. Arriba está la ecuación de la recta evaluada en el punto. :: d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}
-1: Si la recta es vertical, $B$ es $0$ y no se puede bajar hasta ella. Se mide en horizontal, y la fórmula da lo mismo.
+1: La bajada es la resta de las dos alturas, en [una sola fracción](denom). :: y_0-Y=\frac{Ax_0+By_0+C}B
+1: Como es una distancia, lleva [valor absoluto](absoluto). :: PQ=\frac{|Ax_0+By_0+C|}{|B|}
+1: Falta pasar de la bajada a la perpendicular. La recta tiene [pendiente](pendgen) $-\frac AB$, así que sobre ella cabe un triángulo de catetos $|B|$ y $|A|$. [Pitágoras](pitagoras) da su hipotenusa. :: H=\sqrt{A^2+B^2}
+1: Ese triángulo y el de $P$ tienen los lados perpendiculares. Sus [ángulos son iguales](perpend), así que son [semejantes](semejanza). :: \frac d{PQ}=\frac{|B|}{\sqrt{A^2+B^2}}
+1: Despejamos $d$, y $|B|$ [se cancela](cancela). :: d=\frac{|Ax_0+By_0+C|}{|B|}\cdot\frac{|B|}{\sqrt{A^2+B^2}}
+1: Arriba queda la ecuación de la recta, evaluada en el punto. :: d=\frac{|Ax_0+By_0+C|}{\sqrt{A^2+B^2}}
+1: Si la recta es vertical, $B$ es $0$ y no se puede bajar hasta ella. Se mide en horizontal y sale la misma fórmula.
 
-d: 8 :: Entre dos paralelas, la distancia es la misma en todas partes:
+d: 8 :: La distancia entre dos rectas paralelas:
 =: A=3; B=4; C_1=-12; C_2=-32; x_0=4; y_0=5; d=4
-1: Las dos ecuaciones tienen los mismos $A$ y $B$. Solo cambia el último número. :: Ax_0+By_0+C_2=0
-1: Tomamos un punto cualquiera de la segunda recta, $(x_0,\ y_0)$. Como está en ella, cumple su ecuación. Despejamos lo que nos sirve. :: Ax_0+By_0=-C_2
+1: Como son paralelas, se pueden escribir con los mismos $A$ y $B$. Solo cambia el último número.
+1: La distancia es la misma en todas partes, así que basta medir desde un punto de la segunda recta, $(x_0,\ y_0)$. Ese punto cumple su ecuación. :: Ax_0+By_0=-C_2
 1: La distancia entre las rectas es la [distancia de ese punto](distrecta) a la primera. :: d=\frac{|Ax_0+By_0+C_1|}{\sqrt{A^2+B^2}}
-1: Reemplazamos. El punto desaparece. Por eso da igual cuál escojamos. :: d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}
-1: Antes de usarla, $A$ y $B$ tienen que ser iguales en las dos. Si una está multiplicada por un número, primero se divide.
+1: [Reemplazamos](reemplaza) y las coordenadas desaparecen. Por eso da igual qué punto se escoja. :: d=\frac{|C_1-C_2|}{\sqrt{A^2+B^2}}
+1: Si una de las ecuaciones está multiplicada por un número, primero se divide para que $A$ y $B$ coincidan.
 
-d: 9 :: El ángulo entre dos rectas sale de restar sus inclinaciones:
+d: 9 :: El ángulo entre dos rectas, con sus pendientes:
 =: m_1=3; m_2=1/2; x=Math.atan(3); y=Math.atan(1/2); \alpha=pi/4
-1: Llamamos $x$ e $y$ a las inclinaciones de las dos rectas. Sus tangentes son las [pendientes](pendiente). :: \tan x=m_1\qquad\tan y=m_2
-1: Las rectas y el eje forman un triángulo. La inclinación mayor es su [ángulo de afuera](exterior), y suma los otros dos. :: x=y+\alpha\qquad\alpha=x-y
-1: Tomamos la [tangente de la resta](tansuma). :: \tan(x-y)=\frac{\tan x-\tan y}{1+\tan x\tan y}
-1: Las tangentes son las pendientes. :: \tan\alpha=\frac{m_1-m_2}{1+m_1m_2}
-1: Si las ponemos en el otro orden, sale el mismo número con signo contrario. Es la tangente del otro ángulo, el que mide más de $90^\circ$. Con el [valor absoluto](absoluto) sale siempre el agudo. :: \tan\alpha=\left|\frac{m_1-m_2}{1+m_1m_2}\right|
-1: Si abajo sale $0$, el producto de las pendientes es $-1$. Son [perpendiculares](perpenrec) y el ángulo es $90^\circ$, que no tiene tangente.
+1: La [pendiente](pendiente) es la tangente de la inclinación. Llamamos $x$ e $y$ a las inclinaciones de las dos rectas. :: \tan x=m_1\qquad\tan y=m_2
+1: Las rectas y el eje forman un triángulo. La inclinación mayor es su [ángulo de afuera](exterior), así que suma los otros dos. :: x=y+\alpha\qquad\alpha=x-y
+1: Conocemos las tangentes de $x$ y de $y$. La de su resta sale con la [tangente de la resta](tansuma). :: \tan(x-y)=\frac{\tan x-\tan y}{1+\tan x\tan y}
+1: [Reemplazamos](reemplaza) las tangentes por las pendientes. :: \tan\alpha=\frac{m_1-m_2}{1+m_1m_2}
+1: En el otro orden sale el mismo número con signo contrario, que es la tangente del ángulo obtuso. El [valor absoluto](absoluto) deja siempre el agudo. :: \tan\alpha=\left|\frac{m_1-m_2}{1+m_1m_2}\right|
+1: Si abajo sale $0$, el producto de las pendientes es $-1$: son [perpendiculares](perpenrec), y $90^\circ$ no tiene tangente.
 
-d: 10 :: Una recta que corta a los dos ejes forma con ellos un triángulo rectángulo:
+d: 10 :: El área del triángulo que forma una recta con los ejes:
 =: A=2; B=3; C=-12; x=6; y=4; S=12
-1: En el eje $x$, la altura es $0$. Lo ponemos en la ecuación y despejamos. :: Ax+C=0\qquad x=-\frac CA
+1: Los ejes forman un ángulo recto, así que los catetos son los cortes de la recta. En el eje $x$, la altura es $0$. :: Ax+C=0\qquad x=-\frac CA
 1: En el eje $y$, el avance es $0$. :: By+C=0\qquad y=-\frac CB
-1: Los ejes forman un ángulo recto. Esos dos cortes, sin signo, son los catetos. :: \left|\frac CA\right|\qquad\left|\frac CB\right|
+1: Un corte puede ser negativo, pero un cateto no. Tomamos el valor absoluto. :: \left|\frac CA\right|\qquad\left|\frac CB\right|
 1: El [área](areatri) es la mitad de su producto. :: S=\frac12\left|\frac CA\right|\left|\frac CB\right|=\frac{C^2}{2|A\,B|}
-1: Si $C$ es $0$, la recta pasa por el origen. El triángulo se aplasta y su área es $0$.
+1: Si $C$ es $0$, la recta pasa por el origen, no se forma ningún triángulo y el área es $0$.
 
-d: 11 :: Una recta también se describe con su distancia al origen y la dirección de esa distancia:
+d: 11 :: La ecuación de una recta con su distancia al origen y la dirección de esa distancia:
 =: p=4; \omega=pi/6; k=2; x=4*Math.cos(pi/6)-2*Math.sin(pi/6); y=4*Math.sin(pi/6)+2*Math.cos(pi/6)
 1: Desde el origen trazamos la perpendicular a la recta. Mide $p$ y forma un ángulo $\omega$ con el eje $x$.
-1: Tomamos un punto cualquiera de la recta, $(x,\ y)$. Para llegar a él avanzamos $x$ y después subimos $y$.
-1: Miramos cuánto de cada tramo va en la dirección de la perpendicular. El tramo horizontal forma con ella el ángulo $\omega$. Su [sombra](catetosc) es esta. :: x\cos\omega
-1: El tramo vertical forma con ella $90^\circ-\omega$. [Su coseno es el seno](cofuncion) de $\omega$. :: y\cos(90^\circ-\omega)=y\sen\omega
-1: Una sombra termina donde empieza la otra. Juntas llegan hasta el pie de la perpendicular, porque la recta la cruza en ángulo recto. :: x\cos\omega+y\sen\omega=p
-1: Si el punto se mueve por la recta, un tramo crece y el otro se achica, pero la suma de las sombras sigue siendo $p$.
+1: Hasta un punto cualquiera de la recta, $(x,\ y)$, avanzamos $x$ y después subimos $y$.
+1: Medimos cuánto de cada tramo va en la dirección de la perpendicular. El horizontal forma con ella el ángulo $\omega$, y su [proyección](catetosc) es el cateto pegado. :: x\cos\omega
+1: El vertical forma con ella $90^\circ-\omega$. [Ese coseno es el seno](cofuncion) de $\omega$. :: y\cos(90^\circ-\omega)=y\sen\omega
+1: Una proyección termina donde empieza la otra. Juntas llegan al pie de la perpendicular, porque la recta la corta en ángulo recto. :: x\cos\omega+y\sen\omega=p
+1: Al mover el punto por la recta, un tramo crece y el otro se achica, pero la suma sigue siendo $p$.
 
-d: 12 :: Los puntos que están a la misma distancia de dos rectas forman otras dos rectas:
+d: 12 :: Las bisectrices de dos rectas son los puntos que están a la misma distancia de las dos:
 =: A_1=3; B_1=4; C_1=-24; A_2=4; B_2=3; C_2=-4; x=-6; y=14
-1: Tomamos un punto $(x,\ y)$ que esté igual de lejos de las dos rectas. Desde él, las dos distancias miden lo mismo.
+1: Tomamos un punto $(x,\ y)$ que esté igual de lejos de las dos rectas.
 1: Escribimos cada [distancia](distrecta) y las igualamos. :: \frac{|A_1x+B_1y+C_1|}{\sqrt{A_1^2+B_1^2}}=\frac{|A_2x+B_2y+C_2|}{\sqrt{A_2^2+B_2^2}}
-1: Si dos números tienen el mismo [valor absoluto](absoluto), son iguales o son contrarios. Por eso aparecen los dos signos. :: \frac{A_1x+B_1y+C_1}{\sqrt{A_1^2+B_1^2}}=\pm\frac{A_2x+B_2y+C_2}{\sqrt{A_2^2+B_2^2}}
-1: Cada signo da una recta. Una parte por la mitad el ángulo y la otra parte el de al lado.
-1: Los dos ángulos juntos forman $180^\circ$. Sus mitades forman $90^\circ$. Por eso las dos bisectrices son perpendiculares. :: \frac{180^\circ}2=90^\circ
+1: Dos números con el mismo [valor absoluto](absoluto) son iguales o contrarios. :: \frac{A_1x+B_1y+C_1}{\sqrt{A_1^2+B_1^2}}=\pm\frac{A_2x+B_2y+C_2}{\sqrt{A_2^2+B_2^2}}
+1: Cada signo da una recta. Una parte por la mitad un ángulo y la otra, el ángulo de al lado.
+1: Esos dos ángulos suman $180^\circ$, así que sus mitades suman $90^\circ$. Las dos bisectrices son perpendiculares. :: \frac{180^\circ}2=90^\circ
 
 d: 13 :: Todas las rectas que pasan por el punto donde se cortan otras dos:
 =: L_1=0; L_2=0; k=3
-1: Tenemos dos rectas que se cortan en $P$. Escribimos cada una con todo a un lado. Llamamos $L_1$ y $L_2$ a esos lados.
-1: $P$ está en las dos. Al poner sus coordenadas, los dos valen $0$. :: L_1=0\qquad L_2=0
+1: Dos rectas se cortan en $P$. Escribimos cada una con todo a un lado, y llamamos $L_1$ y $L_2$ a esos lados.
+1: $P$ está en las dos, así que en él los dos valen $0$. :: L_1=0\qquad L_2=0
 1: Multiplicamos la segunda por un número cualquiera, $k$, y las sumamos. En $P$ sigue saliendo $0$. :: L_1+k\,L_2=0+k\cdot0=0
-1: Esa suma también es la ecuación de una recta, porque solo tiene $x$, $y$ y números. Y pasa por $P$, aunque no sepamos dónde está $P$.
-1: Con otro $k$ sale otra recta. Al cambiarlo, la recta gira alrededor de $P$.
-1: La única que no sale es $L_2=0$, porque $L_1$ siempre está en la suma.
-1: Sirve para no buscar $P$. Si la recta debe pasar por otro punto, se ponen sus coordenadas y se despeja $k$.
+1: La suma solo tiene $x$, $y$ y números: es la ecuación de una recta, y pasa por $P$.
+1: Cada $k$ da una recta distinta. Al cambiarlo, la recta gira alrededor de $P$.
+1: La única que falta es $L_2=0$, porque $L_1$ siempre está en la suma.
+1: Permite no buscar $P$. Si la recta debe pasar por otro punto, se reemplazan sus coordenadas y se despeja $k$.
 
-d: 14 :: Con dos puntos basta para escribir la ecuación de una recta:
+d: 14 :: La ecuación de una recta con dos puntos:
 =: x_1=1; y_1=2; x_2=7; y_2=5; x=4; y=3.5; m=0.5
-1: Conocemos los puntos $(x_1,\ y_1)$ y $(x_2,\ y_2)$. Con ellos sale [la pendiente](pendiente). :: m=\frac{y_2-y_1}{x_2-x_1}
-1: Tomamos otro punto cualquiera de la recta, $(x,\ y)$. Con el primero también da la pendiente. :: m=\frac{y-y_1}{x-x_1}
-1: Los dos triángulos del dibujo son [semejantes](semejanza). La recta sube igual en todas partes, así que las dos pendientes [son iguales](iguales). :: \frac{y-y_1}{x-x_1}=\frac{y_2-y_1}{x_2-x_1}
-1: Si $x$ es $x_1$, a la izquierda no se puede dividir. Para incluir ese punto, pasamos $x-x_1$ al otro lado. :: y-y_1=\frac{y_2-y_1}{x_2-x_1}(x-x_1)
-1: Si $x_1$ y $x_2$ son iguales, la recta es vertical y esta fórmula no sirve.
+1: Con los puntos $(x_1,\ y_1)$ y $(x_2,\ y_2)$ se conoce [la pendiente](pendiente). :: m=\frac{y_2-y_1}{x_2-x_1}
+1: Tomamos otro punto cualquiera de la recta, $(x,\ y)$. Con el primero da la misma pendiente. :: m=\frac{y-y_1}{x-x_1}
+1: Los dos triángulos del dibujo son [semejantes](semejanza), así que las dos divisiones [son iguales](iguales). :: \frac{y-y_1}{x-x_1}=\frac{y_2-y_1}{x_2-x_1}
+1: Cuando $x$ es $x_1$ no se puede dividir. Para incluir ese punto pasamos $x-x_1$ al otro lado. :: y-y_1=\frac{y_2-y_1}{x_2-x_1}(x-x_1)
+1: Si $x_1$ y $x_2$ son iguales, la recta es vertical y se escribe $x=x_1$.
 
-d: 15 :: Las rectas paralelas a los ejes tienen las ecuaciones más cortas:
+d: 15 :: Las rectas paralelas a los ejes:
 =: x_1=4; y_1=3; x=[2,4]; y=[3,5]
 1: En una recta horizontal, todos los puntos están a la misma altura.
-1: Si pasa por $(x_1,\ y_1)$, esa altura es $y_1$. No importa cuánto valga $x$. :: y=y_1
+1: Si pasa por $(x_1,\ y_1)$, esa altura es $y_1$, con cualquier $x$. :: y=y_1
 1: Su inclinación es $0^\circ$. Por eso su [pendiente](pendiente) es $0$. :: \tan0^\circ=0
-1: En una recta vertical, todos los puntos avanzan lo mismo.
-1: Si pasa por $(x_1,\ y_1)$, ese avance es $x_1$. No importa cuánto valga $y$. :: \qquad x=x_1
-1: La vertical no tiene pendiente. Entre dos de sus puntos se tendría que dividir entre $x_1-x_1$, que es $0$.
+1: En una recta vertical, todos los puntos tienen el mismo avance.
+1: Si pasa por $(x_1,\ y_1)$, ese avance es $x_1$, con cualquier $y$. :: \qquad x=x_1
+1: La vertical no tiene pendiente, porque entre dos de sus puntos el avance es $0$ y no se puede dividir.
 
-d: 16 :: Otra manera de dar una recta es decir de dónde parte y hacia dónde va:
+d: 16 :: La ecuación de una recta con un punto y una dirección:
 =: x_1=2; y_1=1; a=2; b=1; t=2; x=6; y=3
-1: Partimos del punto $(x_1,\ y_1)$. La flecha $(a,\ b)$ dice que por cada paso avanzamos $a$ y subimos $b$.
-1: Después de $t$ pasos avanzamos $t$ veces $a$. Lo sumamos al avance del inicio. :: x=x_1+a\,t
-1: También subimos $t$ veces $b$. :: y=y_1+b\,t
-1: Si $t$ es negativo, vamos hacia atrás. Así se llega a todos los puntos de la recta.
-1: La [pendiente](pendiente) es lo que sube la flecha entre lo que avanza. :: \frac{y-y_1}{x-x_1}=\frac{b\,t}{a\,t}=\frac ba
+1: Partimos del punto $(x_1,\ y_1)$. La flecha $(a,\ b)$ indica que en cada paso avanzamos $a$ y subimos $b$.
+1: En $t$ pasos avanzamos $t$ veces $a$, desde $x_1$. :: x=x_1+a\,t
+1: Y subimos $t$ veces $b$, desde $y_1$. :: y=y_1+b\,t
+1: Con $t$ negativo vamos hacia atrás. Así se llega a todos los puntos de la recta.
+1: La [pendiente](pendiente) es la subida de la flecha entre su avance. :: \frac{y-y_1}{x-x_1}=\frac{b\,t}{a\,t}=\frac ba
 
-d: 17 :: Si quitamos el número de pasos, queda una sola ecuación:
+d: 17 :: La ecuación simétrica: la misma recta sin el número de pasos.
 =: x_1=2; y_1=1; a=2; b=1; t=2; x=6; y=3
-1: Partimos de la recta [con una dirección](rectadir). Despejamos $t$ en la primera ecuación. :: t=\frac{x-x_1}a
-1: Lo despejamos también en la segunda. :: t=\frac{y-y_1}b
-1: El número de pasos es el mismo en las dos. Entonces las dos fracciones [son iguales](iguales). :: \frac{x-x_1}a=\frac{y-y_1}b
+1: En la recta [con una dirección](rectadir), $t$ está en las dos ecuaciones. Lo despejamos en la primera. :: t=\frac{x-x_1}a
+1: Y en la segunda. :: t=\frac{y-y_1}b
+1: Es el mismo $t$, así que las dos fracciones [son iguales](iguales). :: \frac{x-x_1}a=\frac{y-y_1}b
 1: Si $a$ es $0$, la recta es vertical y se escribe $x=x_1$. Si $b$ es $0$, es horizontal y se escribe $y=y_1$.
-1: La ecuación con los cortes también se llama simétrica en algunos libros. Es la de $\frac xa+\frac yb=1$, donde $a$ y $b$ son cortes y no una dirección.
+1: Algunos libros llaman simétrica a la ecuación con los cortes, $\frac xa+\frac yb=1$. Ahí $a$ y $b$ son cortes y no una dirección.
 `;
 const BX = [-.7, -.9, 9.6, 7.6], pl = (p, d, o) => fin(p, 'axes; ' + d, o), CJ = [-.6, -.8, 9.5, 7.5], rc = (a, b, c, t = '') => `seg ${linea(a, b, c, CJ)} ${t}; `;
 // Caja con el origen al centro, del mismo tamaño que BX

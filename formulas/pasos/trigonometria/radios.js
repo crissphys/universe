@@ -2,202 +2,184 @@
 import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {pol, foot, incenter, circum, dist, lerp, mira, abc, sobre, abre, fin, hasta, onda, s} from './triangulo.js';
+import {N, LA, GRIS, toca, fuera, T, EX, r, re, OC, RC, TO, LAR, IN, EQ, Q7, medio, t345, CR, CO, CE, CT, cuatro, P4, C4, fila} from './tangentes.js';
 export const texto = String.raw`
-d: 0 :: Con dos lados y el ángulo que forman ya se sabe el área. No hace falta medir la altura:
+d: 0 :: El área con dos lados y el ángulo que forman, sin medir la altura:
 =: b=8; c=5; A=pi/3; S=10*Math.sqrt(3); h=4*Math.sqrt(3)
-1: El área de un triángulo es [base por altura entre dos](areatri). Tomamos $c$ como base y bajamos la altura $h$ desde $C$. :: S=\frac{\cc c\,h}2
-1: Nadie nos dio $h$. Pero en el triángulo de la izquierda es el [cateto que está al frente](catetosc) de $A$, y la hipotenusa es $b$. :: h=\cb b\sen\ca A
-1: La ponemos en el área. :: S=\frac{\cb b\cc c\sen\ca A}2
-1: Si $A$ pasa de $90^\circ$, la altura cae afuera. El ángulo de ese triángulo es $180^\circ-A$, que [tiene el mismo seno](suplem). La altura vale lo mismo que antes. :: h=\cb b\sen(180^\circ-\ca A)=\cb b\sen\ca A
-1: Si $A$ es $90^\circ$, la altura es el propio lado $b$. El seno vale $1$ y también se cumple. :: \frac{\cb b\cc c\sen90^\circ}2=\frac{\cb b\cc c}2
+1: El área es [base por altura entre dos](areatri). Tomamos $c$ como base y bajamos la altura $h$ desde $C$. :: S=\frac{\cc c\,h}2
+1: La altura no es dato, pero forma un triángulo rectángulo con $b$ y con $A$, que sí lo son. Es el [cateto opuesto](catetosc) a $A$. :: h=\cb b\sen\ca A
+1: [Reemplazamos](reemplaza) la altura. :: S=\frac{\cb b\cc c\sen\ca A}2
+1: Si $A$ pasa de $90^\circ$, la altura cae afuera y en su triángulo el ángulo es $180^\circ-A$. Como [tiene el mismo seno](suplem), la altura se escribe igual. :: h=\cb b\sen(180^\circ-\ca A)=\cb b\sen\ca A
+1: Si $A$ es $90^\circ$, la altura es el propio lado $b$ y el seno vale $1$. :: \frac{\cb b\cc c\sen90^\circ}2=\frac{\cb b\cc c}2
 
-d: 1 :: Con los tres lados basta para saber el área, aunque no conozcamos ningún ángulo ni altura:
+d: 1 :: La fórmula de Herón da el área solo con los tres lados:
 =: a=7; b=8; c=5; p=10; A=pi/3; S=10*Math.sqrt(3)
-1: Partimos del [área con dos lados](areados). Tiene un seno que no conocemos, pero el coseno de $A$ sí sale con los lados. Hay que pasar de uno al otro. :: S=\frac{\cb b\cc c\sen\ca A}2
-1: Pasamos el $2$ y elevamos al cuadrado, para que aparezca $\sen^2A$. :: 4S^2=\cb b^2\cc c^2\sen^2\ca A
-1: Cambiamos el [seno al cuadrado](pitag) por uno menos el coseno al cuadrado. :: 4S^2=\cb b^2\cc c^2(1-\cos^2\ca A)
-1: Es una [diferencia de cuadrados](difcuad). :: 4S^2=\cb b^2\cc c^2(1+\cos\ca A)(1-\cos\ca A)
-1: Le damos un $bc$ a cada paréntesis. :: 4S^2=(\cb b\cc c+\cb b\cc c\cos\ca A)(\cb b\cc c-\cb b\cc c\cos\ca A)
-1: Del [teorema de cosenos](teocos) sale lo que vale $bc\cos A$. :: \cb b\cc c\cos\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}2
-1: En el primer paréntesis se arma el [cuadrado de una suma](suma2). :: \cb b\cc c+\cb b\cc c\cos\ca A=\frac{(\cb b+\cc c)^2-\ca a^2}2
+1: El [área con dos lados](areados) usa un seno que no conocemos. Los lados dan el coseno, así que buscamos cambiar uno por otro. :: S=\frac{\cb b\cc c\sen\ca A}2
+1: La identidad que une al seno con el coseno lleva cuadrados. Por eso pasamos el $2$ y elevamos al cuadrado. :: 4S^2=\cb b^2\cc c^2\sen^2\ca A
+1: Usamos la [identidad pitagórica](pitag). :: 4S^2=\cb b^2\cc c^2(1-\cos^2\ca A)
+1: La [diferencia de cuadrados](difcuad) se separa en dos factores. :: 4S^2=\cb b^2\cc c^2(1+\cos\ca A)(1-\cos\ca A)
+1: Le damos un $bc$ a cada factor, para que aparezca $bc\cos A$. :: 4S^2=(\cb b\cc c+\cb b\cc c\cos\ca A)(\cb b\cc c-\cb b\cc c\cos\ca A)
+1: Ese producto se conoce con los lados, por el [teorema de cosenos](teocos). :: \cb b\cc c\cos\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}2
+1: En el primer factor se forma el [cuadrado de una suma](suma2). :: \cb b\cc c+\cb b\cc c\cos\ca A=\frac{(\cb b+\cc c)^2-\ca a^2}2
 1: En el segundo, el [cuadrado de una resta](resta2). :: \cb b\cc c-\cb b\cc c\cos\ca A=\frac{\ca a^2-(\cb b-\cc c)^2}2
-1: Cada uno es otra [diferencia de cuadrados](difcuad). Salen cuatro medidas. :: (\cb b+\cc c+\ca a)(\cb b+\cc c-\ca a)\qquad(\ca a-\cb b+\cc c)(\ca a+\cb b-\cc c)
-1: Con el semiperímetro, la primera es $2p$. A las otras les falta dos veces un lado. :: \cb b+\cc c-\ca a=2(p-\ca a)\qquad\ca a-\cb b+\cc c=2(p-\cb b)\qquad\ca a+\cb b-\cc c=2(p-\cc c)
-1: Multiplicamos. Arriba hay cuatro veces un $2$, que dan $16$, y abajo $2$ por $2$. :: 4S^2=\frac{16\,p\,(p-\ca a)(p-\cb b)(p-\cc c)}4
+1: Cada numerador es una [diferencia de cuadrados](difcuad) y da dos factores. :: (\cb b+\cc c+\ca a)(\cb b+\cc c-\ca a)\qquad(\ca a-\cb b+\cc c)(\ca a+\cb b-\cc c)
+1: El primero es el perímetro, $2p$. A los otros les falta dos veces un lado para serlo. :: \cb b+\cc c-\ca a=2(p-\ca a)\qquad\ca a-\cb b+\cc c=2(p-\cb b)\qquad\ca a+\cb b-\cc c=2(p-\cc c)
+1: Multiplicamos. Los cuatro $2$ de arriba dan $16$, y abajo hay $2$ por $2$. :: 4S^2=\frac{16\,p\,(p-\ca a)(p-\cb b)(p-\cc c)}4
 1: Los números [se cancelan](cancela). :: S^2=p\,(p-\ca a)(p-\cb b)(p-\cc c)
-1: Sacamos la raíz. El área siempre es positiva. :: S=\sqrt{p\,(p-\ca a)(p-\cb b)(p-\cc c)}
+1: El área es positiva, así que tomamos la raíz positiva. :: S=\sqrt{p\,(p-\ca a)(p-\cb b)(p-\cc c)}
 
-d: 2 :: El área se puede medir con tres circunferencias distintas. Vemos una por una:
+d: 2 :: El área con el radio de cada circunferencia: la que pasa por los vértices, la de adentro y una de afuera.
 =: a=7; b=8; c=5; p=10; A=pi/3; S=10*Math.sqrt(3); R=7/Math.sqrt(3); r=Math.sqrt(3); r_a=10/Math.sqrt(3)
-1: Primero, la que pasa por los tres vértices. El [teorema de senos](teosenos) da el seno de $A$ con su radio $R$. :: \sen\ca A=\frac{\ca a}{2R}
-1: Lo ponemos en el [área con dos lados](areados). :: S=\frac{\cb b\cc c}2\cdot\frac{\ca a}{2R}=\frac{\ca a\cb b\cc c}{4R}
-1: Ahora la que toca a los tres lados por dentro. Unimos su centro $I$ con los vértices. El triángulo queda partido en tres.
-1: El radio que llega a cada lado [forma un ángulo recto](tocap). Entonces $r$ es la altura de los tres. :: S=\frac{\ca a\,r}2+\frac{\cb b\,r}2+\frac{\cc c\,r}2
-1: Sacamos $r$. La mitad de los tres lados es $p$. :: S=\frac{\ca a+\cb b+\cc c}2\,r=p\,r
-1: Por último, la que toca al lado $a$ por fuera y a los otros dos alargados. Su radio es $r_a$ y su centro, $E$. Los triángulos $ABE$ y $ACE$ tienen altura $r_a$. :: \frac{\cc c\,r_a}2+\frac{\cb b\,r_a}2
-1: Juntos cubren nuestro triángulo, pero también el de abajo, $BCE$. Ese sobra y se resta. Su base es $a$ y su altura, $r_a$. :: S=\frac{\cc c\,r_a}2+\frac{\cb b\,r_a}2-\frac{\ca a\,r_a}2
+1: La primera pasa por los tres vértices y tiene radio $R$. El [teorema de senos](teosenos) da el seno de $A$ con ese radio. :: \sen\ca A=\frac{\ca a}{2R}
+1: [Reemplazamos](reemplaza) el seno en el [área con dos lados](areados). :: S=\frac{\cb b\cc c}2\cdot\frac{\ca a}{2R}=\frac{\ca a\cb b\cc c}{4R}
+1: La segunda toca a los tres lados por dentro, con radio $r$. Unimos su centro $I$ con los vértices y el triángulo queda partido en tres.
+1: El radio que llega a cada lado [forma un ángulo recto](tocap) con él. Por eso $r$ es la altura de los tres. :: S=\frac{\ca a\,r}2+\frac{\cb b\,r}2+\frac{\cc c\,r}2
+1: Sacamos $r$. La mitad de la suma de los lados es $p$. :: S=\frac{\ca a+\cb b+\cc c}2\,r=p\,r
+1: La tercera toca al lado $a$ por fuera y a los otros dos alargados. Su centro es $E$ y su radio $r_a$, que es la altura de $ABE$ y de $ACE$. :: \frac{\cc c\,r_a}2+\frac{\cb b\,r_a}2
+1: Esos dos cubren nuestro triángulo y también $BCE$, que queda por fuera. Lo restamos: su base es $a$ y su altura, $r_a$. :: S=\frac{\cc c\,r_a}2+\frac{\cb b\,r_a}2-\frac{\ca a\,r_a}2
 1: Sacamos $r_a$. Lo que queda es $p-a$. :: S=\frac{\cb b+\cc c-\ca a}2\,r_a=(p-\ca a)\,r_a
 
-d: 3 :: Con la circunferencia y los tres ángulos, sin ningún lado:
+d: 3 :: El área con el radio $R$ y los tres ángulos:
 =: a=7; b=8; c=5; A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14); S=10*Math.sqrt(3); R=7/Math.sqrt(3)
-1: Partimos del [área con dos lados](areados). :: S=\frac{\cb b\cc c\sen\ca A}2
-1: Cada lado se escribe con [el ángulo del frente](ladoseno). :: \cb b=2R\sen\cb B\qquad\cc c=2R\sen\cc C
-1: Los ponemos. :: S=\frac{2R\sen\cb B\cdot2R\sen\cc C\cdot\sen\ca A}2
-1: Arriba hay $4R^2$ y abajo $2$. Queda $2R^2$. :: S=2R^2\sen\ca A\sen\cb B\sen\cc C
-1: Los ángulos dan la forma y el radio da el tamaño. Si el radio se duplica, el área se hace $4$ veces mayor. :: 2(2R)^2=4\cdot2R^2
+1: El [área con dos lados](areados) tiene $b$ y $c$, que queremos cambiar por ángulos. :: S=\frac{\cb b\cc c\sen\ca A}2
+1: Cada lado es el diámetro por [el seno del ángulo del frente](ladoseno). :: \cb b=2R\sen\cb B\qquad\cc c=2R\sen\cc C
+1: [Reemplazamos](reemplaza) los dos. :: S=\frac{2R\sen\cb B\cdot2R\sen\cc C\cdot\sen\ca A}2
+1: $4R^2$ entre $2$ da $2R^2$. :: S=2R^2\sen\ca A\sen\cb B\sen\cc C
+1: Los ángulos dan la forma y el radio, el tamaño. Si $R$ se duplica, el área se hace $4$ veces mayor. :: 2(2R)^2=4\cdot2R^2
 
-d: 4 :: Hay cuatro circunferencias que tocan a los tres lados o a sus prolongaciones: una adentro y tres afuera. Sus radios dan el área.
+d: 4 :: El área con los cuatro radios, el de adentro y los tres de afuera:
 =: a=7; b=8; c=5; p=10; S=10*Math.sqrt(3); r=Math.sqrt(3); r_a=10/Math.sqrt(3); r_b=5*Math.sqrt(3); r_c=2*Math.sqrt(3)
 1: Despejamos cada radio del [área con radios](arearad). :: r=\frac Sp\qquad r_a=\frac S{p-\ca a}\qquad r_b=\frac S{p-\cb b}\qquad r_c=\frac S{p-\cc c}
-1: Los multiplicamos. Arriba queda $S$ cuatro veces. :: r\,r_a\,r_b\,r_c=\frac{S^4}{p\,(p-\ca a)(p-\cb b)(p-\cc c)}
-1: Lo de abajo es justo $S^2$, por la [fórmula de Herón](heron). :: r\,r_a\,r_b\,r_c=\frac{S^4}{S^2}=S^2
+1: Queremos una expresión con todos, así que los multiplicamos. :: r\,r_a\,r_b\,r_c=\frac{S^4}{p\,(p-\ca a)(p-\cb b)(p-\cc c)}
+1: El denominador es $S^2$, por la [fórmula de Herón](heron). :: r\,r_a\,r_b\,r_c=\frac{S^4}{S^2}=S^2
 1: Sacamos la raíz. El área es positiva. :: S=\sqrt{r\,r_a\,r_b\,r_c}
 
-d: 5 :: El radio de la circunferencia de adentro se lee en un triángulo rectángulo pequeño:
+d: 5 :: El radio de la circunferencia de adentro, con la mitad de un ángulo:
 =: a=7; b=8; c=5; p=10; A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14); R=7/Math.sqrt(3); r=Math.sqrt(3)
-1: Desde $A$ hasta el punto donde la circunferencia toca al lado hay [un pedazo que mide p menos a](pmena). El radio que llega ahí [forma un ángulo recto](tocap).
-1: La línea de $A$ al centro parte el ángulo [por la mitad](dostan). En ese triángulo, $r$ es el cateto opuesto. :: \tan\frac{\ca A}2=\frac r{p-\ca a}
+1: Desde $A$ hasta donde la circunferencia toca al lado hay [un tramo que mide p menos a](pmena). El radio que llega ahí [forma un ángulo recto](tocap).
+1: La línea de $A$ al centro parte el ángulo [por la mitad](dostan). En ese triángulo rectángulo, $r$ es el cateto opuesto. :: \tan\frac{\ca A}2=\frac r{p-\ca a}
 1: Despejamos el radio. :: r=(p-\ca a)\tan\frac{\ca A}2
-1: Para dejarlo solo con ángulos, escribimos [ese pedazo con R](pmena). :: p-\ca a=4R\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
-1: La tangente es [seno entre coseno](cociente). Lo ponemos todo. :: r=4R\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2\cdot\frac{\sen\frac{\ca A}2}{\cos\frac{\ca A}2}
+1: Para dejarlo solo con ángulos, escribimos [ese tramo con R](pmena). :: p-\ca a=4R\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
+1: [Reemplazamos](reemplaza), con la tangente como [seno entre coseno](cociente). :: r=4R\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2\cdot\frac{\sen\frac{\ca A}2}{\cos\frac{\ca A}2}
 1: El coseno [se cancela](cancela). Quedan los tres senos. :: r=4R\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 
-d: 6 :: Con la circunferencia de afuera pasa lo mismo, pero el pedazo es más largo:
+d: 6 :: El radio de la circunferencia de afuera, con la mitad de un ángulo:
 =: a=7; b=8; c=5; p=10; A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14); R=7/Math.sqrt(3); r_a=10/Math.sqrt(3)
-1: Alargamos los lados que salen de $A$ hasta tocar la circunferencia de afuera. Los [dos tramos miden lo mismo](dostan).
-1: En el lado $a$, el punto donde toca lo parte en dos. Cada parte [mide lo mismo](dostan) que el tramo que se alargó desde $B$ o desde $C$. Entonces los dos tramos juntos son el perímetro. :: \cc c+\ca a+\cb b=2p
-1: Como son iguales, cada tramo mide $p$. La línea al centro parte el ángulo por la mitad. :: \tan\frac{\ca A}2=\frac{r_a}p
-1: Despejamos. :: r_a=p\tan\frac{\ca A}2
-1: Escribimos [p con los ángulos](pconr) y la tangente como [seno entre coseno](cociente). :: r_a=4R\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2\cdot\frac{\sen\frac{\ca A}2}{\cos\frac{\ca A}2}
+1: Alargamos los lados que salen de $A$ hasta donde tocan a la circunferencia. Los [dos tramos miden lo mismo](dostan).
+1: El punto donde toca al lado $a$ lo parte en dos. Cada parte [mide lo mismo](dostan) que lo que se alargó desde $B$ o desde $C$. Por eso los dos tramos juntos son el perímetro. :: \cc c+\ca a+\cb b=2p
+1: Son iguales, así que cada uno mide $p$. Con el radio $r_a$ forman un ángulo recto, y la línea al centro parte $A$ por la mitad. :: \tan\frac{\ca A}2=\frac{r_a}p
+1: Despejamos el radio. :: r_a=p\tan\frac{\ca A}2
+1: Para dejarlo solo con ángulos, escribimos [p con R](pconr) y la tangente como [seno entre coseno](cociente). :: r_a=4R\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2\cdot\frac{\sen\frac{\ca A}2}{\cos\frac{\ca A}2}
 1: El coseno de la mitad de $A$ [se cancela](cancela). :: r_a=4R\sen\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2
 
-d: 7 :: Los tres radios de afuera, juntos, dicen cuánto mide el de adentro:
+d: 7 :: Los inversos de los tres radios de afuera suman el inverso del de adentro:
 =: a=7; b=8; c=5; p=10; S=10*Math.sqrt(3); r=Math.sqrt(3); r_a=10/Math.sqrt(3); r_b=5*Math.sqrt(3); r_c=2*Math.sqrt(3)
-1: Del [área con radios](arearad), $S$ es $p-a$ por $r_a$. Volteamos. :: \frac1{r_a}=\frac{p-\ca a}S
-1: Con los otros dos es igual. Todos quedan sobre $S$. :: \frac1{r_b}=\frac{p-\cb b}S\qquad\frac1{r_c}=\frac{p-\cc c}S
+1: Del [área con radios](arearad), $S=(p-a)\,r_a$. Escribimos el inverso porque así $S$ queda abajo y será el mismo denominador para todos. :: \frac1{r_a}=\frac{p-\ca a}S
+1: Los otros dos salen igual. :: \frac1{r_b}=\frac{p-\cb b}S\qquad\frac1{r_c}=\frac{p-\cc c}S
 1: Los sumamos. :: \frac1{r_a}+\frac1{r_b}+\frac1{r_c}=\frac{3p-(\ca a+\cb b+\cc c)}S
-1: Los tres lados son $2p$. En el dibujo, los tres pedazos juntos forman $p$. :: \frac{3p-2p}S=\frac pS
-1: Y $S$ entre $p$ es el radio de adentro. Volteado, es su inverso. :: \frac1r=\frac1{r_a}+\frac1{r_b}+\frac1{r_c}
+1: Los tres lados suman $2p$. En el dibujo, los tres tramos juntos forman $p$. :: \frac{3p-2p}S=\frac pS
+1: Como $S=p\,r$, esa fracción es el inverso de $r$. :: \frac1r=\frac1{r_a}+\frac1{r_b}+\frac1{r_c}
 
-d: 8 :: Si juntamos los radios de afuera y quitamos el de adentro, sale siempre dos diámetros de la circunferencia grande:
+d: 8 :: Los tres radios de afuera menos el de adentro dan dos diámetros de la circunferencia grande:
 =: A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14); R=7/Math.sqrt(3); r=Math.sqrt(3); r_a=10/Math.sqrt(3); r_b=5*Math.sqrt(3); r_c=2*Math.sqrt(3); M=1/2; N=Math.sqrt(3)/2
-1: Escribimos los cuatro [radios con los ángulos](radiosang). Todos tienen $4R$ adelante. Juntamos primero $r_a$ con $r$, que comparten el seno de la mitad de $A$. A lo que queda al sacarlo lo llamamos $M$. :: r_a-r=4R\sen\frac{\ca A}2\cdot M
-1: $M$ tiene lo que falta de cada producto. Es el [coseno de una suma](cosresta). :: \cos\frac{\cb B}2\cos\frac{\cc C}2-\sen\frac{\cb B}2\sen\frac{\cc C}2=\cos\frac{\cb B+\cc C}2
-1: Las [tres mitades suman](mediatres) $90^\circ$. Ese coseno es el seno de la mitad que falta. :: \cos\frac{\cb B+\cc C}2=\sen\frac{\ca A}2
-1: Queda un cuadrado. :: r_a-r=4R\sen^2\frac{\ca A}2
-1: Ahora $r_b$ con $r_c$, que comparten el coseno de la mitad de $A$. A lo que queda lo llamamos $N$. :: r_b+r_c=4R\cos\frac{\ca A}2\cdot N
+1: Escribimos los cuatro [radios con los ángulos](radiosang). Juntamos $r_a$ con $r$ porque los dos tienen $4R\sen\frac A2$. A lo que queda dentro del paréntesis lo llamamos $M$. :: r_a-r=4R\sen\frac{\ca A}2\cdot M
+1: $M$ es el [coseno de una suma](cosresta). :: \cos\frac{\cb B}2\cos\frac{\cc C}2-\sen\frac{\cb B}2\sen\frac{\cc C}2=\cos\frac{\cb B+\cc C}2
+1: Las [tres mitades suman](mediatres) $90^\circ$, así que ese coseno es el seno de la mitad que falta. :: \cos\frac{\cb B+\cc C}2=\sen\frac{\ca A}2
+1: [Reemplazamos](reemplaza) $M$ y se forma un cuadrado. :: r_a-r=4R\sen^2\frac{\ca A}2
+1: $r_b$ y $r_c$ tienen en común $4R\cos\frac A2$. A lo que queda lo llamamos $N$. :: r_b+r_c=4R\cos\frac{\ca A}2\cdot N
 1: $N$ es el [seno de una suma](sensuma). :: \sen\frac{\cb B}2\cos\frac{\cc C}2+\cos\frac{\cb B}2\sen\frac{\cc C}2=\sen\frac{\cb B+\cc C}2
-1: Otra vez, con las mitades, cambia a coseno. Queda el otro cuadrado. :: r_b+r_c=4R\cos^2\frac{\ca A}2
-1: Sumamos los dos resultados. El seno al cuadrado y el coseno al cuadrado [juntos dan 1](pitag). :: r_a+r_b+r_c-r=4R\left(\sen^2\frac{\ca A}2+\cos^2\frac{\ca A}2\right)=4R
+1: Como las mitades suman $90^\circ$, $N$ es el coseno de la mitad de $A$. Se forma el otro cuadrado. :: r_b+r_c=4R\cos^2\frac{\ca A}2
+1: Al sumar los dos resultados, el seno al cuadrado y el coseno al cuadrado [dan 1](pitag). :: r_a+r_b+r_c-r=4R\left(\sen^2\frac{\ca A}2+\cos^2\frac{\ca A}2\right)=4R
 
-d: 9 :: La altura que cae sobre $a$ sale de un lado y un ángulo:
+d: 9 :: La altura que cae sobre $a$, con un lado o con el radio:
 =: a=7; b=8; c=5; h_a=10*Math.sqrt(3)*2/7; B=Math.acos(1/7); C=Math.acos(11/14); R=7/Math.sqrt(3)
-1: Bajamos la altura desde $A$ hasta el lado $a$. Forma un triángulo rectángulo con el lado $b$.
-1: En él, la altura es el [cateto que está al frente](catetosc) de $C$ y la hipotenusa es $b$. :: h_a=\cb b\sen\cc C
-1: El lado $b$ se escribe con [su ángulo](ladoseno). :: \cb b=2R\sen\cb B
-1: Lo ponemos. :: h_a=2R\sen\cb B\sen\cc C
-1: Si lo miramos desde el otro triángulo, sale $c\sen B$. Es la misma altura. :: h_a=\cc c\sen\cb B
-1: Si $C$ pasa de $90^\circ$, la altura cae afuera. El ángulo de ese triángulo es $180^\circ-C$ y [su seno es el mismo](suplem). :: \cb b\sen(180^\circ-\cc C)=\cb b\sen\cc C
+1: La altura desde $A$ forma un triángulo rectángulo con el lado $b$ y otro con el lado $c$.
+1: En el de $b$, la altura es el [cateto opuesto](catetosc) a $C$. :: h_a=\cb b\sen\cc C
+1: El lado $b$ también se escribe con [su ángulo](ladoseno). :: \cb b=2R\sen\cb B
+1: [Reemplazamos](reemplaza) y queda solo con ángulos y el radio. :: h_a=2R\sen\cb B\sen\cc C
+1: En el triángulo de $c$, la misma altura es el cateto opuesto a $B$. :: h_a=\cc c\sen\cb B
+1: Si $C$ pasa de $90^\circ$, la altura cae afuera y su ángulo es $180^\circ-C$, que [tiene el mismo seno](suplem). :: \cb b\sen(180^\circ-\cc C)=\cb b\sen\cc C
 
-d: 10 :: La mediana va de un vértice a la mitad del lado del frente. Para medirla, la duplicamos:
+d: 10 :: La mediana va de un vértice a la mitad del lado del frente. Para usar el teorema de cosenos, la duplicamos:
 =: a=7; b=8; c=5; A=pi/3; m_a=Math.sqrt(129)/2; AD=Math.sqrt(129); BD=8
-1: Trazamos la mediana desde $A$ hasta $M$, la mitad de $BC$. La seguimos de largo otro tanto, hasta $D$. :: AD=2m_a
-1: $M$ es la mitad de $BC$ y también la mitad de $AD$. Una figura cuyas diagonales se cortan por la mitad es un paralelogramo. Sus lados del frente son iguales, así que $BD$ mide $b$. :: BD=\cb b
-1: $BD$ es paralela a $AC$. Los ángulos $A$ y $B$ del paralelogramo quedan [entre paralelas](paralelas) y suman $180^\circ$. :: 180^\circ-\ca A
-1: En el triángulo $ABD$ conocemos dos lados y el ángulo que forman. Usamos el [teorema de cosenos](teocos). :: 4m_a^2=\cb b^2+\cc c^2-2\cb b\cc c\cos(180^\circ-\ca A)
-1: El coseno del ángulo que falta para $180^\circ$ es el mismo, pero [con el signo cambiado](cossuplem). :: \cos(180^\circ-\ca A)=-\cos\ca A
-1: Dos signos menos dan más. :: 4m_a^2=\cb b^2+\cc c^2+2\cb b\cc c\cos\ca A
-1: Es el teorema de cosenos con el signo al revés. $a$ es una diagonal del paralelogramo y $2m_a$ es la otra.
+1: Con la mediana sola no se cierra ningún triángulo que tenga a $b$, a $c$ y al ángulo $A$. Por eso la seguimos otro tanto, desde $M$ hasta $D$. :: AD=2m_a
+1: $M$ es la mitad de $BC$ y de $AD$. Una figura cuyas diagonales se cortan por la mitad es un paralelogramo, y sus lados del frente son iguales. :: BD=\cb b
+1: $BD$ es paralela a $AC$. Los ángulos del paralelogramo en $A$ y en $B$ quedan [entre paralelas](paralelas) y suman $180^\circ$. El de $B$ mide lo que falta. :: 180^\circ-\ca A
+1: En $ABD$ conocemos dos lados y el ángulo que forman. Usamos el [teorema de cosenos](teocos). :: 4m_a^2=\cb b^2+\cc c^2-2\cb b\cc c\cos(180^\circ-\ca A)
+1: El coseno del suplemento es el mismo [con el signo cambiado](cossuplem). :: \cos(180^\circ-\ca A)=-\cos\ca A
+1: Los dos signos menos dan más. :: 4m_a^2=\cb b^2+\cc c^2+2\cb b\cc c\cos\ca A
+1: $a$ y $2m_a$ son las dos diagonales del paralelogramo. Por eso sus fórmulas solo se diferencian en ese signo.
 
-d: 11 :: La bisectriz parte el ángulo por la mitad. Su medida sale de comparar áreas:
+d: 11 :: La medida de la bisectriz sale de comparar áreas:
 =: b=8; c=5; A=pi/3; v_a=40*Math.sqrt(3)/13
-1: La bisectriz $v_a$ parte al triángulo en dos. Los dos pedazos tienen el mismo ángulo en $A$, la mitad.
-1: Calculamos el [área de cada pedazo](areados) con los dos lados que forman ese ángulo. :: \frac{\cc c\,v_a}2\sen\frac{\ca A}2\qquad\frac{\cb b\,v_a}2\sen\frac{\ca A}2
+1: La bisectriz $v_a$ parte al triángulo en dos. En cada parte, el ángulo en $A$ mide la mitad.
+1: Conocemos los lados que forman esos ángulos: $c$ con $v_a$, y $b$ con $v_a$. Escribimos [las dos áreas](areados). :: \frac{\cc c\,v_a}2\sen\frac{\ca A}2\qquad\frac{\cb b\,v_a}2\sen\frac{\ca A}2
 1: Juntos dan el triángulo entero. :: \frac{\cc c\,v_a}2\sen\frac{\ca A}2+\frac{\cb b\,v_a}2\sen\frac{\ca A}2=\frac{\cb b\cc c}2\sen\ca A
 1: Multiplicamos todo por $2$ y sacamos el [factor común](factor). :: (\cb b+\cc c)\,v_a\sen\frac{\ca A}2=\cb b\cc c\sen\ca A
-1: El ángulo entero es el doble de su mitad. Usamos el [seno del doble](sendoble). :: (\cb b+\cc c)\,v_a\sen\frac{\ca A}2=2\cb b\cc c\sen\frac{\ca A}2\cos\frac{\ca A}2
+1: Para que los dos lados tengan el mismo ángulo, abrimos $\sen A$ con el [seno del doble](sendoble). :: (\cb b+\cc c)\,v_a\sen\frac{\ca A}2=2\cb b\cc c\sen\frac{\ca A}2\cos\frac{\ca A}2
 1: El seno de la mitad no es $0$, así que [se cancela](cancela). :: (\cb b+\cc c)\,v_a=2\cb b\cc c\cos\frac{\ca A}2
 1: Dividimos entre $b+c$. :: v_a=\frac{2\cb b\cc c}{\cb b+\cc c}\cos\frac{\ca A}2
 
-d: 12 :: La bisectriz de afuera parte por la mitad el ángulo que queda al alargar un lado:
+d: 12 :: La bisectriz exterior parte por la mitad el ángulo que queda al alargar un lado:
 =: b=8; c=4; A=Math.acos(31/64); v_a'=16*Math.sin(Math.acos(31/64)/2)
-1: Alargamos el lado $CA$ más allá de $A$. El ángulo que queda afuera mide $180^\circ-A$. Su bisectriz corta a la recta $BC$ en un punto $E$. :: \frac{180^\circ-\ca A}2=90^\circ-\frac{\ca A}2
-1: Miramos los ángulos en $A$. Entre $AE$ y $c$ está esa mitad. Entre $AE$ y $b$ hay que sumar también $A$. :: 90^\circ-\frac{\ca A}2+\ca A=90^\circ+\frac{\ca A}2
+1: Al alargar $CA$ más allá de $A$ queda afuera un ángulo de $180^\circ-A$. Su bisectriz corta a la recta $BC$ en un punto $E$. :: \frac{180^\circ-\ca A}2=90^\circ-\frac{\ca A}2
+1: Vamos a usar áreas, así que hacen falta los ángulos en $A$. Entre $AE$ y $c$ está esa mitad. Entre $AE$ y $b$ se suma también $A$. :: 90^\circ-\frac{\ca A}2+\ca A=90^\circ+\frac{\ca A}2
 1: Uno está antes de $90^\circ$ y el otro después, a la misma distancia. Los dos senos [son el coseno](cofuncion) de la mitad. :: \sen\left(90^\circ-\frac{\ca A}2\right)=\sen\left(90^\circ+\frac{\ca A}2\right)=\cos\frac{\ca A}2
-1: Nuestro triángulo es el grande, $EAC$, menos el que sobra, $EAB$. Escribimos sus [áreas](areados). :: \frac{\cb b\,v_a'}2\cos\frac{\ca A}2-\frac{\cc c\,v_a'}2\cos\frac{\ca A}2=\frac{\cb b\cc c}2\sen\ca A
+1: Nuestro triángulo es el grande, $EAC$, menos $EAB$. Escribimos las tres [áreas](areados). :: \frac{\cb b\,v_a'}2\cos\frac{\ca A}2-\frac{\cc c\,v_a'}2\cos\frac{\ca A}2=\frac{\cb b\cc c}2\sen\ca A
 1: Multiplicamos por $2$, sacamos [factor común](factor) y abrimos el [seno del doble](sendoble). :: (\cb b-\cc c)\,v_a'\cos\frac{\ca A}2=2\cb b\cc c\sen\frac{\ca A}2\cos\frac{\ca A}2
-1: El coseno de la mitad no es $0$. [Se cancela](cancela). :: (\cb b-\cc c)\,v_a'=2\cb b\cc c\sen\frac{\ca A}2
-1: Si $c$ fuera el mayor, $E$ caería del otro lado y la resta sería al revés. Por eso se escribe con [valor absoluto](absoluto). :: v_a'=\frac{2\cb b\cc c}{|\cb b-\cc c|}\sen\frac{\ca A}2
-1: Si $b$ y $c$ son iguales, la bisectriz de afuera es paralela a $BC$ y no la corta. Por eso la fórmula pide que sean distintos.
+1: El coseno de la mitad no es $0$ y [se cancela](cancela). :: (\cb b-\cc c)\,v_a'=2\cb b\cc c\sen\frac{\ca A}2
+1: Si $c$ es el mayor, $E$ cae del otro lado y la resta va al revés. El [valor absoluto](absoluto) sirve para los dos casos. :: v_a'=\frac{2\cb b\cc c}{|\cb b-\cc c|}\sen\frac{\ca A}2
+1: Si $b$ y $c$ son iguales, la bisectriz exterior es paralela a $BC$ y no la corta.
 
-d: 13 :: El radio grande por el pequeño, sin pasar por el área:
+d: 13 :: El producto de los dos radios, solo con los lados:
 =: a=7; b=8; c=5; p=10; S=10*Math.sqrt(3); R=7/Math.sqrt(3); r=Math.sqrt(3)
-1: Cada radio [sale del área](arearad). Uno la tiene abajo y el otro arriba. :: R=\frac{\ca a\cb b\cc c}{4S}\qquad r=\frac Sp
-1: Al multiplicarlos, el área [se cancela](cancela). :: R\,r=\frac{\ca a\cb b\cc c}{4S}\cdot\frac Sp=\frac{\ca a\cb b\cc c}{4p}
+1: Los dos [salen del área](arearad), que está abajo en uno y arriba en el otro. :: R=\frac{\ca a\cb b\cc c}{4S}\qquad r=\frac Sp
+1: Por eso, al multiplicarlos, el área [se cancela](cancela). :: R\,r=\frac{\ca a\cb b\cc c}{4S}\cdot\frac Sp=\frac{\ca a\cb b\cc c}{4p}
 
-d: 14 :: Los lados multiplicados de dos en dos se escriben solo con $p$ y los dos radios:
+d: 14 :: Los lados multiplicados de dos en dos, con $p$ y los dos radios:
 =: a=7; b=8; c=5; p=10; S=10*Math.sqrt(3); R=7/Math.sqrt(3); r=Math.sqrt(3)
-1: El área se escribe de dos formas: [con el radio de adentro](arearad) y con [Herón](heron). Las igualamos al cuadrado. :: p^2r^2=p\,(p-\ca a)(p-\cb b)(p-\cc c)
+1: El área se escribe [con el radio de adentro](arearad) y con [Herón](heron). Al cuadrado, las dos son iguales. :: p^2r^2=p\,(p-\ca a)(p-\cb b)(p-\cc c)
 1: Dividimos entre $p$. :: p\,r^2=(p-\ca a)(p-\cb b)(p-\cc c)
-1: Multiplicamos los dos primeros paréntesis. :: (p-\ca a)(p-\cb b)=p^2-(\ca a+\cb b)\,p+\ca a\cb b
+1: Al desarrollar esos paréntesis van a aparecer los productos que buscamos. Empezamos con los dos primeros. :: (p-\ca a)(p-\cb b)=p^2-(\ca a+\cb b)\,p+\ca a\cb b
 1: Multiplicamos por el tercero y juntamos lo que tiene $p^2$ y lo que tiene $p$. :: p\,r^2=p^3-(\ca a+\cb b+\cc c)\,p^2+(\ca a\cb b+\cb b\cc c+\cc c\ca a)\,p-\ca a\cb b\cc c
-1: Los tres lados suman $2p$. Los dos primeros quedan en $-p^3$. :: p\,r^2=-p^3+(\ca a\cb b+\cb b\cc c+\cc c\ca a)\,p-\ca a\cb b\cc c
-1: El producto de los tres lados sale del [área con R](arearad). :: \ca a\cb b\cc c=4R\,S=4R\,r\,p
-1: Ahora todo tiene $p$. Dividimos entre $p$. :: r^2=-p^2+(\ca a\cb b+\cb b\cc c+\cc c\ca a)-4R\,r
-1: Despejamos lo que buscábamos. :: \ca a\cb b+\cb b\cc c+\cc c\ca a=p^2+r^2+4R\,r
+1: Los tres lados suman $2p$, así que $p^3-2p^3$ deja $-p^3$. :: p\,r^2=-p^3+(\ca a\cb b+\cb b\cc c+\cc c\ca a)\,p-\ca a\cb b\cc c
+1: El último término también tiene a $p$: el [área con R](arearad) da $abc=4RS$, y $S=p\,r$. :: \ca a\cb b\cc c=4R\,S=4R\,r\,p
+1: Todos los términos tienen $p$. Dividimos entre $p$. :: r^2=-p^2+(\ca a\cb b+\cb b\cc c+\cc c\ca a)-4R\,r
+1: Despejamos la suma de productos. :: \ca a\cb b+\cb b\cc c+\cc c\ca a=p^2+r^2+4R\,r
 
 d: 15 :: La distancia de un vértice al centro de la circunferencia de adentro:
 =: A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14); R=7/Math.sqrt(3); r=Math.sqrt(3); AI=2*Math.sqrt(3)
 1: Unimos $A$ con el centro $I$. Esa línea [parte el ángulo por la mitad](dostan).
 1: El radio que llega al lado [forma un ángulo recto](tocap). $AI$ es la hipotenusa y $r$ es el cateto opuesto. :: \sen\frac{\ca A}2=\frac r{AI}
 1: Despejamos $AI$. :: AI=\frac r{\sen\frac{\ca A}2}
-1: Escribimos [r con los ángulos](radiosang). :: AI=\frac{4R\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2}{\sen\frac{\ca A}2}
-1: El seno de la mitad de $A$ [se cancela](cancela). Quedan los otros dos. :: AI=4R\sen\frac{\cb B}2\sen\frac{\cc C}2
+1: Escribimos [r con los ángulos](radiosang), porque tiene el mismo seno que está abajo. :: AI=\frac{4R\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2}{\sen\frac{\ca A}2}
+1: El seno de la mitad de $A$ [se cancela](cancela). :: AI=4R\sen\frac{\cb B}2\sen\frac{\cc C}2
 
-d: 16 :: El punto donde se cortan las tres alturas se llama ortocentro, $H$. Su distancia a $A$ sale con el diámetro:
+d: 16 :: Las tres alturas se cortan en el ortocentro, $H$. Buscamos su distancia al vértice $A$:
 =: A=pi/3; R=7/Math.sqrt(3); AH=7/Math.sqrt(3); DC=7/Math.sqrt(3)
 1: Trazamos las alturas que salen de $A$ y de $C$. Se cortan en $H$. Una hace ángulo recto con $BC$ y la otra con $AB$.
-1: Desde $B$ trazamos el diámetro $BD$. [Desde el borde se ve la mitad](central) de media vuelta. Por eso los ángulos $BCD$ y $BAD$ son rectos.
-1: $AH$ y $DC$ hacen ángulo recto con la misma recta, $BC$. Entonces son paralelas. $CH$ y $DA$ también, porque las dos hacen ángulo recto con $AB$.
-1: $AHCD$ tiene sus lados paralelos de dos en dos. Es un paralelogramo y sus lados del frente miden lo mismo. :: AH=DC
-1: Los ángulos $A$ y $D$ [miran el mismo arco](central), de $B$ a $C$. Son iguales. En el triángulo rectángulo $BCD$, $DC$ es el [cateto pegado](catetosc) a $D$ y la hipotenusa es el diámetro. :: DC=2R\cos\ca A
-1: Juntamos las dos igualdades. :: AH=2R\cos\ca A
+1: Buscamos otro segmento que mida lo mismo y esté en la circunferencia. Trazamos el diámetro $BD$: [desde el borde se ve la mitad](central) de media vuelta, así que $BCD$ y $BAD$ son rectos.
+1: $AH$ y $DC$ son perpendiculares a $BC$, así que son paralelas. $CH$ y $DA$ son perpendiculares a $AB$, y también son paralelas.
+1: Con sus lados paralelos de dos en dos, $AHCD$ es un paralelogramo y sus lados del frente miden lo mismo. :: AH=DC
+1: $A$ y $D$ [miran el mismo arco](central), de $B$ a $C$, y son iguales. En el triángulo rectángulo $BCD$, $DC$ es el [cateto pegado](catetosc) a $D$. :: DC=2R\cos\ca A
+1: $AH$ mide lo mismo que $DC$. :: AH=2R\cos\ca A
 
-d: 17 :: Con un solo lado y los ángulos también sale el área:
+d: 17 :: El área con un solo lado y los ángulos:
 =: a=7; c=5; A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14); S=10*Math.sqrt(3)
-1: Solo conocemos $c$. Partimos del [área con dos lados](areados), usando los que forman el ángulo $B$. :: S=\frac{\ca a\cc c\sen\cb B}2
-1: Falta $a$. Lo da el [teorema de senos](teosenos) comparado con $c$. :: \frac{\ca a}{\sen\ca A}=\frac{\cc c}{\sen\cc C}
-1: Despejamos. :: \ca a=\frac{\cc c\sen\ca A}{\sen\cc C}
-1: Lo ponemos. El lado $c$ aparece dos veces. :: S=\frac{\cc c^2\sen\ca A\sen\cb B}{2\sen\cc C}
-1: Si solo nos dan $A$ y $B$, el tercero sale de la [suma de los ángulos](suma180). Tiene el mismo seno que $A+B$. :: \sen\cc C=\sen(\ca A+\cb B)
+1: Conocemos $c$. En el [área con dos lados](areados) tomamos los que forman el ángulo $B$, porque uno de ellos es $c$. :: S=\frac{\ca a\cc c\sen\cb B}2
+1: Falta $a$. El [teorema de senos](teosenos) lo compara con $c$. :: \frac{\ca a}{\sen\ca A}=\frac{\cc c}{\sen\cc C}
+1: Despejamos $a$. :: \ca a=\frac{\cc c\sen\ca A}{\sen\cc C}
+1: [Reemplazamos](reemplaza) y queda $c$ por $c$. :: S=\frac{\cc c^2\sen\ca A\sen\cb B}{2\sen\cc C}
+1: Si solo dan $A$ y $B$, el tercero es lo que falta para [los 180°](suma180) y tiene el mismo seno que $A+B$. :: \sen\cc C=\sen(\ca A+\cb B)
 
-d: 18 :: Con el semiperímetro y las tangentes de las mitades:
+d: 18 :: El área con el semiperímetro y las tangentes de las mitades:
 =: a=7; b=8; c=5; p=10; r=Math.sqrt(3); A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14); S=10*Math.sqrt(3)
-1: Cada tangente se lee en un [triángulo rectángulo de adentro](radiosang). El cateto opuesto siempre es $r$. :: \tan\frac{\ca A}2=\frac r{p-\ca a}\qquad\tan\frac{\cb B}2=\frac r{p-\cb b}\qquad\tan\frac{\cc C}2=\frac r{p-\cc c}
-1: Las multiplicamos. :: \tan\frac{\ca A}2\tan\frac{\cb B}2\tan\frac{\cc C}2=\frac{r^3}{(p-\ca a)(p-\cb b)(p-\cc c)}
-1: Con [Herón](heron) y $S=p\,r$, lo de abajo es $p$ por $r^2$. :: (p-\ca a)(p-\cb b)(p-\cc c)=\frac{S^2}p=\frac{p^2r^2}p=p\,r^2
-1: [Cancelamos](cancela) dos veces $r$. :: \tan\frac{\ca A}2\tan\frac{\cb B}2\tan\frac{\cc C}2=\frac{r^3}{p\,r^2}=\frac rp
-1: Multiplicamos por $p^2$. Queda $p$ por $r$, que [es el área](arearad). :: p^2\tan\frac{\ca A}2\tan\frac{\cb B}2\tan\frac{\cc C}2=p\,r=S
+1: Cada tangente es [el radio entre el tramo](radiosang) de su vértice. :: \tan\frac{\ca A}2=\frac r{p-\ca a}
+1: Al multiplicar las tres, abajo aparece el producto de la fórmula de Herón. :: \tan\frac{\ca A}2\tan\frac{\cb B}2\tan\frac{\cc C}2=\frac{r^3}{(p-\ca a)(p-\cb b)(p-\cc c)}
+1: Por [Herón](heron), ese producto es $\frac{S^2}p$. Y como $S=p\,r$, queda $p\,r^2$. :: (p-\ca a)(p-\cb b)(p-\cc c)=\frac{S^2}p=\frac{p^2r^2}p=p\,r^2
+1: [Cancelamos](cancela) $r^2$. :: \tan\frac{\ca A}2\tan\frac{\cb B}2\tan\frac{\cc C}2=\frac{r^3}{p\,r^2}=\frac rp
+1: Al multiplicar por $p^2$ queda $p\,r$, que [es el área](arearad). :: p^2\tan\frac{\ca A}2\tan\frac{\cb B}2\tan\frac{\cc C}2=p\,r=S
 `;
-const N = 'dot A B C; pts A B C; ', LA = 'seg B C "a" #a; seg A C "b" #b; seg A B "c" #c; ', GRIS = 'poly A B C !; ';
-const toca = P => { const I = incenter(P.A, P.B, P.C); return {...P, I, X: foot(I, P.B, P.C), Y: foot(I, P.C, P.A), Z: foot(I, P.A, P.B)}; };
-// Centro de la circunferencia de afuera que toca al lado frente a A, y sus tres puntos de contacto
-const fuera = (A, B, C) => { const a = dist(B, C), b = dist(C, A), c = dist(A, B), k = -a + b + c, E = [0, 1].map(i => (-a * A[i] + b * B[i] + c * C[i]) / k); return {E, U: foot(E, B, C), V: foot(E, A, C), W: foot(E, A, B), re: dist(E, foot(E, B, C))}; };
-const T = toca(abc(7, 8, 5)), EX = {...T, ...fuera(T.A, T.B, T.C)}, r = dist(T.I, T.X), {re} = EX, OC = circum(T.A, T.B, T.C), RC = dist(OC, T.A), TO = {...T, O: OC};
-const LAR = `seg B W ~ #c; seg C V ~ #b; arc E ${re} -25 205 !; `, IN = `circ I ${r} !; `;
-const EQ = P => toca(abc(P, P, P)), Q7 = EQ(7);
-// Las tres medias: líneas al centro I, de una en una
-const medio = (T, v = 1) => `seg A ${hasta(T.A, T.I, v)} #a; seg B ${hasta(T.B, T.I, v)} #b; seg C ${hasta(T.C, T.I, v)} #c; `;
-// Triángulo 3, 4, 5 ampliado k veces, con a = 3, b = 4 y c = 5
-const t345 = k => { const p = 3 * k, q = 4 * k; return {C: [0, 0], B: [p, 0], A: [0, q]}; };
-const CR = [-1.2, -1.2, 8.2, 5.8], CO = [-1, -1.9, 8, 6.9], CE = [-1.6, -7.9, 11, 5.6], CT = {box: [-1.3, -2.9, 8.3, 7.3857]};
-const cuatro = (P, on) => { // la circunferencia de adentro y las tres de afuera, con el arco que mira al triángulo
-  const {A, B, C} = P, z = [[A, B, C, '#a', 'r_a'], [B, C, A, '#b', 'r_b'], [C, A, B, '#c', 'r_c']]; let d = `poly A B C; dot A B C; circ I ${dist(P.I, P.X)} #t; seg I X "r" #t; `; const p = {...P};
-  z.forEach(([V, M, L, c, n], i) => { if (i >= on) return; const f = fuera(V, M, L), g = mira(f.E, V); p['E' + i] = f.E; p['U' + i] = f.U; d += `arc E${i} ${f.re} ${g - 62} ${g + 62} ${c}; seg E${i} U${i} "${n}" ${c}; dot E${i}; `; }); return fin(p, d);
-};
-const P4 = toca(abc(6, 6.5, 5.5)), C4 = [-5.6, -5.6, 11.8, 8.4];
-// Barras puestas en fila: [largo, color, nombre]
-const fila = (l, y, k, x0 = 0) => { let x = x0, d = ''; for (const [w, c, n] of l) { d += `seg ${x.toFixed(3)},${y} ${(x + w * k).toFixed(3)},${y} ${c}; seg ${x.toFixed(3)},${y - .12} ${x.toFixed(3)},${y + .12} ${c}; ` + txt([x + w * k / 2, y], n, c, 'n'); x += w * k; } return d + `seg ${x.toFixed(3)},${y - .12} ${x.toFixed(3)},${y + .12}; `; };
 const F = {
   0: viva([1, 2, 3, 4, 5], (e, u) => {
     const v = tr(u), P = abre(e === 5 ? 90 : e === 4 ? 110 + 20 * v : 60, 8, 5), an = e === 5 ? 'right B A C; ' : `ang C A B "${e === 6 ? '60°' : 'A'}" #a; `, ALT = 'seg C H #t; right C H B; ', h = txt([P.H[0] - .45, 2.6], 'h', '#t');

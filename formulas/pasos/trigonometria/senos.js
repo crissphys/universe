@@ -3,67 +3,67 @@ import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {pol, foot, incenter, dist, abc, fin, hasta, onda, s} from './triangulo.js';
 export const texto = String.raw`
-d: 0 :: En cualquier triángulo, un lado entre el seno del ángulo que tiene al frente da siempre lo mismo: el diámetro de la circunferencia que pasa por los tres vértices.
+d: 0 :: Un lado entre el seno del ángulo que tiene al frente da siempre lo mismo: el diámetro de la circunferencia que pasa por los tres vértices.
 =: a=7; b=8; c=5; R=7/Math.sqrt(3); A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14); D=pi/3
 1: Dibujamos la circunferencia que pasa por los tres vértices. Su centro es $O$ y su radio es $R$. El ángulo $A$ está al frente del lado $a$.
-1: El problema es que el triángulo no tiene un ángulo recto, y el seno se lee en uno que sí. Lo fabricamos: desde $B$ trazamos el diámetro $BD$, que mide $2R$, y unimos $D$ con $C$.
-1: El ángulo $BCD$ es recto. [Desde el centro](central), el diámetro se ve como media vuelta, $180^\circ$. Desde un punto del borde se ve la mitad. :: \frac{180^\circ}2=90^\circ
-1: Los ángulos $A$ y $D$ están en el borde y miran el mismo arco, de $B$ a $C$. Los dos son [la mitad del mismo ángulo central](central). Por eso son iguales, aunque $A$ se mueva. :: \ca A=D
+1: El seno se define en un triángulo rectángulo, y este no lo es. Construimos uno que tenga el mismo ángulo: desde $B$ trazamos el diámetro $BD$, que mide $2R$, y unimos $D$ con $C$.
+1: El ángulo $BCD$ es recto. [Desde el centro](central), el diámetro se ve como media vuelta, $180^\circ$, y desde un punto del borde se ve la mitad. :: \frac{180^\circ}2=90^\circ
+1: $A$ y $D$ están en el borde y miran el mismo arco, de $B$ a $C$. Cada uno es [la mitad del mismo ángulo central](central), así que son iguales. :: \ca A=D
 1: En el triángulo rectángulo $BCD$, el lado $a$ es el [cateto opuesto](catetos) a $D$ y el diámetro es la hipotenusa. Ese es [el seno](seno). :: \sen D=\frac{\ca a}{2R}
-1: Cambiamos $D$ por $A$ y [despejamos](lados) el diámetro. :: \sen\ca A=\frac{\ca a}{2R}\qquad\frac{\ca a}{\sen\ca A}=2R
-1: Si $A$ es mayor que $90^\circ$, queda del otro lado de $BC$. Entre $A$ y $D$ miran los dos arcos, que juntos son la vuelta entera. Entonces suman $180^\circ$ y [tienen el mismo seno](suplem). La igualdad no cambia. :: \sen(180^\circ-D)=\sen D
-1: Si $A$ es $90^\circ$, el lado $a$ ya es un diámetro. Su seno es $1$ y también se cumple. :: \frac{2R}{\sen90^\circ}=2R
-1: Nada de lo que hicimos era especial de $a$. Con $b$ y con $c$ se repite igual, en la misma circunferencia. Los tres cocientes dan el mismo diámetro. :: \frac{\ca a}{\sen\ca A}=\frac{\cb b}{\sen\cb B}=\frac{\cc c}{\sen\cc C}=2R
+1: Como $D$ y $A$ son iguales, sus senos también. Con eso [despejamos](lados) el diámetro. :: \sen\ca A=\frac{\ca a}{2R}\qquad\frac{\ca a}{\sen\ca A}=2R
+1: Si $A$ es mayor que $90^\circ$, está del otro lado de $BC$. $A$ y $D$ miran entonces los dos arcos que completan la vuelta, así que suman $180^\circ$ y [tienen el mismo seno](suplem). :: \sen(180^\circ-D)=\sen D
+1: Si $A$ es $90^\circ$, el lado $a$ ya es un diámetro y su seno es $1$. :: \frac{2R}{\sen90^\circ}=2R
+1: El mismo dibujo sirve para $b$ y para $c$, porque la circunferencia es la misma. Los tres cocientes valen $2R$. :: \frac{\ca a}{\sen\ca A}=\frac{\cb b}{\sen\cb B}=\frac{\cc c}{\sen\cc C}=2R
 
-d: 1 :: Si ya conocemos la circunferencia, cada lado sale de su ángulo:
+d: 1 :: Con el radio de la circunferencia, cada lado sale de su ángulo:
 =: a=7; b=8; c=5; R=7/Math.sqrt(3); A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14)
-1: Partimos del [teorema de senos](teosenos). Miramos solo el lado $a$. :: \frac{\ca a}{\sen\ca A}=2R
-1: Multiplicamos los dos lados por $\sen A$. El lado queda solo. :: \ca a=2R\sen\ca A
-1: Con los otros dos es igual, porque el diámetro es el mismo para los tres. :: \cb b=2R\sen\cb B\qquad\cc c=2R\sen\cc C
-1: Esto dice algo útil: en una circunferencia fija, el tamaño de un lado depende solo del ángulo que está al frente. En el dibujo, si $A$ crece hasta $90^\circ$, el lado crece hasta ser el diámetro. Después vuelve a achicarse.
+1: El [teorema de senos](teosenos) relaciona cada lado con el diámetro. :: \frac{\ca a}{\sen\ca A}=2R
+1: Multiplicamos los dos lados por $\sen A$ para dejar solo el lado. :: \ca a=2R\sen\ca A
+1: El diámetro es el mismo para los tres. :: \cb b=2R\sen\cb B\qquad\cc c=2R\sen\cc C
+1: En una circunferencia fija, el tamaño de un lado depende solo del ángulo del frente. Crece hasta ser el diámetro, cuando $A$ mide $90^\circ$, y después se achica.
 
-d: 2 :: La mitad del perímetro también se escribe con la circunferencia y los ángulos:
+d: 2 :: El semiperímetro, escrito con el radio y las mitades de los ángulos:
 =: a=7; b=8; c=5; p=10; R=7/Math.sqrt(3); A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14)
-1: Ponemos los tres lados en fila. Eso es el perímetro. El semiperímetro $p$ llega hasta la mitad. :: p=\frac{\ca a+\cb b+\cc c}2
-1: Escribimos cada lado con [su ángulo](ladoseno). El $2$ de abajo se va con el $2$ de cada uno. :: p=\frac{2R\sen\ca A+2R\sen\cb B+2R\sen\cc C}2
-1: $R$ sale como [factor común](factor). :: p=R\,(\sen\ca A+\sen\cb B+\sen\cc C)
-1: Los tres ángulos son de un triángulo. Su [suma de senos](sumasen3) se convierte en un producto. :: \sen\ca A+\sen\cb B+\sen\cc C=4\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2
-1: Lo ponemos en su lugar. :: p=4R\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2
+1: El semiperímetro $p$ es la mitad de la suma de los tres lados. :: p=\frac{\ca a+\cb b+\cc c}2
+1: Queremos solo ángulos, así que cambiamos cada lado por el [seno de su ángulo](ladoseno). :: p=\frac{2R\sen\ca A+2R\sen\cb B+2R\sen\cc C}2
+1: $2R$ es [factor común](factor) y su $2$ se cancela con el de abajo. :: p=R\,(\sen\ca A+\sen\cb B+\sen\cc C)
+1: Como los tres ángulos suman $180^\circ$, su [suma de senos](sumasen3) se convierte en un producto. :: \sen\ca A+\sen\cb B+\sen\cc C=4\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2
+1: [Reemplazamos](reemplaza) la suma por ese producto. :: p=4R\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2
 
-d: 4 :: El semiperímetro menos un lado es un pedazo que sí se puede ver:
+d: 4 :: El semiperímetro menos un lado es uno de los tramos que marca la circunferencia de adentro:
 =: a=7; b=8; c=5; p=10; R=7/Math.sqrt(3); A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14)
-1: Dibujamos la circunferencia que toca a los tres lados. Desde cada vértice salen [dos pedazos iguales](dostan).
-1: Sumamos $b$ y $c$, que salen de $A$, y quitamos $a$. Los pedazos de $B$ y de $C$ se van. Quedan los dos que salen de $A$. :: \cb b+\cc c-\ca a
-1: Cada uno de esos dos pedazos mide la mitad. Y eso es justo $p-a$. :: p-\ca a=\frac{\ca a+\cb b+\cc c}2-\ca a=\frac{\cb b+\cc c-\ca a}2
-1: Escribimos cada lado con [su ángulo](ladoseno) y sacamos $R$. :: p-\ca a=R\,(\sen\cb B+\sen\cc C-\sen\ca A)
-1: Dos senos que suman y uno que resta también son [un producto](sumasenm). :: \sen\cb B+\sen\cc C-\sen\ca A=4\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
-1: Lo ponemos en su lugar. El coseno le toca al lado que se resta. :: p-\ca a=4R\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
+1: La circunferencia toca a los tres lados. Los [dos tramos](dostan) que salen de un mismo vértice miden igual.
+1: En $b+c-a$, los tramos de $B$ y de $C$ aparecen una vez sumando y otra restando, y se cancelan. Quedan los dos que salen de $A$. :: \cb b+\cc c-\ca a
+1: Cada uno mide la mitad de esa cuenta, que es justo $p-a$. :: p-\ca a=\frac{\ca a+\cb b+\cc c}2-\ca a=\frac{\cb b+\cc c-\ca a}2
+1: Para pasar a ángulos, escribimos cada lado con [su seno](ladoseno) y sacamos $R$. :: p-\ca a=R\,(\sen\cb B+\sen\cc C-\sen\ca A)
+1: Dos senos que suman y uno que resta también forman [un producto](sumasenm). El coseno queda con el ángulo que se resta. :: \sen\cb B+\sen\cc C-\sen\ca A=4\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
+1: [Reemplazamos](reemplaza) el paréntesis. :: p-\ca a=4R\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 
-d: 5 :: La resta de los cuadrados de dos lados se lee en la base:
+d: 5 :: La resta de los cuadrados de dos lados se convierte en una resta de ángulos:
 =: a=8; b=7; c=5; R=7/Math.sqrt(3); A=Math.acos(1/7); B=pi/3; h=8*Math.sin(pi/3); m=4; n=1
-1: Apoyamos el triángulo en el lado $c$ y bajamos la altura desde $C$. La base queda partida en dos: $m$ del lado de $B$ y $n$ del lado de $A$. :: \cc c=m+n
-1: Hay dos triángulos rectángulos con la misma altura $h$. Usamos [Pitágoras](pitagoras) en los dos. :: \ca a^2=h^2+m^2\qquad\cb b^2=h^2+n^2
-1: Restamos. La altura se va. :: \ca a^2-\cb b^2=m^2-n^2
-1: Es una [diferencia de cuadrados](difcuad). Uno de los dos paréntesis es la base entera. :: m^2-n^2=(m+n)(m-n)=\cc c\,(m-n)
-1: Cada pedazo es un [cateto](catetosc) pegado a su ángulo. :: m=\ca a\cos\cb B\qquad n=\cb b\cos\ca A
-1: Cambiamos los lados por [sus ángulos](ladoseno) y restamos los pedazos. :: m-n=2R\,(\sen\ca A\cos\cb B-\sen\cb B\cos\ca A)
+1: Bajamos la altura desde $C$ para tener triángulos rectángulos con $a$ y con $b$. La base queda partida en $m$, del lado de $B$, y $n$, del lado de $A$. :: \cc c=m+n
+1: $a$ y $b$ son las hipotenusas y la altura $h$ es un cateto de los dos. Usamos [Pitágoras](pitagoras). :: \ca a^2=h^2+m^2\qquad\cb b^2=h^2+n^2
+1: Al restar, $h^2$ se cancela. :: \ca a^2-\cb b^2=m^2-n^2
+1: Es una [diferencia de cuadrados](difcuad) y uno de sus factores es la base entera. :: m^2-n^2=(m+n)(m-n)=\cc c\,(m-n)
+1: Falta $m-n$. Cada parte es el [cateto](catetosc) pegado a su ángulo. :: m=\ca a\cos\cb B\qquad n=\cb b\cos\ca A
+1: Cambiamos los lados por [sus senos](ladoseno) para que solo queden ángulos. :: m-n=2R\,(\sen\ca A\cos\cb B-\sen\cb B\cos\ca A)
 1: El paréntesis es el [seno de una resta](sensuma). :: m-n=2R\sen(\ca A-\cb B)
-1: Lo ponemos en la resta de cuadrados. :: \ca a^2-\cb b^2=2R\,\cc c\sen(\ca A-\cb B)
-1: Si $A$ pasa de $90^\circ$, la altura cae afuera. El coseno de $A$ sale negativo y $n$ también, así que la cuenta sigue siendo la misma.
+1: [Reemplazamos](reemplaza) $m-n$ en la resta de cuadrados. :: \ca a^2-\cb b^2=2R\,\cc c\sen(\ca A-\cb B)
+1: Si $A$ pasa de $90^\circ$, la altura cae afuera y la base es $m$ menos el tramo que sobra. El coseno de $A$ sale negativo y hace esa resta.
 
-d: 3 :: Las dos fórmulas de Mollweide juntan los tres lados y los tres ángulos. Se ven al estirar un lado y al recortarlo:
+d: 3 :: Las fórmulas de Mollweide usan los tres lados y los tres ángulos. Salen de formar dos triángulos, uno con el lado $a+b$ y otro con $a-b$:
 =: a=8; b=7; c=5; A=Math.acos(1/7); B=pi/3; C=Math.acos(11/14); D=Math.acos(11/14)/2; BD=15; BE=1
-1: Empezamos con la suma. Alargamos el lado $BC$ y desde $C$ medimos $b$ hasta un punto $D$. Ahora la base entera es $a+b$. :: BD=\ca a+\cb b
-1: El triángulo $ACD$ tiene dos lados iguales, los dos miden $b$. Es [isósceles](isosceles). El ángulo $C$ [queda afuera](exterior) y suma los dos ángulos iguales. Cada uno es la mitad. :: D=\frac{\cc C}2
-1: En el triángulo grande $ABD$, el ángulo de arriba es $A$ más esa mitad. Como las [tres mitades suman](mediatres) $90^\circ$, se puede escribir así. :: \ca A+\frac{\cc C}2=90^\circ+\frac{\ca A-\cb B}2
+1: Necesitamos un triángulo que tenga a $a+b$ como lado. Alargamos $BC$ y desde $C$ medimos $b$ hasta un punto $D$. :: BD=\ca a+\cb b
+1: En $ACD$ hay dos lados que miden $b$: es [isósceles](isosceles). El ángulo $C$ [queda afuera](exterior) de él y es la suma de los dos ángulos iguales. :: D=\frac{\cc C}2
+1: El ángulo de arriba de $ABD$ es $A$ más esa mitad. Las [tres mitades suman](mediatres) $90^\circ$, así que $\frac C2$ es $90^\circ$ menos las otras dos. :: \ca A+\frac{\cc C}2=90^\circ+\frac{\ca A-\cb B}2
 1: El seno de $90^\circ$ más algo es [el coseno](cofuncion) de ese algo. :: \sen\left(90^\circ+\frac{\ca A-\cb B}2\right)=\cos\frac{\ca A-\cb B}2
-1: Usamos el [teorema de senos](teosenos) en el triángulo $ABD$. :: \frac{\ca a+\cb b}{\cos\frac{\ca A-\cb B}2}=\frac{\cc c}{\sen\frac{\cc C}2}
-1: Cambiamos de lugar $c$ y el coseno. Esta es la primera. :: \frac{\ca a+\cb b}{\cc c}=\frac{\cos\frac{\ca A-\cb B}2}{\sen\frac{\cc C}2}
-1: Ahora la resta. Desde $C$ medimos $b$, pero hacia adentro, hasta un punto $E$. Lo que sobra es $a-b$. :: BE=\ca a-\cb b
-1: El triángulo $ACE$ también es [isósceles](isosceles). Sus dos ángulos iguales se reparten lo que deja $C$. Cada uno es $90^\circ$ menos la mitad de $C$. :: \frac{180^\circ-\cc C}2=90^\circ-\frac{\cc C}2
-1: Al ángulo $A$ le quitamos ese. Queda el del triángulo delgado $ABE$. :: \ca A-\left(90^\circ-\frac{\cc C}2\right)=\frac{\ca A-\cb B}2
-1: En $E$, el ángulo del triángulo delgado es [lo que falta](suplem) para $180^\circ$. Su seno es un [coseno](cofuncion). :: \sen\left(90^\circ+\frac{\cc C}2\right)=\cos\frac{\cc C}2
-1: Usamos el [teorema de senos](teosenos) en $ABE$ y cambiamos de lugar. Esta es la segunda. :: \frac{\ca a-\cb b}{\cc c}=\frac{\sen\frac{\ca A-\cb B}2}{\cos\frac{\cc C}2}
+1: El [teorema de senos](teosenos) en $ABD$ compara $a+b$ con $c$. :: \frac{\ca a+\cb b}{\cos\frac{\ca A-\cb B}2}=\frac{\cc c}{\sen\frac{\cc C}2}
+1: Pasamos $c$ y el coseno al otro lado. Es la primera fórmula. :: \frac{\ca a+\cb b}{\cc c}=\frac{\cos\frac{\ca A-\cb B}2}{\sen\frac{\cc C}2}
+1: Para tener $a-b$ medimos $b$ desde $C$ hacia adentro, hasta $E$. :: BE=\ca a-\cb b
+1: $ACE$ también es [isósceles](isosceles). Sus dos ángulos iguales se reparten lo que falta de $C$ para $180^\circ$. :: \frac{180^\circ-\cc C}2=90^\circ-\frac{\cc C}2
+1: Al quitarle ese ángulo a $A$ queda el ángulo $BAE$ del triángulo delgado. :: \ca A-\left(90^\circ-\frac{\cc C}2\right)=\frac{\ca A-\cb B}2
+1: El ángulo $AEB$ es [lo que falta](suplem) para $180^\circ$. Su seno es un [coseno](cofuncion). :: \sen\left(90^\circ+\frac{\cc C}2\right)=\cos\frac{\cc C}2
+1: Con el [teorema de senos](teosenos) en $ABE$ comparamos $a-b$ con $c$. Es la segunda fórmula. :: \frac{\ca a-\cb b}{\cc c}=\frac{\sen\frac{\ca A-\cb B}2}{\cos\frac{\cc C}2}
 `;
 const CI = [-1.2, -1.14, 1.2, 1.16], B0 = pol(1, 210), C0 = pol(1, -30), D0 = pol(1, 30), O = [0, 0], RA = 180 / Math.PI;
 const circ = 'circ O 1 !; dot O; ', TRI = 'seg A B; seg A C; seg B C "a" #a; dot A B C; pts A B C; ';

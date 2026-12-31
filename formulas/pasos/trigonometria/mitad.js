@@ -4,83 +4,83 @@ import {viva, tr, vuelta} from '../viva.js?v=2';
 export const texto = String.raw`
 d: 0 :: El seno de la mitad se halla con el coseno del ángulo entero:
 =: x=0.9; NB=1-Math.cos(0.9)
-1: El ángulo $x$ es el doble de $\frac x2$. Usamos el [coseno del doble](cosdoble) escrito con el seno. :: \cb{\cos x}=1-2\ca{\sen^2\frac x2}
-1: Pasamos cada término al otro lado para dejar solo el cuadrado. :: 2\ca{\sen^2\frac x2}=1-\cb{\cos x}
+1: El ángulo $x$ es el doble de $\frac x2$. Usamos el [coseno del doble](cosdoble) escrito con el seno, porque así el seno de la mitad es lo único que no conocemos. :: \cb{\cos x}=1-2\ca{\sen^2\frac x2}
+1: Despejamos el cuadrado. :: 2\ca{\sen^2\frac x2}=1-\cb{\cos x}
 1: Dividimos entre $2$ en [cada lado](lados). :: \ca{\sen^2\frac x2}=\frac{1-\cb{\cos x}}2
-1: En la circunferencia de radio $1$, $P$ está en el ángulo $x$. Desde $A$, al otro extremo, [el ángulo mide la mitad](exterior). El pedazo $NB$ mide dos veces ese cuadrado. :: NB=1-\cb{\cos x}=2\ca{\sen^2\frac x2}
+1: En la circunferencia de radio $1$, $P$ está en el ángulo $x$. Desde $A$, al otro extremo, [el ángulo mide la mitad](exterior). El tramo $NB$ mide dos veces ese cuadrado. :: NB=1-\cb{\cos x}=2\ca{\sen^2\frac x2}
 1: Quitamos el cuadrado. [Puede salir positivo o negativo](raizpm). :: \ca{\sen\frac x2}=\pm\sqrt{\frac{1-\cb{\cos x}}2}
-1: Se escoge un solo signo. Miramos el cuadrante [donde cae](signoscuad) $\frac x2$, no el de $x$. Si $\frac x2$ está arriba del eje, va más. Si está abajo, va menos.
-1: Ahora con $x=480^\circ$. Su mitad es $240^\circ$, está abajo y va menos. :: \sen240^\circ=-\sqrt{\frac{1-\cos480^\circ}2}=-\sqrt{\frac34}=-\frac{\sqrt3}2
+1: Vale un solo signo. Lo decide el cuadrante [donde cae](signoscuad) $\frac x2$, no el de $x$: arriba del eje es más y abajo es menos.
+1: Por ejemplo, con $x=480^\circ$ la mitad es $240^\circ$. Está abajo y va menos. :: \sen240^\circ=-\sqrt{\frac{1-\cos480^\circ}2}=-\sqrt{\frac34}=-\frac{\sqrt3}2
 
 d: 1 :: El coseno de la mitad también se halla con el coseno del ángulo entero:
 =: x=0.9; AN=1+Math.cos(0.9)
-1: Usamos el [coseno del doble](cosdoble), pero ahora escrito con el coseno. :: \cb{\cos x}=2\cb{\cos^2\frac x2}-1
+1: Ahora buscamos el coseno de la mitad. Usamos el [coseno del doble](cosdoble) escrito solo con el coseno. :: \cb{\cos x}=2\cb{\cos^2\frac x2}-1
 1: Sumamos $1$ en cada lado. :: 2\cb{\cos^2\frac x2}=1+\cb{\cos x}
 1: Dividimos entre $2$. :: \cb{\cos^2\frac x2}=\frac{1+\cb{\cos x}}2
-1: En el dibujo, el pedazo $AN$ es un radio más el coseno de $x$. Mide dos veces ese cuadrado. :: AN=1+\cb{\cos x}=2\cb{\cos^2\frac x2}
+1: En el dibujo, el tramo $AN$ es un radio más el coseno de $x$. Mide dos veces ese cuadrado. :: AN=1+\cb{\cos x}=2\cb{\cos^2\frac x2}
 1: Quitamos el cuadrado. [Puede salir positivo o negativo](raizpm). :: \cb{\cos\frac x2}=\pm\sqrt{\frac{1+\cb{\cos x}}2}
 1: El signo depende de [dónde cae](signoscuad) $\frac x2$. Si está a la derecha, va más. Si está a la izquierda, va menos.
-1: Ahora con $x=240^\circ$. Su mitad es $120^\circ$, está a la izquierda y va menos. :: \cos120^\circ=-\sqrt{\frac{1+\cos240^\circ}2}=-\sqrt{\frac14}=-\frac12
+1: Por ejemplo, con $x=240^\circ$ la mitad es $120^\circ$. Está a la izquierda y va menos. :: \cos120^\circ=-\sqrt{\frac{1+\cos240^\circ}2}=-\sqrt{\frac14}=-\frac12
 
 d: 2 :: La tangente de la mitad sale de dividir las dos fórmulas anteriores:
 =: x=0.9
 1: La tangente es [el seno entre el coseno](cociente). :: \cc{\tan\frac x2}=\frac{\ca{\sen\frac x2}}{\cb{\cos\frac x2}}
-1: Trabajamos con los cuadrados para no cargar los signos. Ponemos lo que vale el [cuadrado del seno](senmitad) y el [del coseno](cosmitad). :: \cc{\tan^2\frac x2}=\frac{\ \frac{1-\cb{\cos x}}2\ }{\frac{1+\cb{\cos x}}2}
+1: Con los cuadrados no hay que cargar los signos. [Reemplazamos](reemplaza) el [del seno](senmitad) y el [del coseno](cosmitad). :: \cc{\tan^2\frac x2}=\frac{\ \frac{1-\cb{\cos x}}2\ }{\frac{1+\cb{\cos x}}2}
 1: Los dos tienen el mismo $2$ abajo. [Se cancela](fracfrac). :: \cc{\tan^2\frac x2}=\frac{1-\cb{\cos x}}{1+\cb{\cos x}}
-1: En el dibujo, son los dos pedazos del diámetro: $NB$ entre $AN$.
+1: En el dibujo, son los dos tramos del diámetro: $NB$ entre $AN$.
 1: Quitamos el cuadrado. [Puede salir positivo o negativo](raizpm). :: \cc{\tan\frac x2}=\pm\sqrt{\frac{1-\cb{\cos x}}{1+\cb{\cos x}}}
 1: El signo es el de la tangente en [el cuadrante](signoscuad) de $\frac x2$. No vale con $x=180^\circ$, porque abajo saldría $0$.
 
 d: 3 :: Esta forma no tiene raíz y no hay que elegir el signo:
 =: x=0.9
-1: Partimos de la tangente como [seno entre coseno](cociente). Multiplicamos arriba y abajo por $2\cos\frac x2$. :: \cc{\tan\frac x2}=\frac{2\ca{\sen\frac x2}\,\cb{\cos\frac x2}}{2\cb{\cos^2\frac x2}}
+1: La raíz de la fórmula anterior obliga a elegir un signo. Para evitarla, partimos de [seno entre coseno](cociente) y multiplicamos arriba y abajo por $2\cos\frac x2$. Así aparecen fórmulas de $x$ entero. :: \cc{\tan\frac x2}=\frac{2\ca{\sen\frac x2}\,\cb{\cos\frac x2}}{2\cb{\cos^2\frac x2}}
 1: Arriba está el [seno del doble](sendoble). El doble de $\frac x2$ es $x$. :: 2\ca{\sen\frac x2}\,\cb{\cos\frac x2}=\ca{\sen x}
 1: Abajo usamos la [degradación](degrada). :: 2\cb{\cos^2\frac x2}=1+\cb{\cos x}
-1: Juntamos las dos partes. :: \cc{\tan\frac x2}=\frac{\ca{\sen x}}{1+\cb{\cos x}}
-1: En el dibujo se lee directo. Desde $A$, el ángulo mide $\frac x2$. El [cateto opuesto](catetos) es $\sen x$ y el adyacente es $1+\cos x$.
+1: [Reemplazamos](reemplaza) arriba y abajo. :: \cc{\tan\frac x2}=\frac{\ca{\sen x}}{1+\cb{\cos x}}
+1: En el dibujo, el ángulo desde $A$ mide $\frac x2$. Su [cateto opuesto](catetos) es $\sen x$ y el adyacente es $1+\cos x$.
 1: Para la otra forma multiplicamos arriba y abajo por $2\sen\frac x2$. :: \cc{\tan\frac x2}=\frac{2\ca{\sen^2\frac x2}}{2\ca{\sen\frac x2}\,\cb{\cos\frac x2}}=\frac{1-\cb{\cos x}}{\ca{\sen x}}
 1: Separamos en dos fracciones. Son la [cosecante](reciproca) y la [cotangente](cociente). :: \cc{\tan\frac x2}=\frac1{\ca{\sen x}}-\frac{\cb{\cos x}}{\ca{\sen x}}=\csc x-\cot x
 
 d: 4 :: La cotangente de la mitad es una suma y tampoco tiene raíz:
 =: x=0.9
 1: Dibujamos un triángulo rectángulo con un ángulo $x$ y el cateto opuesto igual a $1$. La hipotenusa mide $\csc x$ y el otro cateto mide $\cot x$.
-1: Alargamos la base hacia la izquierda, justo lo que mide la hipotenusa. Se forma un triángulo con [dos lados iguales](isosceles).
+1: Alargamos la base hacia la izquierda justo lo que mide la hipotenusa. Así se forma un triángulo con [dos lados iguales](isosceles), y sus ángulos nos darán la mitad de $x$.
 1: Sus dos ángulos iguales suman $x$, porque $x$ es el [ángulo exterior](exterior). Entonces cada uno mide $\frac x2$.
 1: En el triángulo grande, la cotangente de $\frac x2$ es toda la base entre el cateto que mide $1$. :: \cc{\cot\frac x2}=\csc x+\cot x
-1: El dibujo sirve si $x$ es agudo. Para cualquier ángulo volteamos la [tangente de la mitad](tanmitad) y separamos. Sale lo mismo. :: \cc{\cot\frac x2}=\frac{1+\cb{\cos x}}{\ca{\sen x}}=\frac1{\ca{\sen x}}+\frac{\cb{\cos x}}{\ca{\sen x}}=\csc x+\cot x
+1: El dibujo sirve si $x$ es agudo. Para cualquier ángulo volteamos la [tangente de la mitad](tanmitad) y separamos. :: \cc{\cot\frac x2}=\frac{1+\cb{\cos x}}{\ca{\sen x}}=\frac1{\ca{\sen x}}+\frac{\cb{\cos x}}{\ca{\sen x}}=\csc x+\cot x
 1: Si volteamos la otra forma de la tangente, queda una sola fracción. :: \cc{\tan\frac x2}=\frac{1-\cb{\cos x}}{\ca{\sen x}}\qquad\cc{\cot\frac x2}=\frac{\ca{\sen x}}{1-\cb{\cos x}}
 
-d: 5 :: El seno completo se arma con dos pedazos que usan la mitad:
+d: 5 :: El seno completo se arma con dos tramos que usan la mitad:
 =: x=0.9; TB=Math.tan(0.45)
 1: En la circunferencia de radio $1$, la altura de $P$ es $\sen x$. La recta que toca en $P$ corta a la vertical de $B$ en $T$. La línea $OT$ [parte el ángulo en dos mitades](dostan). :: TB=\cc{\tan\frac x2}
-1: Empezamos por el lado derecho de la fórmula. Escribimos cada parte con $x$ entero: la [tangente de la mitad](tanmitad) y la [degradación](degrada). :: \cc{\tan\frac x2}=\frac{1-\cb{\cos x}}{\ca{\sen x}}\qquad2\ca{\sen^2\frac x2}=1-\cb{\cos x}
-1: Las ponemos en su lugar. La cotangente es [coseno entre seno](cociente). :: \cc{\tan\frac x2}+2\ca{\sen^2\frac x2}\cot x=\frac{1-\cb{\cos x}}{\ca{\sen x}}+\frac{(1-\cb{\cos x})\,\cb{\cos x}}{\ca{\sen x}}
+1: El lado derecho de la fórmula mezcla $x$ y $\frac x2$. Pasamos todo a $x$ con la [tangente de la mitad](tanmitad) y la [degradación](degrada). :: \cc{\tan\frac x2}=\frac{1-\cb{\cos x}}{\ca{\sen x}}\qquad2\ca{\sen^2\frac x2}=1-\cb{\cos x}
+1: [Reemplazamos](reemplaza). La cotangente es [coseno entre seno](cociente). :: \cc{\tan\frac x2}+2\ca{\sen^2\frac x2}\cot x=\frac{1-\cb{\cos x}}{\ca{\sen x}}+\frac{(1-\cb{\cos x})\,\cb{\cos x}}{\ca{\sen x}}
 1: Arriba se repite $1-\cos x$. Lo sacamos como [factor común](factor). :: \cc{\tan\frac x2}+2\ca{\sen^2\frac x2}\cot x=\frac{(1-\cb{\cos x})(1+\cb{\cos x})}{\ca{\sen x}}
 1: Queda una [diferencia de cuadrados](difcuad), que es [el cuadrado del seno](pitag). :: (1-\cb{\cos x})(1+\cb{\cos x})=1-\cb{\cos^2x}=\ca{\sen^2x}
 1: Se cancela un seno. :: \cc{\tan\frac x2}+2\ca{\sen^2\frac x2}\cot x=\frac{\ca{\sen^2x}}{\ca{\sen x}}=\ca{\sen x}
-1: En el dibujo, $T$ sube la tangente de la mitad. Lo que falta para llegar a la altura de $P$ es el otro pedazo.
+1: En el dibujo, $T$ sube la tangente de la mitad. Lo que falta para llegar a la altura de $P$ es el otro tramo.
 
-d: 6 :: El seno completo también sale de la cotangente de la mitad, quitando un pedazo:
+d: 6 :: El seno completo también sale de la cotangente de la mitad, quitando un tramo:
 =: x=1.1
-1: Empezamos por el lado derecho. Escribimos cada parte con $x$ entero: la [cotangente de la mitad](cotmitad) y la [degradación](degrada). :: \cc{\cot\frac x2}=\frac{1+\cb{\cos x}}{\ca{\sen x}}\qquad2\cb{\cos^2\frac x2}=1+\cb{\cos x}
-1: Las ponemos en su lugar. La cotangente es [coseno entre seno](cociente). :: \cc{\cot\frac x2}-2\cb{\cos^2\frac x2}\cot x=\frac{1+\cb{\cos x}}{\ca{\sen x}}-\frac{(1+\cb{\cos x})\,\cb{\cos x}}{\ca{\sen x}}
+1: El lado derecho mezcla $x$ y $\frac x2$. Pasamos todo a $x$ con la [cotangente de la mitad](cotmitad) y la [degradación](degrada). :: \cc{\cot\frac x2}=\frac{1+\cb{\cos x}}{\ca{\sen x}}\qquad2\cb{\cos^2\frac x2}=1+\cb{\cos x}
+1: [Reemplazamos](reemplaza). La cotangente es [coseno entre seno](cociente). :: \cc{\cot\frac x2}-2\cb{\cos^2\frac x2}\cot x=\frac{1+\cb{\cos x}}{\ca{\sen x}}-\frac{(1+\cb{\cos x})\,\cb{\cos x}}{\ca{\sen x}}
 1: Arriba se repite $1+\cos x$. Lo sacamos como [factor común](factor). :: \cc{\cot\frac x2}-2\cb{\cos^2\frac x2}\cot x=\frac{(1+\cb{\cos x})(1-\cb{\cos x})}{\ca{\sen x}}
-1: Otra vez es una [diferencia de cuadrados](difcuad) y [queda el seno](pitag). :: \cc{\cot\frac x2}-2\cb{\cos^2\frac x2}\cot x=\frac{\ca{\sen^2x}}{\ca{\sen x}}=\ca{\sen x}
-1: En el dibujo, la recta que toca en $P$ corta a la vertical de $A$ en $U$, que sube $\cot\frac x2$. Al bajar hasta la altura de $P$ se quita el otro pedazo y queda $\sen x$.
+1: Es una [diferencia de cuadrados](difcuad) y [queda el seno](pitag). :: \cc{\cot\frac x2}-2\cb{\cos^2\frac x2}\cot x=\frac{\ca{\sen^2x}}{\ca{\sen x}}=\ca{\sen x}
+1: En el dibujo, la recta que toca en $P$ corta a la vertical de $A$ en $U$, que sube $\cot\frac x2$. Al bajar hasta la altura de $P$ se quita el otro tramo y queda $\sen x$.
 
 d: 7 :: Las cosecantes de ángulos que se duplican se suman en cadena:
 =: x=0.6
-1: Partimos de la [cotangente de la mitad](cotmitad) y despejamos la cosecante. :: \cot\frac x2=\csc x+\cot x\qquad\ca{\csc x}=\cot\frac x2-\cot x
-1: Vale para cualquier ángulo. La usamos con $2x$, que tiene como mitad a $x$. :: \cb{\csc2x}=\cot x-\cot2x
-1: Y con $4x$, que tiene como mitad a $2x$. :: \cc{\csc4x}=\cot2x-\cot4x
+1: Escribimos cada cosecante como una resta, para que al sumarlas se cancelen los términos del medio. La [cotangente de la mitad](cotmitad) lo permite. :: \cot\frac x2=\csc x+\cot x\qquad\ca{\csc x}=\cot\frac x2-\cot x
+1: Con $2x$, la mitad es $x$. :: \cb{\csc2x}=\cot x-\cot2x
+1: Con $4x$, la mitad es $2x$. :: \cc{\csc4x}=\cot2x-\cot4x
 1: Sumamos las tres. Cada cotangente del medio aparece restando y luego sumando. Se van. :: \ca{\csc x}+\cb{\csc2x}+\cc{\csc4x}=\cot\frac x2-\cancel{\cot x}+\cancel{\cot x}-\cancel{\cot2x}+\cancel{\cot2x}-\cot4x
 1: Solo quedan la primera y la última. :: \ca{\csc x}+\cb{\csc2x}+\cc{\csc4x}=\cot\frac x2-\cot4x
-1: En el dibujo, la línea de arriba está a altura $1$. Cada rayo la corta a una distancia igual a su cotangente. Las cosecantes son los pedazos entre un rayo y el siguiente.
-1: Con más términos pasa lo mismo: quedan la cotangente de la mitad del primero y la cotangente del último.
+1: En el dibujo, la línea de arriba está a altura $1$. Cada rayo la corta a una distancia igual a su cotangente. Las cosecantes son los tramos entre un rayo y el siguiente.
+1: Con más términos también quedan solo la cotangente de la mitad del primero y la cotangente del último.
 
 d: 8 :: Muchas raíces, una dentro de otra, se resumen en un solo coseno:
 =: x=0.9
-1: Usamos el [coseno de la mitad](cosmitad) con ángulos entre $0$ y $\pi$. Su mitad es aguda y el signo es más. :: \cos\frac x2=\sqrt{\frac{1+\cos x}2}
+1: Una raíz de esta forma aparece en el [coseno de la mitad](cosmitad). Con ángulos entre $0$ y $\pi$, la mitad es aguda y el signo es más. :: \cos\frac x2=\sqrt{\frac{1+\cos x}2}
 1: Multiplicamos por $2$. Al entrar en la raíz, el $2$ entra como $4$. :: 2\cos\frac x2=\sqrt{4\cdot\frac{1+\cos x}2}=\sqrt{2+2\cos x}
 1: Empezamos con una sola raíz. Sale del [ángulo de 45°](n45), que en radianes es $\frac\pi4$. :: \ca{\sqrt2}=2\cos\frac\pi4
 1: Lo metemos dentro de otra raíz y usamos la fórmula con $x=\frac\pi4$. El ángulo se parte en dos. :: \sqrt{2+\ca{\sqrt2}}=\sqrt{2+2\cos\frac\pi4}=2\cos\frac\pi8

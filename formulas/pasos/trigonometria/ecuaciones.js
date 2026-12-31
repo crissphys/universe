@@ -6,17 +6,17 @@ import {fin, CAJA, M, base, pt, giro, alto, ancho, lista, pend} from './circulo.
 export const texto = String.raw`
 d: 0 :: Todos los ángulos que tienen el mismo seno salen de uno solo:
 =: V_p=0.6; N=Math.sin(0.6); k=1; n=1; x=pi-0.6
-1: El seno es [la altura](senoplano) del punto en una circunferencia de radio $1$. Buscamos los puntos que están a la altura $N$. La recta de esa altura corta en dos.
+1: Resolver $\sen x=N$ es buscar los puntos de la circunferencia de radio $1$ que están a la altura $N$, porque el seno es [la altura](senoplano). La recta de esa altura corta en dos.
 1: Uno está en el ángulo que da el [arcoseno](arcos). Lo llamamos $V_p$, el valor principal. :: V_p=\arcsen N
 1: El otro está al frente, a la misma altura. Su ángulo es [el suplemento](suplem). :: \sen(\pi-V_p)=\sen V_p=N
 1: Desde el primero, si damos [vueltas completas](vueltas) llegamos al mismo punto. Llamamos $k$ al número de vueltas. Puede ser cualquier entero, también negativo. :: \sen(2k\pi+V_p)=N
-1: Desde el segundo pasa lo mismo. Juntamos los $\pi$. :: 2k\pi+\pi-V_p=(2k+1)\pi-V_p
-1: Miramos los dos grupos. En el primero, $\pi$ está multiplicado por un número par y $V_p$ suma. En el segundo, por un número impar y $V_p$ resta.
-1: Llamamos $n$ a ese número. La potencia $(-1)^n$ vale $1$ si $n$ es par y $-1$ si es impar. Pone el signo por nosotros. :: x=n\pi+(-1)^nV_p
+1: Desde el segundo también. Juntamos los $\pi$. :: 2k\pi+\pi-V_p=(2k+1)\pi-V_p
+1: Los dos grupos se pueden escribir en una sola fórmula. En el primero, $\pi$ lleva un número par y $V_p$ suma. En el segundo, lleva un número impar y $V_p$ resta.
+1: Llamamos $n$ a ese número. La potencia $(-1)^n$ vale $1$ si $n$ es par y $-1$ si es impar, así que pone el signo. :: x=n\pi+(-1)^nV_p
 
 d: 1 :: Con el coseno, los dos puntos están uno arriba y otro abajo:
 =: V_p=0.6; N=Math.cos(0.6); n=1; x=2*pi+0.6
-1: El coseno es [el avance](cosenoplano) del punto. Buscamos los puntos que avanzan $N$. Una recta vertical corta en dos.
+1: El coseno es [el avance](cosenoplano). Buscamos los puntos que avanzan $N$, y están sobre una recta vertical que corta en dos.
 1: Uno está en el ángulo que da el [arcocoseno](arcos). Lo llamamos $V_p$. :: V_p=\arccos N
 1: El otro está debajo, en el ángulo contrario. [Su coseno es el mismo](negativos). :: \cos(-V_p)=\cos V_p=N
 1: A cada uno se le pueden sumar [vueltas completas](vueltas). Llamamos $n$ al número de vueltas. :: \cos(2n\pi+V_p)=N\qquad\cos(2n\pi-V_p)=N
@@ -49,7 +49,7 @@ d: 5 :: El seno vale uno en un solo punto:
 =: n=1; x=5*pi/2
 1: El seno es [la altura](senoplano) del punto. En una circunferencia de radio $1$, lo más alto que se llega es $1$.
 1: Solo hay un punto a esa altura: el de arriba, en $\frac\pi2$. :: \sen\frac\pi2=1
-1: Para volver a ese punto hace falta una [vuelta completa](vueltas). Media vuelta no alcanza, porque nos deja abajo. :: \sen\left(\frac\pi2+\pi\right)=-1
+1: Para volver a ese punto hace falta una [vuelta completa](vueltas). Con media vuelta quedamos abajo. :: \sen\left(\frac\pi2+\pi\right)=-1
 1: Llamamos $n$ al número de vueltas. :: x=2n\pi+\frac\pi2
 
 d: 6 :: Los otros valores extremos también ocurren en un solo punto:
@@ -73,16 +73,16 @@ d: 7 :: Con cuadrados salen cuatro puntos, y las tres razones tienen la misma re
 d: 8 :: El seno y el coseno son iguales sobre una sola recta:
 =: n=1; x=5*pi/4; V_p=pi/4
 1: Buscamos los puntos que tienen la altura igual al avance. Están sobre la recta que parte el cuadrante por la mitad.
-1: Queremos dividir entre $\cos x$. Antes vemos que no sea $0$: ahí el seno vale $1$ o $-1$, así que no serían iguales. Se puede dividir. :: \frac{\sen x}{\cos x}=1
+1: Una ecuación con dos razones se resuelve mejor si queda una sola. Dividimos entre $\cos x$. No es $0$, porque ahí el seno vale $1$ o $-1$ y no serían iguales. :: \frac{\sen x}{\cos x}=1
 1: El seno entre el coseno es [la tangente](cociente). :: \tan x=1
 1: El ángulo con tangente $1$ es [el de 45°](n45). :: V_p=\arctan1=\frac\pi4
 1: Usamos la [solución con tangente](soltan). :: x=n\pi+\frac\pi4
 
 d: 9 :: Antes de resolver, los tres números ya dicen si hay solución:
 =: a=3; b=4; c=2.5; \phi=Math.atan2(4,3); x=pi/6-Math.atan2(4,3); n=0
-1: Un seno más un coseno del mismo ángulo es una sola onda. La escribimos con el [ángulo auxiliar](auxiliar). :: a\sen x+b\cos x=\sqrt{a^2+b^2}\,\sen(x+\ct\phi)
+1: Para resolverla hace falta una sola razón. El seno y el coseno del mismo ángulo se juntan con el [ángulo auxiliar](auxiliar). :: a\sen x+b\cos x=\sqrt{a^2+b^2}\,\sen(x+\ct\phi)
 1: La igualamos a $c$ y despejamos el seno. :: \sen(x+\ct\phi)=\frac c{\sqrt{a^2+b^2}}
-1: Un seno solo puede valer [entre menos uno y uno](acota). Si esa fracción está ahí, hay un ángulo que cumple. Si no está, no hay ninguno. :: \frac{|c|}{\sqrt{a^2+b^2}}\le1
+1: Un seno solo vale [entre menos uno y uno](acota). Si la fracción está ahí, hay un ángulo que cumple. Si no, no hay ninguno. :: \frac{|c|}{\sqrt{a^2+b^2}}\le1
 1: Multiplicamos por la raíz, que es positiva. :: |c|\le\sqrt{a^2+b^2}
 1: Elevamos al cuadrado. Como ningún lado es negativo, el orden no cambia y también se puede regresar. :: c^2\le a^2+b^2
 1: En el dibujo, la ecuación es una recta: $\cos x$ es el avance y $\sen x$ es la altura. Hay solución si la recta toca a la circunferencia.

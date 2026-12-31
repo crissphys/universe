@@ -8,36 +8,36 @@ v: c :: hipotenusa, la que está frente al ángulo recto
 1: Dibujamos un triángulo con un ángulo recto. El lado que está frente al ángulo recto es el más largo. Se llama hipotenusa y mide $c$.
 1: Miramos desde $\theta$. El cateto que está al frente es el [opuesto](catetos) y mide $a$. El que forma el ángulo es el adyacente y mide $b$.
 1: La división del opuesto entre la hipotenusa se llama seno de $\theta$. El nombre es un acuerdo. Lo que hay que demostrar es que esa división depende solo del ángulo, no del tamaño del triángulo.
-1: Trazamos una recta paralela al cateto $a$. Se forma un triángulo más pequeño con el mismo ángulo $\theta$. Sus lados son $a_1$, $b_1$ y $c_1$.
+1: Para eso comparamos dos tamaños. Una recta paralela al cateto $a$ forma un triángulo más pequeño con el mismo ángulo $\theta$. Sus lados son $a_1$, $b_1$ y $c_1$.
 1: Los dos triángulos tienen el ángulo $\theta$ y un ángulo recto. Como los tres ángulos [suman](suma180) $180^\circ$, el tercero también es igual.
-1: Con los tres ángulos iguales, los triángulos son [semejantes](semejanza): el grande es una ampliación del pequeño. Todos los lados crecen la misma cantidad de veces. :: \frac{\ca a}{\ca{a_1}}=\frac{\cc c}{\cc{c_1}}
-1: Queremos comparar $a$ con $c$. Primero multiplicamos por $a_1$ [en cada lado](lados) y a la izquierda [se cancela](cancela). :: \cancel{\ca{a_1}}\cdot\frac{\ca a}{\cancel{\ca{a_1}}}=\ca{a_1}\cdot\frac{\cc c}{\cc{c_1}}
-1: Ahora dividimos entre $c$ en cada lado. A la derecha, $c$ se cancela. :: \frac{\ca a}{\cc c}=\frac{\ca{a_1}\cdot\cancel{\cc c}}{\cc{c_1}\cdot\cancel{\cc c}}=\frac{\ca{a_1}}{\cc{c_1}}
-1: Los dos triángulos dan la misma división. Entonces depende solo de $\theta$, y por eso se puede escribir así. :: \sen\ct\theta=\frac{\ca{\text{opuesto}}}{\cc{\text{hipotenusa}}}=\frac{\ca a}{\cc c}
+1: Con los tres ángulos iguales, los triángulos son [semejantes](semejanza): el grande es una ampliación del pequeño y todos los lados crecen la misma cantidad de veces. :: \frac{\ca a}{\ca{a_1}}=\frac{\cc c}{\cc{c_1}}
+1: Buscamos que cada lado de la igualdad use un solo triángulo. Multiplicamos por $a_1$ [en cada lado](lados) y a la izquierda [se cancela](cancela). :: \cancel{\ca{a_1}}\cdot\frac{\ca a}{\cancel{\ca{a_1}}}=\ca{a_1}\cdot\frac{\cc c}{\cc{c_1}}
+1: Dividimos entre $c$ y a la derecha se cancela. A la izquierda queda el triángulo grande y a la derecha el pequeño. :: \frac{\ca a}{\cc c}=\frac{\ca{a_1}\cdot\cancel{\cc c}}{\cc{c_1}\cdot\cancel{\cc c}}=\frac{\ca{a_1}}{\cc{c_1}}
+1: Los dos dan la misma división. Entonces depende solo de $\theta$, y se puede escribir así. :: \sen\ct\theta=\frac{\ca{\text{opuesto}}}{\cc{\text{hipotenusa}}}=\frac{\ca a}{\cc c}
 
 d: 1 :: En un triángulo rectángulo, el coseno de un ángulo agudo $\theta$ es:
 =: \theta=Math.atan(3/4); a=3; b=4; c=5; b_1=2; c_1=2.5; adyacente=4; hipotenusa=5
 v: b :: cateto adyacente, el que forma el ángulo $\theta$
 v: c :: hipotenusa
 1: Miramos desde $\theta$. Este ángulo está entre dos lados: la hipotenusa $c$ y un cateto. Ese cateto es el [adyacente](catetos) y mide $b$.
-1: La división del adyacente entre la hipotenusa se llama coseno de $\theta$. Vamos a ver que tampoco cambia con el tamaño del triángulo.
+1: La división del adyacente entre la hipotenusa se llama coseno de $\theta$. Falta ver que no cambia con el tamaño del triángulo.
 1: Trazamos una recta paralela al cateto $a$. El triángulo pequeño también tiene el ángulo $\theta$ y un ángulo recto. Es [semejante](semejanza) al grande.
 1: El adyacente y la hipotenusa crecen la misma cantidad de veces. :: \frac{\cb b}{\cb{b_1}}=\frac{\cc c}{\cc{c_1}}
-1: Multiplicamos por $b_1$ [en cada lado](lados). A la izquierda queda $b$. :: \cancel{\cb{b_1}}\cdot\frac{\cb b}{\cancel{\cb{b_1}}}=\cb{b_1}\cdot\frac{\cc c}{\cc{c_1}}
-1: Dividimos entre $c$ en cada lado. A la derecha, $c$ [se cancela](cancela). :: \frac{\cb b}{\cc c}=\frac{\cb{b_1}\cdot\cancel{\cc c}}{\cc{c_1}\cdot\cancel{\cc c}}=\frac{\cb{b_1}}{\cc{c_1}}
+1: Juntamos los lados de cada triángulo. Multiplicamos por $b_1$ [en cada lado](lados). :: \cancel{\cb{b_1}}\cdot\frac{\cb b}{\cancel{\cb{b_1}}}=\cb{b_1}\cdot\frac{\cc c}{\cc{c_1}}
+1: Dividimos entre $c$ y a la derecha [se cancela](cancela). :: \frac{\cb b}{\cc c}=\frac{\cb{b_1}\cdot\cancel{\cc c}}{\cc{c_1}\cdot\cancel{\cc c}}=\frac{\cb{b_1}}{\cc{c_1}}
 1: La división es la misma en los dos triángulos. Depende solo de $\theta$. :: \cos\ct\theta=\frac{\cb{\text{adyacente}}}{\cc{\text{hipotenusa}}}=\frac{\cb b}{\cc c}
-1: Como la hipotenusa es el lado más largo, el cateto siempre es menor que ella. Por eso el coseno de un ángulo agudo es menor que $1$. Con el seno pasa lo mismo.
+1: La hipotenusa es el lado más largo. Por eso el seno y el coseno de un ángulo agudo son menores que $1$.
 
 d: 2 :: En un triángulo rectángulo, la tangente de un ángulo agudo $\theta$ es:
 =: \theta=Math.atan(3/4); a=3; b=4; c=5; a_1=1.5; b_1=2; opuesto=3; adyacente=4
 v: a :: cateto opuesto a $\theta$
 v: b :: cateto adyacente a $\theta$
-1: Ahora usamos solo los dos [catetos](catetos). El opuesto $a$ dice cuánto sube el lado inclinado. El adyacente $b$ dice cuánto avanza.
+1: Usamos los dos [catetos](catetos). El opuesto $a$ dice cuánto sube el lado inclinado y el adyacente $b$ dice cuánto avanza.
 1: La división de lo que sube entre lo que avanza se llama tangente de $\theta$. Mide qué tan inclinado está el lado.
-1: Hacemos un triángulo pequeño con el mismo ángulo. Es [semejante](semejanza) al grande, así que los dos catetos crecen la misma cantidad de veces. :: \frac{\ca a}{\ca{a_1}}=\frac{\cb b}{\cb{b_1}}
-1: Multiplicamos por $a_1$ [en cada lado](lados). A la izquierda queda $a$. :: \cancel{\ca{a_1}}\cdot\frac{\ca a}{\cancel{\ca{a_1}}}=\ca{a_1}\cdot\frac{\cb b}{\cb{b_1}}
-1: Dividimos entre $b$ en cada lado. A la derecha, $b$ [se cancela](cancela). :: \frac{\ca a}{\cb b}=\frac{\ca{a_1}\cdot\cancel{\cb b}}{\cb{b_1}\cdot\cancel{\cb b}}=\frac{\ca{a_1}}{\cb{b_1}}
-1: La inclinación es la misma en los dos triángulos. Depende solo de $\theta$. :: \tan\ct\theta=\frac{\ca{\text{opuesto}}}{\cb{\text{adyacente}}}=\frac{\ca a}{\cb b}
+1: Para ver que depende solo del ángulo hacemos un triángulo pequeño con el mismo $\theta$. Es [semejante](semejanza) al grande y sus catetos guardan la misma proporción. :: \frac{\ca a}{\ca{a_1}}=\frac{\cb b}{\cb{b_1}}
+1: Juntamos los catetos de cada triángulo. Multiplicamos por $a_1$ [en cada lado](lados). :: \cancel{\ca{a_1}}\cdot\frac{\ca a}{\cancel{\ca{a_1}}}=\ca{a_1}\cdot\frac{\cb b}{\cb{b_1}}
+1: Dividimos entre $b$ y a la derecha [se cancela](cancela). :: \frac{\ca a}{\cb b}=\frac{\ca{a_1}\cdot\cancel{\cb b}}{\cb{b_1}\cdot\cancel{\cb b}}=\frac{\ca{a_1}}{\cb{b_1}}
+1: La inclinación es la misma en los dos. :: \tan\ct\theta=\frac{\ca{\text{opuesto}}}{\cb{\text{adyacente}}}=\frac{\ca a}{\cb b}
 1: Si se avanza exactamente $1$, lo que se sube es la tangente. :: \frac{\tan\ct\theta}{1}=\tan\ct\theta
 
 d: 3 :: La cotangente es la tangente con los catetos al revés:
@@ -45,21 +45,19 @@ d: 3 :: La cotangente es la tangente con los catetos al revés:
 v: a :: cateto opuesto a $\theta$
 v: b :: cateto adyacente a $\theta$
 1: Marcamos los dos [catetos](catetos): el opuesto $a$ y el adyacente $b$.
-1: La cotangente de $\theta$ es el inverso de la tangente. O sea, $1$ dividido entre la tangente. :: \cot\ct\theta=\frac1{\tan\ct\theta}
-1: Ya sabemos cuánto vale [la tangente](tangente). La [reemplazamos](reemplaza). :: \cot\ct\theta=\frac1{\,\frac{\ca a}{\cb b}\,}
-1: Dividimos $1$ [entre una fracción](invierte), así que la fracción se voltea. :: \cot\ct\theta=\frac{\cb b}{\ca a}
-1: Arriba quedó el adyacente y abajo el opuesto. :: \cot\ct\theta=\frac{\cb{\text{adyacente}}}{\ca{\text{opuesto}}}=\frac{\cb b}{\ca a}
-1: La tangente depende solo de $\theta$. Su inverso también. Si el triángulo cambia de tamaño, la cotangente no cambia.
+1: Por definición, la cotangente es $1$ entre la tangente. :: \cot\ct\theta=\frac1{\tan\ct\theta}
+1: [Reemplazamos](reemplaza) [la tangente](tangente) por su división. :: \cot\ct\theta=\frac1{\,\frac{\ca a}{\cb b}\,}
+1: Al dividir $1$ [entre una fracción](invierte), la fracción se voltea. Quedan el adyacente arriba y el opuesto abajo. :: \cot\ct\theta=\frac{\cb b}{\ca a}
+1: La tangente depende solo de $\theta$, así que su inverso tampoco cambia con el tamaño del triángulo.
 
 d: 4 :: La secante es el coseno con sus lados al revés:
 =: \theta=Math.atan(3/4); a=3; b=4; c=5; hipotenusa=5; adyacente=4
 v: b :: cateto adyacente a $\theta$
 v: c :: hipotenusa
 1: Marcamos los dos lados que forman el ángulo $\theta$: el cateto [adyacente](catetos) $b$ y la hipotenusa $c$.
-1: La secante de $\theta$ es el inverso del coseno. O sea, $1$ dividido entre el coseno. :: \sec\ct\theta=\frac1{\cos\ct\theta}
-1: Ya sabemos cuánto vale [el coseno](coseno). Lo [reemplazamos](reemplaza). :: \sec\ct\theta=\frac1{\,\frac{\cb b}{\cc c}\,}
-1: Dividimos $1$ [entre una fracción](invierte), así que la fracción se voltea. :: \sec\ct\theta=\frac{\cc c}{\cb b}
-1: Arriba quedó la hipotenusa y abajo el adyacente. :: \sec\ct\theta=\frac{\cc{\text{hipotenusa}}}{\cb{\text{adyacente}}}=\frac{\cc c}{\cb b}
+1: Por definición, la secante es $1$ entre el coseno. :: \sec\ct\theta=\frac1{\cos\ct\theta}
+1: [Reemplazamos](reemplaza) [el coseno](coseno) por su división. :: \sec\ct\theta=\frac1{\,\frac{\cb b}{\cc c}\,}
+1: Al dividir $1$ [entre una fracción](invierte), la fracción se voltea. Quedan la hipotenusa arriba y el adyacente abajo. :: \sec\ct\theta=\frac{\cc c}{\cb b}
 1: La hipotenusa es más larga que el cateto. Por eso la secante de un ángulo agudo es mayor que $1$.
 
 d: 5 :: La cosecante es el seno con sus lados al revés:
@@ -67,35 +65,34 @@ d: 5 :: La cosecante es el seno con sus lados al revés:
 v: a :: cateto opuesto a $\theta$
 v: c :: hipotenusa
 1: Marcamos el cateto [opuesto](catetos) $a$ y la hipotenusa $c$.
-1: La cosecante de $\theta$ es el inverso del seno. O sea, $1$ dividido entre el seno. :: \csc\ct\theta=\frac1{\sen\ct\theta}
-1: Ya sabemos cuánto vale [el seno](seno). Lo [reemplazamos](reemplaza). :: \csc\ct\theta=\frac1{\,\frac{\ca a}{\cc c}\,}
-1: Dividimos $1$ [entre una fracción](invierte), así que la fracción se voltea. :: \csc\ct\theta=\frac{\cc c}{\ca a}
-1: Arriba quedó la hipotenusa y abajo el opuesto. :: \csc\ct\theta=\frac{\cc{\text{hipotenusa}}}{\ca{\text{opuesto}}}=\frac{\cc c}{\ca a}
-1: La hipotenusa también es más larga que este cateto. Por eso la cosecante de un ángulo agudo es mayor que $1$.
+1: Por definición, la cosecante es $1$ entre el seno. :: \csc\ct\theta=\frac1{\sen\ct\theta}
+1: [Reemplazamos](reemplaza) [el seno](seno) por su división. :: \csc\ct\theta=\frac1{\,\frac{\ca a}{\cc c}\,}
+1: Al dividir $1$ [entre una fracción](invierte), la fracción se voltea. Quedan la hipotenusa arriba y el opuesto abajo. :: \csc\ct\theta=\frac{\cc c}{\ca a}
+1: La hipotenusa es más larga que el cateto. Por eso la cosecante de un ángulo agudo es mayor que $1$.
 
 d: 6 :: Cada razón, multiplicada por su inversa, da $1$:
 =: \theta=Math.atan(3/4); a=3; b=4; c=5
-1: Empezamos con el seno y la cosecante. Los dos usan el mismo cateto $a$ y la misma hipotenusa $c$. :: \sen\ct\theta=\frac{\ca a}{\cc c}\qquad\csc\ct\theta=\frac{\cc c}{\ca a}
+1: El seno y la cosecante usan el mismo cateto $a$ y la misma hipotenusa $c$, en orden contrario. :: \sen\ct\theta=\frac{\ca a}{\cc c}\qquad\csc\ct\theta=\frac{\cc c}{\ca a}
 1: Los multiplicamos: arriba con arriba y abajo con abajo. :: \sen\ct\theta\cdot\csc\ct\theta=\frac{\ca a}{\cc c}\cdot\frac{\cc c}{\ca a}=\frac{\ca a\cdot\cc c}{\cc c\cdot\ca a}
-1: Todo lo de arriba también está abajo. [Se cancela](cancela) y queda $1$. :: \sen\ct\theta\cdot\csc\ct\theta=\frac{\cancel{\ca a}\cdot\cancel{\cc c}}{\cancel{\cc c}\cdot\cancel{\ca a}}=1
-1: Seguimos con el coseno y la secante. Usan el cateto $b$ y la hipotenusa $c$. :: \cos\ct\theta=\frac{\cb b}{\cc c}\qquad\sec\ct\theta=\frac{\cc c}{\cb b}
-1: Los multiplicamos y se cancela todo. :: \cos\ct\theta\cdot\sec\ct\theta=\frac{\cancel{\cb b}}{\cancel{\cc c}}\cdot\frac{\cancel{\cc c}}{\cancel{\cb b}}=1
-1: Faltan la tangente y la cotangente. Usan los dos catetos. :: \tan\ct\theta=\frac{\ca a}{\cb b}\qquad\cot\ct\theta=\frac{\cb b}{\ca a}
-1: Los multiplicamos y también se cancela todo. :: \tan\ct\theta\cdot\cot\ct\theta=\frac{\cancel{\ca a}}{\cancel{\cb b}}\cdot\frac{\cancel{\cb b}}{\cancel{\ca a}}=1
-1: Solo funciona con estas tres parejas y con el mismo ángulo en las dos razones.
+1: Los factores de arriba son los mismos de abajo. [Se cancelan](cancela) y queda $1$. :: \sen\ct\theta\cdot\csc\ct\theta=\frac{\cancel{\ca a}\cdot\cancel{\cc c}}{\cancel{\cc c}\cdot\cancel{\ca a}}=1
+1: El coseno y la secante usan el cateto $b$ y la hipotenusa $c$. :: \cos\ct\theta=\frac{\cb b}{\cc c}\qquad\sec\ct\theta=\frac{\cc c}{\cb b}
+1: Al multiplicarlos también se cancela todo. :: \cos\ct\theta\cdot\sec\ct\theta=\frac{\cancel{\cb b}}{\cancel{\cc c}}\cdot\frac{\cancel{\cc c}}{\cancel{\cb b}}=1
+1: La tangente y la cotangente usan los dos catetos. :: \tan\ct\theta=\frac{\ca a}{\cb b}\qquad\cot\ct\theta=\frac{\cb b}{\ca a}
+1: Su producto es $1$ por la misma razón. :: \tan\ct\theta\cdot\cot\ct\theta=\frac{\cancel{\ca a}}{\cancel{\cb b}}\cdot\frac{\cancel{\cb b}}{\cancel{\ca a}}=1
+1: Las dos razones deben ser del mismo ángulo. Con ángulos distintos los lados no se cancelan.
 
-d: 7 :: Si $\theta$ y $\beta$ son los dos ángulos agudos de un triángulo rectángulo, entonces:
+d: 7 :: Los dos ángulos agudos de un triángulo rectángulo cumplen:
 =: \theta=Math.atan(3/4); \beta=Math.atan(4/3); a=3; b=4; c=5
 v: \theta :: ángulo frente al cateto $a$
 v: \beta :: ángulo frente al cateto $b$
 1: El triángulo tiene un ángulo recto y dos agudos. Los tres [suman](suma180) $180^\circ$. :: \ct\theta+\beta+90^\circ=180^\circ
-1: Restamos $90^\circ$ [en cada lado](lados). Los dos ángulos agudos suman $90^\circ$. Por eso se llaman complementarios. :: \ct\theta+\beta=90^\circ
+1: Restamos $90^\circ$ [en cada lado](lados). Dos ángulos que suman $90^\circ$ se llaman complementarios. :: \ct\theta+\beta=90^\circ
 1: Miramos desde $\theta$. Su [opuesto](catetos) es $a$ y su adyacente es $b$. :: \sen\ct\theta=\frac{\ca a}{\cc c}
-1: Ahora miramos desde $\beta$. Los papeles se cambian: el cateto $a$ está pegado a $\beta$, así que es su adyacente. Y $b$ es su opuesto.
+1: Desde $\beta$ los papeles se cambian: el cateto $a$ está pegado a $\beta$, así que es su adyacente, y $b$ es su opuesto.
 1: Escribimos [el coseno](coseno) de $\beta$: su adyacente, que es $a$, entre la hipotenusa. :: \cos\beta=\frac{\ca a}{\cc c}
-1: Las dos divisiones son [iguales a lo mismo](iguales). Sale la primera igualdad. :: \sen\ct\theta=\frac{\ca a}{\cc c}=\cos\beta
-1: Hacemos lo mismo con la tangente de $\theta$ y la cotangente de $\beta$. La cotangente es adyacente entre opuesto, mirando desde $\beta$. :: \tan\ct\theta=\frac{\ca a}{\cb b}=\cot\beta
-1: Y con la secante de $\theta$ y la cosecante de $\beta$. La cosecante es hipotenusa entre opuesto, mirando desde $\beta$. :: \sec\ct\theta=\frac{\cc c}{\cb b}=\csc\beta
+1: Las dos divisiones son [iguales a lo mismo](iguales). :: \sen\ct\theta=\frac{\ca a}{\cc c}=\cos\beta
+1: La cotangente de $\beta$ es su adyacente, $a$, entre su opuesto, $b$. Coincide con la tangente de $\theta$. :: \tan\ct\theta=\frac{\ca a}{\cb b}=\cot\beta
+1: La cosecante de $\beta$ es la hipotenusa entre su opuesto. Coincide con la secante de $\theta$. :: \sec\ct\theta=\frac{\cc c}{\cb b}=\csc\beta
 1: Como $\beta=90^\circ-\theta$, también se puede escribir con un solo ángulo. :: \sen\ct\theta=\cos(90^\circ-\ct\theta)
 
 d: 8 :: Si conocemos la hipotenusa y un ángulo agudo, los catetos miden:
@@ -103,44 +100,43 @@ d: 8 :: Si conocemos la hipotenusa y un ángulo agudo, los catetos miden:
 v: a :: cateto opuesto a $\theta$
 v: b :: cateto adyacente a $\theta$
 v: c :: hipotenusa
-1: Conocemos la hipotenusa $c$ y el ángulo $\theta$. Queremos los dos catetos.
-1: Para el cateto $a$ usamos [el seno](seno), porque junta $a$ con $c$. :: \sen\ct\theta=\frac{\ca a}{\cc c}
-1: Queremos $a$ solo. Está dividido entre $c$, así que multiplicamos por $c$ [en cada lado](lados). :: \cc c\cdot\sen\ct\theta=\cc c\cdot\frac{\ca a}{\cc c}
-1: A la derecha, $c$ [se cancela](cancela). :: \cc c\,\sen\ct\theta=\cancel{\cc c}\cdot\frac{\ca a}{\cancel{\cc c}}=\ca a
-1: Para el cateto $b$ usamos [el coseno](coseno), porque junta $b$ con $c$. :: \cos\ct\theta=\frac{\cb b}{\cc c}
-1: Otra vez multiplicamos por $c$ en cada lado y se cancela. :: \cc c\,\cos\ct\theta=\cancel{\cc c}\cdot\frac{\cb b}{\cancel{\cc c}}=\cb b
-1: El cateto frente a $\theta$ lleva seno. El que forma el ángulo lleva coseno. :: \ca a=\cc c\,\sen\ct\theta\qquad\cb b=\cc c\,\cos\ct\theta
+1: Buscamos una razón que junte el dato, que es $c$, con cada cateto.
+1: El [seno](seno) junta $a$ con $c$. :: \sen\ct\theta=\frac{\ca a}{\cc c}
+1: Multiplicamos por $c$ [en cada lado](lados) para dejar $a$ solo. A la derecha [se cancela](cancela). :: \cc c\,\sen\ct\theta=\cancel{\cc c}\cdot\frac{\ca a}{\cancel{\cc c}}=\ca a
+1: El [coseno](coseno) junta $b$ con $c$. :: \cos\ct\theta=\frac{\cb b}{\cc c}
+1: También multiplicamos por $c$. :: \cc c\,\cos\ct\theta=\cancel{\cc c}\cdot\frac{\cb b}{\cancel{\cc c}}=\cb b
+1: El cateto que está frente a $\theta$ lleva seno. El que forma el ángulo lleva coseno.
 1: Si $\theta$ crece y la hipotenusa no cambia, el cateto $a$ crece y el cateto $b$ se acorta.
 
-d: 9 :: Si trazamos la altura hacia la hipotenusa $c$, la altura y los dos pedazos de $c$ miden:
+d: 9 :: La altura $h$ hacia la hipotenusa $c$ y los dos tramos que forma miden:
 =: \theta=Math.atan(3/4); \beta=Math.atan(4/3); a=3; b=4; c=5; h=2.4; m=3.2; n=1.8
 v: h :: altura hacia la hipotenusa
-v: m :: pedazo de $c$ que está junto a $\theta$
-v: n :: el otro pedazo de $c$
+v: m :: tramo de $c$ que está junto a $\theta$
+v: n :: el otro tramo de $c$
 1: Apoyamos el triángulo sobre su hipotenusa $c$. El ángulo recto queda arriba.
-1: Desde el ángulo recto bajamos la altura $h$. Cae formando $90^\circ$ con la hipotenusa y la parte en dos pedazos: $m$ y $n$.
-1: Primero los catetos. Ya sabemos escribirlos con [la hipotenusa y el ángulo](catetosc). :: \ca a=\cc c\,\sen\ct\theta\qquad\cb b=\cc c\,\cos\ct\theta
-1: Miramos solo el triángulo de la izquierda. Tiene el ángulo $\theta$ y un ángulo recto. Su hipotenusa es $b$.
-1: En ese triángulo, $h$ está frente a $\theta$. Es la hipotenusa por el seno. :: h=\cb b\,\sen\ct\theta
-1: [Reemplazamos](reemplaza) $b$ por $c\cos\theta$. Sale la altura. :: h=(\cc c\,\cos\ct\theta)\,\sen\ct\theta=\cc c\,\sen\ct\theta\cos\ct\theta
-1: En el mismo triángulo, $m$ forma el ángulo $\theta$. Es la hipotenusa por el coseno. :: m=\cb b\,\cos\ct\theta
-1: Reemplazamos $b$ otra vez. Coseno por coseno es coseno al cuadrado. :: m=(\cc c\,\cos\ct\theta)\,\cos\ct\theta=\cc c\,\cos^2\ct\theta
-1: Pasamos al triángulo de la derecha. Tiene el ángulo $\beta$ y un ángulo recto. El de arriba es su [complementario](complem), o sea $\theta$.
-1: En ese triángulo la hipotenusa es $a$, y $n$ está frente a $\theta$. :: n=\ca a\,\sen\ct\theta
+1: Desde el ángulo recto bajamos la altura $h$. Parte la hipotenusa en $m$ y $n$, y forma dos triángulos rectángulos.
+1: Las hipotenusas de esos dos triángulos son $b$ y $a$. Las escribimos con $c$, que es [la hipotenusa grande](catetosc). :: \ca a=\cc c\,\sen\ct\theta\qquad\cb b=\cc c\,\cos\ct\theta
+1: El triángulo de la izquierda tiene el ángulo $\theta$, un ángulo recto e hipotenusa $b$.
+1: Ahí $h$ está frente a $\theta$. Es la hipotenusa por el seno. :: h=\cb b\,\sen\ct\theta
+1: [Reemplazamos](reemplaza) $b$ por $c\cos\theta$, para que todo quede con $c$ y $\theta$. :: h=(\cc c\,\cos\ct\theta)\,\sen\ct\theta=\cc c\,\sen\ct\theta\cos\ct\theta
+1: En el mismo triángulo, $m$ está al lado de $\theta$. Es la hipotenusa por el coseno. :: m=\cb b\,\cos\ct\theta
+1: Reemplazamos $b$. Coseno por coseno es coseno al cuadrado. :: m=(\cc c\,\cos\ct\theta)\,\cos\ct\theta=\cc c\,\cos^2\ct\theta
+1: El triángulo de la derecha tiene el ángulo $\beta$ y un ángulo recto. El de arriba es el [complementario](complem) de $\beta$, o sea $\theta$.
+1: Su hipotenusa es $a$, y $n$ está frente a $\theta$. :: n=\ca a\,\sen\ct\theta
 1: Reemplazamos $a$ por $c\sen\theta$. Seno por seno es seno al cuadrado. :: n=(\cc c\,\sen\ct\theta)\,\sen\ct\theta=\cc c\,\sen^2\ct\theta
 
 d: 10 :: El área de un triángulo rectángulo se halla con un lado y un ángulo agudo:
 =: \theta=Math.atan(3/4); a=3; b=4; c=5; S=6
 v: c :: hipotenusa
 v: b :: cateto adyacente a $\theta$
-1: Un triángulo rectángulo es la mitad de un rectángulo de lados $a$ y $b$. Por eso su [área](areatri) es: :: S=\frac{\ca a\cdot\cb b}2
-1: Buscamos la primera forma, con la hipotenusa. Escribimos los catetos con [la hipotenusa y el ángulo](catetosc). :: \ca a=\cc c\,\sen\ct\theta\qquad\cb b=\cc c\,\cos\ct\theta
+1: Un triángulo rectángulo es la mitad de un rectángulo de lados $a$ y $b$. De ahí sale su [área](areatri). :: S=\frac{\ca a\cdot\cb b}2
+1: Si el dato es la hipotenusa, escribimos los dos catetos con [ella y el ángulo](catetosc). :: \ca a=\cc c\,\sen\ct\theta\qquad\cb b=\cc c\,\cos\ct\theta
 1: Los [reemplazamos](reemplaza) en el área. :: S=\frac{(\cc c\,\sen\ct\theta)\,(\cc c\,\cos\ct\theta)}2
-1: Juntamos las dos $c$: $c\cdot c=c^2$. Esta es la primera forma. :: S=\frac{\cc c^2\,\sen\ct\theta\cos\ct\theta}2
-1: Buscamos la segunda forma, solo con el cateto $b$. Usamos [la tangente](tangente), porque junta los dos catetos. :: \tan\ct\theta=\frac{\ca a}{\cb b}
+1: $c$ por $c$ es $c^2$. Esta es la primera forma. :: S=\frac{\cc c^2\,\sen\ct\theta\cos\ct\theta}2
+1: Si el dato es el cateto $b$, usamos [la tangente](tangente), porque junta los dos catetos. :: \tan\ct\theta=\frac{\ca a}{\cb b}
 1: Multiplicamos por $b$ [en cada lado](lados). A la derecha [se cancela](cancela) y queda $a$. :: \cb b\,\tan\ct\theta=\cancel{\cb b}\cdot\frac{\ca a}{\cancel{\cb b}}=\ca a
 1: Reemplazamos ese $a$ en el área. :: S=\frac{(\cb b\,\tan\ct\theta)\cdot\cb b}2
-1: Juntamos las dos $b$: $b\cdot b=b^2$. Esta es la segunda forma. :: S=\frac{\cb b^2\,\tan\ct\theta}2
+1: $b$ por $b$ es $b^2$. Esta es la segunda forma. :: S=\frac{\cb b^2\,\tan\ct\theta}2
 
 d: 11 :: En todo triángulo rectángulo, el cuadrado de la hipotenusa es la suma de los cuadrados de los catetos:
 f: Teorema de Pitágoras :: c^2=a^2+b^2
@@ -148,16 +144,16 @@ f: Teorema de Pitágoras :: c^2=a^2+b^2
 v: a :: un cateto
 v: b :: el otro cateto
 v: c :: hipotenusa
-1: Dibujamos un cuadrado cuyo lado mide $a+b$. :: \text{cuadrado grande}=(\ca a+\cb b)^2
+1: Dibujamos un cuadrado de lado $a+b$. Vamos a escribir su área de dos maneras: con su lado y sumando sus pedazos. :: \text{cuadrado grande}=(\ca a+\cb b)^2
 1: En cada esquina ponemos el mismo triángulo rectángulo, de catetos $a$ y $b$. Entran cuatro.
 1: Cada triángulo tiene [área](areatri) $\frac{ab}2$. Los cuatro juntos: :: \text{cuatro triángulos}=4\cdot\frac{\ca a\,\cb b}2=2\,\ca a\,\cb b
-1: En el centro queda una figura de cuatro lados. Cada lado es una hipotenusa, así que todos miden $c$.
-1: Falta ver que sus esquinas son rectas. En cada una se juntan $\theta$, $\beta$ y el ángulo $x$ de adentro, y forman una línea recta. :: \ct\theta+\beta+x=180^\circ
+1: En el centro queda una figura cuyos cuatro lados son hipotenusas, así que todos miden $c$.
+1: Para que sea un cuadrado sus esquinas deben ser rectas. En cada una se juntan $\theta$, $\beta$ y el ángulo $x$ de adentro, y forman una línea recta. :: \ct\theta+\beta+x=180^\circ
 1: Los ángulos $\theta$ y $\beta$ son [complementarios](complem): suman $90^\circ$. Entonces $x$ mide $90^\circ$. La figura del centro es un cuadrado de área $c^2$. :: x=180^\circ-90^\circ=90^\circ
 1: El cuadrado grande está hecho del cuadrado del centro y de los cuatro triángulos. :: (\ca a+\cb b)^2=\cc c^2+2\,\ca a\,\cb b
 1: Desarrollamos el [cuadrado de la suma](suma2). :: \ca a^2+2\,\ca a\,\cb b+\cb b^2=\cc c^2+2\,\ca a\,\cb b
 1: El término $2ab$ está en los dos lados. Lo restamos [en cada lado](lados) y desaparece. :: \ca a^2+\cb b^2=\cc c^2
-1: También se puede ver moviendo los triángulos. El cuadrado grande es el mismo, y lo que queda vacío son dos cuadrados: $a^2$ y $b^2$.
+1: Se ve también moviendo los triángulos. El cuadrado grande no cambia, y lo que queda vacío son dos cuadrados: $a^2$ y $b^2$.
 `;
 const N = x => String(+x.toFixed(2)).replace('.', ','), T = {A: [0, 0], C: [4, 0], B: [4, 3]}, CAJA = [-.1, -.35, 4.3, 3.05];
 const lado = {a: ['seg C B', '#a'], b: ['seg A C', '#b'], c: ['seg A B', '#c']};
@@ -183,15 +179,15 @@ export const figs = [
     if (e !== 6) return escena('a', 'b')(e, u); const v = tr(u);
     return {p: {A: [0, 0], P: [Math.max(.01, 2.6 * v), 0], Q: [2.6, 0], R: [2.6, 1.95]}, d: v < .9 ? 'seg A P "1" #b' : 'seg A Q "1" #b; seg Q R "tan θ" #a; seg A R; right A Q R; ang Q A R "θ" #t'};
   }, CAJA),
-  razon([2, 2, 2, 2, 5, 5], 'b', 'a'),
-  razon([2, 2, 2, 2, 5, 5], 'c', 'b'),
-  razon([2, 2, 2, 2, 5, 5], 'c', 'a'),
+  razon([2, 2, 2, 2, 5], 'b', 'a'),
+  razon([2, 2, 2, 2, 5], 'c', 'b'),
+  razon([2, 2, 2, 2, 5], 'c', 'a'),
   viva([1, 1, 1, 2, 2, 3, 3, 4], (e, u) => ({p: T, d: tri(tr(u) < .3 ? '' : ['ac', 'bc', 'ab', 'abc'][e - 1])}), CAJA),
   viva([1, 1, 2, 3, 3, 4, 4, 4, 4], (e, u) => {
     const v = tr(u), t = 'ang C A B "θ" #t', b = 'ang A B C "β"';
     return {p: T, d: e === 1 ? tri('', 'right A C B' + (v > .3 ? '; ' + t : '') + (v > .6 ? '; ' + b : '')) : tri(v < .3 ? '' : 'abc', `right A C B; ${e === 2 ? t : e === 3 ? b : t + '; ' + b}`)};
   }, CAJA),
-  viva([1, 2, 2, 2, 3, 3, 4, 5], (e, u) => {
+  viva([1, 2, 2, 3, 3, 4, 5], (e, u) => {
     const v = tr(u), g = (e === 5 ? 20 + 35 * v : 36.87) * Math.PI / 180, p = {A: [0, 0], B: [4.4 * Math.cos(g), 4.4 * Math.sin(g)], C: [4.4 * Math.cos(g), 0]};
     return {p, d: `${tri(e === 1 ? 'c' : v < .3 ? 'c' : e === 2 ? 'ac' : e === 3 ? 'bc' : 'abc')}${e === 5 ? '; arc A 4.4 0 58 ~ !' : ''}`};
   }, [-.1, -.35, 4.5, 3.7]),

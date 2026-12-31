@@ -3,93 +3,93 @@ import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {lerp, dist, foot, fin, hasta, onda, s, linea, trazo} from './triangulo.js';
 export const texto = String.raw`
-d: 0 :: Una parábola son los puntos que están igual de lejos de un punto fijo que de una recta fija. De ahí sale su ecuación:
+d: 0 :: Una parábola son los puntos que están a la misma distancia de un punto fijo que de una recta fija:
 =: h=2; k=1; p=1.5; x=8; y=7; u=6; v=6; PF=7.5
-1: El punto fijo es el foco, $F$. La recta fija es la directriz. Un punto $P$ está en la parábola si sus dos distancias miden lo mismo.
-1: El vértice $V=(h,\ k)$ está justo en medio: a $p$ del foco y a $p$ de la directriz. Medimos todo desde él. $P$ avanza $u$ y sube $v$. :: u=x-h\qquad v=y-k
-1: Hasta la directriz se baja en vertical: $v$ y después $p$ más. :: v+p
-1: Hasta el foco se avanza $u$. En vertical solo falta $v-p$, porque el foco ya está a la altura $p$. Usamos la [distancia](distan). :: PF=\sqrt{u^2+(v-p)^2}
-1: Las dos distancias son iguales. Elevamos al cuadrado para quitar la raíz. :: u^2+(v-p)^2=(v+p)^2
+1: El punto fijo es el foco, $F$, y la recta fija, la directriz. $P$ está en la parábola si sus dos distancias miden lo mismo.
+1: El vértice $V=(h,\ k)$ está justo en medio, a una distancia $p$ de cada uno. Medimos desde él: $P$ avanza $u$ y sube $v$. :: u=x-h\qquad v=y-k
+1: La distancia a la directriz es vertical: $v$ hasta la altura del vértice y $p$ más. :: v+p
+1: Hasta el foco se avanza $u$ y se sube $v-p$, porque el foco está a la altura $p$. Usamos la [distancia entre dos puntos](distan). :: PF=\sqrt{u^2+(v-p)^2}
+1: Igualamos las dos distancias y elevamos al cuadrado para quitar la raíz. :: u^2+(v-p)^2=(v+p)^2
 1: Desarrollamos los dos cuadrados. :: u^2+v^2-2pv+p^2=v^2+2pv+p^2
-1: $v^2$ y $p^2$ están en los dos lados. Se van. :: u^2-2pv=2pv
-1: Juntamos lo que tiene $v$. :: u^2=4pv
-1: Volvemos a las coordenadas. :: (x-h)^2=4p\,(y-k)
-1: Si $p$ es positivo, el foco está arriba del vértice y la curva abre hacia arriba. Si es negativo, está abajo y abre hacia abajo.
+1: $v^2$ y $p^2$ están en los dos lados y se cancelan. :: u^2-2pv=2pv
+1: Juntamos los términos con $v$. :: u^2=4pv
+1: Volvemos a las coordenadas de $P$. :: (x-h)^2=4p\,(y-k)
+1: Con $p$ positivo, el foco está arriba del vértice y la curva abre hacia arriba. Con $p$ negativo está abajo y abre hacia abajo.
 
-d: 1 :: Si la directriz es vertical, la parábola abre hacia un costado:
+d: 1 :: La ecuación de la parábola que abre hacia un costado:
 =: h=1; k=3; p=1.5; x=7; y=9; u=6; v=6; PF=7.5
-1: Ahora el foco está a un costado del vértice, a la distancia $p$. La directriz es vertical, al otro lado.
+1: El foco está a un costado del vértice, a una distancia $p$, y la directriz es vertical, al otro lado.
 1: Desde el vértice, $P$ avanza $u$ y sube $v$. :: u=x-h\qquad v=y-k
-1: Hasta la directriz se va en horizontal: $u$ y después $p$ más. :: u+p
-1: Hasta el foco se sube $v$, y en horizontal falta $u-p$. :: PF=\sqrt{(u-p)^2+v^2}
-1: Igualamos y elevamos al cuadrado. :: (u-p)^2+v^2=(u+p)^2
-1: Desarrollamos. $u^2$ y $p^2$ se van de los dos lados. :: u^2-2pu+p^2+v^2=u^2+2pu+p^2
-1: Queda $v$ al cuadrado. Es la misma cuenta de la [parábola vertical](parabv), con las letras cambiadas. :: v^2=4pu
-1: Volvemos a las coordenadas. Se eleva al cuadrado la letra que no está en la dirección en que abre. :: (y-k)^2=4p\,(x-h)
+1: La distancia a la directriz ahora es horizontal: $u$ y $p$ más. :: u+p
+1: Hasta el foco se sube $v$ y se avanza $u-p$. :: PF=\sqrt{(u-p)^2+v^2}
+1: Igualamos las dos distancias y elevamos al cuadrado. :: (u-p)^2+v^2=(u+p)^2
+1: Desarrollamos. $u^2$ y $p^2$ se cancelan. :: u^2-2pu+p^2+v^2=u^2+2pu+p^2
+1: Es el resultado de la [parábola vertical](parabv) con $u$ y $v$ intercambiadas. :: v^2=4pu
+1: En las coordenadas de $P$, el cuadrado lo lleva la letra que no va en la dirección en que abre. :: (y-k)^2=4p\,(x-h)
 1: Con $p$ positivo abre hacia la derecha y con $p$ negativo hacia la izquierda.
 
-d: 2 :: Con el vértice y $p$ se ubican el foco y la directriz:
+d: 2 :: El foco y la directriz de una parábola vertical:
 =: h=2; k=3; p=1.5; y=1.5
-1: El vértice $(h,\ k)$ está en la parábola. Entonces está a la misma distancia del foco que de la directriz. Esa distancia es $p$, sin signo.
-1: El foco está en el eje, que aquí es vertical. No nos movemos de costado, así que la primera coordenada sigue siendo $h$. Subimos $p$. :: F=(h,\ k+p)
-1: La directriz está al otro lado. Bajamos $p$ desde el vértice. Como es horizontal, todos sus puntos tienen esa altura. :: y=k-p
-1: Si $p$ es negativo, sumar $p$ baja y restar $p$ sube. El foco queda abajo y la directriz arriba, sin cambiar la fórmula.
+1: El vértice $(h,\ k)$ es un punto de la parábola, así que está a la misma distancia del foco que de la directriz.
+1: El foco está en el eje, que es vertical. La primera coordenada sigue siendo $h$ y a la altura se le suma $p$. :: F=(h,\ k+p)
+1: La directriz está al otro lado, $p$ más abajo. Es horizontal, y todos sus puntos tienen esa altura. :: y=k-p
+1: Con $p$ negativo, sumar $p$ baja y restarlo sube. El foco queda abajo y la directriz arriba, con las mismas fórmulas.
 
-d: 3 :: En la parábola que abre hacia un costado, nos movemos en horizontal:
+d: 3 :: El foco y la directriz de una parábola que abre hacia un costado:
 =: h=3; k=3; p=1.5; x=1.5
-1: El vértice $(h,\ k)$ está en medio, a la distancia $p$ del foco y de la directriz.
-1: El eje es horizontal. La altura no cambia y avanzamos $p$ hacia donde abre. :: F=(h+p,\ k)
-1: La directriz es vertical y está al otro lado del vértice. Todos sus puntos tienen la misma $x$. :: x=h-p
-1: Si $p$ es negativo, el foco queda a la izquierda y la directriz a la derecha. La fórmula ya lo dice con el signo.
+1: El vértice $(h,\ k)$ está a la misma distancia $p$ del foco que de la directriz.
+1: El eje es horizontal. La altura no cambia y al avance se le suma $p$. :: F=(h+p,\ k)
+1: La directriz es vertical y está al otro lado. Todos sus puntos tienen el mismo avance. :: x=h-p
+1: Con $p$ negativo, el foco queda a la izquierda y la directriz a la derecha.
 
-d: 4 :: El lado recto mide qué tan abierta está la parábola a la altura del foco:
+d: 4 :: El lado recto es la cuerda que pasa por el foco, perpendicular al eje. Mide cuánto abre la parábola:
 =: p=1.5; LR=6; PF=3; u=3
-1: Trazamos por el foco una cuerda paralela a la directriz. Sus extremos son $L$ y $R$.
-1: $L$ está a la altura del foco. Baja $p$ hasta el vértice y otro $p$ hasta la directriz. :: p+p=2p
-1: $L$ está en la parábola. Su distancia al foco [es la misma](parabv) que a la directriz. Es media cuerda. :: PF=2p
-1: Al otro lado del eje la curva es igual. La cuerda entera es el doble. :: LR=2\cdot2p=4p
-1: Si $p$ es negativo, la medida sigue siendo positiva. Por eso lleva [valor absoluto](absoluto). :: LR=|4p|
-1: Mientras más grande es $p$, más abierta es la curva.
+1: Trazamos esa cuerda, que es paralela a la directriz. Sus extremos son $L$ y $R$.
+1: $L$ está a la altura del foco: a $p$ del vértice, que está a otro $p$ de la directriz. :: p+p=2p
+1: Como $L$ está en la parábola, su distancia al foco [es la misma](parabv) que a la directriz. Es media cuerda. :: PF=2p
+1: La curva es simétrica respecto a su eje, así que la otra mitad mide igual. :: LR=2\cdot2p=4p
+1: $p$ puede ser negativo y una medida no. Por eso lleva [valor absoluto](absoluto). :: LR=|4p|
+1: Mientras más grande es $p$, más abre la curva.
 
-d: 5 :: La distancia de un punto de la parábola al foco no necesita raíces:
+d: 5 :: La distancia de un punto de la parábola al foco, sin raíces:
 =: p=1; y_1=4; x_1=4; PF=5
-1: Tomamos la parábola con vértice en el origen y un punto suyo, $P=(x_1,\ y_1)$. Queremos $PF$.
-1: Por la [definición](parabv), $PF$ mide lo mismo que la bajada hasta la directriz. Y la bajada es vertical, fácil de medir.
-1: $P$ está a la altura $y_1$ y la directriz a la altura $-p$. Restamos. :: PF=y_1-(-p)
+1: Tomamos la parábola con vértice en el origen y un punto suyo, $P=(x_1,\ y_1)$.
+1: Por la [definición](parabv), $PF$ mide lo mismo que la distancia a la directriz, que es vertical y se halla con una resta.
+1: $P$ está a la altura $y_1$ y la directriz, a la altura $-p$. :: PF=y_1-(-p)
 1: Restar un negativo es sumar. :: PF=y_1+p
 
-d: 6 :: La recta que toca a la parábola en un punto sin cruzarla:
+d: 6 :: La recta tangente en un punto de la parábola:
 =: p=1; x_1=2; y_1=1; x=3; y=2; q=5; w=25/4; m=1
-1: Buscamos la tangente en $P=(x_1,\ y_1)$. Primero trazamos una recta que corta en $P$ y en otro punto de la curva, $Q=(q,\ w)$.
-1: Los dos puntos están en la parábola. Despejamos sus alturas. :: y_1=\frac{x_1^2}{4p}\qquad w=\frac{q^2}{4p}
-1: Calculamos la [pendiente](pendiente) de esa recta. :: \frac{w-y_1}{q-x_1}=\frac{q^2-x_1^2}{4p\,(q-x_1)}
-1: Arriba hay una [diferencia de cuadrados](difcuad). El paréntesis de abajo [se cancela](cancela). :: \frac{(q-x_1)(q+x_1)}{4p\,(q-x_1)}=\frac{q+x_1}{4p}
-1: Ahora acercamos $Q$ hasta $P$. La recta gira y, cuando $q$ llega a valer $x_1$, es la tangente. :: m=\frac{x_1+x_1}{4p}=\frac{x_1}{2p}
+1: De la tangente en $P=(x_1,\ y_1)$ falta la pendiente, que necesita dos puntos. Tomamos otro punto de la curva, $Q=(q,\ w)$, y trazamos la recta por los dos.
+1: Los dos cumplen la ecuación de la parábola. De ahí salen sus alturas. :: y_1=\frac{x_1^2}{4p}\qquad w=\frac{q^2}{4p}
+1: Con ellas, la [pendiente](pendiente) de esa recta es esta. :: \frac{w-y_1}{q-x_1}=\frac{q^2-x_1^2}{4p\,(q-x_1)}
+1: Arriba hay una [diferencia de cuadrados](difcuad), y uno de sus factores [se cancela](cancela) con el de abajo. :: \frac{(q-x_1)(q+x_1)}{4p\,(q-x_1)}=\frac{q+x_1}{4p}
+1: Acercamos $Q$ hasta $P$. La recta gira y, cuando $q$ llega a $x_1$, es la tangente. :: m=\frac{x_1+x_1}{4p}=\frac{x_1}{2p}
 1: Escribimos la recta con [punto y pendiente](puntopend) y quitamos la fracción. :: 2p\,(y-y_1)=x_1x-x_1^2
-1: Como $P$ está en la curva, $x_1^2$ es $4py_1$. :: 2py-2py_1=x_1x-4py_1
-1: Despejamos $x_1x$ y sacamos $2p$. :: x_1x=2py+2py_1=2p\,(y+y_1)
+1: Como $P$ está en la curva, reemplazamos $x_1^2$ por $4py_1$. :: 2py-2py_1=x_1x-4py_1
+1: Despejamos $x_1x$ y sacamos $2p$ como factor. :: x_1x=2py+2py_1=2p\,(y+y_1)
 
-d: 7 :: Si nos dan la inclinación, hay una sola tangente:
+d: 7 :: La única tangente que tiene una pendiente dada:
 =: p=1; m=2; b=-4; x=4; y=4
-1: Movemos una recta de pendiente $m$ sin girarla. Primero corta a la curva en dos puntos. Los puntos se acercan y en un momento son uno solo. Esa es la tangente.
-1: La recta es $y=mx+b$ y nos falta $b$. Un punto común cumple las dos ecuaciones. Ponemos la recta en la parábola. :: x^2=4p\,(mx+b)
-1: Pasamos todo a un lado. Es una [ecuación de segundo grado](cuadratica). :: x^2-4pmx-4pb=0
-1: Sus dos soluciones son los dos puntos. Para que sean uno solo, lo de adentro de la raíz tiene que ser $0$. :: (4pm)^2-4\cdot(-4pb)=0
+1: Movemos una recta de pendiente $m$ sin girarla. Corta a la curva en dos puntos, cada vez más cercanos. Cuando son uno solo, es la tangente.
+1: En $y=mx+b$ falta $b$. Los puntos comunes cumplen las dos ecuaciones, así que reemplazamos la recta en la parábola. :: x^2=4p\,(mx+b)
+1: Es una [ecuación de segundo grado](cuadratica) en $x$. :: x^2-4pmx-4pb=0
+1: Sus dos soluciones son los dos puntos. Son iguales cuando lo que está dentro de la raíz es $0$. :: (4pm)^2-4\cdot(-4pb)=0
 1: Hacemos las multiplicaciones. :: 16p^2m^2+16pb=0
-1: Dividimos entre $16p$. :: pm^2+b=0\qquad b=-pm^2
-1: Lo ponemos en la recta. :: y=mx-pm^2
+1: Dividimos entre $16p$ y despejamos $b$. :: pm^2+b=0\qquad b=-pm^2
+1: Con ese $b$, la recta es la tangente. :: y=mx-pm^2
 
-d: 8 :: Una cuerda que pasa por el foco queda partida en dos pedazos. Sus inversos siempre suman lo mismo:
+d: 8 :: Una cuerda que pasa por el foco queda partida en dos. La suma de los inversos de sus partes no depende de la cuerda:
 =: p=1; m=3/4; x_1=4; x_2=-1; y_1=4; y_2=1/4; PF=5; FQ=5/4; x=4; s=17/4
-1: Trazamos una recta por el foco $(0,\ p)$. Corta a la parábola en $P$ y en $Q$. Los pedazos son $PF$ y $FQ$.
-1: La recta es $y=mx+p$. La ponemos en la parábola para hallar los cortes. :: x^2-4pmx-4p^2=0
+1: Trazamos una recta por el foco, $(0,\ p)$. Corta a la parábola en $P$ y en $Q$, y las partes son $PF$ y $FQ$.
+1: Para hallar los cortes reemplazamos la recta $y=mx+p$ en la parábola. :: x^2-4pmx-4p^2=0
 1: Las soluciones son $x_1$ y $x_2$. En una [ecuación de segundo grado](cuadratica) que empieza con $x^2$, el último número es el producto de las dos. :: x_1x_2=-4p^2
-1: Pasamos a las alturas. Cada una es su $x$ al cuadrado entre $4p$. :: y_1y_2=\frac{x_1^2x_2^2}{16p^2}=\frac{16p^4}{16p^2}=p^2
-1: Cada pedazo es un [radio focal](radiofocal): su altura más $p$. :: PF=y_1+p\qquad FQ=y_2+p
+1: Las partes se miden con las alturas, y cada altura es su $x$ al cuadrado entre $4p$. :: y_1y_2=\frac{x_1^2x_2^2}{16p^2}=\frac{16p^4}{16p^2}=p^2
+1: Cada tramo es un [radio focal](radiofocal): su altura más $p$. :: PF=y_1+p\qquad FQ=y_2+p
 1: Sumamos los inversos en [una sola fracción](denom). :: \frac1{PF}+\frac1{FQ}=\frac{(y_1+p)+(y_2+p)}{(y_1+p)(y_2+p)}
-1: Abrimos lo de abajo y usamos que el producto de las alturas es $p^2$. :: p^2+p\,(y_1+y_2)+p^2=p\,(y_1+y_2+2p)
-1: Arriba está el mismo paréntesis. [Se cancela](cancela) y no queda nada de la recta. :: \frac{y_1+y_2+2p}{p\,(y_1+y_2+2p)}=\frac1p
-1: Aunque la cuerda gire, si un pedazo crece, el otro se achica lo justo.
+1: Desarrollamos el denominador y reemplazamos el producto de las alturas por $p^2$. :: p^2+p\,(y_1+y_2)+p^2=p\,(y_1+y_2+2p)
+1: El paréntesis es el mismo de arriba y [se cancela](cancela). La pendiente ya no aparece. :: \frac{y_1+y_2+2p}{p\,(y_1+y_2+2p)}=\frac1p
+1: Al girar la cuerda, una parte crece y la otra se achica, y la suma de los inversos sigue igual.
 `;
 // Caja del mismo tamaño para la que abre hacia arriba y la que abre hacia un costado
 const VX = [-5.15, -2, 5.15, 6.5], HX = [-2.6, -4.25, 7.7, 4.25], pl = (p, d, b = VX) => fin(p, 'axes; ' + d, {box: b});

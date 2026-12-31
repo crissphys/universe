@@ -6,25 +6,25 @@ import {G} from './sueltas.js';
 export const texto = String.raw`
 d: 4 :: El producto de un seno por un coseno se cambia por una suma de dos senos:
 =: x=0.9; y=0.4
-1: Escribimos el [seno de una suma y el de una resta](sensuma). :: \sen(\ca x+\cb y)=\sen\ca x\cos\cb y+\cos\ca x\sen\cb y\qquad\sen(\ca x-\cb y)=\sen\ca x\cos\cb y-\cos\ca x\sen\cb y
-1: Sumamos las dos líneas. La segunda parte se va, porque una vez suma y otra vez resta. Queda dos veces la primera. :: \sen(\ca x+\cb y)+\sen(\ca x-\cb y)=2\sen\ca x\cos\cb y
-1: También se ve en un dibujo. En la circunferencia de radio $1$ marcamos los puntos de $x+y$ y de $x-y$, y los unimos.
+1: El producto $\sen x\cos y$ aparece dentro del [seno de una suma y del de una resta](sensuma). Escribimos los dos. :: \sen(\ca x+\cb y)=\sen\ca x\cos\cb y+\cos\ca x\sen\cb y\qquad\sen(\ca x-\cb y)=\sen\ca x\cos\cb y-\cos\ca x\sen\cb y
+1: Sumamos las dos líneas para quedarnos solo con él. La segunda parte se cancela, porque una vez suma y otra resta. :: \sen(\ca x+\cb y)+\sen(\ca x-\cb y)=2\sen\ca x\cos\cb y
+1: En la circunferencia de radio $1$ marcamos los puntos de $x+y$ y de $x-y$, y los unimos.
 1: El radio que va en $x$ parte esa línea [por la mitad](alturaiso). Llega a ella después de avanzar $\cos y$.
 1: La altura de ese punto medio es [su distancia por el seno](catetosc) de $x$. También es el promedio de las otras dos alturas. :: \sen\ca x\cos\cb y=\frac{\sen(\ca x+\cb y)+\sen(\ca x-\cb y)}2
-1: Multiplicamos los dos lados por $2$ y sale la misma fórmula. :: 2\sen\ca x\cos\cb y=\sen(\ca x+\cb y)+\sen(\ca x-\cb y)
+1: Multiplicamos los dos lados por $2$. :: 2\sen\ca x\cos\cb y=\sen(\ca x+\cb y)+\sen(\ca x-\cb y)
 
 d: 5 :: El producto de dos cosenos se cambia por una suma de dos cosenos:
 =: x=0.9; y=0.4
-1: Escribimos el [coseno de una suma y el de una resta](cosresta). :: \cos(\ca x+\cb y)=\cos\ca x\cos\cb y-\sen\ca x\sen\cb y\qquad\cos(\ca x-\cb y)=\cos\ca x\cos\cb y+\sen\ca x\sen\cb y
-1: Sumamos las dos líneas. Los senos se van y queda dos veces la primera parte. :: \cos(\ca x+\cb y)+\cos(\ca x-\cb y)=2\cos\ca x\cos\cb y
-1: En el dibujo marcamos otra vez los puntos de $x+y$ y de $x-y$. El punto medio está en la dirección de $x$, a distancia $\cos y$.
+1: El producto $\cos x\cos y$ aparece en el [coseno de una suma y en el de una resta](cosresta). :: \cos(\ca x+\cb y)=\cos\ca x\cos\cb y-\sen\ca x\sen\cb y\qquad\cos(\ca x-\cb y)=\cos\ca x\cos\cb y+\sen\ca x\sen\cb y
+1: Al sumarlas, los senos se cancelan. :: \cos(\ca x+\cb y)+\cos(\ca x-\cb y)=2\cos\ca x\cos\cb y
+1: En el dibujo, el punto medio entre $x+y$ y $x-y$ está en la dirección de $x$, a distancia $\cos y$.
 1: Ahora miramos el avance. El del punto medio es [su distancia por el coseno](catetosc) de $x$, y es el promedio de los otros dos avances. :: \cos\ca x\cos\cb y=\frac{\cos(\ca x+\cb y)+\cos(\ca x-\cb y)}2
 1: Multiplicamos los dos lados por $2$. :: 2\cos\ca x\cos\cb y=\cos(\ca x+\cb y)+\cos(\ca x-\cb y)
 
 d: 6 :: El producto de dos senos se cambia por una resta de cosenos. Primero va el de la resta:
 =: x=0.9; y=0.4
-1: Usamos los mismos dos [cosenos](cosresta), pero ahora empezamos por el de la resta. :: \cos(\ca x-\cb y)=\cos\ca x\cos\cb y+\sen\ca x\sen\cb y\qquad\cos(\ca x+\cb y)=\cos\ca x\cos\cb y-\sen\ca x\sen\cb y
-1: Restamos la segunda línea a la primera. Los cosenos se van. El menos del final se vuelve más. :: \cos(\ca x-\cb y)-\cos(\ca x+\cb y)=2\sen\ca x\sen\cb y
+1: Para el producto de senos usamos las mismas dos [fórmulas del coseno](cosresta), empezando por la de la resta. :: \cos(\ca x-\cb y)=\cos\ca x\cos\cb y+\sen\ca x\sen\cb y\qquad\cos(\ca x+\cb y)=\cos\ca x\cos\cb y-\sen\ca x\sen\cb y
+1: Ahora hay que cancelar los cosenos, así que restamos la segunda línea a la primera. :: \cos(\ca x-\cb y)-\cos(\ca x+\cb y)=2\sen\ca x\sen\cb y
 1: En el dibujo, la línea que une los dos puntos tiene dos mitades. [Cada mitad](catetosc) mide $\sen y$.
 1: Esa línea forma con la vertical el ángulo $x$, porque sus [lados son perpendiculares](perpend) a los de $x$. Su ancho es su largo, $2\sen y$, por $\sen x$.
 1: Ese ancho también es lo que hay entre los dos avances. :: 2\sen\ca x\sen\cb y=\cos(\ca x-\cb y)-\cos(\ca x+\cb y)
@@ -32,17 +32,17 @@ d: 6 :: El producto de dos senos se cambia por una resta de cosenos. Primero va 
 d: 0 :: Una suma de dos senos se convierte en un producto. Se usa la mitad de la suma y la mitad de la resta:
 =: A=1.3; B=0.5; x=0.9; y=0.4
 1: Partimos del [producto de seno por coseno](prodsum), leído al revés. :: \sen(x+y)+\sen(x-y)=2\sen x\cos y
-1: Llamamos $A$ al primer ángulo y $B$ al segundo. :: \ca A=x+y\qquad\cb B=x-y
-1: Si los sumamos, $y$ se va. Si los restamos, $x$ se va. :: \ca A+\cb B=2x\qquad\ca A-\cb B=2y
+1: A la izquierda ya hay una suma de senos. Llamamos $A$ y $B$ a sus ángulos. :: \ca A=x+y\qquad\cb B=x-y
+1: Falta escribir $x$ y $y$ con $A$ y $B$. Si los sumamos, $y$ se cancela. Si los restamos, se cancela $x$. :: \ca A+\cb B=2x\qquad\ca A-\cb B=2y
 1: Dividimos entre $2$. :: x=\frac{\ca A+\cb B}2\qquad y=\frac{\ca A-\cb B}2
-1: [Ponemos](reemplaza) todo en su lugar. :: \sen\ca A+\sen\cb B=2\sen\frac{\ca A+\cb B}2\cos\frac{\ca A-\cb B}2
+1: [Reemplazamos](reemplaza) los cuatro. :: \sen\ca A+\sen\cb B=2\sen\frac{\ca A+\cb B}2\cos\frac{\ca A-\cb B}2
 1: En el dibujo hay dos flechas que miden $1$, una en $A$ y otra en $B$. Con ellas se arma un rombo.
-1: La diagonal va justo por el medio, en $\frac{A+B}2$. Mide dos veces $\cos\frac{A-B}2$. Su altura es la suma de los dos senos.
+1: La diagonal va por el medio, en $\frac{A+B}2$, y mide dos veces $\cos\frac{A-B}2$. Su altura es la suma de los dos senos.
 
 d: 1 :: En la resta de senos, el coseno lleva la mitad de la suma y el seno la mitad de la resta:
 =: A=1.3; B=0.5
-1: Una resta es sumar el contrario. [El seno cambia de signo](negativos) cuando cambia el del ángulo. :: \sen\ca A-\sen\cb B=\sen\ca A+\sen(-\cb B)
-1: Ahora es una suma y usamos la [fórmula anterior](sumprod) con $-B$ en lugar de $B$. :: \sen\ca A+\sen(-\cb B)=2\sen\frac{\ca A+(-\cb B)}2\cos\frac{\ca A-(-\cb B)}2
+1: Escribimos la resta como una suma, para usar la fórmula que ya tenemos. [El seno cambia de signo](negativos) cuando cambia el del ángulo. :: \sen\ca A-\sen\cb B=\sen\ca A+\sen(-\cb B)
+1: En la [suma de senos](sumprod) ponemos $-B$ en lugar de $B$. :: \sen\ca A+\sen(-\cb B)=2\sen\frac{\ca A+(-\cb B)}2\cos\frac{\ca A-(-\cb B)}2
 1: Arreglamos los signos. :: \sen\ca A-\sen\cb B=2\cos\frac{\ca A+\cb B}2\sen\frac{\ca A-\cb B}2
 1: En el dibujo unimos los puntos de $A$ y de $B$. El arco entre ellos mide $A-B$, así que [la cuerda](cuerda) mide dos veces $\sen\frac{A-B}2$.
 1: La cuerda forma con la vertical el ángulo $\frac{A+B}2$. Su lado vertical es [la cuerda por el coseno](catetosc) de ese ángulo. Es justo la resta de las dos alturas.
@@ -51,7 +51,7 @@ d: 2 :: La suma de dos cosenos queda como un producto de dos cosenos:
 =: A=1.3; B=0.5; x=0.9; y=0.4
 1: Partimos del [producto de cosenos](prodsum), leído al revés. :: \cos(x+y)+\cos(x-y)=2\cos x\cos y
 1: Llamamos $A$ a $x+y$ y $B$ a $x-y$, igual que con los senos. :: x=\frac{\ca A+\cb B}2\qquad y=\frac{\ca A-\cb B}2
-1: [Ponemos](reemplaza) todo en su lugar. :: \cos\ca A+\cos\cb B=2\cos\frac{\ca A+\cb B}2\cos\frac{\ca A-\cb B}2
+1: [Reemplazamos](reemplaza). :: \cos\ca A+\cos\cb B=2\cos\frac{\ca A+\cb B}2\cos\frac{\ca A-\cb B}2
 1: En el dibujo es el mismo rombo de la suma de senos. Ahora miramos el ancho de la diagonal, que es la suma de los dos avances.
 1: Ese ancho es [el largo de la diagonal por el coseno](catetosc) de su ángulo, $\frac{A+B}2$.
 
@@ -60,26 +60,26 @@ d: 3 :: La resta de cosenos lleva un signo menos adelante:
 1: Partimos del [producto de senos](prodsum). :: \cos(x-y)-\cos(x+y)=2\sen x\sen y
 1: Queremos la resta en el otro orden. Cambiamos el signo de los dos lados. :: \cos(x+y)-\cos(x-y)=-2\sen x\sen y
 1: Llamamos $A$ a $x+y$ y $B$ a $x-y$. :: x=\frac{\ca A+\cb B}2\qquad y=\frac{\ca A-\cb B}2
-1: [Ponemos](reemplaza) todo en su lugar. El menos se queda. :: \cos\ca A-\cos\cb B=-2\sen\frac{\ca A+\cb B}2\sen\frac{\ca A-\cb B}2
+1: [Reemplazamos](reemplaza). :: \cos\ca A-\cos\cb B=-2\sen\frac{\ca A+\cb B}2\sen\frac{\ca A-\cb B}2
 1: En el dibujo está la misma cuerda. Su lado horizontal es [la cuerda por el seno](catetosc) de $\frac{A+B}2$.
-1: El menos tiene sentido. Al subir de $B$ a $A$, el punto retrocede y su avance se hace más pequeño.
+1: De ahí viene el menos: al subir de $B$ a $A$, el punto retrocede y su avance se hace más pequeño.
 
-d: 7 :: Muchos senos con ángulos que crecen siempre lo mismo se juntan en una sola fracción:
+d: 7 :: Senos con ángulos que crecen siempre lo mismo:
 =: \alpha=0.3; r=0.4; n=4; k=2; P=0.3; U=1.5; S=Math.sin(.3)+Math.sin(.7)+Math.sin(1.1)+Math.sin(1.5)
 1: Hay $n$ senos. Cada ángulo es el anterior más $r$. Llamamos $P$ al primero y $U$ al último. Para llegar a $U$ se suma $r$ una vez menos que $n$. :: U=P+(n-1)r
 1: En el dibujo hay flechas que miden $1$, una después de otra. Cada una gira $r$ más que la anterior. La altura a la que llegan es la suma de todos los senos. La llamamos $S$.
-1: Multiplicamos cada seno por $2\sen\frac r2$. Con el [producto de senos](prodsum), cada uno se convierte en una resta. :: 2\sen(\alpha+kr)\sen\frac r2=\cos\left(\alpha+kr-\frac r2\right)-\cos\left(\alpha+kr+\frac r2\right)
-1: Miramos los dos primeros. El que resta en uno es el que suma en el siguiente. :: 2\sen P\sen\frac r2=\cos\left(P-\frac r2\right)-\cos\left(P+\frac r2\right)\qquad2\sen(P+r)\sen\frac r2=\cos\left(P+\frac r2\right)-\cos\left(P+\frac{3r}2\right)
-1: Al sumar todos, los del medio se van. En el dibujo, los pedazos están pegados uno al otro. Solo importan el comienzo y el final. :: 2S\sen\frac r2=\cos\left(P-\frac r2\right)-\cos\left(U+\frac r2\right)
+1: Para que al sumar se cancelen los términos del medio, cada seno debe ser una resta. Se logra al multiplicar por $2\sen\frac r2$, con el [producto de senos](prodsum). :: 2\sen(\alpha+kr)\sen\frac r2=\cos\left(\alpha+kr-\frac r2\right)-\cos\left(\alpha+kr+\frac r2\right)
+1: El coseno que resta en el primer seno, el de $P+\frac r2$, es el que suma en el segundo. :: 2\sen(P+r)\sen\frac r2=\cos\left(P+\frac r2\right)-\cos\left(P+\frac{3r}2\right)
+1: Al sumar todos, los del medio se cancelan. En el dibujo, los tramos están pegados y solo cuentan el comienzo y el final. :: 2S\sen\frac r2=\cos\left(P-\frac r2\right)-\cos\left(U+\frac r2\right)
 1: Pasamos esa [resta a producto](sumprod). Necesitamos la mitad de la suma y la mitad de la resta de los dos ángulos. :: \frac{\left(U+\frac r2\right)+\left(P-\frac r2\right)}2=\frac{P+U}2\qquad\frac{\left(U+\frac r2\right)-\left(P-\frac r2\right)}2=\frac{nr}2
-1: Los ponemos en su lugar. :: 2S\sen\frac r2=2\sen\frac{P+U}2\sen\frac{nr}2
+1: [Reemplazamos](reemplaza) las dos mitades. :: 2S\sen\frac r2=2\sen\frac{P+U}2\sen\frac{nr}2
 1: Dividimos entre $2\sen\frac r2$, que no puede ser $0$. :: S=\frac{\sen\frac{nr}2}{\sen\frac r2}\,\sen\frac{P+U}2
 
-d: 8 :: Con cosenos sale la misma fracción, multiplicada por el coseno del ángulo del medio:
+d: 8 :: Cosenos con ángulos que crecen siempre lo mismo:
 =: \alpha=0.3; r=0.4; n=4; k=2; P=0.3; U=1.5; S=Math.cos(.3)+Math.cos(.7)+Math.cos(1.1)+Math.cos(1.5)
 1: Son las mismas flechas de la serie de senos. Ahora buscamos cuánto avanzan en total. Llamamos $S$ a ese avance.
-1: Multiplicamos cada coseno por $2\sen\frac r2$. Con el [producto de seno por coseno](prodsum) se convierte en una resta de senos. :: 2\cos(\alpha+kr)\sen\frac r2=\sen\left(\alpha+kr+\frac r2\right)-\sen\left(\alpha+kr-\frac r2\right)
-1: Miramos los dos primeros. Otra vez, uno suma lo que el siguiente resta. :: 2\cos P\sen\frac r2=\sen\left(P+\frac r2\right)-\sen\left(P-\frac r2\right)\qquad2\cos(P+r)\sen\frac r2=\sen\left(P+\frac{3r}2\right)-\sen\left(P+\frac r2\right)
+1: Multiplicamos cada coseno por $2\sen\frac r2$, para que se convierta en una resta de senos. Es el [producto de seno por coseno](prodsum). :: 2\cos(\alpha+kr)\sen\frac r2=\sen\left(\alpha+kr+\frac r2\right)-\sen\left(\alpha+kr-\frac r2\right)
+1: El primero suma el seno de $P+\frac r2$, y el segundo lo resta. :: 2\cos(P+r)\sen\frac r2=\sen\left(P+\frac{3r}2\right)-\sen\left(P+\frac r2\right)
 1: Al sumar todos quedan solo los extremos. :: 2S\sen\frac r2=\sen\left(U+\frac r2\right)-\sen\left(P-\frac r2\right)
 1: Pasamos la [resta a producto](sumprod). La mitad de la suma es $\frac{P+U}2$ y la mitad de la resta es $\frac{nr}2$. :: 2S\sen\frac r2=2\cos\frac{P+U}2\sen\frac{nr}2
 1: Dividimos entre $2\sen\frac r2$, que no puede ser $0$. :: S=\frac{\sen\frac{nr}2}{\sen\frac r2}\,\cos\frac{P+U}2
@@ -87,10 +87,10 @@ d: 8 :: Con cosenos sale la misma fracción, multiplicada por el coseno del áng
 
 d: 9 :: Tres senos separados por $120^\circ$ siempre suman cero:
 =: x=0.4
-1: Juntamos los dos últimos con la [suma de senos](sumprod). La mitad de la suma es $x+180^\circ$ y la mitad de la resta es $60^\circ$. :: \sen(x+120^\circ)+\sen(x+240^\circ)=2\sen(x+180^\circ)\cos60^\circ
-1: El coseno de $60^\circ$ es [un medio](n30). Se va con el $2$. :: \sen(x+120^\circ)+\sen(x+240^\circ)=\sen(x+180^\circ)
+1: Juntamos los dos últimos con la [suma de senos](sumprod), porque la mitad de su resta es un ángulo conocido. La mitad de la suma es $x+180^\circ$ y la de la resta, $60^\circ$. :: \sen(x+120^\circ)+\sen(x+240^\circ)=2\sen(x+180^\circ)\cos60^\circ
+1: El coseno de $60^\circ$ es [un medio](n30) y se cancela con el $2$. :: \sen(x+120^\circ)+\sen(x+240^\circ)=\sen(x+180^\circ)
 1: Sumar $180^\circ$ es dar [media vuelta](mediavuelta). La altura cambia de signo. :: \sen(x+180^\circ)=-\ca{\sen x}
-1: Al agregar el primer seno, todo se va. :: \ca{\sen x}+\sen(x+120^\circ)+\sen(x+240^\circ)=\ca{\sen x}-\ca{\sen x}=0
+1: Es el contrario del primer seno, y los tres se cancelan. :: \ca{\sen x}+\sen(x+120^\circ)+\sen(x+240^\circ)=\ca{\sen x}-\ca{\sen x}=0
 1: En el dibujo son tres flechas iguales y bien repartidas. Ponemos una después de otra: forman un triángulo y regresan al inicio.
 1: Como regresan al inicio, tampoco avanzan. Por eso los cosenos también suman cero. :: \cos x+\cos(x+120^\circ)+\cos(x+240^\circ)=0
 
@@ -100,12 +100,12 @@ d: 10 :: Si los arcos son partes iguales de media vuelta, los cosenos de los par
 1: Los ángulos son $2\theta$, $4\theta$ y así hasta $2n\theta$. Es una [serie de cosenos](seriecos) de razón $2\theta$. Llamamos $S$ a la suma. :: S=\frac{\sen(n\theta)}{\sen\theta}\,\cos((n+1)\theta)
 1: Arriba hay un [seno por un coseno](prodsum). Dos veces ese producto es una suma de senos, y uno de ellos sale [negativo](negativos). :: 2\sen(n\theta)\cos((n+1)\theta)=\sen((2n+1)\theta)-\sen\theta
 1: El primer ángulo es media vuelta, y su seno es $0$. :: 2\sen(n\theta)\cos((n+1)\theta)=\sen\pi-\sen\theta=-\sen\theta
-1: Lo ponemos en la suma. El seno [se cancela](cancela). :: S=\frac{-\sen\theta}{2\sen\theta}=-\frac12
+1: [Reemplazamos](reemplaza) en la suma. El seno [se cancela](cancela). :: S=\frac{-\sen\theta}{2\sen\theta}=-\frac12
 1: En el dibujo hay $2n+1$ puntos bien repartidos. Sus avances suman $0$. Uno vale $1$, y los demás vienen de dos en dos: uno arriba y otro igual abajo. :: 1+2S=0
 
 d: 11 :: Con los múltiplos impares la suma es un medio, pero positiva:
 =: n=3; \theta=pi/7; S=0.5
-1: Otra vez partimos media vuelta en $2n+1$ partes iguales. :: (2n+1)\,\theta=\pi
+1: Partimos media vuelta en $2n+1$ partes iguales. :: (2n+1)\,\theta=\pi
 1: Los ángulos son $\theta$, $3\theta$ y así hasta $(2n-1)\theta$. Es una [serie de cosenos](seriecos) de razón $2\theta$. El ángulo del medio es $n\theta$. :: S=\frac{\sen(n\theta)}{\sen\theta}\,\cos(n\theta)
 1: Arriba está la mitad del [seno del doble](sendoble). :: S=\frac{\sen(2n\theta)}{2\sen\theta}
 1: A $2n\theta$ le falta una parte para llegar a media vuelta. Por eso tiene [el mismo seno](suplem) que $\theta$. :: \sen(2n\theta)=\sen(\pi-\theta)=\sen\theta
@@ -115,19 +115,19 @@ d: 11 :: Con los múltiplos impares la suma es un medio, pero positiva:
 d: 12 :: Al multiplicar los cosenos sale una potencia de un medio. Lo hacemos con $n=3$:
 =: n=3; \theta=pi/7; C=1/8; E=Math.sqrt(7)/8
 1: Con $n=3$, la media vuelta se parte en $7$. Llamamos $C$ al producto de los cosenos y $E$ al producto de los senos de los mismos ángulos. :: \cb C=\cos\theta\cos2\theta\cos3\theta\qquad\ca E=\sen\theta\sen2\theta\sen3\theta
-1: Juntamos cada seno con su coseno. Con un $2$ adelante sale el [seno del doble](sendoble). :: 2\sen\theta\cos\theta=\sen2\theta\qquad2\sen2\theta\cos2\theta=\sen4\theta\qquad2\sen3\theta\cos3\theta=\sen6\theta
+1: Un coseno y el seno de su mismo ángulo forman el [seno del doble](sendoble). Por eso ayuda $E$: junta cada coseno con su seno. :: 2\sen\theta\cos\theta=\sen2\theta\qquad2\sen2\theta\cos2\theta=\sen4\theta\qquad2\sen3\theta\cos3\theta=\sen6\theta
 1: Multiplicamos las tres líneas. Hay tres veces $2$, que es $8$. :: 8\,\cb C\,\ca E=\sen2\theta\sen4\theta\sen6\theta
 1: Los ángulos que pasan de $90^\circ$ se cambian por [lo que les falta](suplem) para media vuelta. La altura es la misma. :: \sen4\theta=\sen(7\theta-4\theta)=\sen3\theta\qquad\sen6\theta=\sen(7\theta-6\theta)=\sen\theta
 1: Son los mismos tres senos de $E$, en otro orden. :: 8\,\cb C\,\ca E=\ca E
 1: $E$ no es $0$, así que [se cancela](cancela). :: \cb C=\frac18
-1: Con cualquier $n$ pasa igual: hay $n$ veces $2$, y los senos de los dobles son los mismos en otro orden. :: \cos\theta\cos2\theta\cdots\cos n\theta=\frac1{2^n}
+1: Con cualquier $n$ hay $n$ veces $2$, y los senos de los dobles son los mismos en otro orden. :: \cos\theta\cos2\theta\cdots\cos n\theta=\frac1{2^n}
 
 d: 13 :: El producto de los senos sale de medir cuerdas en un polígono regular. Lo hacemos con $n=3$:
 =: n=3; \theta=pi/7; E=Math.sqrt(7)/8; z=1; d_1=2*Math.sin(pi/7); d_2=2*Math.sin(2*pi/7); d_3=2*Math.sin(3*pi/7)
 1: Ponemos $2n+1$ puntos bien repartidos en la circunferencia de radio $1$. Con $n=3$ son $7$. Uno está en $(1,\ 0)$.
 1: Desde ese punto trazamos las cuerdas a los demás. Cada [cuerda](cuerda) es dos veces el seno de la mitad del arco. Los arcos son $2\theta$, $4\theta$ y $6\theta$. :: d_1=2\sen\theta\qquad d_2=2\sen2\theta\qquad d_3=2\sen3\theta
 1: Arriba y abajo están las mismas cuerdas. Las seis multiplicadas son un cuadrado. Llamamos $E$ al producto de los tres senos. :: (d_1\,d_2\,d_3)^2=(8E)^2
-1: Ahora buscamos ese producto por otro camino. Los siete puntos son las [soluciones de una ecuación](raicesu). :: z^7=1
+1: Falta el valor de ese producto. Los siete puntos son las [soluciones de una ecuación](raicesu). :: z^7=1
 1: El punto $(1,\ 0)$ es la solución $z=1$. Sacamos ese factor. :: z^7-1=(z-1)(z^6+z^5+z^4+z^3+z^2+z+1)
 1: El segundo paréntesis se hace $0$ en los otros seis puntos. Por eso es el producto de las distancias de $z$ a esos puntos.
 1: En $z=1$, esas distancias son las seis cuerdas. Ponemos $1$ en el paréntesis. :: 1+1+1+1+1+1+1=7
@@ -144,17 +144,17 @@ d: 14 :: El producto de las tangentes es una raíz sin fracción:
 1: En el dibujo, cada rayo corta a la recta vertical a la altura de su tangente. La primera es menor que $1$ y la segunda es mayor.
 
 d: 15 :: Los cuadrados de los senos bien repartidos en media vuelta suman la mitad de cuántos son:
-=: x=0.3; n=3; k=1
+=: x=0.3; n=3; k=1; S=1.5
 1: Usamos la [degradación](degrada) en cada cuadrado. El ángulo se duplica. :: \sen^2\left(x+\frac{k\pi}n\right)=\frac{1-\cos\left(2x+\frac{2k\pi}n\right)}2
-1: Sumamos los $n$ términos. Cada uno pone un $\frac12$ y resta la mitad de un coseno. :: \sum_{k=0}^{n-1}\sen^2\left(x+\frac{k\pi}n\right)=\frac n2-\frac12\sum_{k=0}^{n-1}\cos\left(2x+\frac{2k\pi}n\right)
+1: Llamamos $S$ a la suma. Cada término aporta $\frac12$ y resta medio coseno. :: S=\frac n2-\frac12\sum_{k=0}^{n-1}\cos\left(2x+\frac{2k\pi}n\right)
 1: Los cosenos forman una [serie](seriecos) de razón $\frac{2\pi}n$. Su fracción lleva arriba este seno, que vale $0$. :: \sen\left(\frac n2\cdot\frac{2\pi}n\right)=\sen\pi=0
-1: Entonces los cosenos suman $0$. En el dibujo se ve: las flechas están bien repartidas en toda la vuelta y regresan al inicio. Tiene que haber por lo menos $2$. :: \sum_{k=0}^{n-1}\cos\left(2x+\frac{2k\pi}n\right)=0
+1: Entonces los cosenos suman $0$, si hay por lo menos $2$. En el dibujo, las flechas dan toda la vuelta y regresan al inicio. :: \sum_{k=0}^{n-1}\cos\left(2x+\frac{2k\pi}n\right)=0
 1: Solo quedan los medios. :: \sum_{k=0}^{n-1}\sen^2\left(x+\frac{k\pi}n\right)=\frac n2
 1: Cada coseno al cuadrado es [uno menos el seno al cuadrado](pitag). Por eso los cosenos dan lo mismo. :: n-\frac n2=\frac n2
 
 d: 16 :: Tres senos menos el seno de su suma forman un solo producto. Vale para cualquier trío de ángulos:
 =: x=0.5; y=0.8; z=1.1; D=Math.cos(-.15)-Math.cos(1.75)
-1: Juntamos los dos primeros con la fórmula [de suma a producto](sumprod). :: \sen x+\sen y=2\sen\frac{x+y}2\cos\frac{x-y}2
+1: Hay cuatro senos. Los juntamos de dos en dos para que aparezca un factor común. Los dos primeros pasan [de suma a producto](sumprod). :: \sen x+\sen y=2\sen\frac{x+y}2\cos\frac{x-y}2
 1: Con los otros dos hacemos lo mismo, pero con la resta. :: \sen z-\sen(x+y+z)=-2\cos\frac{x+y+2z}2\sen\frac{x+y}2
 1: Los dos tienen $2\sen\frac{x+y}2$. Lo sacamos como [factor común](factor). Queda una resta, que llamamos $D$. :: D=\cos\frac{x-y}2-\cos\frac{x+y+2z}2
 1: La resta de cosenos [pasa a producto](sumprod). La mitad de la suma de esos ángulos es $\frac{z+x}2$ y la mitad de su resta, $\frac{y+z}2$. :: D=2\sen\frac{y+z}2\sen\frac{z+x}2
@@ -163,7 +163,7 @@ d: 16 :: Tres senos menos el seno de su suma forman un solo producto. Vale para 
 
 d: 17 :: Con cosenos, el de la suma va con signo más:
 =: x=0.5; y=0.8; z=1.1; D=Math.cos(-.15)+Math.cos(1.75)
-1: Juntamos los dos primeros con la fórmula [de suma a producto](sumprod). :: \cos x+\cos y=2\cos\frac{x+y}2\cos\frac{x-y}2
+1: Hay cuatro cosenos. Los juntamos de dos en dos para que aparezca un factor común. Los dos primeros pasan [de suma a producto](sumprod). :: \cos x+\cos y=2\cos\frac{x+y}2\cos\frac{x-y}2
 1: Juntamos los otros dos de la misma forma. :: \cos z+\cos(x+y+z)=2\cos\frac{x+y+2z}2\cos\frac{x+y}2
 1: Sacamos $2\cos\frac{x+y}2$ como [factor común](factor). Queda una suma, que llamamos $D$. :: D=\cos\frac{x-y}2+\cos\frac{x+y+2z}2
 1: La suma de cosenos [pasa a producto](sumprod). :: D=2\cos\frac{y+z}2\cos\frac{z+x}2
@@ -201,7 +201,7 @@ const cadena = (a, r, n, m, k, e) => {
   return fin(`seg -.2,0 3,0 !; seg 0,-.2 0,2.8 !; ${l.slice(1, m + 1).map((p, i) => `vec ${l[i].join(',')} ${p.join(',')} ${i % 2 ? '#b' : '#a'}; `).join('')}`
     + (e > 1 ? `vec 0,0 ${F.join(',')} #c; ${k === 'sen' ? `seg ${F.join(',')} ${F[0]},0 #t; ${txt([F[0] + .04, F[1] / 2], 'S', '#t', 'e')}` : `seg ${F.join(',')} 0,${F[1]} #t; ${txt([F[0] / 2, F[1]], 'S', '#t', 'n')}`}` : '') + `dot 0,0; ${m > 0 ? txt([l[1][0] * .7, l[1][1] * .5], 'P', '#a', 's') : ''}${m >= n ? txt([(l[n - 1][0] + F[0]) / 2 + .03, (l[n - 1][1] + F[1]) / 2], 'U', '#b', 'e') : ''}`);
 };
-// Los extremos de cada resta, en la circunferencia: los pedazos están pegados. m: cuántos se ven
+// Los extremos de cada resta, en la circunferencia: los tramos están pegados. m: cuántos se ven
 const saltos = (a, r, n, m, k) => {
   const c = k === 'cos', t = i => a - r / 2 + i * r;
   return fin(EJES + rep(n + 1, i => i > m ? '' : `seg ${pol(1, t(i)).join(',')} ${c ? `${cos(t(i))},0` : `0,${sen(t(i))}`} !; dot ${pol(1, t(i)).join(',')}; `, '') + rep(Math.min(n, m), i => `seg ${c ? `${cos(t(i))},0 ${cos(t(i + 1))},0` : `0,${sen(t(i))} 0,${sen(t(i + 1))}`} ${i % 2 ? '#b' : '#a'}; `, '') + txt(pol(1.03, t(0)), 'P − r/2', '', 'e') + (m >= n ? txt(pol(1.03, t(n)), 'U + r/2', '', 'n') : ''), {O});

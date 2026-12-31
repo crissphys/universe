@@ -8,10 +8,10 @@ d: 0 :: Que dos ángulos tengan el mismo seno no quiere decir que sean iguales. 
 =: \beta=pi/6; \alpha=[13*pi/6,17*pi/6]; n=1
 1: El seno es [la altura](senoplano) del punto. Si $\sen\alpha=\sen\beta$, los dos puntos están a la misma altura.
 1: Una recta horizontal corta a la circunferencia en dos sitios. Por eso hay dos casos.
-1: Primer caso: caen en el mismo punto. Entonces solo los separan [vueltas completas](vueltas). :: \alpha-\beta=2n\pi
+1: Primer caso: caen en el mismo punto. Solo los separan [vueltas completas](vueltas). :: \alpha-\beta=2n\pi
 1: Segundo caso: caen uno al frente del otro. $\alpha$ es [el suplemento](suplem) de $\beta$, más las vueltas que haya dado. :: \alpha=\pi-\beta+2n\pi
 1: Pasamos $\beta$ al otro lado y juntamos los $\pi$. :: \alpha+\beta=(2n+1)\pi
-1: Lo usamos en un problema de CEPREUNI: $\sen5x=\sen x$, con $x$ entre $0$ y $\pi$. El primer caso da $4x=2n\pi$ y el segundo, $6x=(2n+1)\pi$.
+1: Con $\sen5x=\sen x$, un ejercicio de CEPREUNI con $x$ entre $0$ y $\pi$, el primer caso da $4x=2n\pi$ y el segundo, $6x=(2n+1)\pi$.
 
 d: 1 :: Con dos cosenos iguales también hay dos casos:
 =: \beta=pi/3; \alpha=[7*pi/3,5*pi/3]; n=1
@@ -28,7 +28,7 @@ d: 2 :: Con dos tangentes iguales hay un solo caso:
 
 d: 3 :: Si un seno es igual a un coseno, primero convertimos el coseno en seno:
 =: \beta=pi/6; \alpha=[pi/3,2*pi/3]; n=0
-1: El coseno de un ángulo es [el seno de su complemento](cofuncion). :: \cos\beta=\sen\left(\frac\pi2-\beta\right)
+1: Dos senos iguales ya se saben resolver. Por eso cambiamos el coseno por [el seno de su complemento](cofuncion). :: \cos\beta=\sen\left(\frac\pi2-\beta\right)
 1: Ahora $\sen\alpha=\cos\beta$ es una igualdad de [dos senos](senigual). Salen los dos casos.
 1: Primer caso: el mismo punto. Pasamos $\beta$ y sacamos $\frac\pi2$ como [factor común](factor). :: \alpha=\frac\pi2-\beta+2n\pi\qquad\alpha+\beta=(4n+1)\frac\pi2
 1: Segundo caso: el suplemento. Media vuelta menos el complemento deja $\frac\pi2+\beta$. :: \pi-\left(\frac\pi2-\beta\right)=\frac\pi2+\beta
@@ -44,23 +44,23 @@ d: 4 :: Casi todos los sistemas terminan aquí: se conoce la suma y la resta de 
 
 d: 5 :: Nos dan $x+y=s$ y también $\sen x+\sen y=m$. Con la suma hallamos la resta:
 =: s=2*pi/3; m=1.5; x=pi/2; y=pi/6
-1: Pasamos la suma de senos [a producto](sumprod). Ahí aparecen la mitad de la suma y la mitad de la resta. :: \sen x+\sen y=2\sen\frac{x+y}2\cos\frac{x-y}2
-1: Ponemos los datos. La suma $x+y$ ya la conocemos: es $s$. :: m=2\sen\frac s2\cos\frac{x-y}2
+1: Como ya tenemos la suma $x+y$, basta hallar la resta. Las dos aparecen al pasar la suma de senos [a producto](sumprod). :: \sen x+\sen y=2\sen\frac{x+y}2\cos\frac{x-y}2
+1: [Reemplazamos](reemplaza) los datos. :: m=2\sen\frac s2\cos\frac{x-y}2
 1: Dividimos entre lo que acompaña al coseno. :: \cos\frac{x-y}2=\frac m{2\sen\frac s2}
 1: De ahí sale $x-y$. Con la suma y la resta ya conocidas, hallamos [cada ángulo](sumadif).
 1: El coseno no distingue entre un ángulo y [su contrario](negativos). Por eso hay otra solución con $x$ y $y$ cambiados de lugar.
 
-d: 6 :: Nos dan $x+y=s$ y el producto $\sen x\sen y=m$. Otra vez buscamos la resta:
+d: 6 :: Nos dan $x+y=s$ y el producto $\sen x\sen y=m$. Buscamos la resta:
 =: s=2*pi/3; m=0.5; x=pi/2; y=pi/6
-1: Pasamos el [producto a suma](prodsum). Quedan el coseno de la resta y el de la suma. :: 2\sen x\sen y=\cos(x-y)-\cos(x+y)
-1: Ponemos los datos. :: 2m=\cos(x-y)-\cos s
+1: Pasamos el [producto a suma](prodsum), porque ahí aparecen la suma, que es dato, y la resta, que buscamos. :: 2\sen x\sen y=\cos(x-y)-\cos(x+y)
+1: [Reemplazamos](reemplaza) los datos. :: 2m=\cos(x-y)-\cos s
 1: Pasamos $\cos s$ al otro lado. :: \cos(x-y)=2m+\cos s
 1: Con $x-y$ y $x+y$ hallamos [cada ángulo](sumadif). Si nos dan un producto de cosenos, el paso es igual, pero ahí los dos cosenos se suman. :: 2\cos x\cos y-\cos s=\cos(x-y)
 
 d: 7 :: Nos dan $x+y=s$ y también $\tan x+\tan y=m$. Aquí conviene hallar el producto:
 =: s=pi/4; m=5/6; x=Math.atan(1/2); y=Math.atan(1/3)
-1: La [tangente de una suma](tansuma) tiene arriba la suma de tangentes y abajo su producto. :: \tan(x+y)=\frac{\tan x+\tan y}{1-\tan x\tan y}
-1: Ponemos los datos. :: \tan s=\frac m{1-\tan x\tan y}
+1: La [tangente de una suma](tansuma) tiene arriba la suma de tangentes, que es dato, y abajo su producto, que buscamos. :: \tan(x+y)=\frac{\tan x+\tan y}{1-\tan x\tan y}
+1: [Reemplazamos](reemplaza) los datos. :: \tan s=\frac m{1-\tan x\tan y}
 1: Lo de abajo y $\tan s$ [cambian de lugar](cruz). :: 1-\tan x\tan y=\frac m{\tan s}
 1: Dejamos solo el producto. :: \tan x\tan y=1-\frac m{\tan s}
 1: Ya tenemos la suma y el producto de las dos tangentes. Son las raíces de una [ecuación de segundo grado](cuadratica): $t^2-mt+p=0$, donde $p$ es ese producto.
@@ -68,7 +68,7 @@ d: 7 :: Nos dan $x+y=s$ y también $\tan x+\tan y=m$. Aquí conviene hallar el p
 d: 8 :: Este sistema es el ejemplo de CEPREUNI. Nos dan $x-y=d$ y $\sen^2x-\sen^2y=m$:
 =: d=pi/6; m=0.5; x=pi/3; y=pi/6
 1: La resta de cuadrados de senos es [un producto de senos](sensen): el de la suma y el de la resta. :: \sen^2x-\sen^2y=\sen(x+y)\sen(x-y)
-1: Ponemos los datos. :: m=\sen(x+y)\sen d
+1: [Reemplazamos](reemplaza) los datos. :: m=\sen(x+y)\sen d
 1: Dividimos entre $\sen d$. No puede ser $0$. :: \sen(x+y)=\frac m{\sen d}
 1: De ahí sale $x+y$. Con la resta, que ya era dato, hallamos [cada ángulo](sumadif).
 1: En el ejemplo, $d=30^\circ$ y $m=\frac12$. El seno de la suma sale $1$, así que $x+y$ es $90^\circ$ más vueltas completas. :: \frac{\frac12}{\sen30^\circ}=1
@@ -78,13 +78,13 @@ d: 9 :: Nos dan $\sen x\cos y=a$ y $\cos x\sen y=b$. Son las dos partes de una f
 =: a=0.75; b=0.25; x=pi/3; y=pi/6
 1: Sumamos las dos ecuaciones. A la izquierda se forma el [seno de una suma](sensuma). :: \sen x\cos y+\cos x\sen y=\sen(x+y)
 1: A la derecha quedan los datos. :: \sen(x+y)=a+b
-1: Ahora las restamos. Se forma el seno de la resta. :: \sen(x-y)=a-b
+1: Al restarlas se forma el seno de la resta. :: \sen(x-y)=a-b
 1: Con los arcosenos salen $x+y$ y $x-y$. Luego hallamos [cada ángulo](sumadif).
 1: Si $a+b$ o $a-b$ no está [entre menos uno y uno](acota), el sistema no tiene solución.
 
 d: 10 :: Nos dan $\sen x+\sen y=a$ y $\cos x+\cos y=b$. Con dos caminos distintos salen la suma y la resta:
 =: a=1.5; b=Math.sqrt(3)/2; x=pi/2; y=pi/6
-1: Pasamos las dos sumas [a producto](sumprod). Tienen una parte en común. :: a=2\sen\frac{x+y}2\cos\frac{x-y}2\qquad b=2\cos\frac{x+y}2\cos\frac{x-y}2
+1: Pasamos las dos sumas [a producto](sumprod), porque así tienen una parte en común. :: a=2\sen\frac{x+y}2\cos\frac{x-y}2\qquad b=2\cos\frac{x+y}2\cos\frac{x-y}2
 1: Dividimos la primera entre la segunda. La parte común [se cancela](cancela). :: \frac ab=\tan\frac{x+y}2
 1: Para la resta, elevamos al cuadrado las dos ecuaciones. Cada una es un [cuadrado de una suma](suma2). :: a^2=\sen^2x+\sen^2y+2\sen x\sen y :: b^2=\cos^2x+\cos^2y+2\cos x\cos y
 1: Las sumamos. Los cuadrados de $x$ [suman uno](pitag) y los de $y$ también. :: a^2+b^2=2+2(\cos x\cos y+\sen x\sen y)

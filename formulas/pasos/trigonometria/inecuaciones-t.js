@@ -6,8 +6,8 @@ import {fin, CAJA, M, base, pt, giro, alto, ancho, pend, zona} from './circulo.j
 export const texto = String.raw`
 d: 0 :: Buscamos todos los ángulos cuyo seno pasa de un número $N$:
 =: \alpha=0.6; N=Math.sin(0.6); n=1; x=2*pi+1.4
-1: El seno es [la altura](senoplano) del punto en la circunferencia de radio $1$. Trazamos la recta de altura $N$. Queremos los puntos que están encima de ella.
-1: Primero vemos dónde empieza y dónde termina ese arco. Son los puntos con seno igual a $N$. El primero está en $\alpha$. :: \alpha=\arcsen N
+1: El seno es [la altura](senoplano) del punto en la circunferencia de radio $1$. Trazamos la recta de altura $N$. La solución son los puntos que están encima de ella.
+1: Ese arco empieza y termina donde el seno es igual a $N$. El primer extremo está en $\alpha$. :: \alpha=\arcsen N
 1: El otro está al frente, a la misma altura. Es [el suplemento](suplem). :: \sen(\pi-\alpha)=\sen\alpha=N
 1: Recorremos el arco de arriba, girando desde $\alpha$ hasta $\pi-\alpha$. En todo ese camino la altura es mayor que $N$. :: \alpha<x-2n\pi<\pi-\alpha
 1: Si damos [vueltas completas](vueltas) pasamos otra vez por los mismos puntos. Sumamos $2n\pi$ a los dos extremos. :: 2n\pi+\alpha<x<2n\pi+\pi-\alpha
@@ -15,17 +15,17 @@ d: 0 :: Buscamos todos los ángulos cuyo seno pasa de un número $N$:
 
 d: 1 :: Ahora queremos los que quedan por debajo:
 =: \alpha=0.6; N=Math.sin(0.6); n=1; x=2*pi-1
-1: Trazamos la recta de [altura](senoplano) $N$. Queremos los puntos que están debajo de ella.
+1: Trazamos la recta de [altura](senoplano) $N$. Ahora la solución son los puntos que están debajo.
 1: Los extremos son los mismos de antes: $\alpha$, el [arcoseno](arcos) de $N$, y su suplemento $\pi-\alpha$.
 1: El arco de abajo hay que leerlo de menor a mayor. Terminamos en $\alpha$. Para empezar, llegamos al punto de la izquierda girando hacia atrás.
 1: Ese punto está en $\pi-\alpha$. Le quitamos [una vuelta](vueltas) y su ángulo queda antes que $\alpha$. :: \pi-\alpha-2\pi=-\pi-\alpha
 1: El arco va desde ahí hasta $\alpha$. :: -\pi-\alpha<x-2n\pi<\alpha
 1: Sumamos $2n\pi$ a los dos extremos. A la izquierda juntamos los $\pi$. :: 2n\pi-\pi-\alpha=(2n-1)\pi-\alpha
-1: Queda la solución. :: (2n-1)\pi-\alpha<x<2n\pi+\alpha
+1: Los extremos quedan así. :: (2n-1)\pi-\alpha<x<2n\pi+\alpha
 
 d: 2 :: Con el coseno miramos hacia los lados, no hacia arriba:
 =: \alpha=0.9; N=Math.cos(0.9); n=1; x=2*pi+0.3
-1: El coseno es [el avance](cosenoplano) del punto. Trazamos la recta vertical que avanza $N$. Queremos los puntos que están a su derecha.
+1: El coseno es [el avance](cosenoplano) del punto. Trazamos la recta vertical que avanza $N$. La solución son los puntos que están a su derecha.
 1: Los extremos son los puntos con coseno igual a $N$. Uno está arriba, en $\alpha$. :: \alpha=\arccos N
 1: El otro está debajo. Es el [ángulo contrario](negativos), con el mismo coseno. :: \cos(-\alpha)=\cos\alpha=N
 1: Recorremos el arco de la derecha, de abajo hacia arriba. Pasa por $0$. :: -\alpha<x-2n\pi<\alpha
@@ -33,12 +33,12 @@ d: 2 :: Con el coseno miramos hacia los lados, no hacia arriba:
 
 d: 3 :: Los puntos de la izquierda son los que faltan:
 =: \alpha=0.9; N=Math.cos(0.9); n=1; x=3*pi
-1: Trazamos la recta que [avanza](cosenoplano) $N$. Ahora queremos los puntos que están a su izquierda.
+1: Trazamos la recta que [avanza](cosenoplano) $N$. La solución son los puntos que están a su izquierda.
 1: Empezamos en el punto de arriba, $\alpha$. Es el [arcocoseno](arcos) de $N$. Desde ahí giramos hacia la izquierda.
 1: Llegamos al punto de abajo. Su ángulo es $-\alpha$, pero ya casi dimos la vuelta. Le sumamos $2\pi$ para que quede después de $\alpha$. :: \alpha<x-2n\pi<2\pi-\alpha
 1: Sumamos las [vueltas completas](vueltas) a los dos extremos. :: 2n\pi+\alpha<x<2n\pi+2\pi-\alpha
 1: A la derecha sale $2\pi$ como [factor común](factor). :: 2n\pi+2\pi=2(n+1)\pi
-1: Queda la solución. :: 2n\pi+\alpha<x<2(n+1)\pi-\alpha
+1: Los extremos quedan así. :: 2n\pi+\alpha<x<2(n+1)\pi-\alpha
 
 d: 4 :: La tangente crece sin parar hasta que la recta se pone vertical:
 =: \alpha=0.6; N=Math.tan(0.6); n=1; x=pi+1.2
@@ -64,14 +64,14 @@ d: 6 :: La cotangente hace lo contrario: mientras más giramos, menos vale:
 d: 7 :: Con el valor absoluto hay dos arcos iguales, uno a cada lado:
 =: \alpha=0.6; N=Math.sin(0.6); n=1; x=pi+0.2
 1: Que el [valor absoluto](absoluto) sea menor que $N$ quiere decir que la altura está entre $-N$ y $N$. :: -N<\sen x<N
-1: Trazamos esas dos rectas. Queremos los puntos que quedan en medio.
+1: Trazamos esas dos rectas. La solución son los puntos que quedan en medio.
 1: A la derecha, el arco va de $-\alpha$ hasta $\alpha$. Aquí $\alpha$ es el [arcoseno](arcos) de $N$.
 1: A la izquierda hay otro arco igual. Está [media vuelta](mediavuelta) después. :: \pi-\alpha<x<\pi+\alpha
 1: Los dos se repiten cada media vuelta. Se escriben juntos con $n\pi$. :: n\pi-\alpha<x<n\pi+\alpha
 
 d: 8 :: Para comparar dos razones, vemos dónde son iguales y qué pasa a cada lado:
 =: n=1; x=2*pi+2
-1: Pasamos el coseno al otro lado. Ahora solo hay que ver cuándo es positivo. :: \sen x-\cos x>0
+1: Es más fácil ver cuándo algo es positivo que comparar dos cosas que cambian. Pasamos el coseno al otro lado. :: \sen x-\cos x>0
 1: Juntamos los dos en un solo seno con el [ángulo auxiliar](auxiliar). La hipotenusa es $\sqrt2$ y el ángulo, $45^\circ$. :: \sen x-\cos x=\sqrt2\sen\left(x-\frac\pi4\right)
 1: $\sqrt2$ es positivo. Basta que ese seno sea positivo. :: \sen\left(x-\frac\pi4\right)>0
 1: Un seno es positivo en [la mitad de arriba](signoscuad), entre $0$ y $\pi$. :: 0<x-\frac\pi4-2n\pi<\pi
@@ -80,8 +80,8 @@ d: 8 :: Para comparar dos razones, vemos dónde son iguales y qué pasa a cada l
 
 d: 9 :: Con dos números delante también se reduce a un solo seno:
 =: a=1; b=Math.sqrt(3); c=1; \phi=pi/3; \alpha=pi/6; n=0; x=pi/6
-1: A la izquierda hay un seno y un coseno del mismo ángulo. Los juntamos con el [ángulo auxiliar](auxiliar). :: a\sen x+b\cos x=\sqrt{a^2+b^2}\,\sen(x+\phi)
-1: Lo ponemos en la inecuación. :: \sqrt{a^2+b^2}\,\sen(x+\phi)>c
+1: Las inecuaciones que sabemos resolver tienen una sola razón. Juntamos el seno y el coseno con el [ángulo auxiliar](auxiliar). :: a\sen x+b\cos x=\sqrt{a^2+b^2}\,\sen(x+\phi)
+1: [Reemplazamos](reemplaza) la suma. :: \sqrt{a^2+b^2}\,\sen(x+\phi)>c
 1: Dividimos entre la raíz. Es positiva, así que la desigualdad no se voltea. :: \sen(x+\phi)>\frac c{\sqrt{a^2+b^2}}
 1: Es la inecuación [seno mayor que un número](inesen). El ángulo de adentro es $x+\phi$ y $\alpha$ es el arcoseno de la fracción. :: 2n\pi+\alpha<x+\phi<(2n+1)\pi-\alpha
 1: Quitamos $\phi$ en los tres sitios y queda $x$ sola. :: 2n\pi+\alpha-\phi<x<(2n+1)\pi-\alpha-\phi

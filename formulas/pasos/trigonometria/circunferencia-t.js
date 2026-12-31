@@ -5,46 +5,44 @@ export const texto = String.raw`
 d: 0 :: La circunferencia trigonométrica tiene su centro en el origen y su radio mide $1$. Todos sus puntos cumplen:
 =: x=0.6; y=0.8
 v: x, y :: las coordenadas de un punto
-1: Dibujamos la circunferencia y marcamos un punto $P(x,\ y)$ en cualquier parte de ella.
-1: Todos los puntos de una circunferencia están a la misma distancia del centro. Aquí esa distancia es $1$.
+1: Marcamos un punto $P(x,\ y)$ en cualquier parte de la circunferencia. Lo que se cumpla para él se cumple para todos.
+1: Una circunferencia está formada por los puntos que están a la misma distancia del centro. Aquí esa distancia es $1$.
 1: La distancia del origen a un punto [se halla con sus coordenadas](radiovector). :: \sqrt{\cb x^2+\ca y^2}=1
-1: Elevamos al cuadrado [cada lado](lados). La raíz se va. :: \cb x^2+\ca y^2=1^2
-1: Como $1^2=1$, queda la ecuación. :: \cb x^2+\ca y^2=1
+1: Elevamos al cuadrado [cada lado](lados) para quitar la raíz. :: \cb x^2+\ca y^2=1^2=1
 1: Movemos $P$ por la circunferencia. Sus coordenadas cambian, pero la suma de sus cuadrados siempre es $1$.
-1: También vale al revés. Si un punto cumple la ecuación, su distancia al origen es $\sqrt1=1$, así que está en la circunferencia.
+1: También vale al revés. Si un punto cumple la ecuación, su distancia al origen es $\sqrt1=1$ y está en la circunferencia.
 
 d: 1 :: Si caminamos un arco $\theta$ desde el punto $(1,\ 0)$, llegamos a un punto $P$. Sus coordenadas son el coseno y el seno:
 =: x=0.6; y=0.8; \theta=Math.atan2(.8,.6)
 1: Empezamos en $A(1,\ 0)$ y avanzamos por la circunferencia en contra de las agujas del reloj. Donde paramos está $P$.
-1: El [arco es el ángulo por el radio](larco), y aquí el radio es $1$. Por eso el arco y el ángulo en radianes son el mismo número. :: \ct\theta\cdot1=\ct\theta
+1: El [arco es el ángulo por el radio](larco). Como el radio es $1$, el arco y el ángulo en radianes son el mismo número. :: \ct\theta\cdot1=\ct\theta
 1: Bajamos una línea vertical desde $P$. Su avance es $x$ y su altura es $y$.
-1: [El coseno](cosenoplano) es el avance entre el radio. Dividir entre $1$ no cambia nada. :: \cos\ct\theta=\frac{\cb x}1=\cb x
-1: [El seno](senoplano) es la altura entre el radio. :: \sen\ct\theta=\frac{\ca y}1=\ca y
-1: Escribimos las coordenadas: primero el avance y después la altura. :: P=(\cos\ct\theta,\ \sen\ct\theta)
-1: Sirve en toda la circunferencia. Al mover $P$, sus coordenadas dan el coseno y el seno con su signo.
+1: [El coseno](cosenoplano) es el avance entre el radio, que es $1$. :: \cos\ct\theta=\frac{\cb x}1=\cb x
+1: [El seno](senoplano) es la altura entre ese mismo radio. :: \sen\ct\theta=\frac{\ca y}1=\ca y
+1: Las coordenadas de $P$ son entonces el coseno y el seno, con su signo, en toda la circunferencia. :: P=(\cos\ct\theta,\ \sen\ct\theta)
 
 d: 2 :: El seno y el coseno nunca salen del intervalo de $-1$ a $1$:
 =: \theta=2.2; x=Math.cos(2.2); y=Math.sin(2.2)
-1: Marcamos $P$ en la circunferencia. [Su avance es el coseno y su altura es el seno](extremo). :: \cb x=\cos\ct\theta\qquad\ca y=\sen\ct\theta
-1: Como está en la circunferencia, cumple [su ecuación](ecuacirc). :: \cb x^2+\ca y^2=1
+1: El coseno es [el avance de un punto](extremo) $P$ de la circunferencia y el seno es su altura. Vemos hasta dónde pueden llegar. :: \cb x=\cos\ct\theta\qquad\ca y=\sen\ct\theta
+1: $P$ cumple [la ecuación de la circunferencia](ecuacirc). :: \cb x^2+\ca y^2=1
 1: Un cuadrado nunca es negativo. Si $y^2$ es $0$ o más, entonces $x^2$ no puede pasar de $1$. :: \cb x^2\le1
-1: Si el cuadrado de un número no pasa de $1$, el número está entre $-1$ y $1$. Por ejemplo, $1{,}5$ no sirve: su cuadrado es $2{,}25$. :: -1\le\cos\ct\theta\le1
-1: Con la altura pasa lo mismo. :: \ca y^2\le1\qquad-1\le\sen\ct\theta\le1
+1: Un número cuyo cuadrado no pasa de $1$ está entre $-1$ y $1$. Por ejemplo, $1{,}5$ no sirve: su cuadrado es $2{,}25$. :: -1\le\cos\ct\theta\le1
+1: Con la altura vale lo mismo, porque $x^2$ tampoco es negativo. :: \ca y^2\le1\qquad-1\le\sen\ct\theta\le1
 1: El seno llega a $1$ en el punto más alto y a $-1$ en el más bajo. :: \sen90^\circ=1\qquad\sen270^\circ=-1
 1: El coseno llega a $1$ a la derecha y a $-1$ a la izquierda. :: \cos0^\circ=1\qquad\cos180^\circ=-1
-1: Con esto sabemos que $\sen\theta=1{,}2$ no tiene solución. Ningún punto de la circunferencia está a esa altura.
+1: Por eso $\sen\theta=1{,}2$ no tiene solución. Ningún punto de la circunferencia está a esa altura.
 
 d: 9 :: En la circunferencia de radio $1$, las otras cuatro razones también se ven como segmentos. Con $\theta$ agudo:
 f: Líneas trigonométricas :: \tan\theta=AT\qquad\sec\theta=OT\qquad\cot\theta=BQ\qquad\csc\theta=OQ
 =: \theta=pi/4.5; AT=Math.tan(pi/4.5); OT=1/Math.cos(pi/4.5); BQ=1/Math.tan(pi/4.5); OQ=1/Math.sin(pi/4.5)
 1: Dibujamos el ángulo $\theta$ y su punto $P$. El centro es $O$ y el radio $OA$ mide $1$.
-1: En $A$ trazamos una recta vertical, que toca a la circunferencia solo en ese punto. Prolongamos $OP$ hasta cortarla en $T$.
-1: En el triángulo rectángulo $OAT$, el opuesto a $\theta$ es $AT$ y el adyacente es $OA=1$. Usamos [la tangente](tangente). :: \tan\ct\theta=\frac{\ca{AT}}1=\ca{AT}
-1: La hipotenusa es $OT$. Usamos [el coseno](coseno) y lo volteamos, porque la secante es su inverso. :: \cos\ct\theta=\frac1{\cc{OT}}\qquad\sec\ct\theta=\cc{OT}
-1: Ahora trazamos una recta horizontal en $B$, el punto más alto. Corta a la prolongación de $OP$ en $Q$.
+1: Cada razón es una división. Para verla como un segmento, el lado de abajo debe medir $1$. Trazamos una vertical en $A$ y prolongamos $OP$ hasta cortarla en $T$.
+1: En el triángulo rectángulo $OAT$, el adyacente a $\theta$ es el radio $OA=1$. Su opuesto es [la tangente](tangente). :: \tan\ct\theta=\frac{\ca{AT}}1=\ca{AT}
+1: Su hipotenusa es $OT$. Escribimos [el coseno](coseno) y lo volteamos, porque la secante es su inverso. :: \cos\ct\theta=\frac1{\cc{OT}}\qquad\sec\ct\theta=\cc{OT}
+1: Para las otras dos, el que debe medir $1$ es el lado opuesto. Trazamos una horizontal en $B$, el punto más alto, que corta a la prolongación de $OP$ en $Q$.
 1: En el triángulo $OBQ$, el ángulo en $Q$ también es $\theta$, por ser [ángulos entre paralelas](paralelas).
 1: Su opuesto es $OB=1$ y su adyacente es $BQ$. La cotangente es el adyacente entre el opuesto. :: \cot\ct\theta=\frac{\cb{BQ}}1=\cb{BQ}
-1: La hipotenusa es $OQ$. Usamos [el seno](seno) y lo volteamos, porque la cosecante es su inverso. :: \sen\ct\theta=\frac1{\cc{OQ}}\qquad\csc\ct\theta=\cc{OQ}
+1: La hipotenusa es $OQ$. Escribimos [el seno](seno) y lo volteamos, porque la cosecante es su inverso. :: \sen\ct\theta=\frac1{\cc{OQ}}\qquad\csc\ct\theta=\cc{OQ}
 1: Si $\theta$ no es agudo, prolongamos la recta $OP$ hacia el lado que haga falta. La altura de $T$ da la tangente con su signo.
 
 d: 3 :: La secante y la cosecante nunca caen entre $-1$ y $1$. Donde existen, cumplen:
@@ -53,13 +51,13 @@ d: 3 :: La secante y la cosecante nunca caen entre $-1$ y $1$. Donde existen, cu
 1: La secante es el inverso del coseno. Si quitamos los signos, sigue siendo su inverso. :: |\sec\ct\theta|=\frac1{|\cos\ct\theta|}
 1: [El coseno](acota) está entre $-1$ y $1$. Sin signo, no pasa de $1$. :: |\cos\ct\theta|\le1
 1: Al dividir $1$ entre un número positivo que no pasa de $1$, sale $1$ o más. Por ejemplo, entre $\frac12$ sale $2$. :: \frac1{\,\frac12\,}=2
-1: Eso pasa con la secante. :: |\sec\ct\theta|\ge1
-1: También se ve en el dibujo. La secante es el segmento $OT$, y $T$ nunca queda dentro de la circunferencia.
-1: Con el seno y la cosecante es igual. :: |\csc\ct\theta|=\frac1{|\sen\ct\theta|}\ge1
+1: Por eso la secante, sin su signo, es $1$ o más. :: |\sec\ct\theta|\ge1
+1: En el dibujo, la secante es el segmento $OT$, y $T$ nunca queda dentro de la circunferencia.
+1: La cosecante es el inverso del seno, que tiene los mismos límites. :: |\csc\ct\theta|=\frac1{|\sen\ct\theta|}\ge1
 1: Si el coseno es $0$, la secante no existe, porque no se puede dividir entre $0$. Pasa en $90^\circ$ y en $270^\circ$.
 
 d: 4 :: La tangente y la cotangente pueden valer cualquier número real:
-1: Trazamos la recta vertical en $A(1,\ 0)$ y prolongamos $OP$ hasta cortarla en $T$. La altura de $T$ es la tangente, porque su avance es $1$.
+1: La vertical en $A(1,\ 0)$ corta a la prolongación de $OP$ en $T$. La altura de $T$ es la tangente, porque su avance es $1$. Basta con ver qué alturas alcanza $T$.
 1: Si $\theta=0^\circ$, $T$ está en $A$ y su altura es $0$. :: \tan0^\circ=0
 1: Cuando $\theta$ se acerca a $90^\circ$, el lado se va parando y $T$ sube sin límite. En $89^\circ$ ya pasa de $57$. :: \tan89^\circ>57
 1: Cuando $\theta$ se acerca a $-90^\circ$, $T$ baja sin límite. :: \tan(-89^\circ)<-57
@@ -69,17 +67,16 @@ d: 4 :: La tangente y la cotangente pueden valer cualquier número real:
 
 d: 5 :: En un arco entre $0$ y $\frac\pi2$, medido en radianes, el seno es menor que el arco y el arco es menor que la tangente:
 =: \theta=pi/3.75
-1: Marcamos $A(1,\ 0)$, el extremo $P$ del arco y el punto $T$, donde la línea $OP$ corta a la vertical de $A$. Vamos a comparar tres áreas.
+1: Estas tres longitudes son difíciles de comparar, pero cada una da un área. Marcamos $A(1,\ 0)$, el extremo $P$ del arco y el punto $T$, donde la línea $OP$ corta a la vertical de $A$.
 1: El triángulo $OAP$ tiene base $1$. Su altura es la de $P$, o sea el seno. Usamos [el área del triángulo](areatri). :: \frac{1\cdot\sen\ct\theta}2=\frac{\sen\ct\theta}2
 1: El [sector](sector) $OAP$ contiene a ese triángulo. Su radio es $1$. :: \frac{\ct\theta\cdot1^2}2=\frac{\ct\theta}2
 1: El triángulo $OAT$ contiene al sector. Su base es $1$ y su altura es la tangente. :: \frac{1\cdot\tan\ct\theta}2=\frac{\tan\ct\theta}2
 1: Cada figura está dentro de la siguiente. Ordenamos las áreas de menor a mayor. :: \frac{\sen\ct\theta}2<\frac{\ct\theta}2<\frac{\tan\ct\theta}2
-1: Multiplicamos todo por $2$. Es un número positivo, así que el orden no cambia. :: \sen\ct\theta<\ct\theta<\tan\ct\theta
-1: Si el arco se achica, las tres figuras se parecen cada vez más.
+1: Multiplicamos todo por $2$. Como es positivo, el orden no cambia. :: \sen\ct\theta<\ct\theta<\tan\ct\theta
 
 d: 8 :: La cuerda que une $A(1,\ 0)$ con el extremo $P$ de un arco $\theta$ mide:
 =: \theta=1.9; AP=2*Math.sin(.95); MP=Math.sin(.95)
-1: Dibujamos el arco $\theta$ y unimos sus extremos con una línea recta. Esa es la cuerda $AP$.
+1: La cuerda $AP$ es el segmento que une los extremos del arco. Para hallarla necesitamos un triángulo rectángulo.
 1: Unimos el centro $O$ con $A$ y con $P$. Los dos lados son radios y miden $1$: el triángulo es [isósceles](isosceles).
 1: Trazamos [su altura](alturaiso) desde $O$. Parte en dos mitades iguales el ángulo $\theta$ y la cuerda.
 1: En el triángulo rectángulo $OMP$, el ángulo es $\frac\theta2$, la hipotenusa mide $1$ y el opuesto es $MP$. Usamos [el seno](seno). :: \sen\frac{\ct\theta}2=\frac{\ca{MP}}1=\ca{MP}
@@ -88,25 +85,25 @@ d: 8 :: La cuerda que une $A(1,\ 0)$ con el extremo $P$ de un arco $\theta$ mide
 
 d: 6 :: Cuando $\theta$ se acerca a $0$, el seno y el arco se parecen tanto que su división se acerca a $1$. Va en radianes:
 =: \theta=0.5
-1: El seno es la altura de $P$ y $\theta$ es el largo del arco. Al achicar el arco, los dos son casi iguales.
-1: Partimos de la comparación de [arcos pequeños](arcosp). :: \sen\ct\theta<\ct\theta<\tan\ct\theta
-1: Dividimos todo entre $\sen\theta$, que aquí es positivo. :: \frac{\sen\ct\theta}{\sen\ct\theta}<\frac{\ct\theta}{\sen\ct\theta}<\frac{\tan\ct\theta}{\sen\ct\theta}
+1: El seno es la altura de $P$ y $\theta$ es el largo del arco. Al achicar el arco son casi iguales. Para probarlo encerramos su división entre dos valores que van a $1$.
+1: La comparación de [arcos pequeños](arcosp) los pone en orden. :: \sen\ct\theta<\ct\theta<\tan\ct\theta
+1: Para que aparezca la división, dividimos todo entre $\sen\theta$, que aquí es positivo. :: \frac{\sen\ct\theta}{\sen\ct\theta}<\frac{\ct\theta}{\sen\ct\theta}<\frac{\tan\ct\theta}{\sen\ct\theta}
 1: La primera fracción es $1$. En la última, la tangente es seno entre coseno, y [el seno se cancela](cancela). :: 1<\frac{\ct\theta}{\sen\ct\theta}<\frac1{\cos\ct\theta}
-1: Volteamos las tres. Entre números positivos, al voltear se invierte el orden: $2<4$, pero $\frac12>\frac14$. :: \cos\ct\theta<\frac{\sen\ct\theta}{\ct\theta}<1
+1: Queremos el seno arriba, así que volteamos las tres. Entre números positivos, al voltear se invierte el orden: $2<4$, pero $\frac12>\frac14$. :: \cos\ct\theta<\frac{\sen\ct\theta}{\ct\theta}<1
 1: Cuando $\theta$ se acerca a $0$, $P$ se acerca a $A(1,\ 0)$. [Su avance, que es el coseno](extremo), se acerca a $1$. :: \lim_{\ct\theta\to0}\cos\ct\theta=1
 1: La división está atrapada entre el coseno y $1$. Como los dos van a $1$, ella también. :: \lim_{\ct\theta\to0}\frac{\sen\ct\theta}{\ct\theta}=1
-1: Si $\theta$ es negativo no cambia nada, porque [los dos signos](negativos) se van al dividir. :: \frac{\sen(-\ct\theta)}{-\ct\theta}=\frac{-\sen\ct\theta}{-\ct\theta}=\frac{\sen\ct\theta}{\ct\theta}
+1: Si $\theta$ es negativo no cambia nada, porque [los dos signos](negativos) se cancelan al dividir. :: \frac{\sen(-\ct\theta)}{-\ct\theta}=\frac{-\sen\ct\theta}{-\ct\theta}=\frac{\sen\ct\theta}{\ct\theta}
 
 d: 7 :: Cuando $\theta$ se acerca a $0$, esta división se acerca a un medio. El ángulo va en radianes:
 =: \theta=0.9; AP=2*Math.sin(.45)
-1: Dibujamos un arco $\theta$ y [su cuerda](cuerda) $AP$. Vamos a hallar el cuadrado de la cuerda de dos maneras.
-1: Primera manera. Bajamos la altura de $P$ y se forma un triángulo rectángulo. Un cateto mide $\sen\theta$ y el otro $1-\cos\theta$. Usamos [Pitágoras](pitagoras). :: AP^2=(1-\cos\ct\theta)^2+\sen^2\ct\theta
+1: En esta división hay un $1-\cos\theta$. Lo cambiamos por un seno usando [la cuerda](cuerda) $AP$ de un arco $\theta$: su cuadrado se puede hallar de dos maneras.
+1: En la primera, bajamos la altura de $P$. Se forma un triángulo rectángulo con catetos $\sen\theta$ y $1-\cos\theta$. Usamos [Pitágoras](pitagoras). :: AP^2=(1-\cos\ct\theta)^2+\sen^2\ct\theta
 1: Desarrollamos el [cuadrado de la resta](resta2). :: AP^2=1-2\cos\ct\theta+\cos^2\ct\theta+\sen^2\ct\theta
 1: El coseno y el seno son las coordenadas de $P$. [La suma de sus cuadrados](ecuacirc) es $1$. :: AP^2=1-2\cos\ct\theta+1=2-2\cos\ct\theta
 1: Sacamos el $2$ como [factor común](factor). :: AP^2=2\,(1-\cos\ct\theta)
-1: Segunda manera. Usamos la fórmula de la cuerda y [la elevamos al cuadrado](potencia). :: AP^2=\left(2\sen\frac{\ct\theta}2\right)^2=4\sen^2\frac{\ct\theta}2
+1: En la segunda, usamos la fórmula de la cuerda y [la elevamos al cuadrado](potencia). :: AP^2=\left(2\sen\frac{\ct\theta}2\right)^2=4\sen^2\frac{\ct\theta}2
 1: Las dos maneras [dan lo mismo](iguales). Dividimos cada lado entre $2$. :: 1-\cos\ct\theta=2\sen^2\frac{\ct\theta}2
-1: Ahora dividimos entre $\theta^2$. Como $\theta$ es dos veces su mitad, $\theta^2$ es $4$ veces el cuadrado de su mitad. :: \frac{1-\cos\ct\theta}{\ct\theta^2}=\frac{2\sen^2\frac{\ct\theta}2}{4\left(\frac{\ct\theta}2\right)^2}
+1: Dividimos entre $\theta^2$. Lo escribimos con la mitad de $\theta$, para que abajo quede el mismo arco que tiene el seno de arriba. :: \frac{1-\cos\ct\theta}{\ct\theta^2}=\frac{2\sen^2\frac{\ct\theta}2}{4\left(\frac{\ct\theta}2\right)^2}
 1: Simplificamos $\frac24=\frac12$ y juntamos los cuadrados. :: \frac{1-\cos\ct\theta}{\ct\theta^2}=\frac12\left(\frac{\sen\frac{\ct\theta}2}{\frac{\ct\theta}2}\right)^2
 1: Adentro hay un seno entre su propio arco. Cuando $\theta$ se acerca a $0$, [esa división](limseno) se acerca a $1$. :: \lim_{\ct\theta\to0}\frac{1-\cos\ct\theta}{\ct\theta^2}=\frac12\cdot1^2=\frac12
 `;
@@ -131,13 +128,13 @@ const recta = (t, o = {}) => {
 const areas = (t, n, l = '') => { const T = Math.tan(t * D); return une({P: pol(1, t), T: [1, T]}, 'arc O 1 0 90 !; ', n === 3 ? 'fill O A T #b; ' : '', n >= 2 ? `sec O 1 0 ${t} #c; ` : '', n >= 1 ? 'fill O A P #a; seg A P #a; ' : '', 'seg O A; seg O T; seg A T; dot A P T; pts O:O:sw A:A:s P:P:nw T:T:e; ', ang(t), l); };
 const cuerda = (t, n = 3, l = '') => { const P = pol(1, t), M = [(1 + P[0]) / 2, P[1] / 2]; return une({P, M}, CIR, n > 1 ? 'pts O:O:sw; fill O A P; seg O A #c; seg O P #c; ' : '', `arc O 1 0 ${Math.max(Z, t)} #t; seg A P #a; `, n > 2 ? 'seg O M ~; right O M P; dot M; ' : '', 'dot A P; ', `txt 1.12,-.13 "A"; ${nom(t, 'P')}`, l); };
 export const figs = [
-  viva([1, 2, 3, 3, 3, 4, 5], (e, u) => {
+  viva([1, 2, 3, 3, 4, 5], (e, u) => {
     const v = tr(u);
     if (e === 1) return une({P: pol(1, 52)}, v < 1 ? `arc O 1 0 ${Math.max(Z, 359.9 * v)}; ` : CIR, 'dot O; ', v === 1 && `dot P; txt ${pol(1.28, 52)} "P(x, y)"; `);
     if (e === 2) return punto(52 + 360 * v, '1'); if (e === 3) return punto(52, 'xy1'); if (e === 4) return punto(52 + 360 * v, 'xy');
     if (e === 5) return punto(52, '1'); return punto(53.13, 'xy1', {x: '3/5', y: '4/5'});
   }, CAJA),
-  viva([1, 2, 3, 4, 5, 6, 7], (e, u) => {
+  viva([1, 2, 3, 4, 5, 7], (e, u) => {
     const v = tr(u), t = 52, arco = a => `arc O 1 0 ${a} #t; `;
     if (e === 1) return une({P: pol(1, t * v)}, CIR, arco(Math.max(Z, t * v)), `dot A P; txt 1.12,-.13 "A"; `, v === 1 && nom(t, 'P'));
     if (e === 2) return une({P: pol(1, t)}, CIR, arco(t), `seg O A; seg O P; txt .5,0 "1" s; dot A P; txt 1.12,-.13 "A"; `, nom(t, 'P'), ang(t), `txt ${pol(1.13, 24)} "θ" #t; `);
@@ -168,7 +165,7 @@ export const figs = [
     if (e === 7) return recta(28 + 118 * v, {h: 1});
     return une({P: pol(1, 89)}, CIR, 'seg 1,-1.55 1,1.55 !; seg O .03,1.5 #c; dot P A; txt -.24,1.14 "89°"; ');
   }, ALTA),
-  viva([1, 2, 3, 4, 5, 5, 6], (e, u) => {
+  viva([1, 2, 3, 4, 5, 5], (e, u) => {
     const v = tr(u), t = 48;
     if (e === 1) return areas(Math.max(8, t * v), 0); if (e === 2) return areas(t, 1, `seg P ${Math.cos(t * D)},0 ~ #a; txt ${Math.cos(t * D) + .02},.3 "sen θ" e #a; `); if (e === 3) return areas(t, 2, `txt ${pol(1.1, 24)} "θ" #t; `); if (e === 4) return areas(t, 3, 'txt 1.02,.45 "tan θ" e #b; ');
     if (e === 5) return areas(t, Math.min(3, 1 + Math.floor(v * 3))); if (e === 6) return areas(t - 34 * v, 3); return areas(30, 3);

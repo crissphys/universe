@@ -7,12 +7,12 @@ export const texto = String.raw`
 d: 1 :: El coseno de una resta y el de una suma salen de medir una misma cuerda de dos maneras. Con suma arriba, el signo de la derecha es menos:
 =: \alpha=1.9; \beta=0.5; a_=0; PQ=2*Math.sin(0.7)
 1: En la circunferencia de radio $1$ marcamos $P$ con el ángulo $\alpha$ y $Q$ con el ángulo $\beta$. [Sus coordenadas son el coseno y el seno](extremo). :: P=(\cos\ca\alpha,\ \sen\ca\alpha)\qquad Q=(\cos\cb\beta,\ \sen\cb\beta)
-1: Unimos $P$ y $Q$. Hallaremos el cuadrado de esa cuerda de dos maneras.
-1: Primera manera. Restamos los avances y las alturas. Son los catetos de un triángulo y usamos [Pitágoras](pitagoras). :: PQ^2=(\cos\ca\alpha-\cos\cb\beta)^2+(\sen\ca\alpha-\sen\cb\beta)^2
-1: Desarrollamos cada [cuadrado de una resta](resta2). :: (\cos\ca\alpha-\cos\cb\beta)^2=\cos^2\ca\alpha-2\cos\ca\alpha\cos\cb\beta+\cos^2\cb\beta\qquad(\sen\ca\alpha-\sen\cb\beta)^2=\sen^2\ca\alpha-2\sen\ca\alpha\sen\cb\beta+\sen^2\cb\beta
+1: Unimos $P$ y $Q$. El ángulo entre ellos es $\alpha-\beta$, así que esa cuerda depende de lo que buscamos. Hallaremos su cuadrado de dos maneras.
+1: La primera usa las coordenadas. Las diferencias de avance y de altura son los catetos de un triángulo, y ahí vale [Pitágoras](pitagoras). :: PQ^2=(\cos\ca\alpha-\cos\cb\beta)^2+(\sen\ca\alpha-\sen\cb\beta)^2
+1: Desarrollamos los dos [cuadrados de una resta](resta2). El de los senos tiene la misma forma. :: (\cos\ca\alpha-\cos\cb\beta)^2=\cos^2\ca\alpha-2\cos\ca\alpha\cos\cb\beta+\cos^2\cb\beta
 1: Al sumarlos, los cuadrados de $\alpha$ [dan uno](pitag) y los de $\beta$ también. :: PQ^2=2-2(\cos\ca\alpha\cos\cb\beta+\sen\ca\alpha\sen\cb\beta)
-1: Segunda manera. Giramos todo hasta que $Q$ llegue a $(1,\ 0)$. Al girar, la cuerda mide lo mismo. Ahora $P$ está en el ángulo $\alpha-\beta$.
-1: Usamos otra vez Pitágoras con las nuevas coordenadas. :: PQ^2=(\cos(\ca\alpha-\cb\beta)-1)^2+\sen^2(\ca\alpha-\cb\beta)
+1: La segunda hace aparecer $\alpha-\beta$. Giramos todo hasta que $Q$ llegue a $(1,\ 0)$. La cuerda mide lo mismo, y $P$ queda en el ángulo $\alpha-\beta$.
+1: Usamos Pitágoras con las nuevas coordenadas. :: PQ^2=(\cos(\ca\alpha-\cb\beta)-1)^2+\sen^2(\ca\alpha-\cb\beta)
 1: Desarrollamos el cuadrado. El seno y el coseno al cuadrado [suman uno](pitag). :: PQ^2=2-2\cos(\ca\alpha-\cb\beta)
 1: Las dos expresiones [valen lo mismo](iguales). Quitamos el $2$ y dividimos entre $-2$. :: \cos(\ca\alpha-\cb\beta)=\cos\ca\alpha\cos\cb\beta+\sen\ca\alpha\sen\cb\beta
 1: Para la suma ponemos $-\beta$ en lugar de $\beta$. [El coseno queda igual y el seno cambia de signo](negativos). :: \cos(\ca\alpha+\cb\beta)=\cos\ca\alpha\cos\cb\beta-\sen\ca\alpha\sen\cb\beta
@@ -20,22 +20,22 @@ d: 1 :: El coseno de una resta y el de una suma salen de medir una misma cuerda 
 d: 0 :: El seno de una suma se arma con dos alturas, una encima de la otra:
 =: \alpha=0.6; \beta=0.5; a_=0; OQ=Math.cos(0.5); PQ=Math.sin(0.5); QM=Math.sin(0.6)*Math.cos(0.5); QK=Math.cos(0.6)*Math.sin(0.5)
 1: Dibujamos el ángulo $\alpha$ y encima el ángulo $\beta$. En el último lado marcamos $P$ a distancia $1$ del vértice.
-1: Desde $P$ trazamos una perpendicular al lado de $\alpha$. En ese triángulo la hipotenusa mide $1$ y [los catetos](catetosc) son el coseno y el seno de $\beta$. :: OQ=\cos\cb\beta\qquad PQ=\sen\cb\beta
+1: Buscamos la altura de $P$, que es $\sen(\alpha+\beta)$. Para repartirla, trazamos desde $P$ una perpendicular al lado de $\alpha$. En ese triángulo la hipotenusa mide $1$ y [los catetos](catetosc) son el coseno y el seno de $\beta$. :: OQ=\cos\cb\beta\qquad PQ=\sen\cb\beta
 1: Desde $Q$ bajamos hasta la base. Este triángulo tiene hipotenusa $\cos\beta$. Su altura es la hipotenusa por el seno de $\alpha$. :: QM=\sen\ca\alpha\cos\cb\beta
 1: Encerramos todo en un rectángulo, con la esquina $K$ arriba a la derecha. Se forma otro triángulo, y su ángulo en $Q$ [también mide lo mismo](perpend) que $\alpha$.
 1: La hipotenusa de ese triángulo es $\sen\beta$. Su lado vertical es la hipotenusa por el coseno de $\alpha$. :: QK=\cos\ca\alpha\sen\cb\beta
-1: La altura de $P$ es el seno de todo el ángulo. Es igual a las dos alturas de la derecha juntas. :: \sen(\ca\alpha+\cb\beta)=\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta
-1: El dibujo sirve si $\alpha+\beta$ es agudo. Para cualquier ángulo cambiamos el seno por [el coseno del complemento](cofuncion). :: \sen(\ca\alpha+\cb\beta)=\cos((90^\circ-\ca\alpha)-\cb\beta)
-1: Usamos el [coseno de una resta](cosresta). Las razones del complemento vuelven a cambiar y sale la misma fórmula. :: \cos(90^\circ-\ca\alpha)\cos\cb\beta+\sen(90^\circ-\ca\alpha)\sen\cb\beta=\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta
+1: Las dos alturas de la derecha juntas son la altura de $P$. :: \sen(\ca\alpha+\cb\beta)=\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta
+1: El dibujo sirve si $\alpha+\beta$ es agudo. Para cualquier ángulo usamos una fórmula que ya vale siempre: la del coseno. Cambiamos el seno por [el coseno del complemento](cofuncion). :: \sen(\ca\alpha+\cb\beta)=\cos((90^\circ-\ca\alpha)-\cb\beta)
+1: Desarrollamos el [coseno de una resta](cosresta). Las razones del complemento vuelven a cambiar y sale la misma fórmula. :: \cos(90^\circ-\ca\alpha)\cos\cb\beta+\sen(90^\circ-\ca\alpha)\sen\cb\beta=\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta
 1: Para la resta ponemos $-\beta$. [Solo cambia el signo](negativos) de $\sen\beta$. :: \sen(\ca\alpha-\cb\beta)=\sen\ca\alpha\cos\cb\beta-\cos\ca\alpha\sen\cb\beta
 
 d: 2 :: La tangente de una suma se escribe solo con las dos tangentes:
 =: \alpha=0.6; \beta=0.5; a_=0
 1: La tangente es [el seno entre el coseno](cociente). :: \tan(\ca\alpha+\cb\beta)=\frac{\sen(\ca\alpha+\cb\beta)}{\cos(\ca\alpha+\cb\beta)}
 1: Ponemos el [seno](sensuma) y el [coseno](cosresta) de la suma. :: \tan(\ca\alpha+\cb\beta)=\frac{\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta}{\cos\ca\alpha\cos\cb\beta-\sen\ca\alpha\sen\cb\beta}
-1: Dividimos arriba y abajo entre $\cos\alpha\cos\beta$. La fracción no cambia. Arriba, en cada parte [se cancela un coseno](cancela). :: \frac{\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta}{\cos\ca\alpha\cos\cb\beta}=\tan\ca\alpha+\tan\cb\beta
+1: Queremos solo tangentes, y cada una necesita su coseno abajo. Por eso dividimos arriba y abajo entre $\cos\alpha\cos\beta$. Arriba, en cada parte [se cancela un coseno](cancela). :: \frac{\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta}{\cos\ca\alpha\cos\cb\beta}=\tan\ca\alpha+\tan\cb\beta
 1: Abajo, la primera parte da $1$ y la segunda es un producto de tangentes. :: \frac{\cos\ca\alpha\cos\cb\beta-\sen\ca\alpha\sen\cb\beta}{\cos\ca\alpha\cos\cb\beta}=1-\tan\ca\alpha\tan\cb\beta
-1: Juntamos las dos partes. :: \tan(\ca\alpha+\cb\beta)=\frac{\tan\ca\alpha+\tan\cb\beta}{1-\tan\ca\alpha\tan\cb\beta}
+1: La fracción completa queda así. :: \tan(\ca\alpha+\cb\beta)=\frac{\tan\ca\alpha+\tan\cb\beta}{1-\tan\ca\alpha\tan\cb\beta}
 1: En el dibujo es el mismo rectángulo del seno, agrandado hasta que su base mide $1$. La [tangente](tanplano) es la altura de $P$ entre su avance.
 1: Para la resta ponemos $-\beta$. [La tangente cambia de signo](negativos). :: \tan(\ca\alpha-\cb\beta)=\frac{\tan\ca\alpha-\tan\cb\beta}{1+\tan\ca\alpha\tan\cb\beta}
 
@@ -43,11 +43,11 @@ d: 9 :: La cotangente de una suma se escribe solo con las dos cotangentes:
 =: \alpha=0.6; \beta=0.5; a_=0
 1: La cotangente es [el coseno entre el seno](cociente). :: \cot(\ca\alpha+\cb\beta)=\frac{\cos(\ca\alpha+\cb\beta)}{\sen(\ca\alpha+\cb\beta)}
 1: Ponemos el [coseno](cosresta) y el [seno](sensuma) de la suma. :: \cot(\ca\alpha+\cb\beta)=\frac{\cos\ca\alpha\cos\cb\beta-\sen\ca\alpha\sen\cb\beta}{\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta}
-1: Dividimos arriba y abajo entre $\sen\alpha\sen\beta$. Arriba queda un producto de cotangentes menos $1$. :: \frac{\cos\ca\alpha\cos\cb\beta-\sen\ca\alpha\sen\cb\beta}{\sen\ca\alpha\sen\cb\beta}=\cot\ca\alpha\cot\cb\beta-1
+1: Cada cotangente necesita su seno abajo. Por eso dividimos arriba y abajo entre $\sen\alpha\sen\beta$. Arriba queda un producto de cotangentes menos $1$. :: \frac{\cos\ca\alpha\cos\cb\beta-\sen\ca\alpha\sen\cb\beta}{\sen\ca\alpha\sen\cb\beta}=\cot\ca\alpha\cot\cb\beta-1
 1: Abajo, en cada parte [se cancela un seno](cancela). :: \frac{\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta}{\sen\ca\alpha\sen\cb\beta}=\cot\cb\beta+\cot\ca\alpha
-1: Juntamos las dos partes. :: \cot(\ca\alpha+\cb\beta)=\frac{\cot\ca\alpha\cot\cb\beta-1}{\cot\cb\beta+\cot\ca\alpha}
-1: En el dibujo es el mismo rectángulo, agrandado hasta que el pedazo de arriba a la derecha mide $1$. La cotangente es el avance de $P$ entre su altura.
-1: Para la resta ponemos $-\beta$. Cambia el signo de $\cot\beta$. Multiplicamos arriba y abajo por $-1$. :: \cot(\ca\alpha-\cb\beta)=\frac{\cot\ca\alpha\cot\cb\beta+1}{\cot\cb\beta-\cot\ca\alpha}
+1: La fracción completa queda así. :: \cot(\ca\alpha+\cb\beta)=\frac{\cot\ca\alpha\cot\cb\beta-1}{\cot\cb\beta+\cot\ca\alpha}
+1: En el dibujo es el mismo rectángulo, agrandado hasta que el tramo de arriba a la derecha mide $1$. La cotangente es el avance de $P$ entre su altura.
+1: Para la resta ponemos $-\beta$ y cambia el signo de $\cot\beta$. Multiplicamos arriba y abajo por $-1$ para no empezar con un signo menos. :: \cot(\ca\alpha-\cb\beta)=\frac{\cot\ca\alpha\cot\cb\beta+1}{\cot\cb\beta-\cot\ca\alpha}
 
 d: 5 :: Una suma de tangentes se junta en una sola fracción:
 =: \alpha=0.6; \beta=0.5; a_=0
@@ -61,9 +61,9 @@ d: 3 :: El producto de estos dos senos es una resta de cuadrados:
 =: \alpha=0.9; \beta=0.4
 1: Desarrollamos el [seno de la suma y el de la resta](sensuma). :: \sen(\ca\alpha+\cb\beta)\sen(\ca\alpha-\cb\beta)=(\sen\ca\alpha\cos\cb\beta+\cos\ca\alpha\sen\cb\beta)(\sen\ca\alpha\cos\cb\beta-\cos\ca\alpha\sen\cb\beta)
 1: Es una suma por su resta. Queda una [diferencia de cuadrados](difcuad). :: \sen(\ca\alpha+\cb\beta)\sen(\ca\alpha-\cb\beta)=\sen^2\ca\alpha\cos^2\cb\beta-\cos^2\ca\alpha\sen^2\cb\beta
-1: Escribimos los cosenos [con senos](pitag). :: \cos^2\cb\beta=1-\sen^2\cb\beta\qquad\cos^2\ca\alpha=1-\sen^2\ca\alpha
-1: Los ponemos en su lugar. :: \sen(\ca\alpha+\cb\beta)\sen(\ca\alpha-\cb\beta)=\sen^2\ca\alpha\,(1-\sen^2\cb\beta)-(1-\sen^2\ca\alpha)\,\sen^2\cb\beta
-1: [Repartimos cada producto](reparte). El término con los dos ángulos aparece restando y sumando, y se va. :: \sen^2\ca\alpha-\cancel{\sen^2\ca\alpha\sen^2\cb\beta}-\sen^2\cb\beta+\cancel{\sen^2\ca\alpha\sen^2\cb\beta}=\sen^2\ca\alpha-\sen^2\cb\beta
+1: En la respuesta solo hay senos, así que cambiamos los cosenos [por senos](pitag). :: \cos^2\cb\beta=1-\sen^2\cb\beta\qquad\cos^2\ca\alpha=1-\sen^2\ca\alpha
+1: [Reemplazamos](reemplaza) los dos. :: \sen(\ca\alpha+\cb\beta)\sen(\ca\alpha-\cb\beta)=\sen^2\ca\alpha\,(1-\sen^2\cb\beta)-(1-\sen^2\ca\alpha)\,\sen^2\cb\beta
+1: [Repartimos cada producto](reparte). El término con los dos ángulos aparece restando y sumando, y se cancela. :: \sen^2\ca\alpha-\cancel{\sen^2\ca\alpha\sen^2\cb\beta}-\sen^2\cb\beta+\cancel{\sen^2\ca\alpha\sen^2\cb\beta}=\sen^2\ca\alpha-\sen^2\cb\beta
 1: En el dibujo, el rectángulo tiene por lados los dos senos. Mide la misma área que el cuadrado de $\sen\alpha$ sin el cuadrado de $\sen\beta$.
 
 d: 4 :: El producto de estos dos cosenos también es una resta de cuadrados:
@@ -71,14 +71,14 @@ d: 4 :: El producto de estos dos cosenos también es una resta de cuadrados:
 1: Desarrollamos el [coseno de la suma y el de la resta](cosresta). :: \cos(\ca\alpha+\cb\beta)\cos(\ca\alpha-\cb\beta)=(\cos\ca\alpha\cos\cb\beta-\sen\ca\alpha\sen\cb\beta)(\cos\ca\alpha\cos\cb\beta+\sen\ca\alpha\sen\cb\beta)
 1: Es una suma por su resta. Queda una [diferencia de cuadrados](difcuad). :: \cos(\ca\alpha+\cb\beta)\cos(\ca\alpha-\cb\beta)=\cos^2\ca\alpha\cos^2\cb\beta-\sen^2\ca\alpha\sen^2\cb\beta
 1: Queremos que solo queden $\cos\alpha$ y $\sen\beta$. Cambiamos [los otros dos cuadrados](pitag). :: \cos^2\cb\beta=1-\sen^2\cb\beta\qquad\sen^2\ca\alpha=1-\cos^2\ca\alpha
-1: Los ponemos en su lugar. :: \cos(\ca\alpha+\cb\beta)\cos(\ca\alpha-\cb\beta)=\cos^2\ca\alpha\,(1-\sen^2\cb\beta)-(1-\cos^2\ca\alpha)\,\sen^2\cb\beta
-1: [Repartimos cada producto](reparte). El término que se repite se va. :: \cos^2\ca\alpha-\cancel{\cos^2\ca\alpha\sen^2\cb\beta}-\sen^2\cb\beta+\cancel{\cos^2\ca\alpha\sen^2\cb\beta}=\cos^2\ca\alpha-\sen^2\cb\beta
+1: [Reemplazamos](reemplaza) los dos. :: \cos(\ca\alpha+\cb\beta)\cos(\ca\alpha-\cb\beta)=\cos^2\ca\alpha\,(1-\sen^2\cb\beta)-(1-\cos^2\ca\alpha)\,\sen^2\cb\beta
+1: [Repartimos cada producto](reparte). El término que se repite se cancela. :: \cos^2\ca\alpha-\cancel{\cos^2\ca\alpha\sen^2\cb\beta}-\sen^2\cb\beta+\cancel{\cos^2\ca\alpha\sen^2\cb\beta}=\cos^2\ca\alpha-\sen^2\cb\beta
 1: En el dibujo, el rectángulo de los dos cosenos mide la misma área que el cuadrado de $\cos\alpha$ sin el cuadrado de $\sen\beta$.
 
 d: 11 :: Las tangentes de dos ángulos y la de su suma cumplen:
 =: \alpha=0.6; \beta=0.5
 1: Partimos de la [tangente de una suma](tansuma). :: \tan(\ca\alpha+\cb\beta)=\frac{\tan\ca\alpha+\tan\cb\beta}{1-\tan\ca\alpha\tan\cb\beta}
-1: Multiplicamos [cada lado](lados) por lo que está abajo. :: \tan(\ca\alpha+\cb\beta)\,(1-\tan\ca\alpha\tan\cb\beta)=\tan\ca\alpha+\tan\cb\beta
+1: Quitamos el denominador para tener una igualdad sin fracciones. Multiplicamos [cada lado](lados) por él. :: \tan(\ca\alpha+\cb\beta)\,(1-\tan\ca\alpha\tan\cb\beta)=\tan\ca\alpha+\tan\cb\beta
 1: [Repartimos](reparte) la tangente de la suma. :: \tan(\ca\alpha+\cb\beta)-\tan\ca\alpha\tan\cb\beta\tan(\ca\alpha+\cb\beta)=\tan\ca\alpha+\tan\cb\beta
 1: Sumamos el producto de las tres tangentes en cada lado. :: \tan(\ca\alpha+\cb\beta)=\tan\ca\alpha+\tan\cb\beta+\tan\ca\alpha\tan\cb\beta\tan(\ca\alpha+\cb\beta)
 1: Sirve cuando un problema suma dos tangentes y su producto con una tercera. Se reemplaza todo por una sola tangente.
@@ -89,23 +89,23 @@ d: 12 :: Si dos ángulos suman $45^\circ$, este producto siempre da $2$:
 1: Usamos la [tangente de una suma](tansuma). :: \frac{\tan\ca\alpha+\tan\cb\beta}{1-\tan\ca\alpha\tan\cb\beta}=1
 1: Si una fracción vale $1$, lo de arriba es igual a lo de abajo. En el dibujo, la altura y el avance de $P$ miden lo mismo. :: \tan\ca\alpha+\tan\cb\beta=1-\tan\ca\alpha\tan\cb\beta
 1: Sumamos el producto en cada lado. :: \tan\ca\alpha+\tan\cb\beta+\tan\ca\alpha\tan\cb\beta=1
-1: Ahora desarrollamos lo que nos piden. [Cada parte multiplica a cada parte](reparte). :: (1+\tan\ca\alpha)(1+\tan\cb\beta)=1+\tan\ca\alpha+\tan\cb\beta+\tan\ca\alpha\tan\cb\beta
+1: Ese $1$ aparece al desarrollar el producto que nos piden. [Cada parte multiplica a cada parte](reparte). :: (1+\tan\ca\alpha)(1+\tan\cb\beta)=1+\tan\ca\alpha+\tan\cb\beta+\tan\ca\alpha\tan\cb\beta
 1: Las tres últimas partes suman $1$. :: (1+\tan\ca\alpha)(1+\tan\cb\beta)=1+1=2
 1: Al mover los ángulos, si siguen sumando $45^\circ$, el producto sigue valiendo $2$.
 
 d: 10 :: Con tres ángulos aparecen la suma de las tangentes, la suma de sus productos de dos en dos y el producto de las tres:
 =: \alpha=0.5; \beta=0.3; \gamma=0.4; a=Math.tan(0.5); b=Math.tan(0.3); c=Math.tan(0.4); S_1=Math.tan(0.5)+Math.tan(0.3)+Math.tan(0.4); S_2=Math.tan(0.5)*Math.tan(0.3)+Math.tan(0.3)*Math.tan(0.4)+Math.tan(0.5)*Math.tan(0.4); S_3=Math.tan(0.5)*Math.tan(0.3)*Math.tan(0.4)
 1: Para escribir menos, ponemos una letra a cada tangente. :: \ca a=\tan\ca\alpha\qquad\cb b=\tan\cb\beta\qquad\cc c=\tan\cc\gamma
-1: Primero juntamos dos ángulos con la [tangente de una suma](tansuma). :: \tan(\ca\alpha+\cb\beta)=\frac{\ca a+\cb b}{1-\ca a\cb b}
+1: La fórmula que tenemos es para dos ángulos. Juntamos los dos primeros con la [tangente de una suma](tansuma). :: \tan(\ca\alpha+\cb\beta)=\frac{\ca a+\cb b}{1-\ca a\cb b}
 1: Al resultado le sumamos el tercero, con la misma fórmula. :: \tan(\ca\alpha+\cb\beta+\cc\gamma)=\frac{\tan(\ca\alpha+\cb\beta)+\cc c}{1-\tan(\ca\alpha+\cb\beta)\,\cc c}
 1: Multiplicamos arriba y abajo por $1-ab$ para quitar la fracción de adentro. Esto queda arriba. :: (1-\ca a\cb b)\left(\frac{\ca a+\cb b}{1-\ca a\cb b}+\cc c\right)=\ca a+\cb b+\cc c-\ca a\cb b\cc c
-1: Y esto queda abajo. :: (1-\ca a\cb b)\left(1-\frac{\ca a+\cb b}{1-\ca a\cb b}\cdot\cc c\right)=1-\ca a\cb b-\ca a\cc c-\cb b\cc c
+1: Esto queda abajo. :: (1-\ca a\cb b)\left(1-\frac{\ca a+\cb b}{1-\ca a\cb b}\cdot\cc c\right)=1-\ca a\cb b-\ca a\cc c-\cb b\cc c
 1: Ponemos nombre a cada grupo. :: S_1=\ca a+\cb b+\cc c\qquad S_2=\ca a\cb b+\cb b\cc c+\ca a\cc c\qquad S_3=\ca a\cb b\cc c
-1: Queda la fórmula corta. :: \tan(\ca\alpha+\cb\beta+\cc\gamma)=\frac{S_1-S_3}{1-S_2}
+1: Con esos nombres, la fórmula es corta. :: \tan(\ca\alpha+\cb\beta+\cc\gamma)=\frac{S_1-S_3}{1-S_2}
 
 d: 8 :: En un triángulo que no es rectángulo, la suma de las tres tangentes es igual a su producto:
 =: A=1; B=1.2; C=pi-2.2
-1: Los ángulos de un triángulo [suman 180°](suma180). Despejamos dos de ellos. :: \ca A+\cb B=180^\circ-\cc C
+1: Los ángulos de un triángulo [suman 180°](suma180). Dejamos dos a un lado, para poder usar la tangente de una suma. :: \ca A+\cb B=180^\circ-\cc C
 1: Tomamos la tangente de cada lado. A la derecha [solo cambia el signo](conserva). :: \tan(\ca A+\cb B)=\tan(180^\circ-\cc C)=-\tan\cc C
 1: A la izquierda usamos la [tangente de una suma](tansuma). :: \frac{\tan\ca A+\tan\cb B}{1-\tan\ca A\tan\cb B}=-\tan\cc C
 1: Multiplicamos [cada lado](lados) por lo que está abajo. :: \tan\ca A+\tan\cb B=-\tan\cc C\,(1-\tan\ca A\tan\cb B)
@@ -115,7 +115,7 @@ d: 8 :: En un triángulo que no es rectángulo, la suma de las tres tangentes es
 
 d: 13 :: Si tres ángulos suman $90^\circ$, los productos de sus tangentes de dos en dos suman $1$:
 =: A=0.5; B=0.4; C=pi/2-0.9
-1: Los tres ángulos llenan una esquina recta. Despejamos dos de ellos. :: \ca A+\cb B=90^\circ-\cc C
+1: Los tres ángulos llenan una esquina recta. Dejamos dos a un lado, para usar la tangente de una suma. :: \ca A+\cb B=90^\circ-\cc C
 1: Tomamos la tangente de cada lado. A la derecha queda la [cotangente](cofuncion), que es la tangente [volteada](reciproca). :: \tan(\ca A+\cb B)=\cot\cc C=\frac1{\tan\cc C}
 1: A la izquierda usamos la [tangente de una suma](tansuma). :: \frac{\tan\ca A+\tan\cb B}{1-\tan\ca A\tan\cb B}=\frac1{\tan\cc C}
 1: [Multiplicamos en cruz](cruz). :: \tan\cc C\,(\tan\ca A+\tan\cb B)=1-\tan\ca A\tan\cb B
@@ -125,8 +125,8 @@ d: 13 :: Si tres ángulos suman $90^\circ$, los productos de sus tangentes de do
 
 d: 6 :: Una suma de seno y coseno se convierte en un solo seno:
 =: a=3; b=4; k=5; x=0.4; \phi=Math.atan2(4,3); 53^\circ=Math.atan2(4,3)
-1: Dibujamos un triángulo rectángulo de catetos $a$ y $b$. Llamamos $k$ a su hipotenusa y la hallamos con [Pitágoras](pitagoras). :: \cc k=\sqrt{\ca a^2+\cb b^2}
-1: Llamamos $\phi$ al ángulo que está junto al cateto $a$. :: \cos\ct\phi=\frac{\ca a}{\cc k}\qquad\sen\ct\phi=\frac{\cb b}{\cc k}
+1: Buscamos un ángulo $\phi$ que convierta $a$ y $b$ en su coseno y su seno. Sale de un triángulo rectángulo con esos catetos. Hallamos su hipotenusa $k$ con [Pitágoras](pitagoras). :: \cc k=\sqrt{\ca a^2+\cb b^2}
+1: $\phi$ es el ángulo que está junto al cateto $a$. :: \cos\ct\phi=\frac{\ca a}{\cc k}\qquad\sen\ct\phi=\frac{\cb b}{\cc k}
 1: [Despejamos los catetos](catetosc). :: \ca a=\cc k\cos\ct\phi\qquad\cb b=\cc k\sen\ct\phi
 1: Los [reemplazamos](reemplaza) en la suma. :: \ca a\sen x+\cb b\cos x=\cc k\cos\ct\phi\sen x+\cc k\sen\ct\phi\cos x
 1: Sacamos $k$ como [factor común](factor). :: \ca a\sen x+\cb b\cos x=\cc k\,(\sen x\cos\ct\phi+\cos x\sen\ct\phi)
@@ -136,7 +136,7 @@ d: 6 :: Una suma de seno y coseno se convierte en un solo seno:
 
 d: 7 :: La suma no puede pasar de la raíz ni bajar de menos la raíz:
 =: a=3; b=4; k=5; x=0.4; \phi=Math.atan2(4,3)
-1: Convertimos la suma en un solo seno con el [ángulo auxiliar](auxiliar). Llamamos $k$ a la raíz. :: \ca a\sen x+\cb b\cos x=\cc k\sen(x+\ct\phi)
+1: El seno y el coseno cambian a la vez, así que no se puede mirar cada uno por separado. Los juntamos en un solo seno con el [ángulo auxiliar](auxiliar). Llamamos $k$ a la raíz. :: \ca a\sen x+\cb b\cos x=\cc k\sen(x+\ct\phi)
 1: Un seno [está entre](acota) $-1$ y $1$. :: -1\le\sen(x+\ct\phi)\le1
 1: Multiplicamos todo por $k$. Es positivo, así que el orden no cambia. :: -\cc k\le\cc k\sen(x+\ct\phi)\le\cc k
 1: Ponemos la suma en el medio y la raíz en los extremos. :: -\sqrt{\ca a^2+\cb b^2}\le\ca a\sen x+\cb b\cos x\le\sqrt{\ca a^2+\cb b^2}
@@ -146,7 +146,7 @@ d: 14 :: Son dos casos del ángulo auxiliar que salen seguido:
 =: x=0.4
 1: Desarrollamos el lado derecho con el [seno de una suma](sensuma). :: \sqrt2\sen(x+45^\circ)=\sqrt2\,(\sen x\cos45^\circ+\cos x\sen45^\circ)
 1: El seno y el coseno [de 45° son iguales](n45). Al multiplicar por la raíz da $1$. :: \sqrt2\cdot\frac{\sqrt2}2=1
-1: Quedan el seno y el coseno solos. :: \sen x+\cos x=\sqrt2\sen(x+45^\circ)
+1: El seno y el coseno se quedan sin números delante. :: \sen x+\cos x=\sqrt2\sen(x+45^\circ)
 1: Hacemos lo mismo con $30^\circ$. :: 2\sen(x+30^\circ)=2\,(\sen x\cos30^\circ+\cos x\sen30^\circ)
 1: Ponemos los valores [de 30°](n30). El $2$ se cancela en cada parte. :: 2\,\left(\frac{\sqrt3}2\sen x+\frac12\cos x\right)=\sqrt3\sen x+\cos x
 1: En el dibujo, los catetos son los números que multiplican al seno y al coseno. La hipotenusa sale afuera y el ángulo se suma.
@@ -156,7 +156,7 @@ d: 15 :: Dos cotangentes juntas se vuelven un solo seno arriba. Con resta, el or
 1: Escribimos cada cotangente como [coseno entre seno](cociente). :: \cot\ca\alpha\pm\cot\cb\beta=\frac{\cos\ca\alpha}{\sen\ca\alpha}\pm\frac{\cos\cb\beta}{\sen\cb\beta}
 1: Las [juntamos en una fracción](denom). :: \cot\ca\alpha\pm\cot\cb\beta=\frac{\sen\cb\beta\cos\ca\alpha\pm\cos\cb\beta\sen\ca\alpha}{\sen\ca\alpha\sen\cb\beta}
 1: Arriba está el [seno de una suma o de una resta](sensuma). :: \sen\cb\beta\cos\ca\alpha\pm\cos\cb\beta\sen\ca\alpha=\sen(\cb\beta\pm\ca\alpha)
-1: Lo ponemos. En el dibujo, la suma es la base de un triángulo de altura $1$. :: \cot\ca\alpha\pm\cot\cb\beta=\frac{\sen(\cb\beta\pm\ca\alpha)}{\sen\ca\alpha\sen\cb\beta}
+1: [Reemplazamos](reemplaza) lo de arriba. En el dibujo, la suma es la base de un triángulo de altura $1$. :: \cot\ca\alpha\pm\cot\cb\beta=\frac{\sen(\cb\beta\pm\ca\alpha)}{\sen\ca\alpha\sen\cb\beta}
 1: Con la resta, los dos triángulos rectángulos están al mismo lado. La base es lo que uno tiene de más.
 `;
 const CIR = [-1.3, -1.12, 1.45, 1.15], TAN = {ab: '1', d1: 'tan α', d2: 'tan β', ar: 'tan α tan β'}, COT = {ab: 'cot α cot β', d1: 'cot β', d2: 'cot α', ar: '1'}, SEN = {ab: 'cos α cos β', d1: 'sen α cos β', d2: 'cos α sen β', ar: 'sen α sen β'};

@@ -3,119 +3,119 @@ import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {pol, dist, foot, lerp, fin, hasta, onda, s, linea, trazo} from './triangulo.js';
 export const texto = String.raw`
-d: 3 :: Una elipse se dibuja con un hilo sujeto en dos puntos. La suma de las dos distancias es siempre el largo del hilo:
+d: 3 :: Una elipse son los puntos cuya suma de distancias a dos puntos fijos no cambia:
 =: a=5; c=4; PF_1=7.4; PF_2=2.6
-1: Clavamos los extremos de un hilo en dos puntos. Son los focos: $F_1$ y $F_2$. Lo estiramos con un lápiz y lo movemos. El lápiz dibuja la elipse.
-1: El hilo no cambia de largo. Si un tramo crece, el otro se achica lo mismo. Eso es la elipse: los puntos cuya suma de distancias a los focos es la misma.
-1: ¿Cuánto mide el hilo? Llevamos el lápiz hasta la punta más lejana, a la distancia $a$ del centro. Los focos están a $c$ del centro. :: a+c\qquad a-c
-1: Sumamos los dos tramos. $c$ se va. :: (a+c)+(a-c)=2a
-1: Como la suma es igual en todos los puntos, vale $2a$ siempre. :: PF_1+PF_2=2a
-1: Si los focos se juntan en uno solo, los dos tramos son iguales y la curva es una circunferencia de radio $a$.
+1: Clavamos los extremos de un hilo en dos puntos, los focos $F_1$ y $F_2$. Lo estiramos con un lápiz y lo movemos: el lápiz dibuja la elipse.
+1: El hilo no cambia de largo. Si un tramo crece, el otro se achica lo mismo, y por eso la suma de las dos distancias es siempre igual.
+1: Para saber cuánto mide, llevamos el lápiz a la punta más lejana, a una distancia $a$ del centro. Los focos están a $c$ del centro. :: a+c\qquad a-c
+1: Al sumar los dos tramos, $c$ se cancela. :: (a+c)+(a-c)=2a
+1: Como la suma es la misma en todos los puntos, vale $2a$ en toda la elipse. :: PF_1+PF_2=2a
+1: Si los focos se juntan en un punto, los dos tramos son iguales y la curva es una circunferencia de radio $a$.
 
-d: 2 :: Las tres medidas de la elipse forman un triángulo rectángulo:
+d: 2 :: Las tres medidas de una elipse forman un triángulo rectángulo:
 =: a=5; b=3; c=4
 1: $a$ va del centro a la punta más lejana, $b$ a la más cercana y $c$ a cada foco.
-1: Llevamos el lápiz hasta la punta de arriba, $B$. Está justo en medio de los dos focos, así que los dos tramos del hilo miden lo mismo.
+1: Llevamos el lápiz a la punta de arriba, $B$. Está a la misma distancia de los dos focos, así que los dos tramos del hilo miden igual.
 1: El [hilo](hilo) mide $2a$. Cada tramo es la mitad. :: \frac{2a}2=a
-1: El centro, un foco y $B$ forman un triángulo rectángulo. Los catetos son $b$ y $c$, y la hipotenusa es $a$. Usamos [Pitágoras](pitagoras). :: a^2=b^2+c^2
-1: Por eso $a$ siempre es la mayor. Si acercamos los focos al centro, $c$ se achica y $b$ se parece cada vez más a $a$.
+1: El centro, un foco y $B$ forman un triángulo rectángulo con catetos $b$ y $c$ e hipotenusa $a$. Usamos [Pitágoras](pitagoras). :: a^2=b^2+c^2
+1: Como $a$ es la hipotenusa, es la mayor de las tres. Si los focos se acercan al centro, $c$ se achica y $b$ se acerca a $a$.
 
-d: 0 :: La condición del hilo, escrita con coordenadas:
+d: 0 :: La ecuación de la elipse es la condición del hilo, escrita con coordenadas:
 =: a=5; b=3; c=4; h=1; k=2; x=4; y=4.4; u=3; v=2.4; M=7.4; N=2.6
-1: Medimos desde el centro $(h,\ k)$. Un punto de la elipse avanza $u$ y sube $v$. Los focos están a $c$ del centro, uno a cada lado. :: u=x-h\qquad v=y-k
+1: Medimos desde el centro $(h,\ k)$: un punto de la elipse avanza $u$ y sube $v$. Los focos están a $c$ del centro, uno a cada lado. :: u=x-h\qquad v=y-k
 1: Llamamos $M$ y $N$ a los dos tramos del hilo. Cada uno sale con la [distancia](distan). :: M^2=(u+c)^2+v^2\qquad N^2=(u-c)^2+v^2
-1: Podríamos sumar dos raíces, pero es largo. Mejor restamos los cuadrados. Casi todo se va. :: M^2-N^2=(u+c)^2-(u-c)^2=4cu
-1: Es una [diferencia de cuadrados](difcuad). Conocemos la suma: es [el hilo](hilo), $2a$. :: (M+N)(M-N)=4cu\qquad2a\,(M-N)=4cu
+1: Sumar dos raíces lleva a una cuenta larga. En cambio, al restar los cuadrados casi todo se cancela. :: M^2-N^2=(u+c)^2-(u-c)^2=4cu
+1: Esa [diferencia de cuadrados](difcuad) tiene como factor a la suma, que es [el hilo](hilo), $2a$. :: (M+N)(M-N)=4cu\qquad2a\,(M-N)=4cu
 1: Despejamos la resta. :: M-N=\frac{2cu}a
-1: Ya sabemos la suma y la resta. Si las sumamos, $N$ se va. Queda dos veces $M$. :: 2M=2a+\frac{2cu}a\qquad M=a+\frac{cu}a
-1: Ahora $M^2$ se escribe de dos formas. Las igualamos. :: (u+c)^2+v^2=\left(a+\frac{cu}a\right)^2
+1: Con la suma y la resta se conoce cada tramo. Al sumarlas, $N$ se cancela. :: 2M=2a+\frac{2cu}a\qquad M=a+\frac{cu}a
+1: Igualamos este $M$, al cuadrado, con el que dio la distancia. :: (u+c)^2+v^2=\left(a+\frac{cu}a\right)^2
 1: Desarrollamos los cuadrados. :: u^2+2cu+c^2+v^2=a^2+2cu+\frac{c^2u^2}{a^2}
-1: $2cu$ está en los dos lados y se va. Juntamos lo que tiene $u^2$ y pasamos $c^2$. :: \frac{a^2-c^2}{a^2}\,u^2+v^2=a^2-c^2
-1: Esa resta [es](relelip) $b^2$. :: \frac{b^2}{a^2}\,u^2+v^2=b^2
-1: Dividimos todo entre $b^2$. :: \frac{u^2}{a^2}+\frac{v^2}{b^2}=1
-1: Volvemos a las coordenadas. :: \frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1
+1: $2cu$ está en los dos lados y se cancela. Juntamos los términos con $u^2$ y pasamos $c^2$. :: \frac{a^2-c^2}{a^2}\,u^2+v^2=a^2-c^2
+1: Por la [relación de sus medidas](relelip), $a^2-c^2$ es $b^2$. :: \frac{b^2}{a^2}\,u^2+v^2=b^2
+1: Dividimos entre $b^2$. :: \frac{u^2}{a^2}+\frac{v^2}{b^2}=1
+1: Volvemos a las coordenadas del punto. :: \frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1
 
-d: 1 :: Si la elipse está parada, lo único que cambia es dónde va cada letra:
+d: 1 :: La ecuación de una elipse con los focos en vertical:
 =: a=5; b=3; c=4; h=2; k=1; x=4.4; y=4; u=2.4; v=3; M=7.4; N=2.6
-1: Ahora los focos están uno arriba y otro abajo del centro. La punta más lejana también está en vertical.
-1: Escribimos los dos tramos del hilo. La $c$ acompaña a la subida $v$, no al avance. :: M^2=u^2+(v+c)^2\qquad N^2=u^2+(v-c)^2
-1: Es la misma cuenta de la [elipse acostada](elipec), con $u$ y $v$ cambiadas de lugar. Al restar queda $v$. :: M^2-N^2=4cv
-1: Seguimos los mismos pasos. $a^2$ queda debajo de la letra que está en la dirección de los focos. :: \frac{u^2}{b^2}+\frac{v^2}{a^2}=1
-1: Volvemos a las coordenadas. :: \frac{(x-h)^2}{b^2}+\frac{(y-k)^2}{a^2}=1
-1: Para reconocerla, buscamos el número más grande de abajo. Ese es $a^2$. Si está debajo de la $y$, la elipse está parada.
+1: Los focos están arriba y abajo del centro, y las puntas más lejanas también.
+1: En los dos tramos del hilo, $c$ se suma o se resta a la subida $v$, no al avance. :: M^2=u^2+(v+c)^2\qquad N^2=u^2+(v-c)^2
+1: Es la cuenta de la [elipse horizontal](elipec) con $u$ y $v$ intercambiadas. :: M^2-N^2=4cv
+1: Por eso el resultado también las intercambia: $a^2$ queda debajo de la letra que va en la dirección de los focos. :: \frac{u^2}{b^2}+\frac{v^2}{a^2}=1
+1: Volvemos a las coordenadas del punto. :: \frac{(x-h)^2}{b^2}+\frac{(y-k)^2}{a^2}=1
+1: Para reconocerla, $a^2$ es el mayor de los dos denominadores. Si está debajo de $y$, los focos están en vertical.
 
-d: 4 :: La excentricidad dice qué tan alargada es una elipse:
+d: 4 :: La excentricidad mide qué tan alargada es una elipse:
 =: a=5; c=4; e=0.8
-1: Comparamos la distancia del centro al foco con la distancia a la punta. :: e=\frac ca
-1: Los focos están adentro, así que $c$ es menor que $a$. Y como son dos puntos distintos, $c$ no es $0$. :: 0<c<a
-1: Dividimos todo entre $a$, que es positivo. :: 0<\frac ca<1
+1: Es la distancia del centro al foco, comparada con la distancia a la punta más lejana. :: e=\frac ca
+1: Los focos están dentro de la curva, así que $c$ es menor que $a$. Y como son dos puntos distintos, $c$ no es $0$. :: 0<c<a
+1: Dividimos entre $a$, que es positivo. :: 0<\frac ca<1
 1: Cerca de $0$, los focos están casi juntos y la elipse parece una circunferencia. Cerca de $1$, están casi en las puntas y la elipse es muy delgada.
-1: No depende del tamaño. Una elipse el doble de grande tiene $2a$ y $2c$, y la división es la misma. :: \frac{2c}{2a}=\frac ca
+1: Es una razón, así que no depende del tamaño. Una elipse el doble de grande tiene la misma. :: \frac{2c}{2a}=\frac ca
 
-d: 5 :: El lado recto es la cuerda que pasa por un foco, en ángulo recto con el eje mayor:
+d: 5 :: El lado recto es la cuerda que pasa por un foco, perpendicular al eje mayor:
 =: a=5; b=3; c=4; v=1.8; LR=3.6
-1: Trazamos por un foco la cuerda vertical. Sus extremos son $L$ y $R$. Medimos desde el centro.
-1: $L$ está arriba del foco. Entonces su avance es $c$. Lo ponemos en la [ecuación](elipec). :: \frac{c^2}{a^2}+\frac{v^2}{b^2}=1
-1: Dejamos sola la altura. :: \frac{v^2}{b^2}=1-\frac{c^2}{a^2}=\frac{a^2-c^2}{a^2}
-1: Arriba quedó [justo](relelip) $b^2$. :: \frac{v^2}{b^2}=\frac{b^2}{a^2}
-1: Multiplicamos por $b^2$ y sacamos la raíz. :: v^2=\frac{b^4}{a^2}\qquad v=\frac{b^2}a
-1: Abajo del eje hay otro tanto. :: LR=\frac{2b^2}a
+1: Trazamos esa cuerda, con extremos $L$ y $R$. Medimos desde el centro.
+1: $L$ está arriba del foco, así que su avance es $c$. La altura sale de la [ecuación](elipec). :: \frac{c^2}{a^2}+\frac{v^2}{b^2}=1
+1: Despejamos el término con la altura. :: \frac{v^2}{b^2}=1-\frac{c^2}{a^2}=\frac{a^2-c^2}{a^2}
+1: Arriba está [la diferencia](relelip) que vale $b^2$. :: \frac{v^2}{b^2}=\frac{b^2}{a^2}
+1: Multiplicamos por $b^2$ y tomamos la raíz positiva. :: v^2=\frac{b^4}{a^2}\qquad v=\frac{b^2}a
+1: La curva es simétrica, así que hacia abajo mide lo mismo. :: LR=\frac{2b^2}a
 
-d: 8 :: Los radios focales son los dos tramos del hilo. Cada uno depende solo de $x$:
+d: 8 :: Los radios focales son las distancias de un punto a cada foco. Dependen solo de $x$:
 =: a=5; c=4; e=0.8; x=3; y=2.4; PF_1=7.4; PF_2=2.6
-1: Con el centro en el origen, los focos son $(-c,\ 0)$ y $(c,\ 0)$. Los dos tramos llegan al punto $P=(x,\ y)$.
-1: Escribimos cada [distancia](distan) al cuadrado y restamos. La altura se va. :: PF_1^2-PF_2^2=(x+c)^2-(x-c)^2=4cx
-1: Es una [diferencia de cuadrados](difcuad), y la suma [es el hilo](hilo). :: PF_1-PF_2=\frac{4cx}{2a}=\frac{2cx}a
+1: Con el centro en el origen, los focos son $(-c,\ 0)$ y $(c,\ 0)$. Buscamos sus distancias a $P=(x,\ y)$.
+1: Con cada [distancia](distan) al cuadrado, al restar se cancela la altura. :: PF_1^2-PF_2^2=(x+c)^2-(x-c)^2=4cx
+1: La [diferencia de cuadrados](difcuad) es la suma por la resta, y la suma [es el hilo](hilo), $2a$. :: PF_1-PF_2=\frac{4cx}{2a}=\frac{2cx}a
 1: $c$ entre $a$ es la [excentricidad](exc). :: PF_1-PF_2=2ex
-1: Sumamos la suma y la resta. Un tramo se va. :: 2PF_1=2a+2ex\qquad PF_1=a+ex
-1: Ahora las restamos. :: 2PF_2=2a-2ex\qquad PF_2=a-ex
-1: Cuando $P$ va hacia la derecha, se aleja de $F_1$ y se acerca a $F_2$ en la misma cantidad, $ex$.
+1: Conocemos la suma y la resta. Al sumarlas queda dos veces $PF_1$. :: 2PF_1=2a+2ex\qquad PF_1=a+ex
+1: Al restarlas queda dos veces $PF_2$. :: 2PF_2=2a-2ex\qquad PF_2=a-ex
+1: Si $P$ va hacia la derecha, se aleja de $F_1$ y se acerca a $F_2$ en la misma cantidad, $ex$.
 
-d: 6 :: Cada foco tiene una recta que lo acompaña. La distancia al foco es siempre la misma parte de la distancia a esa recta:
+d: 6 :: Cada foco tiene una recta, su directriz. La distancia al foco entre la distancia a esa recta siempre es $e$:
 =: a=5; c=4; e=0.8; h=0; x=6.25; x_1=3; PF_2=2.6; PD=3.25
-1: Partimos del [radio focal](radfocelip) de la derecha, con el centro en el origen. Llamamos $x_1$ al avance de $P$. :: PF_2=a-e\,x_1
-1: Sacamos $e$. Para que la cuenta no cambie, $a$ queda dividida entre $e$. :: PF_2=e\left(\frac ae-x_1\right)
-1: Ese paréntesis es una distancia. Es lo que le falta a $P$ para llegar a la recta vertical que está en $\frac ae$. La llamamos $PD$. :: PD=\frac ae-x_1
-1: Entonces, en todos los puntos de la elipse, la división da la misma. Esa recta es la directriz. :: \frac{PF_2}{PD}=e
-1: Como $e$ es menor que $1$, dividir entre $e$ agranda. La directriz queda afuera de la elipse. :: \frac ae>a
-1: Con el otro foco pasa lo mismo del otro lado. Si el centro está en $h$, las dos se mueven con él. :: x=h\pm\frac{a}{e}
+1: Con el centro en el origen, el [radio focal](radfocelip) de la derecha depende solo del avance de $P$, que llamamos $x_1$. :: PF_2=a-e\,x_1
+1: Buscamos una distancia multiplicada por $e$. Sacamos $e$ como factor. :: PF_2=e\left(\frac ae-x_1\right)
+1: Ese paréntesis es lo que hay de $P$ a la recta vertical que está en $\frac ae$. Lo llamamos $PD$. :: PD=\frac ae-x_1
+1: La división da lo mismo en todos los puntos de la elipse. Esa recta es la directriz. :: \frac{PF_2}{PD}=e
+1: Como $e$ es menor que $1$, dividir entre $e$ agranda. La directriz queda fuera de la elipse. :: \frac ae>a
+1: Por simetría, el otro foco tiene la suya del otro lado. Si el centro está en $h$, las dos se mueven con él. :: x=h\pm\frac{a}{e}
 
-d: 7 :: La elipse es un círculo aplastado. De ahí sale su área:
+d: 7 :: El área de una elipse sale de aplastar un círculo:
 =: a=5; b=3; x=3; Y=4; y=2.4; S=15*pi
-1: Dibujamos un círculo de radio $a$. Un punto de su borde avanza $x$ y sube $Y$. Cumple [su ecuación](circcan). :: x^2+Y^2=a^2
-1: Aplastamos todas las alturas en la misma proporción. La más alta, $a$, pasa a medir $b$. :: y=\frac ba\,Y\qquad Y=\frac ab\,y
-1: Ponemos la altura nueva en la ecuación del círculo. :: x^2+\frac{a^2}{b^2}\,y^2=a^2
-1: Dividimos entre $a^2$. Es la [ecuación de la elipse](elipec). El círculo aplastado es la elipse. :: \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
-1: Cortamos el círculo en tiras verticales muy delgadas. Al aplastar, el ancho de cada tira no cambia y el alto se reduce a $\frac ba$. Su área también.
-1: Si todas las tiras se reducen igual, el [área del círculo](circulo) entera también. :: S=\frac ba\cdot\pi a^2=\pi ab
+1: Dibujamos un círculo de radio $a$. Un punto de su borde avanza $x$ y sube $Y$, y cumple [su ecuación](circcan). :: x^2+Y^2=a^2
+1: Reducimos todas las alturas en la misma proporción, de modo que la mayor pase de $a$ a $b$. :: y=\frac ba\,Y\qquad Y=\frac ab\,y
+1: [Reemplazamos](reemplaza) $Y$ en la ecuación del círculo. :: x^2+\frac{a^2}{b^2}\,y^2=a^2
+1: Al dividir entre $a^2$ sale la [ecuación de la elipse](elipec). El círculo aplastado es una elipse. :: \frac{x^2}{a^2}+\frac{y^2}{b^2}=1
+1: Cortamos el círculo en tiras verticales muy delgadas. Al aplastar, su ancho no cambia y su alto se multiplica por $\frac ba$. Su área también.
+1: Como le pasa a todas las tiras, el [área del círculo](circulo) entera se multiplica por $\frac ba$. :: S=\frac ba\cdot\pi a^2=\pi ab
 
-d: 9 :: La tangente de la elipse sale de la tangente del círculo, aplastándola junto con él:
+d: 9 :: La recta tangente en un punto de la elipse:
 =: a=5; b=3; x_1=3; y_1=2.4; H=4; x=5; y=1.5; Y=2.5
-1: Agrandamos la elipse hasta volverla [un círculo](aplasta) de radio $a$. El avance no cambia y las alturas se multiplican por $\frac ab$. :: H=\frac ab\,y_1\qquad Y=\frac ab\,y
-1: En el círculo, el punto es $(x_1,\ H)$. Ya conocemos [su tangente](tancirc). :: x_1x+H\,Y=a^2
-1: Volvemos a aplastar. Una recta aplastada sigue siendo una recta, y si tocaba en un solo punto, sigue tocando en uno solo.
-1: Ponemos lo que valen $H$ y $Y$. :: x_1x+\frac ab\,y_1\cdot\frac ab\,y=a^2
+1: La tangente de un círculo ya se conoce. Por eso estiramos la elipse hasta volverla [un círculo](aplasta) de radio $a$: las alturas se multiplican por $\frac ab$. :: H=\frac ab\,y_1\qquad Y=\frac ab\,y
+1: En el círculo, el punto es $(x_1,\ H)$ y [su tangente](tancirc) es esta. :: x_1x+H\,Y=a^2
+1: Al volver a aplastar, una recta sigue siendo recta, y si tocaba en un solo punto, sigue tocando en uno solo. Es la tangente de la elipse.
+1: [Reemplazamos](reemplaza) $H$ y $Y$ por las alturas de la elipse. :: x_1x+\frac ab\,y_1\cdot\frac ab\,y=a^2
 1: Juntamos las fracciones. :: x_1x+\frac{a^2}{b^2}\,y_1y=a^2
 1: Dividimos entre $a^2$. :: \frac{x_1x}{a^2}+\frac{y_1y}{b^2}=1
-1: Es la ecuación de la elipse con uno de los dos puntos fijo. Por eso el propio $(x_1,\ y_1)$ la cumple.
+1: Tiene la forma de la ecuación de la elipse, con un punto fijo y otro que se mueve.
 
-d: 10 :: Con una inclinación dada hay dos tangentes. También salen del círculo:
+d: 10 :: Las dos tangentes que tienen una pendiente dada:
 =: a=5; b=3; m=0.8; x=0; y=5; Y=25/3; M=4/3
-1: Queremos las rectas de pendiente $m$ que tocan a la elipse. La agrandamos hasta volverla [un círculo](aplasta) de radio $a$.
-1: Las alturas se multiplican por $\frac ab$. La subida de la recta también, así que su pendiente cambia igual. :: M=\frac ab\,m
-1: En el círculo ya sabemos cuáles son [las tangentes](tancircm). :: Y=Mx\pm a\sqrt{1+M^2}
-1: Volvemos a aplastar: multiplicamos todo por $\frac ba$. La pendiente regresa a $m$. :: y=mx\pm b\sqrt{1+\frac{a^2m^2}{b^2}}
-1: Metemos $b$ en la raíz, elevado al cuadrado. :: b\sqrt{1+\frac{a^2m^2}{b^2}}=\sqrt{b^2+a^2m^2}
-1: Queda la fórmula. :: y=mx\pm\sqrt{a^2m^2+b^2}
+1: Buscamos las rectas de pendiente $m$ que tocan a la elipse. La estiramos hasta volverla [un círculo](aplasta) de radio $a$, donde ya se conocen.
+1: Las alturas se multiplican por $\frac ab$ y el avance no cambia, así que la pendiente también se multiplica. :: M=\frac ab\,m
+1: Las tangentes del círculo con pendiente $M$ son [estas](tancircm). :: Y=Mx\pm a\sqrt{1+M^2}
+1: Para volver a la elipse multiplicamos por $\frac ba$. La pendiente vuelve a ser $m$. :: y=mx\pm b\sqrt{1+\frac{a^2m^2}{b^2}}
+1: $b$ entra a la raíz elevado al cuadrado. :: b\sqrt{1+\frac{a^2m^2}{b^2}}=\sqrt{b^2+a^2m^2}
+1: [Reemplazamos](reemplaza) la raíz. :: y=mx\pm\sqrt{a^2m^2+b^2}
 
-d: 11 :: El triángulo que forman un punto y los dos focos tiene un área que solo depende de $b$ y del ángulo:
+d: 11 :: El área del triángulo que forman un punto de la elipse y los dos focos:
 =: a=5; b=3; c=4; m=7.4; n=2.6; \theta=Math.acos((7.4*7.4+2.6*2.6-64)/(2*7.4*2.6)); S=9.6
-1: Llamamos $m$ y $n$ a los dos tramos del hilo y $\theta$ al ángulo que forman en $P$. La base une los focos y mide $2c$. :: m+n=2a
-1: En ese triángulo usamos el [teorema de cosenos](teocos). :: (2c)^2=m^2+n^2-2mn\cos\theta
-1: Queremos que aparezca $m+n$. Su [cuadrado](suma2) tiene $2mn$ de más, así que lo quitamos. :: 4c^2=(m+n)^2-2mn-2mn\cos\theta
-1: La suma es $2a$. De lo demás sacamos [factor común](factor). :: 4c^2=4a^2-2mn\,(1+\cos\theta)
+1: Llamamos $m$ y $n$ a los dos tramos del hilo y $\theta$ al ángulo que forman en $P$. El tercer lado une los focos y mide $2c$. :: m+n=2a
+1: El área necesita el producto $mn$. El [teorema de cosenos](teocos) lo relaciona con lo que conocemos. :: (2c)^2=m^2+n^2-2mn\cos\theta
+1: De $m$ y $n$ conocemos la suma. Completamos su [cuadrado](suma2) y quitamos el $2mn$ que agregamos. :: 4c^2=(m+n)^2-2mn-2mn\cos\theta
+1: La suma es $2a$. De los otros dos términos sale un [factor común](factor). :: 4c^2=4a^2-2mn\,(1+\cos\theta)
 1: Despejamos el producto. $a^2-c^2$ [es](relelip) $b^2$. :: mn=\frac{4a^2-4c^2}{2\,(1+\cos\theta)}=\frac{2b^2}{1+\cos\theta}
-1: El [área](areados) usa justo ese producto. :: S=\frac{mn\sen\theta}2=b^2\cdot\frac{\sen\theta}{1+\cos\theta}
+1: Lo reemplazamos en el [área con dos lados](areados). :: S=\frac{mn\sen\theta}2=b^2\cdot\frac{\sen\theta}{1+\cos\theta}
 1: Esa fracción es la [tangente de la mitad](tanmitad). :: S=b^2\tan\frac\theta2
 `;
 const CB = [-5.15, -4.25, 5.15, 4.25], CK = [-5, -4.1, 5, 4.1], pl = (p, d, ej = 'axes; ') => fin(p, ej + d), uv = (p, d) => pl(p, d, 'axes u v; '), rk = (a, b, c, t = '') => `seg ${linea(a, b, c, CK)} ${t}; `;

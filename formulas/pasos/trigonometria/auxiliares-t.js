@@ -4,11 +4,11 @@ import {viva} from '../viva.js?v=2';
 import {R, sen, cos, txt} from './esquina.js?v=2';
 import {fin, CAJA, M, base, pt, giro} from './circulo.js';
 export const texto = String.raw`
-d: 0 :: El verso es el pedazo de radio que va desde el pie del punto hasta la circunferencia:
+d: 0 :: El verso es el tramo de radio que va desde el pie del punto hasta la circunferencia:
 =: x=50*pi/180
 1: Marcamos el punto del ángulo $x$ en la circunferencia de radio $1$ y bajamos su altura.
 1: Lo que hay desde el centro hasta el pie de la altura es [el coseno](cosenoplano).
-1: El radio completo mide $1$. El pedazo que falta para llegar al borde es el verso. :: \text{vers }x=1-\cos x
+1: El radio completo mide $1$. El tramo que falta para llegar al borde es el verso. :: \text{vers }x=1-\cos x
 1: Si el punto pasa a la izquierda, el coseno es negativo. Restar un negativo es sumar. Por eso el verso pasa de $1$.
 
 d: 1 :: El coverso hace lo mismo, pero hacia arriba:
@@ -23,13 +23,13 @@ d: 2 :: La exsecante es la parte de la secante que queda fuera del círculo:
 1: Dibujamos la recta vertical que toca al círculo en $(1,0)$. Alargamos el radio hasta llegar a ella.
 1: Se forma un triángulo rectángulo. Su cateto de abajo mide $1$. El [coseno](coseno) es ese $1$ entre la hipotenusa.
 1: La hipotenusa es entonces $1$ entre el coseno. Eso es [la secante](reciproca). :: \frac1{\cos x}=\sec x
-1: De esa hipotenusa, un pedazo es el radio, que mide $1$. Lo que queda afuera es la exsecante. :: \text{exsec }x=\sec x-1
+1: De esa hipotenusa, un tramo es el radio, que mide $1$. Lo que queda afuera es la exsecante. :: \text{exsec }x=\sec x-1
 1: Cuando $\cos x=0$ la secante no existe. La exsecante tampoco.
 
 d: 3 :: El verso y el coverso van de $0$ a $2$:
 =: x=0.7
-1: El coseno siempre está [entre menos uno y uno](acota). :: -1\le\cos x\le1
-1: Le cambiamos el signo a todo. Al hacerlo, las desigualdades se voltean. Quedan los mismos extremos. :: -1\le-\cos x\le1
+1: El verso depende solo del coseno. Partimos de los valores que puede tomar, que están [entre menos uno y uno](acota). :: -1\le\cos x\le1
+1: Lo transformamos hasta formar $1-\cos x$. Primero cambiamos el signo, y al hacerlo las desigualdades se voltean. Los extremos son los mismos. :: -1\le-\cos x\le1
 1: Sumamos $1$ en los tres sitios. :: 0\le1-\cos x\le2
 1: Con el seno es igual, porque también está entre $-1$ y $1$. :: 0\le1-\sen x\le2
 1: El verso es $0$ cuando $x=0$. Llega a $2$ cuando $x=\pi$.
@@ -39,22 +39,22 @@ d: 4 :: La exsecante nunca toma un valor entre $-2$ y $0$:
 1: El coseno, sin su signo, [no pasa de](acota) $1$. Si dividimos $1$ entre un número así, el resultado es $1$ o más. :: |\sec x|\ge1
 1: Eso da dos casos. Si el coseno es negativo, la secante es $-1$ o menos. Si es positivo, es $1$ o más. :: \sec x\le-1\qquad\sec x\ge1
 1: Restamos $1$ en los dos casos. :: \sec x-1\le-2\qquad\sec x-1\ge0
-1: En algunas páginas se lee que la exsecante tiene el mismo rango que la secante. No es así, porque falta restar ese $1$.
+1: Entre $-2$ y $0$ no hay valores, porque la secante salta de $-1$ a $1$ y aquí todo está corrido una unidad.
 
 d: 5 :: El verso se puede escribir con un seno al cuadrado:
 =: x=70*pi/180
-1: Partimos de lo que significa. :: \text{vers }x=1-\cos x
-1: El ángulo $x$ es el doble de $\frac x2$. Usamos el [coseno del doble](cosdoble). :: \cos x=1-2\sen^2\frac x2
-1: Lo ponemos en su lugar. :: \text{vers }x=1-\left(1-2\sen^2\frac x2\right)
-1: Los dos $1$ se van. :: \text{vers }x=2\sen^2\frac x2
+1: El verso es, por definición, uno menos el coseno. :: \text{vers }x=1-\cos x
+1: Un coseno se cambia por un seno al cuadrado con el [coseno del doble](cosdoble), porque $x$ es el doble de $\frac x2$. :: \cos x=1-2\sen^2\frac x2
+1: [Reemplazamos](reemplaza). :: \text{vers }x=1-\left(1-2\sen^2\frac x2\right)
+1: Los dos $1$ se cancelan. :: \text{vers }x=2\sen^2\frac x2
 1: Por eso el verso nunca es negativo: es el doble de un cuadrado.
 
 d: 6 :: El coverso es el verso del complemento:
 =: x=35*pi/180
-1: Empezamos por el lado derecho. Usamos lo que significa el verso, con el ángulo $\frac\pi2-x$. :: \text{vers}\left(\frac\pi2-x\right)=1-\cos\left(\frac\pi2-x\right)
+1: Escribimos la definición del verso con el ángulo $\frac\pi2-x$. :: \text{vers}\left(\frac\pi2-x\right)=1-\cos\left(\frac\pi2-x\right)
 1: El coseno del complemento es [el seno](cofuncion). :: \cos\left(\frac\pi2-x\right)=\sen x
-1: Queda uno menos el seno. Es el coverso. :: 1-\sen x=\text{cov }x
-1: En el dibujo, si intercambiamos los dos ejes, un pedazo cae encima del otro.
+1: Uno menos el seno es el coverso. :: 1-\sen x=\text{cov }x
+1: En el dibujo, si intercambiamos los dos ejes, un tramo cae encima del otro.
 
 d: 7 :: La exsecante también es un producto:
 =: x=50*pi/180
@@ -65,10 +65,10 @@ d: 7 :: La exsecante también es un producto:
 d: 8 :: Y se puede escribir solo con tangentes:
 =: x=50*pi/180
 1: Partimos de la [fracción](exsecprod) que ya hallamos. :: \text{exsec }x=\frac{1-\cos x}{\cos x}
-1: Si $\sen x$ no es $0$, multiplicamos arriba y abajo por él. No cambia nada. :: \text{exsec }x=\frac{\sen x}{\cos x}\cdot\frac{1-\cos x}{\sen x}
+1: Para que aparezcan tangentes hace falta un seno arriba. Si $\sen x$ no es $0$, multiplicamos arriba y abajo por él. :: \text{exsec }x=\frac{\sen x}{\cos x}\cdot\frac{1-\cos x}{\sen x}
 1: La primera fracción es [la tangente](cociente). :: \frac{\sen x}{\cos x}=\tan x
 1: La segunda es la [tangente de la mitad](tanmitad). :: \frac{1-\cos x}{\sen x}=\tan\frac x2
-1: Las juntamos. Si $\cos x=1$, también se cumple, porque los dos lados son $0$. Si $\cos x=-1$, la tangente de la mitad no existe. :: \text{exsec }x=\tan x\tan\frac x2
+1: [Reemplazamos](reemplaza) las dos. Si $\cos x=1$ también se cumple, porque los dos lados son $0$. Si $\cos x=-1$, la tangente de la mitad no existe. :: \text{exsec }x=\tan x\tan\frac x2
 
 d: 9 :: Al cambiar el signo del ángulo, dos quedan igual y una cambia:
 =: x=0.7
@@ -79,10 +79,10 @@ d: 9 :: Al cambiar el signo del ángulo, dos quedan igual y una cambia:
 
 d: 10 :: Las tres vuelven a empezar cada vuelta completa:
 =: x=0.7; T=2*pi
-1: Al dar [una vuelta completa](vueltas) el punto regresa a su lugar. Su altura y su avance son los mismos. :: \cos(x+2\pi)=\cos x\qquad\sen(x+2\pi)=\sen x
+1: Al dar [una vuelta completa](vueltas) el punto regresa a su lugar, con la misma altura y el mismo avance. :: \cos(x+2\pi)=\cos x\qquad\sen(x+2\pi)=\sen x
 1: Restar esos valores de $1$ da otra vez lo mismo. :: \text{vers}(x+2\pi)=\text{vers }x\qquad\text{cov}(x+2\pi)=\text{cov }x
 1: La exsecante depende de la secante, que también se repite. :: \text{exsec}(x+2\pi)=\text{exsec }x
-1: Antes de una vuelta no se repiten. El verso es $2$ una sola vez en cada vuelta, el coverso también, y la exsecante es $0$ una sola vez. :: T=2\pi
+1: Ninguna se repite antes. El verso y el coverso son $2$ una sola vez en cada vuelta, y la exsecante es $0$ una sola vez. :: T=2\pi
 `;
 const uno = v => Math.max(.02, v), px = t => pol(1, t).join(','), q = t => `seg 0,0 ${px(t)}; dot ${px(t)}; `;
 const vers = (t, v = 1, s = 'vers x') => { const c = cos(t); return `seg ${px(t)} ${c},0 ~; seg ${1 - (1 - c) * uno(v)},0 1,0 #a; seg ${1 - (1 - c) * uno(v)},.012 1,.012 #a; ${v > .6 && s ? txt(...(c > .1 ? [[1.03, -.1], s, '#a', 'e'] : [[(1 + c) / 2, -.03], s, '#a', 's'])) : ''}`; };

@@ -6,44 +6,44 @@ import {G} from './sueltas.js';
 export const texto = String.raw`
 d: 0 :: El seno del doble sale de medir el área de un mismo triángulo de dos maneras:
 =: x=0.5; S=Math.sin(1)/2
-1: Dibujamos un triángulo con dos lados de longitud $1$. Entre ellos hay un ángulo de $2x$.
+1: Dibujamos un triángulo con dos lados de longitud $1$ y un ángulo de $2x$ entre ellos. Al partirlo por la mitad aparecerá $x$.
 1: Tomamos como base uno de esos lados. La altura es el [cateto opuesto](catetosc) a $2x$: mide $\sen2x$. Con eso hallamos el [área](areatri). :: S=\frac{1\cdot\sen2x}2=\frac{\sen2x}2
-1: Ahora trazamos la altura desde el ángulo $2x$. Como dos lados son iguales, [parte todo en dos mitades](alturaiso). Cada ángulo mide $x$.
-1: Cada mitad es un triángulo rectángulo de hipotenusa $1$. La altura mide $\cos x$ y cada pedazo de la base mide $\sen x$.
-1: Hallamos otra vez el área. La base completa son dos pedazos. :: S=\frac{2\ca{\sen x}\cdot\cb{\cos x}}2=\ca{\sen x}\,\cb{\cos x}
-1: Las dos áreas [son la misma](iguales). :: \frac{\sen2x}2=\ca{\sen x}\,\cb{\cos x}
+1: Ahora trazamos la altura desde el ángulo $2x$. Como dos lados son iguales, [parte todo en dos mitades](alturaiso) y cada ángulo mide $x$.
+1: Cada mitad es un triángulo rectángulo de hipotenusa $1$. La altura mide $\cos x$ y cada tramo de la base mide $\sen x$.
+1: La misma área, con la base completa, que son dos de esos catetos. :: S=\frac{2\ca{\sen x}\cdot\cb{\cos x}}2=\ca{\sen x}\,\cb{\cos x}
+1: Es el mismo triángulo, así que las dos áreas [son iguales](iguales). :: \frac{\sen2x}2=\ca{\sen x}\,\cb{\cos x}
 1: Multiplicamos cada lado por $2$. :: \sen2x=2\ca{\sen x}\,\cb{\cos x}
-1: Para cualquier ángulo se usa el [seno de una suma](sensuma), con dos ángulos iguales. :: \sen(x+x)=\ca{\sen x}\,\cb{\cos x}+\cb{\cos x}\,\ca{\sen x}=2\ca{\sen x}\,\cb{\cos x}
+1: El dibujo necesita que $2x$ sea ángulo de un triángulo. Para cualquier ángulo se usa el [seno de una suma](sensuma), con dos ángulos iguales. :: \sen(x+x)=\ca{\sen x}\,\cb{\cos x}+\cb{\cos x}\,\ca{\sen x}=2\ca{\sen x}\,\cb{\cos x}
 
 d: 1 :: El coseno del doble se escribe de tres formas que valen lo mismo:
 =: x=0.5
 1: Escribimos $2x$ como $x+x$ y usamos el [coseno de una suma](cosresta). :: \cos(x+x)=\cb{\cos x}\cdot\cb{\cos x}-\ca{\sen x}\cdot\ca{\sen x}
 1: Juntamos cada producto. Esta es la primera forma. :: \cos2x=\cb{\cos^2x}-\ca{\sen^2x}
 1: En el dibujo hay dos ángulos $x$, uno encima del otro. La base mide $\cos^2x$. Al quitarle $\sen^2x$ queda el avance de $P$, que es $\cos2x$.
-1: Cambiamos el coseno [por el seno](pitag). Es la segunda forma. :: \cos2x=(1-\ca{\sen^2x})-\ca{\sen^2x}=1-2\ca{\sen^2x}
-1: O cambiamos el seno por el coseno. Es la tercera forma. :: \cos2x=\cb{\cos^2x}-(1-\cb{\cos^2x})=2\cb{\cos^2x}-1
-1: Se elige según el dato. Si solo conoces el seno, usa la segunda. Si solo conoces el coseno, usa la tercera.
+1: Si queremos solo senos, cambiamos el coseno [por el seno](pitag). Es la segunda forma. :: \cos2x=(1-\ca{\sen^2x})-\ca{\sen^2x}=1-2\ca{\sen^2x}
+1: Si queremos solo cosenos, cambiamos el seno. Es la tercera forma. :: \cos2x=\cb{\cos^2x}-(1-\cb{\cos^2x})=2\cb{\cos^2x}-1
+1: La forma se elige según el dato: con el seno, la segunda; con el coseno, la tercera.
 
 d: 2 :: La tangente del doble sale de la tangente de una suma:
 =: x=0.5
 1: Escribimos $2x$ como $x+x$ y usamos la [tangente de una suma](tansuma). :: \tan(x+x)=\frac{\ca{\tan x}+\ca{\tan x}}{1-\ca{\tan x}\cdot\ca{\tan x}}
 1: Arriba hay dos tangentes iguales. Abajo queda un cuadrado. :: \tan2x=\frac{2\ca{\tan x}}{1-\ca{\tan^2x}}
 1: En el dibujo, la base del rectángulo mide $1$. La altura de $P$ es $2\tan x$ y su avance es $1-\tan^2x$. La [tangente](tanplano) es la altura entre el avance.
-1: No se puede usar con $x=45^\circ$. Abajo saldría $0$, y es que $\tan90^\circ$ no existe.
+1: Con $x=45^\circ$ abajo sale $0$, y es que $\tan90^\circ$ no existe.
 
 d: 10 :: La cotangente del doble sale de la cotangente de una suma:
 =: x=0.5
 1: Escribimos $2x$ como $x+x$ y usamos la [cotangente de una suma](cotsuma). :: \cot(x+x)=\frac{\cb{\cot x}\cdot\cb{\cot x}-1}{\cb{\cot x}+\cb{\cot x}}
 1: Arriba queda un cuadrado menos $1$. Abajo hay dos cotangentes iguales. :: \cot2x=\frac{\cb{\cot^2x}-1}{2\cb{\cot x}}
-1: En el dibujo, el pedazo de arriba a la derecha mide $1$. El avance de $P$ es $\cot^2x-1$ y su altura es $2\cot x$. La cotangente es el avance entre la altura.
+1: En el dibujo, el tramo de arriba a la derecha mide $1$. El avance de $P$ es $\cot^2x-1$ y su altura es $2\cot x$. La cotangente es el avance entre la altura.
 
 d: 3 :: Sirven para cambiar un cuadrado por una razón sin cuadrado:
 =: x=0.5; AN=2*Math.cos(0.5)**2; NB=2*Math.sin(0.5)**2; AP=2*Math.cos(0.5)
-1: Partimos del [coseno del doble](cosdoble) escrito con el seno. :: \cos2x=1-2\ca{\sen^2x}
+1: El [coseno del doble](cosdoble) escrito con el seno ya tiene el cuadrado que buscamos. Lo despejamos. :: \cos2x=1-2\ca{\sen^2x}
 1: Sumamos $2\sen^2x$ y restamos $\cos2x$ en cada lado. :: 2\ca{\sen^2x}=1-\cos2x
-1: Ahora partimos del coseno del doble escrito con el coseno. :: \cos2x=2\cb{\cos^2x}-1
+1: Para el cuadrado del coseno usamos la forma que solo tiene coseno. :: \cos2x=2\cb{\cos^2x}-1
 1: Sumamos $1$ en cada lado. :: 2\cb{\cos^2x}=1+\cos2x
-1: También se ve en la circunferencia de radio $1$. $P$ está en el ángulo $2x$. Desde $A$, al otro extremo, el ángulo mide $x$, porque [el de afuera es la suma](exterior) de dos [ángulos iguales](isosceles).
+1: En la circunferencia de radio $1$, $P$ está en el ángulo $2x$. Desde $A$, al otro extremo, el ángulo mide $x$, porque [el de afuera es la suma](exterior) de dos [ángulos iguales](isosceles).
 1: Hasta $N$ hay un radio más $\cos2x$. Visto desde $A$, es $AP$ por el coseno de $x$, y $AP$ [mide](alturaiso) $2\cos x$. :: AN=1+\cos2x=2\cb{\cos^2x}
 1: Lo que falta para completar el diámetro es la otra fórmula. :: NB=1-\cos2x=2\ca{\sen^2x}
 
@@ -58,37 +58,37 @@ d: 5 :: La suma y la resta de la cotangente y la tangente se escriben con el dob
 =: x=0.5
 1: Escribimos las dos [con seno y coseno](cociente) y [juntamos](denom). Arriba [queda uno](pitag). :: \cot x+\tan x=\frac{\cb{\cos^2x}+\ca{\sen^2x}}{\ca{\sen x}\,\cb{\cos x}}=\frac1{\ca{\sen x}\,\cb{\cos x}}
 1: El producto de abajo es la mitad del [seno del doble](sendoble). :: \ca{\sen x}\,\cb{\cos x}=\frac{\sen2x}2
-1: Dividir entre una mitad es multiplicar por $2$. :: \cot x+\tan x=\frac1{\,\frac{\sen2x}2\,}=\frac2{\sen2x}=2\csc2x
+1: [Reemplazamos](reemplaza). Dividir entre una mitad es multiplicar por $2$. :: \cot x+\tan x=\frac1{\,\frac{\sen2x}2\,}=\frac2{\sen2x}=2\csc2x
 1: Con la resta, arriba queda el [coseno del doble](cosdoble). :: \cot x-\tan x=\frac{\cb{\cos^2x}-\ca{\sen^2x}}{\ca{\sen x}\,\cb{\cos x}}=\frac{\cos2x}{\,\frac{\sen2x}2\,}
 1: El coseno entre el seno es la cotangente. :: \cot x-\tan x=2\cot2x
 1: En el dibujo, $M$ es el [punto medio](mediana) de la hipotenusa, que mide $\cot x+\tan x$. La mitad es $OM$, y el ángulo en $M$ mide $2x$. Como la altura es $1$, $OM$ es la cosecante de $2x$.
 
 d: 4 :: El seno y el coseno del doble se pueden escribir solo con la tangente:
 =: x=0.5; t=Math.tan(0.5)
-1: Partimos del [seno del doble](sendoble). Multiplicamos y dividimos entre el coseno para formar la tangente. :: \sen2x=2\ca{\sen x}\,\cb{\cos x}=2\cdot\frac{\ca{\sen x}}{\cb{\cos x}}\cdot\cb{\cos^2x}=2\ca{\tan x}\,\cb{\cos^2x}
+1: En el [seno del doble](sendoble) formamos la tangente al multiplicar y dividir entre el coseno. :: \sen2x=2\cdot\frac{\ca{\sen x}}{\cb{\cos x}}\cdot\cb{\cos^2x}=2\ca{\tan x}\,\cb{\cos^2x}
 1: El cuadrado del coseno es [el inverso](reciproca) del cuadrado de la secante. :: \sen2x=\frac{2\ca{\tan x}}{\sec^2x}
 1: Cambiamos la secante con la identidad [de la tangente](contan). :: \sen2x=\frac{2\ca{\tan x}}{1+\ca{\tan^2x}}
-1: Con el [coseno del doble](cosdoble) sacamos $\cos^2x$ como [factor](factor). :: \cos2x=\cb{\cos^2x}-\ca{\sen^2x}=\cb{\cos^2x}\,(1-\ca{\tan^2x})
-1: Hacemos el mismo cambio. :: \cos2x=\frac{1-\ca{\tan^2x}}{1+\ca{\tan^2x}}
+1: En el [coseno del doble](cosdoble) sacamos $\cos^2x$ como [factor](factor), para que adentro también se forme la tangente. :: \cos2x=\cb{\cos^2x}-\ca{\sen^2x}=\cb{\cos^2x}\,(1-\ca{\tan^2x})
+1: El cuadrado del coseno se cambia igual que antes. :: \cos2x=\frac{1-\ca{\tan^2x}}{1+\ca{\tan^2x}}
 1: Si $t=\tan x$, las dos caben en un triángulo rectángulo con un ángulo $2x$. Sus lados cumplen [Pitágoras](pitagoras). :: (2t)^2+(1-t^2)^2=(1+t^2)^2
 
 d: 8 :: La secante del doble, más uno o menos uno, se convierte en un producto:
 =: x=0.42
 1: La secante es [el inverso del coseno](reciproca). Le sumamos $1$ con [el mismo denominador](denom). :: \sec2x+1=\frac1{\cos2x}+1=\frac{1+\cos2x}{\cos2x}
-1: Arriba usamos la [degradación](degrada). :: \sec2x+1=\frac{2\cb{\cos^2x}}{\cos2x}
-1: Ahora vemos el otro lado. Escribimos todo con [seno y coseno](cociente). :: \tan2x\cot x=\frac{\sen2x}{\cos2x}\cdot\frac{\cb{\cos x}}{\ca{\sen x}}
-1: Usamos el [seno del doble](sendoble) y [se cancela](cancela) $\sen x$. :: \tan2x\cot x=\frac{2\cancel{\ca{\sen x}}\,\cb{\cos x}}{\cos2x}\cdot\frac{\cb{\cos x}}{\cancel{\ca{\sen x}}}=\frac{2\cb{\cos^2x}}{\cos2x}
+1: Arriba usamos la [degradación](degrada), que convierte la suma en un solo término. :: \sec2x+1=\frac{2\cb{\cos^2x}}{\cos2x}
+1: El producto también se puede llevar a esa fracción. Lo escribimos con [seno y coseno](cociente). :: \tan2x\cot x=\frac{\sen2x}{\cos2x}\cdot\frac{\cb{\cos x}}{\ca{\sen x}}
+1: En el [seno del doble](sendoble) se cancela $\sen x$. :: \tan2x\cot x=\frac{2\cancel{\ca{\sen x}}\,\cb{\cos x}}{\cos2x}\cdot\frac{\cb{\cos x}}{\cancel{\ca{\sen x}}}=\frac{2\cb{\cos^2x}}{\cos2x}
 1: Los dos lados [dan lo mismo](iguales). :: \sec2x+1=\tan2x\cot x
-1: Con menos $1$ se hace igual, pero queda el seno. :: \sec2x-1=\frac{1-\cos2x}{\cos2x}=\frac{2\ca{\sen^2x}}{\cos2x}=\tan2x\tan x
-1: En el dibujo, $OT$ es la secante de $2x$ y el radio mide $1$. Entonces $ET$ es la secante más $1$ y $FT$ es la secante menos $1$.
+1: Con menos $1$, la degradación deja el seno. :: \sec2x-1=\frac{1-\cos2x}{\cos2x}=\frac{2\ca{\sen^2x}}{\cos2x}=\tan2x\tan x
+1: En el dibujo, $OT$ es la secante de $2x$ y el radio es $1$. Por eso $ET$ mide la secante más $1$ y $FT$, la secante menos $1$.
 
 d: 9 :: Esta tangente se escribe con las razones de $x$ o con las de $2x$:
 =: x=0.3; a_=0
 1: Usamos la [tangente de una suma](tansuma). La tangente de $45^\circ$ vale $1$. :: \tan(45^\circ+x)=\frac{1+\ca{\tan x}}{1-\ca{\tan x}}
 1: Multiplicamos arriba y abajo por $\cos x$. La tangente por el coseno da el seno. :: \tan(45^\circ+x)=\frac{\cb{\cos x}+\ca{\sen x}}{\cb{\cos x}-\ca{\sen x}}
-1: Multiplicamos otra vez arriba y abajo, ahora por $\cos x+\sen x$. Arriba queda el [cuadrado de la suma](cuadsuma). :: (\cb{\cos x}+\ca{\sen x})^2=1+\sen2x
+1: Falta que aparezca $2x$. Multiplicamos arriba y abajo por $\cos x+\sen x$. Arriba queda el [cuadrado de la suma](cuadsuma). :: (\cb{\cos x}+\ca{\sen x})^2=1+\sen2x
 1: Abajo queda una [diferencia de cuadrados](difcuad). Es el [coseno del doble](cosdoble). :: (\cb{\cos x}-\ca{\sen x})(\cb{\cos x}+\ca{\sen x})=\cb{\cos^2x}-\ca{\sen^2x}=\cos2x
-1: Juntamos las dos partes. :: \tan(45^\circ+x)=\frac{1+\sen2x}{\cos2x}
+1: La fracción completa es esta. :: \tan(45^\circ+x)=\frac{1+\sen2x}{\cos2x}
 1: Para la resta ponemos $-x$. [Los senos cambian de signo](negativos). :: \tan(45^\circ-x)=\frac{1-\sen2x}{\cos2x}=\frac{\cb{\cos x}-\ca{\sen x}}{\cb{\cos x}+\ca{\sen x}}
 1: En el dibujo avanzamos $\cos x$ y subimos $\cos x$: eso da $45^\circ$. Luego retrocedemos $\sen x$ y subimos $\sen x$. El ángulo crece justo $x$.
 
@@ -96,25 +96,25 @@ d: 6 :: Las cuartas y las sextas potencias se escriben con el coseno de $4x$:
 =: x=0.3
 1: Partimos de la suma de [cuartas potencias](cuartapot). :: \ca{\sen^4x}+\cb{\cos^4x}=1-2\ca{\sen^2x}\,\cb{\cos^2x}
 1: El producto del seno y el coseno es la mitad del [seno del doble](sendoble). Lo elevamos [al cuadrado](potencia). :: \ca{\sen^2x}\,\cb{\cos^2x}=\left(\frac{\sen2x}2\right)^2=\frac{\sen^22x}4
-1: Lo ponemos en su lugar. :: \ca{\sen^4x}+\cb{\cos^4x}=1-\frac{\sen^22x}2
-1: Usamos la [degradación](degrada) con el ángulo $2x$. Su doble es $4x$. :: \sen^22x=\frac{1-\cos4x}2
+1: [Reemplazamos](reemplaza) el producto. :: \ca{\sen^4x}+\cb{\cos^4x}=1-\frac{\sen^22x}2
+1: Queda un cuadrado. Lo quitamos con la [degradación](degrada), con el ángulo $2x$. Su doble es $4x$. :: \sen^22x=\frac{1-\cos4x}2
 1: Reemplazamos y [juntamos en una fracción](denom). :: \ca{\sen^4x}+\cb{\cos^4x}=1-\frac{1-\cos4x}4=\frac{3+\cos4x}4
-1: Con la suma de [sextas potencias](sextapot) hacemos lo mismo. :: \ca{\sen^6x}+\cb{\cos^6x}=1-3\ca{\sen^2x}\,\cb{\cos^2x}=1-\frac{3\sen^22x}4
+1: La suma de [sextas potencias](sextapot) tiene el mismo producto. :: \ca{\sen^6x}+\cb{\cos^6x}=1-3\ca{\sen^2x}\,\cb{\cos^2x}=1-\frac{3\sen^22x}4
 1: Degradamos y juntamos. :: \ca{\sen^6x}+\cb{\cos^6x}=1-\frac{3\,(1-\cos4x)}8=\frac{5+3\cos4x}8
 1: En la gráfica se ve cómo cambian. Por el $4x$, las dos se repiten cada $90^\circ$ y nunca pasan de $1$.
 
 d: 11 :: Si cada ángulo es el doble del anterior, el producto de los cosenos se reduce a una fracción:
 =: x=0.3
-1: Empezamos con tres cosenos. Multiplicamos todo por $\sen x$ para poder usar el [seno del doble](sendoble). :: \ca{\sen x}\,\cb{\cos x}=\frac{\sen2x}2
+1: Empezamos con tres cosenos. Un coseno se junta con el seno de su mismo ángulo, por el [seno del doble](sendoble). Por eso multiplicamos todo por $\sen x$. :: \ca{\sen x}\,\cb{\cos x}=\frac{\sen2x}2
 1: El seno y el primer coseno se vuelven un solo seno, con el ángulo doble. :: \ca{\sen x}\,\cb{\cos x}\cos2x\cos4x=\frac{\sen2x}2\cos2x\cos4x
-1: Ahora $\sen2x$ se junta con $\cos2x$. Pasa lo mismo. :: \frac{\sen2x}2\cos2x\cos4x=\frac{\sen4x}4\cos4x
-1: Y otra vez con $4x$. :: \frac{\sen4x}4\cos4x=\frac{\sen8x}8
+1: Ahora $\sen2x$ se junta con $\cos2x$, porque tienen el mismo ángulo. :: \frac{\sen2x}2\cos2x\cos4x=\frac{\sen4x}4\cos4x
+1: Y $\sen4x$ con $\cos4x$. :: \frac{\sen4x}4\cos4x=\frac{\sen8x}8
 1: Dividimos entre $\sen x$, que habíamos puesto al empezar. :: \cb{\cos x}\cos2x\cos4x=\frac{\sen8x}{8\ca{\sen x}}
 1: Cada coseno duplicó el ángulo y agregó un $2$ abajo. Con tres cosenos quedó $2^3=8$. Con $n$ cosenos queda $2^n$. :: \cb{\cos x}\cos2x\cos4x\cdots\cos2^{n-1}x=\frac{\sen2^nx}{2^n\ca{\sen x}}
 
 d: 12 :: Es el producto anterior con tres ángulos especiales:
-1: Los ángulos son $20^\circ$, $40^\circ$ y $80^\circ$. Cada uno es el doble del anterior.
-1: Usamos el [producto de cosenos que se duplican](prodcos), con $x=20^\circ$ y tres cosenos. :: \cos20^\circ\cos40^\circ\cos80^\circ=\frac{\sen160^\circ}{8\sen20^\circ}
+1: Los ángulos son $20^\circ$, $40^\circ$ y $80^\circ$. Cada uno es el doble del anterior, que es la condición de la fórmula.
+1: El [producto de cosenos que se duplican](prodcos) con $x=20^\circ$ y tres cosenos da esta fracción. :: \cos20^\circ\cos40^\circ\cos80^\circ=\frac{\sen160^\circ}{8\sen20^\circ}
 1: Los ángulos $160^\circ$ y $20^\circ$ suman $180^\circ$. [Tienen el mismo seno](suplem), porque sus puntos están a la misma altura. :: \sen160^\circ=\sen20^\circ
 1: Los dos senos [se cancelan](cancela). :: \cos20^\circ\cos40^\circ\cos80^\circ=\frac{\cancel{\sen20^\circ}}{8\cancel{\sen20^\circ}}=\frac18
 
@@ -122,10 +122,10 @@ d: 13 :: Una cuarta potencia se cambia por cosenos sin potencias. Hay que degrad
 =: x=0.7
 1: Partimos de la [degradación](degrada) del seno. :: 2\ca{\sen^2x}=1-\cos2x
 1: Elevamos al cuadrado los dos lados. A la derecha es el [cuadrado de una resta](resta2). :: 4\ca{\sen^4x}=1-2\cos2x+\cos^22x
-1: Multiplicamos por $2$, para poder degradar otra vez. :: 8\ca{\sen^4x}=2-4\cos2x+2\cos^22x
+1: Quedó un coseno al cuadrado y hay que degradarlo. Multiplicamos por $2$ para tener $2\cos^22x$. :: 8\ca{\sen^4x}=2-4\cos2x+2\cos^22x
 1: Usamos la [degradación](degrada) con el ángulo $2x$. :: 2\cos^22x=1+\cos4x
 1: Reemplazamos y sumamos los números. :: 8\ca{\sen^4x}=3-4\cos2x+\cos4x
-1: Con el coseno se empieza en $1+\cos2x$. Solo cambia el signo del medio. :: 8\cb{\cos^4x}=3+4\cos2x+\cos4x
+1: Con el coseno se empieza en $1+\cos2x$ y solo cambia el signo del medio. :: 8\cb{\cos^4x}=3+4\cos2x+\cos4x
 
 d: 14 :: Estos dos cuadrados se juntan en uno solo, con el ángulo doble:
 =: x=0.7
@@ -133,7 +133,7 @@ d: 14 :: Estos dos cuadrados se juntan en uno solo, con el ángulo doble:
 1: [Juntamos las fracciones](denom). :: \ca{\sec^2x}+\cb{\csc^2x}=\frac{\sen^2x+\cos^2x}{\sen^2x\cos^2x}
 1: Arriba [queda 1](pitag). :: \ca{\sec^2x}+\cb{\csc^2x}=\frac1{\sen^2x\cos^2x}
 1: Abajo aparece el [seno del doble](sendoble), elevado al cuadrado. :: 4\sen^2x\cos^2x=\sen^22x
-1: Lo reemplazamos. El $4$ pasa arriba. :: \ca{\sec^2x}+\cb{\csc^2x}=\frac4{\sen^22x}=4\csc^22x
+1: Multiplicamos arriba y abajo por $4$ para formarlo. :: \ca{\sec^2x}+\cb{\csc^2x}=\frac4{\sen^22x}=4\csc^22x
 1: En el dibujo son los catetos de un triángulo rectángulo de altura $1$. Por [Pitágoras](pitagoras), la hipotenusa mide $2\csc2x$ si $x$ es agudo.
 `;
 const XX = {ang: ['x', 'x']}, C2 = {...XX, ab: 'cos^2x', d1: 'sen x cos x', d2: 'sen x cos x', ar: 'sen^2x', ai: 'cos 2x', iz: 'sen 2x'}, T2 = {...XX, ab: '1', d1: 'tan x', d2: 'tan x', ar: 'tan^2x', ai: '1 − tan^2x', iz: '2 tan x'}, K2 = {...XX, ab: 'cot^2x', d1: 'cot x', d2: 'cot x', ar: '1', ai: 'cot^2x − 1', iz: '2 cot x'}, G30 = ['30°', '30°'];

@@ -4,130 +4,129 @@ import {txt} from './esquina.js?v=2';
 import {foot, incenter, dist, lerp, mira, abc, sobre, abre, fin, hasta, onda, s} from './triangulo.js';
 import {G} from './sueltas.js';
 export const texto = String.raw`
-d: 0 :: Con dos lados y el ángulo que forman, sale el tercer lado. Es Pitágoras con una corrección:
+d: 0 :: Con dos lados y el ángulo que forman se halla el tercer lado:
 =: a=7; b=8; c=5; A=pi/3; h=8*Math.sin(pi/3); n=4
-1: Conocemos $b$, $c$ y el ángulo $A$ que forman. Buscamos $a$. Apoyamos el triángulo en $c$ y bajamos la altura $h$ desde $C$. Así aparecen dos triángulos rectángulos.
-1: En el de la izquierda, $b$ es la hipotenusa. La altura y el pedazo pegado a $A$ son sus [catetos](catetosc). :: h=\cb b\sen\ca A\qquad n=\cb b\cos\ca A
-1: A la derecha queda lo que falta de la base. :: \cc c-\cb b\cos\ca A
-1: En el triángulo de la derecha, $a$ es la hipotenusa. Usamos [Pitágoras](pitagoras). :: \ca a^2=(\cb b\sen\ca A)^2+(\cc c-\cb b\cos\ca A)^2
-1: Desarrollamos. El segundo es el [cuadrado de una resta](resta2). :: \ca a^2=\cb b^2\sen^2\ca A+\cc c^2-2\cb b\cc c\cos\ca A+\cb b^2\cos^2\ca A
-1: $b^2$ aparece dos veces. Lo sacamos como [factor común](factor). :: \ca a^2=\cb b^2(\sen^2\ca A+\cos^2\ca A)+\cc c^2-2\cb b\cc c\cos\ca A
+1: Conocemos $b$, $c$ y el ángulo $A$, y buscamos $a$. Pitágoras pide un ángulo recto, así que bajamos la altura $h$ desde $C$ para formar dos.
+1: En el triángulo de la izquierda, $b$ es la hipotenusa. Con ella y con $A$ salen los dos [catetos](catetosc). :: h=\cb b\sen\ca A\qquad n=\cb b\cos\ca A
+1: El triángulo de la derecha tiene la misma altura, y de base lo que queda de $c$. :: \cc c-\cb b\cos\ca A
+1: En él, $a$ es la hipotenusa. Usamos [Pitágoras](pitagoras). :: \ca a^2=(\cb b\sen\ca A)^2+(\cc c-\cb b\cos\ca A)^2
+1: Desarrollamos el [cuadrado de la resta](resta2). :: \ca a^2=\cb b^2\sen^2\ca A+\cc c^2-2\cb b\cc c\cos\ca A+\cb b^2\cos^2\ca A
+1: $b^2$ multiplica al seno y al coseno al cuadrado. Lo sacamos como [factor común](factor). :: \ca a^2=\cb b^2(\sen^2\ca A+\cos^2\ca A)+\cc c^2-2\cb b\cc c\cos\ca A
 1: Ese paréntesis [vale 1](pitag). :: \ca a^2=\cb b^2+\cc c^2-2\cb b\cc c\cos\ca A
-1: Si $A$ pasa de $90^\circ$, la altura cae afuera y la base del triángulo de la derecha crece. El coseno es negativo, así que restarlo suma. La fórmula ya lo tiene en cuenta.
-1: Si $A$ es justo $90^\circ$, el coseno es $0$. No hay nada que corregir y queda [Pitágoras](pitagoras). :: 2\cb b\cc c\cos90^\circ=0
+1: Si $A$ pasa de $90^\circ$, la altura cae afuera y la base del triángulo de la derecha es mayor que $c$. El coseno es negativo, así que restarlo suma ese tramo.
+1: Si $A$ es $90^\circ$, el último término es $0$ y queda [Pitágoras](pitagoras). :: 2\cb b\cc c\cos90^\circ=0
 
-d: 1 :: Al revés: con los tres lados se encuentra cualquier ángulo.
+d: 1 :: Con los tres lados se halla cualquier ángulo:
 =: a=7; b=8; c=5; A=pi/3
-1: Partimos del [teorema de cosenos](teocos). Ahora conocemos los lados y buscamos el coseno. :: \ca a^2=\cb b^2+\cc c^2-2\cb b\cc c\cos\ca A
-1: Pasamos el término del coseno a la izquierda y $a^2$ a la derecha. :: 2\cb b\cc c\cos\ca A=\cb b^2+\cc c^2-\ca a^2
-1: Dividimos entre $2bc$, que no es $0$ porque los lados tienen medida. :: \cos\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}{2\cb b\cc c}
-1: El signo de arriba dice cómo es el ángulo. Si $a^2$ es menor que $b^2+c^2$, el coseno es positivo y el ángulo es agudo. Si son iguales, es recto. Si $a^2$ es mayor, el ángulo pasa de $90^\circ$.
+1: En el [teorema de cosenos](teocos), si conocemos los lados, lo único que falta es el coseno. :: \ca a^2=\cb b^2+\cc c^2-2\cb b\cc c\cos\ca A
+1: Dejamos el término del coseno solo en un lado. :: 2\cb b\cc c\cos\ca A=\cb b^2+\cc c^2-\ca a^2
+1: Dividimos entre $2bc$, que es positivo. :: \cos\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}{2\cb b\cc c}
+1: Como abajo hay un número positivo, el signo lo pone la resta de arriba. Si es positiva, el ángulo es agudo; si es $0$, es recto; si es negativa, pasa de $90^\circ$.
 
-d: 2 :: Un lado es la suma de las sombras de los otros dos:
+d: 2 :: Un lado es la suma de lo que los otros dos ocupan sobre él:
 =: a=7; b=8; c=5; A=pi/3; B=Math.acos(1/7); C=Math.acos(11/14)
-1: Apoyamos el triángulo en $a$. Si la luz viene desde arriba, $c$ y $b$ dan sombra sobre $a$. A esas sombras se les llama proyecciones.
-1: Bajamos la altura desde $A$ para ver dónde termina una y empieza la otra. La sombra de $c$ es el [cateto pegado](catetosc) a $B$. :: \cc c\cos\cb B
-1: La sombra de $b$ es el cateto pegado a $C$. :: \cb b\cos\cc C
-1: Las dos sombras cubren todo el lado $a$, sin huecos y sin encimarse. :: \ca a=\cb b\cos\cc C+\cc c\cos\cb B
-1: Si $B$ pasa de $90^\circ$, el vértice $A$ queda más allá de $B$. La sombra de $b$ se pasa de $a$, y la de $c$ quita lo que sobra. Por eso el coseno de $B$ sale negativo.
+1: Apoyamos el triángulo en $a$. Lo que cada lado inclinado ocupa sobre la base se llama su proyección, como la sombra que daría con la luz desde arriba.
+1: La altura desde $A$ separa las dos proyecciones. La de $c$ es el [cateto pegado](catetosc) a $B$. :: \cc c\cos\cb B
+1: La de $b$ es el cateto pegado a $C$. :: \cb b\cos\cc C
+1: Entre las dos cubren todo el lado $a$. :: \ca a=\cb b\cos\cc C+\cc c\cos\cb B
+1: Si $B$ pasa de $90^\circ$, la altura cae afuera y la proyección de $b$ es mayor que $a$. El coseno de $B$ es negativo y resta lo que sobra.
 
-d: 3 :: Cuando se conocen dos lados y el ángulo entre ellos, esta fórmula da los otros dos ángulos. Se demuestra con una sola circunferencia:
+d: 3 :: La resta y la suma de dos lados se relacionan con la resta y la suma de sus ángulos:
 =: a=8; b=7; c=5; A=Math.acos(1/7); B=pi/3; C=Math.acos(11/14); BE=1; BD=15; AE=Math.sqrt(21); AD=Math.sqrt(175); EF=Math.sqrt(175)/15
-1: Con centro en $C$ y radio $b$ trazamos una circunferencia. Pasa por $A$ y corta a la recta $BC$ en $E$ y en $D$. Desde $B$, un punto está a $a-b$ y el otro a $a+b$. :: BE=\ca a-\cb b\qquad BD=\ca a+\cb b
-1: $ED$ es un diámetro. Por eso el ángulo $EAD$ [es recto](central): mide la mitad de $180^\circ$.
-1: El triángulo $ACE$ es [isósceles](isosceles). Sus dos ángulos iguales se reparten $180^\circ-C$, que es lo mismo que $A+B$. :: \frac{180^\circ-\cc C}2=\frac{\ca A+\cb B}2
-1: En el triángulo rectángulo $EAD$ leemos la [tangente](tangente) de ese ángulo, el que está en $E$. :: \tan\frac{\ca A+\cb B}2=\frac{AD}{AE}
-1: Al ángulo $A$ le quitamos el que usa $ACE$. Queda el ángulo delgado $BAE$. :: \ca A-\frac{\ca A+\cb B}2=\frac{\ca A-\cb B}2
-1: Desde $E$ trazamos una paralela a $AD$ hasta el lado $AB$, en $F$. Como $AD$ hace ángulo recto con $AE$, la paralela también. Leemos otra tangente. :: \tan\frac{\ca A-\cb B}2=\frac{EF}{AE}
-1: Dividimos las dos tangentes. $AE$ [se cancela](cancela). :: \frac{\tan\frac{\ca A-\cb B}2}{\tan\frac{\ca A+\cb B}2}=\frac{EF}{AD}
-1: $EF$ y $AD$ son paralelas. Los triángulos $BEF$ y $BDA$ son [semejantes](semejanza) y sus lados están en la misma razón. :: \frac{EF}{AD}=\frac{BE}{BD}=\frac{\ca a-\cb b}{\ca a+\cb b}
-1: Juntamos las dos igualdades. :: \frac{\ca a-\cb b}{\ca a+\cb b}=\frac{\tan\frac{\ca A-\cb B}2}{\tan\frac{\ca A+\cb B}2}
-1: Si $a$ es menor que $b$, cambian de signo la resta de lados y la resta de ángulos. La igualdad se mantiene.
+1: Buscamos un dibujo donde se vean $a-b$ y $a+b$. Con centro en $C$ y radio $b$, la circunferencia pasa por $A$ y corta a la recta $BC$ en $E$ y en $D$. :: BE=\ca a-\cb b\qquad BD=\ca a+\cb b
+1: $ED$ es un diámetro. El ángulo $EAD$ [es recto](central), porque mide la mitad de $180^\circ$.
+1: $ACE$ es [isósceles](isosceles). Sus dos ángulos iguales se reparten $180^\circ-C$, que es $A+B$. :: \frac{180^\circ-\cc C}2=\frac{\ca A+\cb B}2
+1: Ese ángulo también es el de $E$ en el triángulo rectángulo $EAD$. Su [tangente](tangente) es opuesto entre adyacente. :: \tan\frac{\ca A+\cb B}2=\frac{AD}{AE}
+1: Al quitárselo al ángulo $A$ queda el ángulo $BAE$. Es la media resta. :: \ca A-\frac{\ca A+\cb B}2=\frac{\ca A-\cb B}2
+1: Para leer su tangente hace falta un ángulo recto con el mismo cateto $AE$. Desde $E$ trazamos una paralela a $AD$ hasta $F$, en $AB$. :: \tan\frac{\ca A-\cb B}2=\frac{EF}{AE}
+1: Al dividir las dos tangentes, $AE$ [se cancela](cancela). :: \frac{\tan\frac{\ca A-\cb B}2}{\tan\frac{\ca A+\cb B}2}=\frac{EF}{AD}
+1: Como $EF$ y $AD$ son paralelas, los triángulos $BEF$ y $BDA$ son [semejantes](semejanza) y sus lados están en la misma razón. :: \frac{EF}{AD}=\frac{BE}{BD}=\frac{\ca a-\cb b}{\ca a+\cb b}
+1: Las dos fracciones valen $\frac{EF}{AD}$, así que [son iguales](iguales). :: \frac{\ca a-\cb b}{\ca a+\cb b}=\frac{\tan\frac{\ca A-\cb B}2}{\tan\frac{\ca A+\cb B}2}
+1: Si $a$ es menor que $b$, las dos restas cambian de signo a la vez y la igualdad se mantiene.
 
-d: 4 :: Los tres cuadrados de los lados se pueden cortar en rectángulos que van de dos en dos:
+d: 4 :: La suma de los cuadrados de los lados, escrita con los tres cosenos:
 =: a=7; b=8; c=6; A=Math.acos((64+36-49)/96); B=Math.acos((49+36-64)/84); C=Math.acos((49+64-36)/112)
-1: Dibujamos un cuadrado sobre cada lado. Sus áreas son $a^2$, $b^2$ y $c^2$. Queremos la suma.
-1: Alargamos las tres alturas del triángulo. Cada una corta en dos al cuadrado que tiene al frente.
-1: Miramos los dos rectángulos que tocan al vértice $A$. El que está sobre $b$ mide $b$ de largo. Su ancho es [la sombra de c](catetosc) sobre ese lado. :: \cb b\cdot\cc c\cos\ca A
-1: El que está sobre $c$ mide $c$ de largo, y su ancho es la sombra de $b$. Tienen formas distintas, pero la misma área. Los dos juntos dan esto. :: \cc c\cdot\cb b\cos\ca A+\cb b\cdot\cc c\cos\ca A=2\cb b\cc c\cos\ca A
-1: Con $B$ y con $C$ pasa lo mismo. Los seis rectángulos cubren los tres cuadrados. :: \ca a^2+\cb b^2+\cc c^2=2\cb b\cc c\cos\ca A+2\ca a\cc c\cos\cb B+2\ca a\cb b\cos\cc C
-1: Si un ángulo pasa de $90^\circ$, sus rectángulos quedan afuera y se restan. También se ve con números: cada término sale del [teorema de cosenos](teocos), y al sumar los tres cada cuadrado queda una vez. :: 2\cb b\cc c\cos\ca A=\cb b^2+\cc c^2-\ca a^2
+1: Dibujamos un cuadrado sobre cada lado. La suma que buscamos es el área de los tres. :: \ca a^2+\cb b^2+\cc c^2
+1: Alargamos las tres alturas del triángulo. Cada una corta en dos rectángulos al cuadrado que tiene al frente.
+1: De los dos rectángulos que tocan al vértice $A$, el que está sobre $b$ mide $b$ de largo. Su ancho es [la proyección de c](catetosc) sobre ese lado. :: \cb b\cdot\cc c\cos\ca A
+1: El que está sobre $c$ mide $c$ de largo y su ancho es la proyección de $b$. Los dos tienen la misma área. :: \cc c\cdot\cb b\cos\ca A+\cb b\cdot\cc c\cos\ca A=2\cb b\cc c\cos\ca A
+1: En $B$ y en $C$ hay otros dos pares. Los seis rectángulos cubren los tres cuadrados. :: \ca a^2+\cb b^2+\cc c^2=2\cb b\cc c\cos\ca A+2\ca a\cc c\cos\cb B+2\ca a\cb b\cos\cc C
+1: Si un ángulo pasa de $90^\circ$, su par de rectángulos se resta. Para ese caso, el [teorema de cosenos](teocos) da cada término, y al sumar los tres cada cuadrado queda una vez. :: 2\cb b\cc c\cos\ca A=\cb b^2+\cc c^2-\ca a^2
 
-d: 5 :: El seno de medio ángulo sale solo con los lados:
+d: 5 :: El seno de medio ángulo, solo con los lados:
 =: a=7; b=8; c=5; p=10; A=pi/3
-1: La línea que parte el ángulo $A$ por la mitad va al centro de la circunferencia que toca a los tres lados. Buscamos el seno de esa mitad. Pasamos del ángulo mitad al entero con la [degradación](degrada). :: \sen^2\frac{\ca A}2=\frac{1-\cos\ca A}2
-1: El [coseno](cosconlados) lo conocemos con los lados. :: \sen^2\frac{\ca A}2=\frac12\left(1-\frac{\cb b^2+\cc c^2-\ca a^2}{2\cb b\cc c}\right)
+1: La línea que parte $A$ por la mitad va al centro de la circunferencia de adentro. Los lados dan el coseno de $A$, no el de su mitad. La [degradación](degrada) une los dos. :: \sen^2\frac{\ca A}2=\frac{1-\cos\ca A}2
+1: [Reemplazamos](reemplaza) el [coseno por los lados](cosconlados). :: \sen^2\frac{\ca A}2=\frac12\left(1-\frac{\cb b^2+\cc c^2-\ca a^2}{2\cb b\cc c}\right)
 1: Hacemos [una sola fracción](denom). El menos cambia los tres signos. :: \sen^2\frac{\ca A}2=\frac{\ca a^2-\cb b^2+2\cb b\cc c-\cc c^2}{4\cb b\cc c}
-1: Los tres últimos son el [cuadrado de una resta](resta2), con un menos adelante. :: \ca a^2-(\cb b^2-2\cb b\cc c+\cc c^2)=\ca a^2-(\cb b-\cc c)^2
-1: Es una [diferencia de cuadrados](difcuad). Al quitar el paréntesis, el signo de cada letra cambia. :: \ca a^2-(\cb b-\cc c)^2=(\ca a-\cb b+\cc c)(\ca a+\cb b-\cc c)
-1: Con el semiperímetro, $a+b+c$ es $2p$. A cada paréntesis le falta dos veces un lado para ser el perímetro. En el dibujo, eso deja dos pedazos iguales que salen de un vértice. :: \ca a-\cb b+\cc c=2(p-\cb b)\qquad\ca a+\cb b-\cc c=2(p-\cc c)
-1: Los ponemos. El $4$ [se cancela](cancela). :: \sen^2\frac{\ca A}2=\frac{4(p-\cb b)(p-\cc c)}{4\cb b\cc c}=\frac{(p-\cb b)(p-\cc c)}{\cb b\cc c}
+1: Los tres últimos términos forman el [cuadrado de una resta](resta2), con un menos adelante. :: \ca a^2-(\cb b^2-2\cb b\cc c+\cc c^2)=\ca a^2-(\cb b-\cc c)^2
+1: Así aparece una [diferencia de cuadrados](difcuad), que se separa en dos factores. :: \ca a^2-(\cb b-\cc c)^2=(\ca a-\cb b+\cc c)(\ca a+\cb b-\cc c)
+1: A cada factor le falta dos veces un lado para ser el perímetro, $2p$. En el dibujo son los dos tramos iguales que salen de un vértice. :: \ca a-\cb b+\cc c=2(p-\cb b)\qquad\ca a+\cb b-\cc c=2(p-\cc c)
+1: [Reemplazamos](reemplaza) los factores y el $4$ [se cancela](cancela). :: \sen^2\frac{\ca A}2=\frac{4(p-\cb b)(p-\cc c)}{4\cb b\cc c}=\frac{(p-\cb b)(p-\cc c)}{\cb b\cc c}
 1: [Quitamos el cuadrado](raizpm). La mitad de $A$ no llega a $90^\circ$, así que su seno es positivo. :: \sen\frac{\ca A}2=\sqrt{\frac{(p-\cb b)(p-\cc c)}{\cb b\cc c}}
 
-d: 6 :: El coseno de medio ángulo usa el semiperímetro entero:
+d: 6 :: El coseno de medio ángulo, solo con los lados:
 =: a=7; b=8; c=5; p=10; A=pi/3
-1: La [degradación](degrada) del coseno suma en lugar de restar. :: \cos^2\frac{\ca A}2=\frac{1+\cos\ca A}2
+1: La [degradación](degrada) del coseno lleva una suma. :: \cos^2\frac{\ca A}2=\frac{1+\cos\ca A}2
 1: Ponemos el [coseno con los lados](cosconlados) y hacemos [una sola fracción](denom). :: \cos^2\frac{\ca A}2=\frac{2\cb b\cc c+\cb b^2+\cc c^2-\ca a^2}{4\cb b\cc c}
-1: Esta vez los tres primeros son el [cuadrado de una suma](suma2). :: \cb b^2+2\cb b\cc c+\cc c^2-\ca a^2=(\cb b+\cc c)^2-\ca a^2
-1: Otra [diferencia de cuadrados](difcuad). :: (\cb b+\cc c)^2-\ca a^2=(\cb b+\cc c+\ca a)(\cb b+\cc c-\ca a)
-1: El primer paréntesis es todo el perímetro. En el dibujo, al segundo le quedan los dos pedazos que salen de $A$. :: \cb b+\cc c+\ca a=2p\qquad\cb b+\cc c-\ca a=2(p-\ca a)
-1: Los ponemos y [cancelamos](cancela) el $4$. :: \cos^2\frac{\ca A}2=\frac{p\,(p-\ca a)}{\cb b\cc c}
-1: [Quitamos el cuadrado](raizpm). Otra vez es positivo, porque medio ángulo no llega a $90^\circ$. :: \cos\frac{\ca A}2=\sqrt{\frac{p\,(p-\ca a)}{\cb b\cc c}}
+1: Los tres primeros términos forman el [cuadrado de una suma](suma2). :: \cb b^2+2\cb b\cc c+\cc c^2-\ca a^2=(\cb b+\cc c)^2-\ca a^2
+1: La [diferencia de cuadrados](difcuad) se separa en dos factores. :: (\cb b+\cc c)^2-\ca a^2=(\cb b+\cc c+\ca a)(\cb b+\cc c-\ca a)
+1: El primero es todo el perímetro. El segundo son los dos tramos que salen de $A$ en el dibujo. :: \cb b+\cc c+\ca a=2p\qquad\cb b+\cc c-\ca a=2(p-\ca a)
+1: [Reemplazamos](reemplaza) y [cancelamos](cancela) el $4$. :: \cos^2\frac{\ca A}2=\frac{p\,(p-\ca a)}{\cb b\cc c}
+1: [Quitamos el cuadrado](raizpm). Medio ángulo no llega a $90^\circ$, así que su coseno es positivo. :: \cos\frac{\ca A}2=\sqrt{\frac{p\,(p-\ca a)}{\cb b\cc c}}
 
-d: 7 :: En la tangente de medio ángulo ya no hace falta saber cuánto miden $b$ y $c$ por separado abajo:
+d: 7 :: La tangente de medio ángulo solo usa el semiperímetro y los lados:
 =: a=7; b=8; c=5; p=10; r=Math.sqrt(3); A=pi/3
-1: La tangente es [el seno entre el coseno](cociente). Ya tenemos [los dos](mitlados). :: \tan\frac{\ca A}2=\frac{\sen\frac{\ca A}2}{\cos\frac{\ca A}2}
-1: Una raíz entre otra es la raíz de la división. :: \tan\frac{\ca A}2=\sqrt{\frac{(p-\cb b)(p-\cc c)}{\cb b\cc c}\cdot\frac{\cb b\cc c}{p\,(p-\ca a)}}
-1: $bc$ está arriba y abajo. [Se cancela](cancela). :: \tan\frac{\ca A}2=\sqrt{\frac{(p-\cb b)(p-\cc c)}{p\,(p-\ca a)}}
-1: En el dibujo se lee la misma tangente. El radio $r$ de adentro es el cateto opuesto y el pedazo que sale de $A$ mide $p-a$. :: \tan\frac{\ca A}2=\frac r{p-\ca a}
+1: La tangente es [el seno entre el coseno](cociente), y [los dos](mitlados) se conocen con los lados. :: \tan\frac{\ca A}2=\frac{\sen\frac{\ca A}2}{\cos\frac{\ca A}2}
+1: Los juntamos en una sola raíz. La fracción de abajo pasa volteada. :: \tan\frac{\ca A}2=\sqrt{\frac{(p-\cb b)(p-\cc c)}{\cb b\cc c}\cdot\frac{\cb b\cc c}{p\,(p-\ca a)}}
+1: $bc$ está arriba y abajo, y [se cancela](cancela). :: \tan\frac{\ca A}2=\sqrt{\frac{(p-\cb b)(p-\cc c)}{p\,(p-\ca a)}}
+1: En el dibujo, esa misma tangente es el radio $r$, que es el cateto opuesto, entre el tramo que sale de $A$. :: \tan\frac{\ca A}2=\frac r{p-\ca a}
 
-d: 8 :: Con el seno de un ángulo entero aparecen las cuatro medidas que usa Herón:
+d: 8 :: El seno del ángulo entero, solo con los lados:
 =: a=7; b=8; c=5; p=10; A=pi/3; S=10*Math.sqrt(3)
-1: El ángulo $A$ es dos veces su mitad. Usamos el [seno del doble](sendoble). :: \sen\ca A=2\sen\frac{\ca A}2\cos\frac{\ca A}2
-1: Ponemos el [seno y el coseno de la mitad](mitlados). :: \sen\ca A=2\sqrt{\frac{(p-\cb b)(p-\cc c)}{\cb b\cc c}}\cdot\sqrt{\frac{p\,(p-\ca a)}{\cb b\cc c}}
-1: Juntamos las raíces en una sola. Abajo queda $bc$ por $bc$, que sale de la raíz. :: \sen\ca A=\frac2{\cb b\cc c}\sqrt{p\,(p-\ca a)(p-\cb b)(p-\cc c)}
-1: En el dibujo, la altura sobre $c$ mide $b\sen A$. La raíz es justo [el área](areatri): base por altura entre dos. :: \frac{\cc c\cdot\cb b\sen\ca A}2=\sqrt{p\,(p-\ca a)(p-\cb b)(p-\cc c)}
+1: Conocemos el seno y el coseno de la mitad. El [seno del doble](sendoble) los junta en el del ángulo entero. :: \sen\ca A=2\sen\frac{\ca A}2\cos\frac{\ca A}2
+1: [Reemplazamos](reemplaza) los [dos](mitlados) por sus raíces. :: \sen\ca A=2\sqrt{\frac{(p-\cb b)(p-\cc c)}{\cb b\cc c}}\cdot\sqrt{\frac{p\,(p-\ca a)}{\cb b\cc c}}
+1: En una sola raíz, abajo queda $(bc)^2$, que sale como $bc$. :: \sen\ca A=\frac2{\cb b\cc c}\sqrt{p\,(p-\ca a)(p-\cb b)(p-\cc c)}
+1: La altura sobre $c$ mide $b\sen A$. Por eso la raíz es [el área](areatri) del triángulo, y esta es la fórmula de Herón. :: \frac{\cc c\cdot\cb b\sen\ca A}2=\sqrt{p\,(p-\ca a)(p-\cb b)(p-\cc c)}
 
-d: 9 :: La cotangente se lee en la altura, con los lados y el área $S$:
+d: 9 :: La cotangente de un ángulo, con los lados y el área $S$:
 =: a=7; b=8; c=5; A=pi/3; n=4; h=4*Math.sqrt(3); S=10*Math.sqrt(3)
-1: Bajamos la altura $h$ sobre $c$. En el triángulo de la izquierda, la cotangente es [el cateto pegado entre el opuesto](cociente). :: \cot\ca A=\frac nh
-1: Multiplicamos arriba y abajo por $2c$. La fracción no cambia. :: \cot\ca A=\frac{2\cc c\,n}{2\cc c\,h}
-1: Abajo, $c$ por $h$ es [dos veces el área](areatri). :: 2\cc c\,h=4S
-1: Arriba, $n$ es $b\cos A$. Y eso [ya sale con los lados](cosconlados). :: 2\cc c\,n=2\cb b\cc c\cos\ca A=\cb b^2+\cc c^2-\ca a^2
-1: Ponemos los dos. :: \cot\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}{4S}
-1: Si $A$ pasa de $90^\circ$, $n$ cae al otro lado y cuenta como negativo. La cotangente sale negativa, como debe ser.
+1: Con la altura $h$ sobre $c$, la cotangente de $A$ es [el cateto pegado entre el opuesto](cociente). :: \cot\ca A=\frac nh
+1: Queremos que abajo aparezca el área, que es $\frac{ch}2$. Multiplicamos arriba y abajo por $2c$. :: \cot\ca A=\frac{2\cc c\,n}{2\cc c\,h}
+1: Como $ch$ es [dos veces el área](areatri), abajo queda $4S$. :: 2\cc c\,h=4S
+1: Arriba, $n$ es $b\cos A$, y ese producto [sale con los lados](cosconlados). :: 2\cc c\,n=2\cb b\cc c\cos\ca A=\cb b^2+\cc c^2-\ca a^2
+1: [Reemplazamos](reemplaza) arriba y abajo. :: \cot\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}{4S}
+1: Si $A$ pasa de $90^\circ$, $n$ cae al otro lado y cuenta como negativo, igual que la cotangente.
 
-d: 10 :: Al sumar las tres cotangentes, los cuadrados que restan se van:
+d: 10 :: La suma de las tres cotangentes, con los lados y el área:
 =: a=7; b=8; c=6; A=Math.acos((64+36-49)/96); B=Math.acos((49+36-64)/84); C=Math.acos((49+64-36)/112); S=24*Math.sin(Math.acos((64+36-49)/96)); h=8*Math.sin(Math.acos((64+36-49)/96))
-1: Una altura ya nos da dos cotangentes. Los dos pedazos de la base, medidos con la altura, son $\cot A$ y $\cot B$. :: \cot\ca A+\cot\cb B=\frac{\cc c}h
-1: Para tener las tres, escribimos [cada una con los lados](cotlados). Todas llevan el mismo denominador. La de $C$ es igual, con $c^2$ restando. :: \cot\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}{4S}\qquad\cot\cb B=\frac{\ca a^2+\cc c^2-\cb b^2}{4S}
-1: Sumamos lo de arriba. Cada cuadrado aparece dos veces sumando y una restando. Queda una vez. :: \ca a^2+\ca a^2-\ca a^2=\ca a^2
-1: Con los otros dos pasa igual. :: \cot\ca A+\cot\cb B+\cot\cc C=\frac{\ca a^2+\cb b^2+\cc c^2}{4S}
+1: Con una sola altura se ven dos cotangentes: cada parte de la base entre $h$. Falta la de $C$. :: \cot\ca A+\cot\cb B=\frac{\cc c}h
+1: Escribimos [cada una con los lados](cotlados), porque así las tres tienen el mismo denominador. La de $C$ resta $c^2$. :: \cot\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}{4S}\qquad\cot\cb B=\frac{\ca a^2+\cc c^2-\cb b^2}{4S}
+1: Al sumar los numeradores, cada cuadrado aparece dos veces sumando y una restando. :: \ca a^2+\ca a^2-\ca a^2=\ca a^2
+1: Queda uno de cada cuadrado sobre $4S$. :: \cot\ca A+\cot\cb B+\cot\cc C=\frac{\ca a^2+\cb b^2+\cc c^2}{4S}
 
-d: 11 :: Cada coseno entre su propio lado lleva al mismo denominador:
+d: 11 :: La suma de cada coseno entre su propio lado:
 =: a=7; b=8; c=6; A=Math.acos((64+36-49)/96); B=Math.acos((49+36-64)/84); C=Math.acos((49+64-36)/112)
-1: Escribimos el [coseno con los lados](cosconlados). Abajo están $b$ y $c$, y falta $a$. :: \cos\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}{2\cb b\cc c}
-1: Al dividir entre $a$ aparece la letra que faltaba. Ahora están las tres. :: \frac{\cos\ca A}{\ca a}=\frac{\cb b^2+\cc c^2-\ca a^2}{2\ca a\cb b\cc c}
-1: Con los otros dos sale el mismo denominador. Eso permite sumar directamente. :: \frac{\cos\cb B}{\cb b}=\frac{\ca a^2+\cc c^2-\cb b^2}{2\ca a\cb b\cc c}\qquad\frac{\cos\cc C}{\cc c}=\frac{\ca a^2+\cb b^2-\cc c^2}{2\ca a\cb b\cc c}
-1: Arriba, cada cuadrado suma dos veces y resta una. Queda una vez cada uno. :: \frac{\cos\ca A}{\ca a}+\frac{\cos\cb B}{\cb b}+\frac{\cos\cc C}{\cc c}=\frac{\ca a^2+\cb b^2+\cc c^2}{2\ca a\cb b\cc c}
-1: Es la suma de los tres cuadrados del dibujo, repartida entre $2abc$.
+1: Escribimos el [coseno con los lados](cosconlados). Abajo tiene $b$ y $c$, y falta $a$. :: \cos\ca A=\frac{\cb b^2+\cc c^2-\ca a^2}{2\cb b\cc c}
+1: Al dividirlo entre $a$, abajo quedan los tres lados. :: \frac{\cos\ca A}{\ca a}=\frac{\cb b^2+\cc c^2-\ca a^2}{2\ca a\cb b\cc c}
+1: Los otros dos dan el mismo denominador, así que se pueden sumar. :: \frac{\cos\cb B}{\cb b}=\frac{\ca a^2+\cc c^2-\cb b^2}{2\ca a\cb b\cc c}\qquad\frac{\cos\cc C}{\cc c}=\frac{\ca a^2+\cb b^2-\cc c^2}{2\ca a\cb b\cc c}
+1: Arriba, cada cuadrado suma dos veces y resta una. Queda la suma de los tres cuadrados del dibujo. :: \frac{\cos\ca A}{\ca a}+\frac{\cos\cb B}{\cb b}+\frac{\cos\cc C}{\cc c}=\frac{\ca a^2+\cb b^2+\cc c^2}{2\ca a\cb b\cc c}
 
-d: 12 :: El lado $a$ tiene dos partes: cuánto se diferencian $b$ y $c$, y cuánto se abre el triángulo.
+d: 12 :: El lado $a$ depende de cuánto se diferencian $b$ y $c$, y de cuánto se abre el ángulo entre ellos:
 =: a=7; b=8; c=5; A=pi/3; S=10*Math.sqrt(3)
-1: Marcamos $c$ sobre el lado $b$. Lo que sobra es $b-c$. Si el ángulo fuera $0$, los lados estarían encimados y $a$ sería solo ese sobrante.
-1: Al abrir el ángulo, $a$ crece. Para medir cuánto, partimos del [teorema de cosenos](teocos). :: \ca a^2=\cb b^2+\cc c^2-2\cb b\cc c\cos\ca A
-1: Para que aparezca $(b-c)^2$ falta $-2bc$. Lo restamos y lo volvemos a sumar, así nada cambia. :: \ca a^2=\cb b^2-2\cb b\cc c+\cc c^2+2\cb b\cc c-2\cb b\cc c\cos\ca A
+1: Marcamos $c$ sobre el lado $b$ y sobra $b-c$. Si el ángulo fuera $0$, los lados estarían encimados y $a$ sería ese sobrante.
+1: Al abrir el ángulo, $a$ crece. El [teorema de cosenos](teocos) dice cuánto mide. :: \ca a^2=\cb b^2+\cc c^2-2\cb b\cc c\cos\ca A
+1: Queremos separar la parte $(b-c)^2$, y le falta $-2bc$. Lo restamos y lo sumamos para que nada cambie. :: \ca a^2=\cb b^2-2\cb b\cc c+\cc c^2+2\cb b\cc c-2\cb b\cc c\cos\ca A
 1: Los tres primeros son el [cuadrado de una resta](resta2). De los otros sale un [factor común](factor). :: \ca a^2=(\cb b-\cc c)^2+2\cb b\cc c\,(1-\cos\ca A)
-1: La [tangente de la mitad](tanmitad) es $1-\cos A$ entre el seno. De ahí despejamos. :: 1-\cos\ca A=\sen\ca A\tan\frac{\ca A}2
-1: Lo ponemos. Queda $bc\sen A$, que es [dos veces el área](areados). :: 2\cb b\cc c\sen\ca A\tan\frac{\ca A}2=4S\tan\frac{\ca A}2
-1: Juntamos las dos partes. :: \ca a^2=(\cb b-\cc c)^2+4S\tan\frac{\ca A}2
+1: Falta escribir $1-\cos A$ con el área, que lleva seno. La [tangente de la mitad](tanmitad) es $1-\cos A$ entre el seno. :: 1-\cos\ca A=\sen\ca A\tan\frac{\ca A}2
+1: [Reemplazamos](reemplaza). $bc\sen A$ es [dos veces el área](areados). :: 2\cb b\cc c\sen\ca A\tan\frac{\ca A}2=4S\tan\frac{\ca A}2
+1: La primera parte es la diferencia de los lados y la segunda, lo que agrega el ángulo. :: \ca a^2=(\cb b-\cc c)^2+4S\tan\frac{\ca A}2
 
-d: 13 :: Sin calcular ningún ángulo se puede saber si es agudo, recto u obtuso:
+d: 13 :: Con los lados se sabe si un ángulo es agudo, recto u obtuso:
 =: b=4; c=3; a=[Math.sqrt(13),5,Math.sqrt(37)]; A=[pi/3,pi/2,2*pi/3]
-1: Despejamos la suma de cuadrados del [teorema de cosenos](teocos). El denominador de siempre, $2bc$, es positivo. Entonces el signo lo pone el coseno. :: \cb b^2+\cc c^2-\ca a^2=2\cb b\cc c\cos\ca A
-1: Si $A$ es agudo, [su coseno es positivo](signoscuad). La resta también es positiva y $b^2+c^2$ es mayor que $a^2$.
-1: Si $A$ es recto, su coseno es $0$. Queda el [teorema de Pitágoras](pitagoras).
-1: Si $A$ es obtuso, su coseno es negativo. Entonces $a^2$ es mayor que $b^2+c^2$. Basta probar con el lado más grande, que está al frente del ángulo más grande.
+1: Despejamos la suma de cuadrados del [teorema de cosenos](teocos). Como $2bc$ es positivo, la resta de la izquierda tiene el mismo signo que el coseno. :: \cb b^2+\cc c^2-\ca a^2=2\cb b\cc c\cos\ca A
+1: Si $A$ es agudo, [su coseno es positivo](signoscuad). Entonces $b^2+c^2$ es mayor que $a^2$.
+1: Si $A$ es recto, su coseno es $0$ y queda [Pitágoras](pitagoras).
+1: Si $A$ es obtuso, su coseno es negativo y $a^2$ es mayor que $b^2+c^2$. Basta mirar el lado más grande, porque está al frente del ángulo más grande.
 `;
 const N = 'dot A B C; pts A B C; ', LA = 'seg B C "a" #a; seg A C "b" #b; seg A B "c" #c; ', ALT = 'seg C H #t; right C H B; ';
 const toca = P => { const I = incenter(P.A, P.B, P.C); return {...P, I, X: foot(I, P.B, P.C), Y: foot(I, P.C, P.A), Z: foot(I, P.A, P.B)}; };
@@ -198,7 +197,7 @@ const F = {
     if (e === 2) { const i = Math.min(2, Math.floor(v * 3)), z = [['', ''], ['', ''], ['', '']]; return fin(PC, LA + ['ang B A C "A" #a; ', 'ang A B C "B" #b; ', 'ang A C B "C" #c; '][i] + N, CH); }
     const t = en(PC, -3.5, [8.4, 7], [-1.6, 5]); if (e < 5) return cuad(PC, 0, e === 3 ? [['#a', '#a'], ['', ''], ['', '']] : [['#a', '#a'], ['#b', '#b'], ['#c', '#c']], t); const P = abc(10, 10, 10); return fin(P, 'seg A B "2" ; seg B C "2"; seg A C "2"; ang A B C "60°" #b; ang A C B "60°" #c; ang B A C "60°" #a; dot A B C; ', {box: [-1.5, -1.5, 11.5, 11.5]});
   }, CC),
-  11: viva([1, 2, 3, 4, 4], (e, u) => {
+  11: viva([1, 2, 3, 4], (e, u) => {
     const v = tr(u); if (e === 1) return fin(PC, 'fill A B C #a; seg B C "a" !; seg A C "b" #b; seg A B "c" #c; ang B A C "A" #a; ' + N, CH); if (e === 2) return fin(PC, LA + 'ang B A C "A" #a; ' + N, CH); if (e === 3) return fin(PC, LA + (v < .5 ? 'ang A B C "B" #b; ' : 'ang A C B "C" #c; ') + N, CH);
     if (e === 4) return cuad(PC, 0, [['#a', '#a'], ['#b', '#b'], ['#c', '#c']], en(PC, -3.5, [8.4, 7], [-1.6, 5])); const P = abc(5, 4, 3), k = 1.25; for (const i in P) P[i] = P[i].map(x => x * k); return cuad(P, 0, [['#a', '#a'], ['#b', '#b'], ['#c', '#c']], `${txt([3.1, -3.1], '25', '#a')}${txt([5.9, 4.3], '16', '#b')}${txt([-.9, 2.6], '9', '#c')}`);
   }, CC),

@@ -1,7 +1,11 @@
 // Lo que la web agrega a Trigonometría para cubrir el temario de la UNI. El formato está en assets/app/datos/formu/indice.js y cómo se une, en formulas/mas.js
 const T = t => Math.tan(t * Math.PI / 180), NS = [-.9, -.5, 0, .5, .7, .9];
 import {cuatro} from '../pasos/trigonometria/cuatro.js';
-export const TRAS = {verticales: 'notables', horizontales: 'radios', 'cuadrilateros-t': 'horizontales', 'complejos-t': 'transformacion', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones', 'auxiliares-t': 'funciones'};
+import {foot, incenter} from '../../assets/app/figura.js';
+// Triángulo con b = 6, c = 7 y el ángulo A dado, con BC abajo
+const tri3 = t => { const b = 6, c = 7, a = Math.sqrt(b * b + c * c - 2 * b * c * Math.cos(t * Math.PI / 180)), S = b * c * Math.sin(t * Math.PI / 180) / 2, y = 2 * S / a, x = Math.sqrt(c * c - y * y) * (a * a + c * c > b * b ? 1 : -1); return {a, S, p: (a + b + c) / 2, A: [x, y], B: [0, 0], C: [a, 0]}; };
+const esc3 = t => { const {A, B, C, a, S, p} = tri3(t), I = incenter(A, B, C), k = p / (p - a), E = A.map((v, i) => v + (I[i] - v) * k), X = foot(I, B, C), U = foot(E, B, C), V = foot(E, A, C), W = foot(E, A, B), ra = S / (p - a); return {p: {A, B, C, I, E, X, U, V, W}, box: [Math.min(-.5, E[0] - ra), -2 * ra - .2, Math.max(C[0] + .5, E[0] + ra), A[1] + .8], d: `circ I ${S / p} #t; circ E ${ra} #a; seg A V !; seg A W !; poly A B C; seg A E ~; seg I X "r" #t; seg E U "r_a" #a; dot A B C I E; pts A B C`}; };
+export const TRAS = {verticales: 'notables', horizontales: 'radios', 'relaciones-t': 'radios', 'ortico-t': 'relaciones-t', 'cuadrilateros-t': 'horizontales', 'complejos-t': 'transformacion', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones', 'auxiliares-t': 'funciones'};
 export const texto = String.raw`
 ## Razones trigonométricas
 # verticales :: Ángulos verticales :: ángulo de elevación depresión observación línea visual horizontal torre edificio altura distancia
@@ -155,6 +159,45 @@ v: R :: radio de la circunferencia que pasa por los vértices
 v: r :: radio de la circunferencia que toca a los lados
 o: Para usar Brahmagupta, comprueba antes que los ángulos opuestos suman $180^\circ$. Con los mismos lados puede haber muchos cuadriláteros y solo el inscriptible tiene esa área.
 
+# relaciones-t :: Relaciones entre radios, alturas y medianas :: inradio exradio circunradio semiperímetro alturas medianas bisectrices área triángulo relaciones métricas
+w: $p$ es el semiperímetro, $R$ el circunradio, $r$ el inradio y $r_a$, $r_b$, $r_c$ los exradios. Cada fórmula con $a$ y $A$ también vale al cambiar las letras.
+f: Inradio con los lados :: r=\sqrt{\frac{(p-a)(p-b)(p-c)}p}
+f: Exradio menos inradio :: r_a-r=a\tan\frac A2
+f: Radios con un ángulo :: r_a-r=4R\sen^2\frac A2\qquad r_b+r_c=4R\cos^2\frac A2
+f: Producto de las diferencias :: (r_a-r)(r_b-r)(r_c-r)=4R\,r^2
+f: Productos de dos exradios :: r_ar_b+r_br_c+r_cr_a=p^2
+f: Área con dos exradios :: S=r_ar_b\tan\frac C2
+f: Área con el inradio y los ángulos :: S=r^2\cot\frac A2\cot\frac B2\cot\frac C2
+f: Área con los tramos de un lado :: S=m\,n\cot\frac A2 :: La circunferencia inscrita parte al lado $a$ en $m$ y $n$
+f: Inversos de las alturas :: \frac1{h_a}+\frac1{h_b}+\frac1{h_c}=\frac1r
+f: Área con las alturas :: S=\sqrt{\frac{h_ah_bh_c\,R}2}
+f: Área con ángulos dobles :: a^2\sen2B+b^2\sen2A=4S
+f: Cuadrados de las medianas :: m_a^2+m_b^2+m_c^2=\frac34\,(a^2+b^2+c^2)
+f: Cuartas potencias de las medianas :: m_a^4+m_b^4+m_c^4=\frac9{16}\,(a^4+b^4+c^4)
+f: Tangentes de las mitades :: \tan\frac A2+\tan\frac B2+\tan\frac C2=\frac12\left(\frac a{r_a}+\frac b{r_b}+\frac c{r_c}\right)
+f: Suma de los exradios :: a\cot\frac A2+b\cot\frac B2+c\cot\frac C2=2\,(r_a+r_b+r_c)
+f: Razón de las bisectrices :: \frac{v_a}{v_a'}=\left|\tan\frac{B-C}2\right| :: $v_a$ es la interior y $v_a'$ la exterior. Si $b\ne c$
+v: S :: área
+v: h_a :: altura que cae sobre el lado $a$
+v: m_a :: mediana que llega al lado $a$
+
+# ortico-t :: Triángulo órtico, Brocard y cevianas :: pies de las alturas ortocentro pedal punto de Brocard omega Ceva trigonométrico ceviana concurrentes circunferencia nueve puntos
+w: $D$, $E$ y $F$ son los pies de las alturas que salen de $A$, $B$ y $C$ en un triángulo acutángulo. $\omega$ es el ángulo de Brocard.
+f: Ceviana :: AD=\frac{bc\sen(\alpha+\theta)}{c\sen\alpha+b\sen\theta} :: $\alpha$ está junto a $c$ y $\theta$ junto a $b$
+f: Ceva con ángulos :: \frac{\sen\alpha_1}{\sen\alpha_2}\cdot\frac{\sen\beta_1}{\sen\beta_2}\cdot\frac{\sen\gamma_1}{\sen\gamma_2}=1 :: Las tres cevianas pasan por un punto
+f: Lado del órtico :: EF=a\cos A=R\sen2A
+f: Ángulo del órtico :: \angle EDF=180^\circ-2A
+f: Circunradio del órtico :: R'=\frac R2
+f: Área del órtico :: S'=\frac{R^2}2\sen2A\sen2B\sen2C
+f: Semiperímetro del órtico :: p'=2R\sen A\sen B\sen C
+f: Brocard con los lados :: \cot\omega=\frac{a^2+b^2+c^2}{4S} :: $\omega=\angle PAB=\angle PBC=\angle PCA$
+f: Brocard con cotangentes :: \cot\omega=\cot A+\cot B+\cot C
+f: Brocard con cosecantes :: \csc^2\omega=\csc^2A+\csc^2B+\csc^2C
+f: Mayor ángulo de Brocard :: \omega\le30^\circ :: Es $30^\circ$ solo en el triángulo equilátero
+v: R :: radio de la circunferencia que pasa por $A$, $B$ y $C$
+v: S :: área del triángulo $ABC$
+o: Las fórmulas del órtico valen en triángulos acutángulos. En uno obtusángulo, dos de los pies caen fuera de los lados.
+
 ## Geometría analítica
 # recta
 f: Recta por dos puntos :: \frac{y-y_1}{x-x_1}=\frac{y_2-y_1}{x_2-x_1} :: $x_1\ne x_2$. La recta también pasa por $(x_1,y_1)$
@@ -219,6 +262,8 @@ export const figs = {
   verticales: {s: ['Elevación α', 10, 55, 37, '°'], f: t => ({p: {O: [0, 0], A: [6, 0], B: [6, 6 * T(t)]}, box: [-.3, -.3, 6.5, 8.6], h: 270, d: 'ground -.3,0 6.5,0; seg O B "" #b; seg A B "h" #a; lab O A "d"; right O A B; ang A O B "α"; dot O B'}), out: t => [['tan α', T(t)], ['h con d = 6', 6 * T(t)]]},
   horizontales: {s: ['Rumbo N θ E', 0, 90, 37, '°'], f: t => { const x = 6 * Math.sin(t * Math.PI / 180), y = 6 * Math.cos(t * Math.PI / 180); return {p: {A: [0, 0], B: [x, y], C: [0, y]}, box: [-2.4, -2.4, 7.4, 7.4], h: 250, d: `seg 0,-1.6 0,6.6 !; seg -1.6,0 6.6,0 !; txt 0,7.1 "N"; txt 7.1,0 "E"; txt 0,-2.1 "S"; txt -2.1,0 "O"; seg C B ~ #c; seg A C #a; seg A B #b; dot A B${t > 6 ? '; ang C A B "θ" 40' : ''}`}; }, out: t => [['norte con d = 10', 10 * Math.cos(t * Math.PI / 180)], ['este con d = 10', 10 * Math.sin(t * Math.PI / 180)]]},
   'cuadrilateros-t': {s: ['Ángulo A', 30, 70, 60, '°'], f: t => ({p: cuatro(8, 3, 5, 5, t), h: 230, box: [-.3, -.3, 8.6, 4.9], d: `fill A B C D #t; seg A B "a = 8"; seg B C "b = 3"; seg C D "c = 5"; seg D A "d = 5"; ang D A B "" #a; ang B C D "" #b; dot A B C D; pts A B C D`}), out: t => { const {A, B, C, D} = cuatro(8, 3, 5, 5, t), e = Math.hypot(B[0] - D[0], B[1] - D[1]); return [['A + C', t + Math.acos((34 - e * e) / 30) * 180 / Math.PI, '°'], ['S', (B[0] * C[1] + C[0] * D[1] - D[0] * C[1]) / 2]]; }},
+  'relaciones-t': {s: ['Ángulo A', 30, 110, 60, '°'], f: t => ({...esc3(t), h: 250}), out: t => { const {a, S, p} = tri3(t); return [['r', S / p], ['r_a', S / (p - a)], ['a·tan(A/2)', a * T(t / 2)]]; }},
+  'ortico-t': {s: ['Ángulo A', 45, 75, 60, '°'], f: t => { const {A, B, C} = tri3(t), D = foot(A, B, C), E = foot(B, C, A), F = foot(C, A, B); return {p: {A, B, C, D, E, F}, h: 250, box: [-.6, -.8, 8.6, 6.4], d: 'poly A B C; seg A D !; seg B E !; seg C F !; fill D E F #t; seg E F #a; seg F D #b; seg D E #c; dot A B C D E F; pts A B C D:D:s E:E:ne F:F:nw'}; }, out: t => [['∠EDF', 180 - 2 * t, '°'], ['EF', tri3(t).a * Math.cos(t * Math.PI / 180)]]},
   'inecuaciones-t': {s: ['Altura N', 0, 5, 3, '', ['−0,9', '−0,5', '0', '0,5', '0,7', '0,9'], 1], f: t => { const N = NS[t], a = Math.asin(N) * 180 / Math.PI, x = Math.sqrt(1 - N * N); return {p: {}, box: [-1.35, -1.2, 1.35, 1.2], h: 250, d: `axes; circ 0,0 1 !; seg -1.25,${N} 1.25,${N} ~ #c; txt 1.27,${N} "N" n #c; sec 0,0 1 ${a} ${180 - a} #t; arc 0,0 1 ${a} ${180 - a} #t; arc 0,0 1.015 ${a} ${180 - a} #t; seg 0,0 ${x},${N} #a; seg 0,0 ${-x},${N} #b; dot ${x},${N} ${-x},${N}`}; }, out: t => [['empieza en', Math.asin(NS[t]) * 180 / Math.PI, '°'], ['termina en', 180 - Math.asin(NS[t]) * 180 / Math.PI, '°']]},
   'sistemas-t': {s: ['Mitad de la resta', 5, 60, 30, '°'], f: t => { const P = g => [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)]; return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${P(60 + t)} #a; seg 0,0 ${P(60 - t)} #b; seg 0,0 ${P(60)} ~ #t; arc 0,0 .5 60 ${60 + t} #a; arc 0,0 .44 ${60 - t} 60 #b; dot ${P(60 + t)} ${P(60 - t)}; txt ${P(60 + t).map(v => v * 1.14)} "x" #a; txt ${P(60 - t).map(v => v * 1.14)} "y" #b`}; }, out: t => [['x + y', 120, '°'], ['x − y', 2 * t, '°'], ['x', 60 + t, '°'], ['y', 60 - t, '°']]},
   'auxiliares-t': {s: ['Ángulo x', 0, 360, 50, '°'], f: t => { const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180); return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${c},${s}; seg ${c},${s} ${c},0 ~; seg ${c},${s} 0,${s} ~; seg ${c},0 1,0 #a; seg 0,${s} 0,1 #b; dot ${c},${s}; txt ${(1 + c) / 2},-.03 "vers x" s #a; txt -.04,${(1 + s) / 2} "cov x" w #b`}; }, out: t => { const c = Math.cos(t * Math.PI / 180); return [['vers x', 1 - c], ['cov x', 1 - Math.sin(t * Math.PI / 180)], ['exsec x', Math.abs(c) < 1e-9 ? 'no existe' : 1 / c - 1]]; }},

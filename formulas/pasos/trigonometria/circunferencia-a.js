@@ -3,88 +3,88 @@ import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {pol, foot, lerp, dist, mira, fin, hasta, onda, s, linea} from './triangulo.js';
 export const texto = String.raw`
-d: 0 :: Todos los puntos de una circunferencia están a la misma distancia del centro. Eso, escrito con coordenadas, es su ecuación:
+d: 0 :: Los puntos de una circunferencia están a la misma distancia del centro. Esa condición, con coordenadas, es su ecuación:
 =: h=1; k=2; r=5; x=4; y=6; CP=5
-1: El centro es $C=(h,\ k)$ y el radio es $r$. Llamamos $P=(x,\ y)$ a un punto que se mueve por toda la circunferencia.
-1: Desde el centro hasta $P$ avanzamos y subimos. Cada tramo es una [resta de coordenadas](distan). :: x-h\qquad y-k
-1: El radio es la hipotenusa de ese triángulo. Usamos [Pitágoras](pitagoras). :: (x-h)^2+(y-k)^2=r^2
-1: Si $P$ está a la izquierda del centro o más abajo, alguna resta es negativa. Al elevarla al cuadrado da lo mismo.
-1: Un punto de adentro está más cerca y la suma sale menor que $r^2$. Uno de afuera la hace mayor. Solo los del borde cumplen la igualdad.
+1: El centro es $C=(h,\ k)$ y el radio, $r$. $P=(x,\ y)$ es un punto que se mueve por toda la circunferencia.
+1: Del centro hasta $P$ hay un avance y una subida, que son [restas de coordenadas](distan). :: x-h\qquad y-k
+1: Son los catetos de un triángulo rectángulo, y el radio es la hipotenusa. Usamos [Pitágoras](pitagoras). :: (x-h)^2+(y-k)^2=r^2
+1: Si $P$ está a la izquierda del centro o más abajo, alguna resta es negativa, pero su cuadrado es el mismo.
+1: En un punto de adentro la suma es menor que $r^2$, y en uno de afuera es mayor. Solo los del borde cumplen la igualdad.
 
-d: 1 :: Con el centro en el origen, la ecuación es la más corta:
+d: 1 :: La ecuación cuando el centro es el origen:
 =: h=0; k=0; r=5; x=3; y=4
-1: Llevamos la circunferencia hasta que su centro quede en el origen. Las dos coordenadas del centro son $0$. :: h=0\qquad k=0
-1: Las ponemos en la [ecuación ordinaria](circord). :: (x-0)^2+(y-0)^2=r^2
-1: Restar $0$ no cambia nada. :: x^2+y^2=r^2
-1: En el dibujo, el avance y la subida de $P$ ya son sus propias coordenadas. El radio es la hipotenusa.
+1: Las dos coordenadas del centro son $0$. :: h=0\qquad k=0
+1: [Reemplazamos](reemplaza) en la [ecuación ordinaria](circord). :: (x-0)^2+(y-0)^2=r^2
+1: Queda sin restas. :: x^2+y^2=r^2
+1: En el dibujo, los catetos ya son las coordenadas de $P$.
 
-d: 2 :: La misma circunferencia, con los cuadrados ya desarrollados:
+d: 2 :: La ecuación general sale de desarrollar los cuadrados:
 =: h=1; k=2; r=5; x=4; y=6; D=-2; E=-4; F=-20
-1: Partimos de la [ecuación ordinaria](circord). El centro y el radio se ven, pero la ecuación está agrupada. :: (x-h)^2+(y-k)^2=r^2
-1: Desarrollamos los dos [cuadrados](resta2). :: x^2-2hx+h^2+y^2-2ky+k^2=r^2
-1: Pasamos $r^2$ y ordenamos: primero los cuadrados, después las letras solas y al final los números. :: x^2+y^2-2hx-2ky+h^2+k^2-r^2=0
-1: Lo que acompaña a $x$, lo que acompaña a $y$ y lo que queda solo son números fijos. Les ponemos nombre. :: D=-2h\qquad E=-2k\qquad F=h^2+k^2-r^2
-1: Queda la ecuación general. $x^2$ y $y^2$ tienen el mismo número adelante, y no hay término con $xy$. :: x^2+y^2+Dx+Ey+F=0
+1: La [ecuación ordinaria](circord) muestra el centro y el radio, pero tiene paréntesis. :: (x-h)^2+(y-k)^2=r^2
+1: Desarrollamos los dos [cuadrados de una resta](resta2). :: x^2-2hx+h^2+y^2-2ky+k^2=r^2
+1: Pasamos $r^2$ y ordenamos: los cuadrados, las letras y los números. :: x^2+y^2-2hx-2ky+h^2+k^2-r^2=0
+1: $h$, $k$ y $r$ no cambian, así que esos tres coeficientes son números fijos. Les ponemos nombre. :: D=-2h\qquad E=-2k\qquad F=h^2+k^2-r^2
+1: En una circunferencia, $x^2$ y $y^2$ tienen el mismo coeficiente y no hay término con $xy$. :: x^2+y^2+Dx+Ey+F=0
 
-d: 3 :: Si nos dan la general, hay que regresar para ver el centro y el radio:
+d: 3 :: El centro y el radio a partir de la ecuación general:
 =: D=-2; E=-4; F=-20; x=4; y=6; r=5; h=1; k=2
-1: Juntamos lo que tiene $x$ por un lado y lo que tiene $y$ por otro. El número pasa a la derecha. :: (x^2+Dx)+(y^2+Ey)=-F
-1: Queremos que cada paréntesis sea un cuadrado. En $(x+n)^2$ el término del medio es $2nx$. Entonces $n$ tiene que ser la mitad de $D$, y falta sumar su cuadrado. :: \left(x+\frac D2\right)^2=x^2+Dx+\frac{D^2}4
-1: En el dibujo, $x^2$ y $Dx$ forman casi un cuadrado. Le falta la esquina, que mide $\frac D2$ por lado.
-1: Sumamos las dos esquinas [en los dos lados](lados). :: \left(x+\frac D2\right)^2+\left(y+\frac E2\right)^2=\frac{D^2}4+\frac{E^2}4-F
+1: Buscamos volver a la forma con dos cuadrados. Juntamos lo que tiene $x$ y lo que tiene $y$, y pasamos el número. :: (x^2+Dx)+(y^2+Ey)=-F
+1: En $(x+n)^2$ el término del medio es $2nx$. Para que sea $Dx$, $n$ tiene que ser la mitad de $D$. Falta sumar su cuadrado. :: \left(x+\frac D2\right)^2=x^2+Dx+\frac{D^2}4
+1: En el dibujo, $x^2$ y $Dx$ forman un cuadrado al que le falta la esquina, que mide $\frac D2$ por lado.
+1: Sumamos las dos esquinas [en los dos lados](lados) para que la igualdad se mantenga. :: \left(x+\frac D2\right)^2+\left(y+\frac E2\right)^2=\frac{D^2}4+\frac{E^2}4-F
 1: Juntamos la derecha en [una sola fracción](denom). :: \frac{D^2}4+\frac{E^2}4-F=\frac{D^2+E^2-4F}4
-1: Comparamos con la [ordinaria](circord). Allí se resta $h$ y aquí se suma $\frac D2$. El centro tiene los signos cambiados. :: C=\left(-\frac D2,\ -\frac E2\right)
-1: La derecha es $r^2$. Sacamos la raíz. :: r=\frac{\sqrt{D^2+E^2-4F}}2
-1: Si lo de adentro de la raíz es $0$, el radio es $0$ y queda un solo punto. Si es negativo, ningún punto cumple la ecuación.
+1: En la [ordinaria](circord) se resta $h$ y aquí se suma $\frac D2$. Por eso las coordenadas del centro salen con el signo contrario. :: C=\left(-\frac D2,\ -\frac E2\right)
+1: El lado derecho es $r^2$. :: r=\frac{\sqrt{D^2+E^2-4F}}2
+1: Si $D^2+E^2-4F$ es $0$, queda un solo punto. Si es negativo, ningún punto cumple la ecuación.
 
-d: 4 :: La tangente toca a la circunferencia en un punto y forma ángulo recto con el radio:
+d: 4 :: La recta tangente en un punto de la circunferencia:
 =: x_1=3; y_1=4; r=5; x=7; y=1; m=-3/4; n=4/3
-1: Trazamos el radio hasta el punto $(x_1,\ y_1)$. La tangente pasa por ahí y forma con él [un ángulo recto](tocap).
-1: El radio sale del origen. Su [pendiente](pendiente) es la subida entre el avance. :: n=\frac{y_1}{x_1}
-1: La tangente es [perpendicular](perpenrec). Su pendiente es la volteada y con el signo cambiado. :: m=-\frac{x_1}{y_1}
+1: De la tangente conocemos un punto, $(x_1,\ y_1)$. Falta su pendiente, y sale del radio, porque forman [un ángulo recto](tocap).
+1: El radio va del origen al punto. Su [pendiente](pendiente) es esta. :: n=\frac{y_1}{x_1}
+1: Como la tangente es [perpendicular](perpenrec), el producto de las pendientes es $-1$. :: m=-\frac{x_1}{y_1}
 1: Escribimos la recta con [punto y pendiente](puntopend). :: y-y_1=-\frac{x_1}{y_1}\,(x-x_1)
 1: Multiplicamos por $y_1$ y [repartimos](reparte). :: y_1y-y_1^2=-x_1x+x_1^2
 1: Pasamos las letras $x$ e $y$ a la izquierda y los cuadrados a la derecha. :: x_1x+y_1y=x_1^2+y_1^2
-1: El punto está en la [circunferencia](circcan). Lo de la derecha es $r^2$. :: x_1x+y_1y=r^2
-1: Si el punto está en un eje, una de las pendientes no existe, pero la fórmula sigue sirviendo. En $(r,\ 0)$ queda $x=r$, que es vertical.
+1: El punto está en la [circunferencia](circcan), así que la suma de sus cuadrados es $r^2$. :: x_1x+y_1y=r^2
+1: Si el punto está en un eje, una de las pendientes no existe, pero la fórmula también sirve. En $(r,\ 0)$ queda $x=r$, que es vertical.
 
-d: 5 :: Con los extremos de un diámetro no hace falta buscar el centro:
+d: 5 :: La ecuación de una circunferencia con los extremos de un diámetro:
 =: x_1=1; y_1=3; x_2=11; y_2=3; x=3; y=7
-1: Conocemos los extremos $A$ y $B$ de un diámetro. Tomamos un punto cualquiera $P=(x,\ y)$ de la circunferencia.
-1: Desde $P$, el diámetro se ve con un [ángulo recto](central). Pasa en todos los puntos del borde.
-1: Escribimos las pendientes de $PA$ y de $PB$. :: \frac{y-y_1}{x-x_1}\qquad\frac{y-y_2}{x-x_2}
-1: Son [perpendiculares](perpenrec). Su producto es $-1$. :: \frac{y-y_1}{x-x_1}\cdot\frac{y-y_2}{x-x_2}=-1
-1: Multiplicamos los dos lados por lo de abajo. :: (y-y_1)(y-y_2)=-(x-x_1)(x-x_2)
+1: Conocemos los extremos $A$ y $B$. Buscamos la condición que cumple cualquier punto $P=(x,\ y)$ de la circunferencia.
+1: Desde todos los puntos del borde, el diámetro se ve con un [ángulo recto](central). Entonces $PA$ y $PB$ son perpendiculares.
+1: Esa condición se escribe con las pendientes de $PA$ y de $PB$. :: \frac{y-y_1}{x-x_1}\qquad\frac{y-y_2}{x-x_2}
+1: El producto de las pendientes de dos rectas [perpendiculares](perpenrec) es $-1$. :: \frac{y-y_1}{x-x_1}\cdot\frac{y-y_2}{x-x_2}=-1
+1: Multiplicamos los dos lados por los denominadores. :: (y-y_1)(y-y_2)=-(x-x_1)(x-x_2)
 1: Pasamos todo a un lado. :: (x-x_1)(x-x_2)+(y-y_1)(y-y_2)=0
-1: Al quitar las fracciones, la ecuación también sirve donde antes no se podía dividir. En $A$ y en $B$ los dos productos dan $0$.
+1: Sin fracciones, la ecuación incluye también a $A$ y a $B$, donde los dos productos dan $0$.
 
-d: 6 :: Desde un punto de afuera se trazan dos tangentes. Su medida sale de la ecuación general:
+d: 6 :: La medida de la tangente desde un punto de afuera:
 =: h=1; k=2; r=5; D=-2; E=-4; F=-20; x_0=14; y_0=2; t=12; d=13
-1: Unimos el punto con el centro y trazamos el radio hasta donde toca la tangente. Ahí hay [un ángulo recto](tocap).
-1: La distancia al centro, $d$, es la hipotenusa. La tangente $t$ y el radio son los catetos. :: t^2=d^2-r^2
-1: Escribimos $d$ con las [coordenadas](distan). :: t^2=(x_0-h)^2+(y_0-k)^2-r^2
-1: Desarrollamos los cuadrados y ordenamos. :: t^2=x_0^2+y_0^2-2hx_0-2ky_0+h^2+k^2-r^2
-1: Son los mismos números de la [ecuación general](circgen). Es como poner el punto en la ecuación. :: t^2=x_0^2+y_0^2+Dx_0+Ey_0+F
+1: Unimos el punto con el centro y trazamos el radio hasta donde toca la tangente. Ahí se forma [un ángulo recto](tocap).
+1: La distancia al centro, $d$, es la hipotenusa, y los catetos son la tangente $t$ y el radio. :: t^2=d^2-r^2
+1: Escribimos $d$ con las [coordenadas](distan) del punto y del centro. :: t^2=(x_0-h)^2+(y_0-k)^2-r^2
+1: Desarrollamos los cuadrados y ordenamos, para compararlo con la ecuación general. :: t^2=x_0^2+y_0^2-2hx_0-2ky_0+h^2+k^2-r^2
+1: Los coeficientes son los de la [ecuación general](circgen). El resultado es esa ecuación evaluada en el punto. :: t^2=x_0^2+y_0^2+Dx_0+Ey_0+F
 1: Sacamos la raíz. :: t=\sqrt{x_0^2+y_0^2+Dx_0+Ey_0+F}
-1: Si el punto está en la circunferencia, sale $0$. Si está adentro, sale negativo y no hay tangentes.
+1: Si el punto está en la circunferencia sale $0$. Si está adentro, la cuenta es negativa y no hay tangentes.
 
-d: 7 :: Si nos dan la inclinación, hay dos tangentes, una a cada lado:
+d: 7 :: Las dos tangentes que tienen una pendiente dada:
 =: m=3/4; r=4; b=5; x=0; y=5
-1: Buscamos una recta con pendiente $m$. La movemos sin girarla. Al principio no toca, después toca en un punto y luego corta en dos.
-1: La escribimos con [pendiente y ordenada](pendord) y pasamos todo a un lado. Nos falta $b$. :: mx-y+b=0
-1: Es tangente cuando está justo a [distancia](distrecta) $r$ del centro, que es el origen. :: \frac{|m\cdot0-0+b|}{\sqrt{m^2+(-1)^2}}=r
-1: Queda más corta. :: \frac{|b|}{\sqrt{1+m^2}}=r
-1: Despejamos. Como $b$ tiene [valor absoluto](absoluto), puede ser positivo o negativo. :: b=\pm r\sqrt{1+m^2}
-1: Lo ponemos en la recta. Son dos paralelas, una arriba y otra abajo. :: y=mx\pm r\sqrt{1+m^2}
+1: Movemos una recta de pendiente $m$ sin girarla. Primero no toca a la circunferencia, después la toca en un punto y luego la corta en dos.
+1: Con [pendiente y ordenada](pendord) solo falta $b$. Pasamos todo a un lado para usar la distancia a una recta. :: mx-y+b=0
+1: Es tangente cuando su [distancia](distrecta) al centro es el radio. El centro es el origen. :: \frac{|m\cdot0-0+b|}{\sqrt{m^2+(-1)^2}}=r
+1: Hacemos las cuentas con los ceros. :: \frac{|b|}{\sqrt{1+m^2}}=r
+1: Por el [valor absoluto](absoluto), $b$ puede ser positivo o negativo. :: b=\pm r\sqrt{1+m^2}
+1: Cada signo da una recta. Son paralelas, una a cada lado. :: y=mx\pm r\sqrt{1+m^2}
 
-d: 8 :: Dos circunferencias que se cortan comparten dos puntos. La recta que los une sale de una resta:
+d: 8 :: La recta que une los dos puntos donde se cortan dos circunferencias:
 =: D_1=0; E_1=0; F_1=-25; D_2=-12; E_2=0; F_2=11; x=3; y=4
 1: Las dos circunferencias se cortan en $P$ y en $Q$. Buscamos la recta que pasa por los dos.
 1: $P$ está en la primera, así que cumple su [ecuación general](circgen). :: x^2+y^2+D_1x+E_1y+F_1=0
-1: Y también está en la segunda. :: x^2+y^2+D_2x+E_2y+F_2=0
-1: Restamos las dos igualdades. Los cuadrados se van. :: (D_1-D_2)\,x+(E_1-E_2)\,y+(F_1-F_2)=0
-1: Lo que queda no tiene cuadrados: es una recta. $P$ la cumple y $Q$ también, por lo mismo. Por dos puntos pasa una sola recta, así que es la que buscamos.
-1: La recta que une los centros la corta en ángulo recto, porque cada centro está a la misma distancia de $P$ y de $Q$.
+1: También cumple la de la segunda. :: x^2+y^2+D_2x+E_2y+F_2=0
+1: Una recta no tiene cuadrados. Al restar las dos ecuaciones, los cuadrados se cancelan. :: (D_1-D_2)\,x+(E_1-E_2)\,y+(F_1-F_2)=0
+1: $Q$ cumple las mismas dos ecuaciones, así que también cumple su resta. Por dos puntos pasa una sola recta, y es esta.
+1: Cada centro está a la misma distancia de $P$ que de $Q$. Por eso la recta que une los centros la corta en ángulo recto.
 `;
 const BX = [-.7, -.9, 9.6, 7.6], pl = (p, d, o) => fin(p, 'axes; ' + d, o), CB = [-5.15, -4.25, 5.15, 4.25], CK = [-5, -4.1, 5, 4.1], ctr = (p, d) => pl(p, d, {box: CB}), rk = (a, b, c, t = '') => `seg ${linea(a, b, c, CK)} ${t}; `;
 const C = [4.4, 3.4], q = 3.1, base = `circ C ${q}; dot C; `, nc = txt(C, '(h, k)', '', 'sw');

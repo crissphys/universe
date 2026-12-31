@@ -3,130 +3,130 @@ import {viva, tr} from '../viva.js?v=2';
 import {txt} from './esquina.js?v=2';
 import {dist, foot, lerp, fin, hasta, s, linea, trazo} from './triangulo.js';
 export const texto = String.raw`
-d: 3 :: En la elipse la suma de las distancias no cambia. En la hipérbola, lo que no cambia es la resta:
+d: 3 :: Una hipérbola son los puntos cuya diferencia de distancias a dos puntos fijos no cambia:
 =: a=4; c=5; PF_1=41/4; PF_2=9/4
-1: Tenemos dos puntos fijos, los focos $F_1$ y $F_2$. Buscamos los puntos $P$ en los que una distancia le gana a la otra siempre por lo mismo.
-1: Si $P$ se aleja, los dos tramos crecen lo mismo. La diferencia queda igual. Por eso la curva se abre sin terminar nunca.
-1: ¿Cuánto vale esa diferencia? Llevamos $P$ hasta la punta de la curva, que está a $a$ del centro. Los focos están a $c$ del centro. :: PF_1:\ c+a\qquad PF_2:\ c-a
-1: Restamos. $c$ se va. :: (c+a)-(c-a)=2a
-1: Como la resta es la misma en toda la rama, siempre vale $2a$. :: PF_1-PF_2=2a
-1: Del otro lado hay una rama igual. Ahí gana el otro tramo y la resta sale $-2a$. Con el [valor absoluto](absoluto) entran las dos. :: |PF_1-PF_2|=2a
-1: En el triángulo de $P$ y los focos, ir directo de $F_1$ a $P$ es más corto que pasar por $F_2$. Por eso la resta es menor que $2c$. Los focos quedan más lejos que las puntas. :: 2a<2c\qquad a<c
+1: Los puntos fijos son los focos, $F_1$ y $F_2$. $P$ está en la curva si una distancia es mayor que la otra siempre en la misma cantidad.
+1: Si $P$ se aleja, los dos tramos crecen lo mismo y la diferencia no cambia. Por eso la curva se abre sin terminar nunca.
+1: Para saber cuánto vale la diferencia, llevamos $P$ a la punta de la curva, a una distancia $a$ del centro. Los focos están a $c$ del centro. :: PF_1:\ c+a\qquad PF_2:\ c-a
+1: Al restar, $c$ se cancela. :: (c+a)-(c-a)=2a
+1: Como la diferencia es la misma en toda la rama, vale $2a$ en todos sus puntos. :: PF_1-PF_2=2a
+1: En la otra rama, la distancia mayor es la otra y la resta sale $-2a$. El [valor absoluto](absoluto) incluye a las dos. :: |PF_1-PF_2|=2a
+1: En el triángulo $F_1PF_2$, un lado es menor que la suma de los otros dos. Por eso la diferencia es menor que $2c$, y los focos quedan más lejos que las puntas. :: 2a<2c\qquad a<c
 
-d: 2 :: En la hipérbola, $b$ no se ve en la curva. Sale de $a$ y de $c$:
+d: 2 :: Las tres medidas de una hipérbola:
 =: a=4; b=3; c=5
-1: $a$ va del centro a la punta de la curva y $c$ va del centro al foco. El foco [está más lejos](hipdif). :: a<c
-1: Entonces esta resta es positiva. Aparece al armar la ecuación, así que le ponemos un nombre corto. :: b^2=c^2-a^2
-1: Pasamos $a^2$ al otro lado. :: c^2=a^2+b^2
-1: Es [Pitágoras](pitagoras). Desde la punta subimos $b$ en ángulo recto. Del centro a esa esquina hay justo $c$.
-1: Giramos esa diagonal hasta el eje. Cae en el foco. Así se ubican los focos con un compás.
-1: En la elipse la medida mayor es $a$. Aquí la mayor es $c$. Entre $a$ y $b$ puede ganar cualquiera.
+1: $a$ va del centro a la punta de la curva y $c$ va del centro al foco, que [está más lejos](hipdif). :: a<c
+1: La diferencia de sus cuadrados es positiva y aparece en la ecuación de la curva. La llamamos $b^2$. :: b^2=c^2-a^2
+1: Despejamos $c^2$. :: c^2=a^2+b^2
+1: Por [Pitágoras](pitagoras), $c$ es la hipotenusa de un triángulo de catetos $a$ y $b$. En el dibujo, desde la punta subimos $b$ y esa esquina queda a $c$ del centro.
+1: Al girar esa diagonal hasta el eje, su extremo cae en el foco.
+1: La mayor de las tres siempre es $c$. Entre $a$ y $b$, cualquiera puede ser mayor.
 
-d: 0 :: La condición de la resta, escrita con coordenadas:
+d: 0 :: La ecuación de la hipérbola es la condición de la diferencia, escrita con coordenadas:
 =: a=4; b=3; c=5; h=1; k=2; x=6; y=17/4; u=5; v=9/4; M=41/4; N=9/4
-1: Medimos desde el centro $(h,\ k)$. $P$ avanza $u$ y sube $v$. Los focos están a $c$ del centro, uno a cada lado. :: u=x-h\qquad v=y-k
-1: Llamamos $M$ y $N$ a las dos distancias. :: M^2=(u+c)^2+v^2\qquad N^2=(u-c)^2+v^2
-1: Restamos los cuadrados. Casi todo se va. :: M^2-N^2=(u+c)^2-(u-c)^2=4cu
-1: Es una [diferencia de cuadrados](difcuad). En la rama derecha la resta de las distancias [es](hipdif) $2a$. :: (M-N)(M+N)=4cu\qquad2a\,(M+N)=4cu
+1: Medimos desde el centro $(h,\ k)$: $P$ avanza $u$ y sube $v$. Los focos están a $c$ del centro, uno a cada lado. :: u=x-h\qquad v=y-k
+1: Llamamos $M$ y $N$ a las dos [distancias](distan). :: M^2=(u+c)^2+v^2\qquad N^2=(u-c)^2+v^2
+1: Conocemos $M-N$, que es factor de la resta de los cuadrados. Además, al restarlos casi todo se cancela. :: M^2-N^2=(u+c)^2-(u-c)^2=4cu
+1: Separamos la [diferencia de cuadrados](difcuad). En la rama derecha, $M-N$ [es](hipdif) $2a$. :: (M-N)(M+N)=4cu\qquad2a\,(M+N)=4cu
 1: Despejamos la suma. :: M+N=\frac{2cu}a
-1: Sumamos la suma y la resta. $N$ se va y queda dos veces $M$. :: 2M=2a+\frac{2cu}a\qquad M=a+\frac{cu}a
-1: Ahora $M^2$ se escribe de dos formas. :: (u+c)^2+v^2=\left(a+\frac{cu}a\right)^2
-1: Desarrollamos. $2cu$ está en los dos lados y se va. :: u^2+c^2+v^2=a^2+\frac{c^2u^2}{a^2}
-1: Dejamos los números solos a un lado. $c$ es mayor que $a$, así que restamos en ese orden. :: c^2-a^2=\frac{c^2-a^2}{a^2}\,u^2-v^2
-1: Esa resta [es](relhip) $b^2$. :: b^2=\frac{b^2}{a^2}\,u^2-v^2
-1: Dividimos entre $b^2$. El signo menos se queda: es lo que la distingue de la elipse. :: \frac{u^2}{a^2}-\frac{v^2}{b^2}=1
-1: En la rama izquierda la resta es $-2a$. Al elevar al cuadrado el signo desaparece, y la ecuación es la misma.
-1: Volvemos a las coordenadas. :: \frac{(x-h)^2}{a^2}-\frac{(y-k)^2}{b^2}=1
+1: Con la suma y la resta se conoce cada distancia. Al sumarlas, $N$ se cancela. :: 2M=2a+\frac{2cu}a\qquad M=a+\frac{cu}a
+1: Igualamos este $M$, al cuadrado, con el que dio la distancia. :: (u+c)^2+v^2=\left(a+\frac{cu}a\right)^2
+1: Al desarrollar, $2cu$ queda en los dos lados y se cancela. :: u^2+c^2+v^2=a^2+\frac{c^2u^2}{a^2}
+1: Dejamos los números a un lado. Como $c$ es mayor que $a$, restamos en ese orden para que salga positivo. :: c^2-a^2=\frac{c^2-a^2}{a^2}\,u^2-v^2
+1: Por la [relación de sus medidas](relhip), esa resta es $b^2$. :: b^2=\frac{b^2}{a^2}\,u^2-v^2
+1: Dividimos entre $b^2$. El signo menos es lo que la distingue de la elipse. :: \frac{u^2}{a^2}-\frac{v^2}{b^2}=1
+1: En la rama izquierda la diferencia es $-2a$. Al elevar al cuadrado el signo desaparece, y la ecuación es la misma.
+1: Volvemos a las coordenadas de $P$. :: \frac{(x-h)^2}{a^2}-\frac{(y-k)^2}{b^2}=1
 
-d: 1 :: Si las ramas abren hacia arriba y hacia abajo, cambia cuál término es positivo:
+d: 1 :: La ecuación de una hipérbola con los focos en vertical:
 =: a=4; b=3; c=5; h=1; k=2; x=13/4; y=7; u=9/4; v=5; M=41/4; N=9/4
-1: Ahora los focos están uno arriba y otro abajo del centro, y las puntas también.
-1: La $c$ acompaña a la subida $v$. :: M^2=u^2+(v+c)^2\qquad N^2=u^2+(v-c)^2
-1: Es la misma cuenta de la [hipérbola acostada](hipec), con $u$ y $v$ cambiadas de lugar. Al restar queda $v$. :: M^2-N^2=4cv
-1: Seguimos los mismos pasos. Ahora $v$ queda con $a^2$ y con signo más. :: \frac{v^2}{a^2}-\frac{u^2}{b^2}=1
-1: Volvemos a las coordenadas. :: \frac{(y-k)^2}{a^2}-\frac{(x-h)^2}{b^2}=1
-1: Para reconocerla miramos el signo, no el tamaño. La letra positiva dice hacia dónde abre, y el número que tiene debajo es $a^2$.
-1: Se nota al poner $v=0$. Quedaría un cuadrado igual a un número negativo. Por eso la curva nunca cruza el eje horizontal. :: -\frac{u^2}{b^2}<0
+1: Los focos y las puntas están arriba y abajo del centro.
+1: En las dos distancias, $c$ se suma o se resta a la subida $v$. :: M^2=u^2+(v+c)^2\qquad N^2=u^2+(v-c)^2
+1: Es la cuenta de la [hipérbola horizontal](hipec) con $u$ y $v$ intercambiadas. :: M^2-N^2=4cv
+1: El resultado también las intercambia: $v$ queda sobre $a^2$ y con signo más. :: \frac{v^2}{a^2}-\frac{u^2}{b^2}=1
+1: Volvemos a las coordenadas de $P$. :: \frac{(y-k)^2}{a^2}-\frac{(x-h)^2}{b^2}=1
+1: Para reconocerla se mira el signo, no el tamaño. La letra positiva dice hacia dónde abre, y su denominador es $a^2$.
+1: Con $v=0$ quedaría un número negativo igual a $1$. Por eso esta curva no cruza el eje horizontal. :: -\frac{u^2}{b^2}<0
 
-d: 4 :: Lejos del centro, la curva se pega a dos rectas. Son sus asíntotas:
+d: 4 :: Las asíntotas son las dos rectas a las que se acerca la curva cuando se aleja del centro:
 =: a=4; b=3; h=1; k=2; x=6; y=23/4; u=5; v=9/4; g=3/2; m=3/4
-1: Dibujamos un rectángulo de medidas $2a$ y $2b$ alrededor del centro. Sus diagonales suben $b$ por cada $a$ que avanzan. Queremos ver que la curva se les acerca. :: m=\frac ba
-1: Despejamos la altura de la curva en su [ecuación](hipec), en la parte de arriba a la derecha. :: v=\frac ba\sqrt{u^2-a^2}
-1: En el mismo $u$, la diagonal está a la altura $\frac bau$. Es un poco más, porque la raíz es menor que $u$. Llamamos $g$ a lo que las separa. :: g=\frac ba\left(u-\sqrt{u^2-a^2}\right)
-1: Es difícil ver qué pasa con esa resta. Multiplicamos arriba y abajo por el [conjugado](conjugado). Arriba solo queda $a^2$. :: u-\sqrt{u^2-a^2}=\frac{a^2}{u+\sqrt{u^2-a^2}}
-1: Lo ponemos en la separación. :: g=\frac{a\,b}{u+\sqrt{u^2-a^2}}
-1: Arriba hay un número fijo. Abajo, al alejarnos, crece sin parar. La separación se hace tan pequeña como queramos, pero nunca es $0$.
-1: Los otros tres pedazos de la curva son iguales a este, reflejados. Entre todos usan las dos diagonales. :: \pm\frac ba
+1: Alrededor del centro dibujamos un rectángulo de medidas $2a$ y $2b$. Sus diagonales suben $b$ por cada $a$ que avanzan. Hay que ver que la curva se les acerca. :: m=\frac ba
+1: Comparamos alturas para un mismo $u$. La de la curva sale de su [ecuación](hipec), en la parte de arriba a la derecha. :: v=\frac ba\sqrt{u^2-a^2}
+1: La diagonal está a la altura $\frac bau$, que es un poco más, porque la raíz es menor que $u$. Llamamos $g$ a lo que las separa. :: g=\frac ba\left(u-\sqrt{u^2-a^2}\right)
+1: En esa resta los dos términos crecen y no se ve a cuánto se acerca. Multiplicamos arriba y abajo por el [conjugado](conjugado) para cambiarla por una suma. :: u-\sqrt{u^2-a^2}=\frac{a^2}{u+\sqrt{u^2-a^2}}
+1: [Reemplazamos](reemplaza) en la separación. :: g=\frac{a\,b}{u+\sqrt{u^2-a^2}}
+1: Arriba hay un número fijo y abajo uno que crece sin parar al alejarnos. La separación se acerca a $0$, pero nunca lo es.
+1: La curva es simétrica. Sus otras tres partes se acercan a las mismas diagonales. :: \pm\frac ba
 1: Las diagonales pasan por el centro $(h,\ k)$. Las escribimos con [punto y pendiente](puntopend). :: y-k=\pm\frac ba(x-h)
 
-d: 5 :: En la hipérbola parada el rectángulo también se para:
+d: 5 :: Las asíntotas de una hipérbola con los focos en vertical:
 =: a=4; b=3; h=1; k=2; x=19/4; y=7; u=15/4; v=5
-1: $a$ se mide hacia las puntas, que ahora están arriba y abajo. $b$ se mide hacia los costados.
-1: La cuenta es la de las [asíntotas](asintota), con $u$ y $v$ cambiadas. Allí la curva se pegaba a $v=\frac bau$. Aquí se pega a esta otra. :: u=\frac ba\,v
-1: Despejamos $v$. La fracción se voltea. :: v=\frac ab\,u
-1: En el dibujo se ve igual: la diagonal avanza $b$ y sube $a$. La [pendiente](pendiente) es la subida entre el avance. :: \frac ab
-1: Son dos, una sube y otra baja, y pasan por el centro. :: y-k=\pm\frac ab(x-h)
-1: Para no memorizar cuál va arriba, basta poner $0$ en lugar del $1$ en la ecuación y despejar. :: \frac{v^2}{a^2}-\frac{u^2}{b^2}=0
+1: $a$ se mide hacia las puntas, que están arriba y abajo, y $b$ hacia los costados.
+1: La cuenta es la de las [asíntotas](asintota) con $u$ y $v$ intercambiadas. :: u=\frac ba\,v
+1: Despejamos $v$ y la fracción se voltea. :: v=\frac ab\,u
+1: En el dibujo, la diagonal avanza $b$ y sube $a$. Su [pendiente](pendiente) es la subida entre el avance. :: \frac ab
+1: Son dos, una sube y la otra baja, y pasan por el centro. :: y-k=\pm\frac ab(x-h)
+1: Para no memorizar cuál va arriba, se cambia el $1$ de la ecuación por $0$ y se despeja. :: \frac{v^2}{a^2}-\frac{u^2}{b^2}=0
 
-d: 6 :: La excentricidad de la hipérbola siempre pasa de uno:
+d: 6 :: La excentricidad de una hipérbola siempre es mayor que uno:
 =: a=4; b=3; c=5; e=5/4
-1: Es la misma división que en la elipse: la distancia al foco entre la distancia a la punta. :: e=\frac ca
-1: Aquí el foco está [más lejos](hipdif) que la punta. :: c>a
+1: Es la distancia del centro al foco entre la distancia a la punta, igual que en la elipse. :: e=\frac ca
+1: En la hipérbola, el foco está [más lejos](hipdif) que la punta. :: c>a
 1: Dividimos entre $a$, que es positivo. :: \frac ca>1
-1: También dice qué tan abierta está. Dividimos $c^2=a^2+b^2$ [entre](relhip) $a^2$. :: e^2=1+\left(\frac ba\right)^2
-1: Ahí está la pendiente de las [asíntotas](asintota). Si $e$ está cerca de $1$, son casi planas y las ramas son angostas. Si $e$ es grande, son empinadas y las ramas se abren mucho.
+1: También mide cuánto se abre. Dividimos [la relación](relhip) $c^2=a^2+b^2$ entre $a^2$. :: e^2=1+\left(\frac ba\right)^2
+1: $\frac ba$ es la pendiente de las [asíntotas](asintota). Si $e$ está cerca de $1$, son casi horizontales y las ramas son angostas. Si $e$ es grande, las ramas se abren mucho.
 
-d: 7 :: El lado recto es la cuerda vertical que pasa por el foco:
+d: 7 :: El lado recto es la cuerda que pasa por un foco, perpendicular al eje:
 =: a=4; b=3; c=5; v=9/4; LR=9/2
-1: Trazamos por un foco la cuerda en ángulo recto con el eje. Sus extremos son $L$ y $R$. Medimos desde el centro.
-1: $L$ está justo encima del foco, así que su avance es $c$. Lo ponemos en la [ecuación](hipec). :: \frac{c^2}{a^2}-\frac{v^2}{b^2}=1
-1: Dejamos sola la altura. Como $c$ es mayor que $a$, lo que queda es positivo. :: \frac{v^2}{b^2}=\frac{c^2}{a^2}-1=\frac{c^2-a^2}{a^2}
-1: Arriba quedó [justo](relhip) $b^2$. :: \frac{v^2}{b^2}=\frac{b^2}{a^2}
-1: Multiplicamos por $b^2$ y sacamos la raíz. :: v=\frac{b^2}a
-1: Debajo del eje hay otro tanto. Sale igual que en la elipse, aunque la resta iba al revés. :: LR=\frac{2b^2}a
+1: Trazamos esa cuerda, con extremos $L$ y $R$. Medimos desde el centro.
+1: $L$ está sobre el foco, así que su avance es $c$. La altura sale de la [ecuación](hipec). :: \frac{c^2}{a^2}-\frac{v^2}{b^2}=1
+1: Despejamos el término con la altura. :: \frac{v^2}{b^2}=\frac{c^2}{a^2}-1=\frac{c^2-a^2}{a^2}
+1: Arriba está [la diferencia](relhip) que vale $b^2$. :: \frac{v^2}{b^2}=\frac{b^2}{a^2}
+1: Multiplicamos por $b^2$ y tomamos la raíz positiva. :: v=\frac{b^2}a
+1: La curva es simétrica, así que hacia abajo mide lo mismo. :: LR=\frac{2b^2}a
 
-d: 8 :: Cada foco tiene una recta. La distancia al foco es siempre la misma cantidad de veces la distancia a esa recta:
+d: 8 :: Cada foco tiene su directriz. La distancia al foco entre la distancia a esa recta siempre es $e$:
 =: a=4; b=3; c=5; e=5/4; h=0; x=16/5; x_1=5; PF_1=41/4; PF_2=9/4; PD=9/5
-1: Ponemos el centro en el origen y un punto $P$ de la rama derecha, con avance $x_1$. Al armar la [ecuación](hipec) salió cuánto mide el tramo largo. :: PF_1=a+\frac ca\,x_1=a+e\,x_1
-1: El tramo corto mide $2a$ menos. :: PF_2=a+e\,x_1-2a=e\,x_1-a
-1: Sacamos $e$. Para que la cuenta no cambie, $a$ queda dividida entre $e$. :: PF_2=e\left(x_1-\frac ae\right)
-1: Ese paréntesis es la distancia de $P$ a la recta vertical que está en $\frac ae$. La llamamos $PD$. :: PD=x_1-\frac ae
-1: La división es la misma en todos los puntos. Esa recta es la directriz. :: \frac{PF_2}{PD}=e
-1: Como $e$ es mayor que $1$, dividir entre $e$ achica. La directriz queda entre el centro y la punta. No toca la curva. :: \frac ae<a
-1: Del otro lado hay otra, para el otro foco. Si el centro está en $h$, las dos se mueven con él. :: x=h\pm\frac{a}{e}
+1: Con el centro en el origen, $P$ está en la rama derecha y su avance es $x_1$. Al hallar la [ecuación](hipec) salió cuánto mide la distancia mayor. :: PF_1=a+\frac ca\,x_1=a+e\,x_1
+1: La menor mide $2a$ menos. :: PF_2=a+e\,x_1-2a=e\,x_1-a
+1: Buscamos una distancia multiplicada por $e$. Sacamos $e$ como factor. :: PF_2=e\left(x_1-\frac ae\right)
+1: Ese paréntesis es lo que hay de $P$ a la recta vertical que está en $\frac ae$. Lo llamamos $PD$. :: PD=x_1-\frac ae
+1: La división da lo mismo en todos los puntos. Esa recta es la directriz. :: \frac{PF_2}{PD}=e
+1: Como $e$ es mayor que $1$, dividir entre $e$ achica. La directriz queda entre el centro y la punta. :: \frac ae<a
+1: Por simetría, el otro foco tiene la suya. Si el centro está en $h$, las dos se mueven con él. :: x=h\pm\frac{a}{e}
 
-d: 9 :: La hipérbola no es un círculo aplastado. Su tangente se busca con una recta que corta en dos puntos que se van juntando:
+d: 9 :: La recta tangente en un punto de la hipérbola:
 =: a=4; b=3; x_1=5; y_1=9/4; q=20/3; w=4; m=5/4; x=9; y=29/4
-1: Queremos la tangente en $P=(x_1,\ y_1)$. Tomamos otro punto de la curva, $Q=(q,\ w)$, y trazamos la recta por los dos.
-1: Los dos cumplen la [ecuación](hipec), con centro en el origen. Las restamos y el $1$ se va. :: \frac{q^2-x_1^2}{a^2}=\frac{w^2-y_1^2}{b^2}
-1: Son [diferencias de cuadrados](difcuad). Las abrimos. :: \frac{(q-x_1)(q+x_1)}{a^2}=\frac{(w-y_1)(w+y_1)}{b^2}
-1: Buscamos la [pendiente](pendiente) de la recta, que es subida entre avance. La dejamos sola. :: \frac{w-y_1}{q-x_1}=\frac{b^2(q+x_1)}{a^2(w+y_1)}
-1: Ahora $Q$ camina por la curva hasta llegar a $P$. $q$ pasa a ser $x_1$ y $w$ pasa a ser $y_1$. La recta termina siendo la tangente. :: m=\frac{b^2\cdot2x_1}{a^2\cdot2y_1}=\frac{b^2x_1}{a^2y_1}
+1: De la tangente en $P=(x_1,\ y_1)$ falta la pendiente, que necesita dos puntos. Tomamos otro punto de la curva, $Q=(q,\ w)$, y trazamos la recta por los dos.
+1: Los dos cumplen la [ecuación](hipec) con centro en el origen. Al restarlas, el $1$ se cancela. :: \frac{q^2-x_1^2}{a^2}=\frac{w^2-y_1^2}{b^2}
+1: Separamos las [diferencias de cuadrados](difcuad) para que aparezcan la subida, $w-y_1$, y el avance, $q-x_1$. :: \frac{(q-x_1)(q+x_1)}{a^2}=\frac{(w-y_1)(w+y_1)}{b^2}
+1: Despejamos la [pendiente](pendiente), que es la subida entre el avance. :: \frac{w-y_1}{q-x_1}=\frac{b^2(q+x_1)}{a^2(w+y_1)}
+1: Acercamos $Q$ hasta $P$: $q$ llega a $x_1$ y $w$ llega a $y_1$. La recta es entonces la tangente. :: m=\frac{b^2\cdot2x_1}{a^2\cdot2y_1}=\frac{b^2x_1}{a^2y_1}
 1: Escribimos la recta con [punto y pendiente](puntopend) y quitamos la fracción. :: a^2y_1\,(y-y_1)=b^2x_1\,(x-x_1)
 1: Dividimos todo entre $a^2b^2$ y repartimos. :: \frac{y_1y}{b^2}-\frac{y_1^2}{b^2}=\frac{x_1x}{a^2}-\frac{x_1^2}{a^2}
-1: Juntamos los cuadrados. $P$ está en la curva, así que valen $1$. :: \frac{x_1x}{a^2}-\frac{y_1y}{b^2}=\frac{x_1^2}{a^2}-\frac{y_1^2}{b^2}=1
-1: En la punta de la curva $y_1$ es $0$ y no hay pendiente. La fórmula igual sirve: queda $x=a$, que es vertical.
+1: Juntamos los cuadrados. Como $P$ está en la curva, valen $1$. :: \frac{x_1x}{a^2}-\frac{y_1y}{b^2}=\frac{x_1^2}{a^2}-\frac{y_1^2}{b^2}=1
+1: En la punta de la curva $y_1$ es $0$ y no hay pendiente, pero la fórmula también sirve: queda $x=a$, que es vertical.
 
-d: 10 :: Un punto de la curva tiene una distancia a cada asíntota. Su producto no cambia nunca:
+d: 10 :: El producto de las distancias de un punto a las dos asíntotas no cambia:
 =: a=4; b=3; x=5; y=9/4; d_1=6/5; d_2=24/5
-1: Con el centro en el origen, tomamos un punto $(x,\ y)$ de la curva y bajamos una perpendicular a cada asíntota.
-1: En cada [asíntota](asintota) quitamos la fracción y pasamos todo a un lado. Estas dos expresiones valen $0$ en las rectas, pero no en el punto. :: bx-ay\qquad bx+ay
-1: Usamos la [distancia de un punto a una recta](distrecta) dos veces. :: d_1=\frac{|bx-ay|}{\sqrt{a^2+b^2}}\qquad d_2=\frac{|bx+ay|}{\sqrt{a^2+b^2}}
-1: Las multiplicamos. Arriba se arma una [diferencia de cuadrados](difcuad), y abajo la raíz se va. :: d_1d_2=\frac{|b^2x^2-a^2y^2|}{a^2+b^2}
-1: Multiplicamos la [ecuación](hipec) por $a^2b^2$. Aparece justo lo de arriba. :: b^2x^2-a^2y^2=a^2b^2
-1: Lo reemplazamos. El punto ya no aparece en la respuesta. :: d_1d_2=\frac{a^2b^2}{a^2+b^2}
-1: Por eso, si el punto se aleja, una distancia crece y la otra se achica en la misma proporción. La curva se pega a la recta, pero la distancia no llega a $0$.
+1: Con el centro en el origen, tomamos un punto $(x,\ y)$ de la curva y trazamos la perpendicular a cada asíntota.
+1: Para usar la distancia a una recta, escribimos cada [asíntota](asintota) con todo a un lado y sin fracciones. :: bx-ay\qquad bx+ay
+1: Usamos la [distancia de un punto a una recta](distrecta) en cada una. :: d_1=\frac{|bx-ay|}{\sqrt{a^2+b^2}}\qquad d_2=\frac{|bx+ay|}{\sqrt{a^2+b^2}}
+1: Al multiplicarlas, arriba se forma una [diferencia de cuadrados](difcuad) y abajo desaparece la raíz. :: d_1d_2=\frac{|b^2x^2-a^2y^2|}{a^2+b^2}
+1: Esa diferencia sale de multiplicar la [ecuación](hipec) por $a^2b^2$. :: b^2x^2-a^2y^2=a^2b^2
+1: [Reemplazamos](reemplaza) y las coordenadas del punto desaparecen. :: d_1d_2=\frac{a^2b^2}{a^2+b^2}
+1: Si el punto se aleja, una distancia crece y la otra se achica en la misma proporción. Se acerca a $0$, pero no llega.
 
-d: 11 :: Si $a$ y $b$ son iguales, la hipérbola se llama equilátera y todo se simplifica:
+d: 11 :: En una hipérbola equilátera, $a$ y $b$ son iguales:
 =: a=3; c=3*Math.sqrt(2); e=Math.sqrt(2); x=5; y=4; x'=1/Math.sqrt(2); y'=9/Math.sqrt(2)
 1: Ponemos $b=a$ en la [ecuación](hipec) y multiplicamos por $a^2$. :: \frac{x^2}{a^2}-\frac{y^2}{a^2}=1\qquad x^2-y^2=a^2
-1: Buscamos $c$ con la [relación](relhip) y luego la excentricidad. $a$ se cancela, así que todas las equiláteras tienen la misma. :: c^2=a^2+a^2=2a^2\qquad e=\frac{a\sqrt2}a=\sqrt2
-1: El rectángulo es un cuadrado. Las [asíntotas](asintota) tienen pendientes $1$ y $-1$, y son [perpendiculares](perpenrec). :: 1\cdot(-1)=-1
-1: Como forman un ángulo recto, sirven como ejes nuevos. Las coordenadas nuevas de $P$ son sus distancias a esas rectas.
-1: Medimos cada una con la [distancia a una recta](distrecta). :: x'=\frac{x-y}{\sqrt2}\qquad y'=\frac{x+y}{\sqrt2}
-1: Las multiplicamos. :: x'y'=\frac{(x-y)(x+y)}2=\frac{x^2-y^2}2
-1: Arriba está la ecuación de la curva. :: x'y'=\frac{a^2}2
-1: Es la misma curva, vista con otros ejes. Así se ve que la gráfica de $y=\frac1x$ también es una hipérbola.
+1: $c$ sale de la [relación](relhip) y con él la excentricidad. $a$ se cancela, así que todas las equiláteras tienen la misma. :: c^2=a^2+a^2=2a^2\qquad e=\frac{a\sqrt2}a=\sqrt2
+1: Las [asíntotas](asintota) tienen pendientes $1$ y $-1$, y son [perpendiculares](perpenrec). :: 1\cdot(-1)=-1
+1: Por eso pueden servir como ejes nuevos. En ellos, las coordenadas de $P$ son sus distancias a esas rectas.
+1: Las hallamos con la [distancia a una recta](distrecta). :: x'=\frac{x-y}{\sqrt2}\qquad y'=\frac{x+y}{\sqrt2}
+1: Al multiplicarlas aparece la diferencia de cuadrados de la ecuación. :: x'y'=\frac{(x-y)(x+y)}2=\frac{x^2-y^2}2
+1: Esa diferencia vale $a^2$. :: x'y'=\frac{a^2}2
+1: Es la misma curva con otros ejes. Por eso la gráfica de $y=\frac1x$ también es una hipérbola.
 `;
 const CB = [-5.15, -4.25, 5.15, 4.25], CK = [-5, -4.1, 5, 4.1], pl = (p, d, ej = 'axes; ') => fin(p, ej + d), uv = (p, d) => pl(p, d, 'axes u v; '), rk = (a, b, c, t = '') => `seg ${linea(a, b, c, CK)} ${t}; `;
 const a = 1.6, b = 1.2, c = 2, H = (t, A = a, B = b) => [A * Math.cosh(t), B * Math.sinh(t)], O = [0, 0], tope = (A, B, X, Y) => Math.min(Math.acosh(X / A), Math.asinh(Y / B));

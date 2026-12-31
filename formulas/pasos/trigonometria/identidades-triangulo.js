@@ -5,26 +5,26 @@ import {sen, cos, txt} from './esquina.js?v=2';
 export const texto = String.raw`
 d: 2 :: En todo triángulo, los senos de los ángulos dobles suman cuatro veces el producto de los senos:
 =: A=0.9; B=1.2; C=pi-2.1
-1: Juntamos los dos primeros con la [suma de senos](sumprod). :: \sen2\ca A+\sen2\cb B=2\sen(\ca A+\cb B)\cos(\ca A-\cb B)
+1: Hay que llegar a un producto. Juntamos los dos primeros con la [suma de senos](sumprod). :: \sen2\ca A+\sen2\cb B=2\sen(\ca A+\cb B)\cos(\ca A-\cb B)
 1: Los tres ángulos suman $180^\circ$. Por eso $A+B$ y $C$ tienen [el mismo seno](tercero). :: \sen(\ca A+\cb B)=\sen\cc C
-1: El tercero es un [seno del doble](sendoble). :: \sen2\cc C=2\sen\cc C\cos\cc C
+1: El tercero es un [seno del doble](sendoble), que también tiene $\sen C$. :: \sen2\cc C=2\sen\cc C\cos\cc C
 1: Sumamos los tres. $2\sen C$ sale como [factor común](factor). :: \sen2\ca A+\sen2\cb B+\sen2\cc C=2\sen\cc C\left(\cos(\ca A-\cb B)+\cos\cc C\right)
-1: El coseno de $C$ es [el contrario](tercero) del coseno de $A+B$. :: \cos\cc C=-\cos(\ca A+\cb B)
+1: Para juntar el paréntesis conviene que los dos cosenos tengan $A$ y $B$. El coseno de $C$ es [el contrario](tercero) del coseno de $A+B$. :: \cos\cc C=-\cos(\ca A+\cb B)
 1: Dentro del paréntesis queda una resta. Es un [producto de senos](prodsum). :: \cos(\ca A-\cb B)-\cos(\ca A+\cb B)=2\sen\ca A\sen\cb B
-1: Multiplicamos. :: \sen2\ca A+\sen2\cb B+\sen2\cc C=4\sen\ca A\sen\cb B\sen\cc C
-1: También se ve con áreas. El triángulo está en una circunferencia de radio $1$. Desde el centro, [cada ángulo se ve al doble](central) y se forman tres triángulos.
-1: El área de cada uno es la mitad del seno de su ángulo. Juntos cubren todo el triángulo. Si un ángulo pasa de $90^\circ$, su pedazo se resta. :: \frac{\sen2\ca A}2+\frac{\sen2\cb B}2+\frac{\sen2\cc C}2=2\sen\ca A\sen\cb B\sen\cc C
+1: [Reemplazamos](reemplaza) el paréntesis. :: \sen2\ca A+\sen2\cb B+\sen2\cc C=4\sen\ca A\sen\cb B\sen\cc C
+1: Con áreas: el triángulo está en una circunferencia de radio $1$. Desde el centro, [cada ángulo se ve al doble](central) y se forman tres triángulos.
+1: El área de cada uno es la mitad del seno de su ángulo. Juntos cubren todo el triángulo. Si un ángulo pasa de $90^\circ$, su tramo se resta. :: \frac{\sen2\ca A}2+\frac{\sen2\cb B}2+\frac{\sen2\cc C}2=2\sen\ca A\sen\cb B\sen\cc C
 
 d: 0 :: La suma de los tres senos se convierte en un producto de cosenos de las mitades:
 =: A=0.9; B=1.2; C=pi-2.1
 1: En el dibujo, el diámetro de la circunferencia mide $1$. Entonces [cada lado](ladoseno) mide el seno del ángulo que tiene al frente, y la suma es el perímetro.
 1: Juntamos dos con la [suma de senos](sumprod). :: \sen\ca A+\sen\cb B=2\sen\frac{\ca A+\cb B}2\cos\frac{\ca A-\cb B}2
 1: Las [tres mitades suman](mediatres) $90^\circ$. Por eso el seno de una parte es el coseno de la otra. :: \sen\frac{\ca A+\cb B}2=\cos\frac{\cc C}2
-1: El tercer seno se parte con el [seno del doble](sendoble), porque $C$ es dos veces $\frac C2$. :: \sen\cc C=2\sen\frac{\cc C}2\cos\frac{\cc C}2
-1: Cambiamos también $\sen\frac C2$. :: \sen\cc C=2\cos\frac{\ca A+\cb B}2\cos\frac{\cc C}2
+1: Buscamos el mismo $\cos\frac C2$ en el tercer seno. Sale con el [seno del doble](sendoble), porque $C$ es dos veces $\frac C2$. :: \sen\cc C=2\sen\frac{\cc C}2\cos\frac{\cc C}2
+1: $\sen\frac C2$ se cambia por el coseno de las otras dos mitades, para que el paréntesis tenga solo $A$ y $B$. :: \sen\cc C=2\cos\frac{\ca A+\cb B}2\cos\frac{\cc C}2
 1: Sumamos los tres. $2\cos\frac C2$ sale como [factor común](factor). :: \sen\ca A+\sen\cb B+\sen\cc C=2\cos\frac{\cc C}2\left(\cos\frac{\ca A-\cb B}2+\cos\frac{\ca A+\cb B}2\right)
 1: El paréntesis es un [producto de cosenos](prodsum). :: \cos\frac{\ca A-\cb B}2+\cos\frac{\ca A+\cb B}2=2\cos\frac{\ca A}2\cos\frac{\cb B}2
-1: Multiplicamos. :: \sen\ca A+\sen\cb B+\sen\cc C=4\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2
+1: [Reemplazamos](reemplaza) el paréntesis. :: \sen\ca A+\sen\cb B+\sen\cc C=4\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2
 
 d: 9 :: Si uno de los senos resta, el producto cambia a un coseno y dos senos:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -33,38 +33,38 @@ d: 9 :: Si uno de los senos resta, el producto cambia a un coseno y dos senos:
 1: El que resta se parte con el [seno del doble](sendoble), y cambiamos $\sen\frac A2$ por un coseno. :: \sen\ca A=2\sen\frac{\ca A}2\cos\frac{\ca A}2=2\cos\frac{\cb B+\cc C}2\cos\frac{\ca A}2
 1: Restamos. $2\cos\frac A2$ sale como [factor común](factor). :: \sen\cb B+\sen\cc C-\sen\ca A=2\cos\frac{\ca A}2\left(\cos\frac{\cb B-\cc C}2-\cos\frac{\cb B+\cc C}2\right)
 1: El paréntesis es un [producto de senos](prodsum). :: \cos\frac{\cb B-\cc C}2-\cos\frac{\cb B+\cc C}2=2\sen\frac{\cb B}2\sen\frac{\cc C}2
-1: Multiplicamos. :: \sen\cb B+\sen\cc C-\sen\ca A=4\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
-1: En el dibujo, los lados miden los senos y hay una circunferencia que los toca. Desde cada vértice salen [dos pedazos iguales](dostan). Sumamos los lados que forman $A$ y quitamos el del frente. Quedan los dos pedazos que salen de $A$.
+1: [Reemplazamos](reemplaza) el paréntesis. :: \sen\cb B+\sen\cc C-\sen\ca A=4\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
+1: En el dibujo, los lados miden los senos y hay una circunferencia que los toca. Desde cada vértice salen [dos tramos iguales](dostan). Sumamos los lados que forman $A$ y quitamos el del frente. Quedan los dos tramos que salen de $A$.
 
 d: 1 :: La suma de los tres cosenos es uno más un producto de senos de las mitades:
 =: A=0.9; B=1.2; C=pi-2.1
 1: Juntamos dos con la [suma de cosenos](sumprod). :: \cos\ca A+\cos\cb B=2\cos\frac{\ca A+\cb B}2\cos\frac{\ca A-\cb B}2
 1: Las [mitades suman](mediatres) $90^\circ$. Ese primer coseno es un seno. :: \cos\ca A+\cos\cb B=2\sen\frac{\cc C}2\cos\frac{\ca A-\cb B}2
-1: El tercero lo escribimos con el [coseno del doble](cosdoble). :: \cos\cc C=1-2\sen^2\frac{\cc C}2
+1: El tercero lo escribimos con el [coseno del doble](cosdoble) en la forma del seno, para que también tenga $\sen\frac C2$. :: \cos\cc C=1-2\sen^2\frac{\cc C}2
 1: De los dos senos que se multiplican, cambiamos uno por un coseno. :: \cos\cc C=1-2\sen\frac{\cc C}2\cos\frac{\ca A+\cb B}2
 1: Sumamos los tres. $2\sen\frac C2$ sale como [factor común](factor) y el $1$ queda afuera. :: \cos\ca A+\cos\cb B+\cos\cc C=1+2\sen\frac{\cc C}2\left(\cos\frac{\ca A-\cb B}2-\cos\frac{\ca A+\cb B}2\right)
 1: El paréntesis es un [producto de senos](prodsum). :: \cos\frac{\ca A-\cb B}2-\cos\frac{\ca A+\cb B}2=2\sen\frac{\ca A}2\sen\frac{\cb B}2
-1: Multiplicamos. :: \cos\ca A+\cos\cb B+\cos\cc C=1+4\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
+1: [Reemplazamos](reemplaza) el paréntesis. :: \cos\ca A+\cos\cb B+\cos\cc C=1+4\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 1: En el dibujo, el radio mide $1$. La distancia del centro a cada lado es [el coseno](catetosc) del ángulo que está al frente. La fórmula dice cuánto suman las tres.
 
 d: 12 :: Con los radios, la suma de cosenos dice cuánto se parece el triángulo a uno equilátero:
 =: A=0.9; B=1.2; C=pi-2.1; a=2*Math.sin(0.9); R=1; r=4*Math.sin(.45)*Math.sin(.6)*Math.sin((pi-2.1)/2); s=Math.sin(.45)
 1: $R$ es el radio de la circunferencia de afuera y $r$ el de la que toca a los tres lados. Llamamos $a$ al lado frente a $A$. Lo medimos de dos maneras.
-1: Primera manera. Es [el diámetro por el seno](ladoseno) de $A$. Partimos ese seno con el [seno del doble](sendoble). :: a=2R\sen\ca A=4R\sen\frac{\ca A}2\cos\frac{\ca A}2
-1: Segunda manera. El punto donde la circunferencia toca al lado lo parte en dos. Cada pedazo es $r$ por la [cotangente](cociente) de medio ángulo. :: a=r\cot\frac{\cb B}2+r\cot\frac{\cc C}2
-1: Juntamos las cotangentes con [el mismo denominador](denom). Arriba queda el [seno de una suma](sensuma), que es $\cos\frac A2$ porque las [mitades suman](mediatres) $90^\circ$. :: \cot\frac{\cb B}2+\cot\frac{\cc C}2=\frac{\sen\left(\frac{\cb B}2+\frac{\cc C}2\right)}{\sen\frac{\cb B}2\sen\frac{\cc C}2}=\frac{\cos\frac{\ca A}2}{\sen\frac{\cb B}2\sen\frac{\cc C}2}
+1: La primera es [el diámetro por el seno](ladoseno) de $A$. Partimos ese seno con el [seno del doble](sendoble), porque la segunda usará medios ángulos. :: a=2R\sen\ca A=4R\sen\frac{\ca A}2\cos\frac{\ca A}2
+1: En la segunda, el punto donde la circunferencia toca al lado lo parte en dos. Cada tramo es $r$ por la [cotangente](cociente) de medio ángulo. :: a=r\cot\frac{\cb B}2+r\cot\frac{\cc C}2
+1: Juntamos las cotangentes con [el mismo denominador](denom). Arriba queda el [seno de una suma](sensuma), que es $\cos\frac A2$ porque las [mitades suman](mediatres) $90^\circ$. :: \cot\frac{\cb B}2+\cot\frac{\cc C}2=\frac{\cos\frac{\ca A}2}{\sen\frac{\cb B}2\sen\frac{\cc C}2}
 1: Las dos medidas [valen lo mismo](iguales). El coseno [se cancela](cancela) y despejamos $r$. :: r=4R\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 1: Ese producto está en la [suma de los tres cosenos](sumacos3). Lo cambiamos por $\frac rR$. :: \cos\ca A+\cos\cb B+\cos\cc C=1+\frac rR
 1: Falta saber cuánto puede crecer. Llamamos $s$ a $\sen\frac A2$. El [producto de los otros dos senos](prodsum) no pasa de este valor, porque [ningún coseno pasa](acota) de $1$. :: \sen\frac{\cb B}2\sen\frac{\cc C}2=\frac{\cos\frac{\cb B-\cc C}2-s}2\le\frac{1-s}2
 1: Multiplicamos por $4s$ para tener $\frac rR$. :: \frac rR\le2s\,(1-s)
 1: Eso nunca pasa de $\frac12$, porque lo que le falta es [un cuadrado](resta2) y ningún cuadrado es negativo. :: \frac12-2s\,(1-s)=2\left(s-\frac12\right)^2\ge0
-1: Juntamos todo. Solo se llega a $\frac32$ con el triángulo equilátero. :: 1+\frac rR\le1+\frac12=\frac32
+1: [Reemplazamos](reemplaza). Solo se llega a $\frac32$ con el triángulo equilátero. :: 1+\frac rR\le1+\frac12=\frac32
 
-d: 10 :: Con los cuadrados de los senos de las mitades aparece el mismo producto, pero restando:
+d: 10 :: Los cuadrados de los senos de las mitades:
 =: A=0.9; B=1.2; C=pi-2.1
-1: Usamos la [degradación](degrada) en cada cuadrado. El ángulo se duplica y deja de ser la mitad. :: \sen^2\frac{\ca A}2=\frac{1-\cos\ca A}2
+1: La [degradación](degrada) quita el cuadrado y duplica el ángulo, que deja de ser la mitad. :: \sen^2\frac{\ca A}2=\frac{1-\cos\ca A}2
 1: Sumamos los tres. :: \sen^2\frac{\ca A}2+\sen^2\frac{\cb B}2+\sen^2\frac{\cc C}2=\frac{3-(\cos\ca A+\cos\cb B+\cos\cc C)}2
-1: Ya conocemos la [suma de los tres cosenos](sumacos3). La ponemos en su lugar. :: \frac{3-\left(1+4\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2\right)}2
+1: [Reemplazamos](reemplaza) la [suma de los tres cosenos](sumacos3). :: \frac{3-\left(1+4\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2\right)}2
 1: Restamos y dividimos entre $2$. :: \sen^2\frac{\ca A}2+\sen^2\frac{\cb B}2+\sen^2\frac{\cc C}2=1-2\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 1: En el dibujo, las líneas que van de los vértices al centro parten cada ángulo por la mitad. Ahí aparecen $\frac A2$, $\frac B2$ y $\frac C2$.
 
@@ -72,25 +72,25 @@ d: 11 :: Con los cuadrados de los cosenos, el producto suma:
 =: A=0.9; B=1.2; C=pi-2.1
 1: Cada coseno al cuadrado es [uno menos el seno al cuadrado](pitag). :: \cos^2\frac{\ca A}2=1-\sen^2\frac{\ca A}2
 1: Sumamos los tres. Salen tres unos menos los [cuadrados de los senos](cuadmit3). :: \cos^2\frac{\ca A}2+\cos^2\frac{\cb B}2+\cos^2\frac{\cc C}2=3-\left(\sen^2\frac{\ca A}2+\sen^2\frac{\cb B}2+\sen^2\frac{\cc C}2\right)
-1: Ponemos lo que ya conocemos. :: 3-\left(1-2\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2\right)
+1: [Reemplazamos](reemplaza) esa suma. :: 3-\left(1-2\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2\right)
 1: El menos cambia los dos signos del paréntesis. :: \cos^2\frac{\ca A}2+\cos^2\frac{\cb B}2+\cos^2\frac{\cc C}2=2+2\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 
 d: 3 :: Los cosenos de los ángulos dobles suman menos uno, menos cuatro veces el producto de los cosenos:
 =: A=0.9; B=1.2; C=pi-2.1
 1: Juntamos los dos primeros con la [suma de cosenos](sumprod). :: \cos2\ca A+\cos2\cb B=2\cos(\ca A+\cb B)\cos(\ca A-\cb B)
 1: El coseno de $A+B$ es [el contrario](tercero) del coseno de $C$. :: \cos2\ca A+\cos2\cb B=-2\cos\cc C\cos(\ca A-\cb B)
-1: El tercero lo escribimos con el [coseno del doble](cosdoble). :: \cos2\cc C=2\cos^2\cc C-1
+1: El tercero lo escribimos con el [coseno del doble](cosdoble) en la forma del coseno, para que también tenga $\cos C$. :: \cos2\cc C=2\cos^2\cc C-1
 1: De los dos cosenos que se multiplican, cambiamos uno por $-\cos(A+B)$. :: \cos2\cc C=-2\cos\cc C\cos(\ca A+\cb B)-1
 1: Sumamos los tres. $-2\cos C$ sale como [factor común](factor). :: \cos2\ca A+\cos2\cb B+\cos2\cc C=-1-2\cos\cc C\left(\cos(\ca A-\cb B)+\cos(\ca A+\cb B)\right)
 1: El paréntesis es un [producto de cosenos](prodsum). :: \cos(\ca A-\cb B)+\cos(\ca A+\cb B)=2\cos\ca A\cos\cb B
-1: Multiplicamos. :: \cos2\ca A+\cos2\cb B+\cos2\cc C=-1-4\cos\ca A\cos\cb B\cos\cc C
+1: [Reemplazamos](reemplaza) el paréntesis. :: \cos2\ca A+\cos2\cb B+\cos2\cc C=-1-4\cos\ca A\cos\cb B\cos\cc C
 1: En el dibujo, los ángulos dobles son los que se ven [desde el centro](central). Los tres completan la vuelta.
 
 d: 4 :: Los cuadrados de los senos suman dos, más el doble del producto de los cosenos:
 =: A=0.9; B=1.2; C=pi-2.1
-1: Usamos la [degradación](degrada) en cada cuadrado. :: \sen^2\ca A=\frac{1-\cos2\ca A}2
+1: La [degradación](degrada) cambia cada cuadrado por el coseno de un ángulo doble. :: \sen^2\ca A=\frac{1-\cos2\ca A}2
 1: Sumamos los tres. :: \sen^2\ca A+\sen^2\cb B+\sen^2\cc C=\frac{3-(\cos2\ca A+\cos2\cb B+\cos2\cc C)}2
-1: Ponemos la [suma de los cosenos dobles](sumacosdob). Como resta, cambia sus dos signos. :: \frac{3+1+4\cos\ca A\cos\cb B\cos\cc C}2
+1: [Reemplazamos](reemplaza) la [suma de los cosenos dobles](sumacosdob). Como resta, cambia sus dos signos. :: \frac{3+1+4\cos\ca A\cos\cb B\cos\cc C}2
 1: Dividimos entre $2$. :: \sen^2\ca A+\sen^2\cb B+\sen^2\cc C=2+2\cos\ca A\cos\cb B\cos\cc C
 1: En el dibujo, el diámetro mide $1$ y [cada lado](ladoseno) es un seno. La fórmula suma los cuadrados de los tres lados.
 1: Si $C$ es $90^\circ$, su coseno es $0$ y la suma da $2$. Es [Pitágoras](pitagoras) con la hipotenusa igual a $1$. :: \sen^290^\circ=1=\sen^2\ca A+\cos^2\ca A
@@ -98,18 +98,18 @@ d: 4 :: Los cuadrados de los senos suman dos, más el doble del producto de los 
 d: 5 :: Los cuadrados de los cosenos suman uno, menos el doble del producto:
 =: A=0.9; B=1.2; C=pi-2.1
 1: Cada coseno al cuadrado es [uno menos el seno al cuadrado](pitag). Sumamos los tres. :: \cos^2\ca A+\cos^2\cb B+\cos^2\cc C=3-(\sen^2\ca A+\sen^2\cb B+\sen^2\cc C)
-1: Ponemos la [suma de los cuadrados de los senos](cuadsen3). :: 3-(2+2\cos\ca A\cos\cb B\cos\cc C)
+1: [Reemplazamos](reemplaza) la [suma de los cuadrados de los senos](cuadsen3). :: 3-(2+2\cos\ca A\cos\cb B\cos\cc C)
 1: El menos cambia los dos signos del paréntesis. :: \cos^2\ca A+\cos^2\cb B+\cos^2\cc C=1-2\cos\ca A\cos\cb B\cos\cc C
 1: En el dibujo, el radio mide $1$ y los cosenos son las distancias del centro a los lados.
 
 d: 6 :: Si multiplicamos las cotangentes de dos en dos y sumamos, siempre sale uno:
 =: A=0.9; B=1.2; C=pi-2.1
-1: La cotangente de $A+B$ es [la contraria](tercero) de la cotangente de $C$. :: \cot(\ca A+\cb B)=-\cot\cc C
+1: Los ángulos suman $180^\circ$. Por eso la cotangente de $A+B$ es [la contraria](tercero) de la cotangente de $C$. :: \cot(\ca A+\cb B)=-\cot\cc C
 1: A la izquierda usamos la [cotangente de una suma](cotsuma). :: \frac{\cot\ca A\cot\cb B-1}{\cot\ca A+\cot\cb B}=-\cot\cc C
 1: Pasamos el denominador [al otro lado](lados), multiplicando. :: \cot\ca A\cot\cb B-1=-\cot\cc C\,(\cot\ca A+\cot\cb B)
 1: [Repartimos](reparte). :: \cot\ca A\cot\cb B-1=-\cot\cc C\cot\ca A-\cot\cb B\cot\cc C
 1: Dejamos solo el $1$ a la derecha. Lo que resta pasa sumando. :: \cot\ca A\cot\cb B+\cot\cb B\cot\cc C+\cot\cc C\cot\ca A=1
-1: En el dibujo, la altura desde $C$ parte la base. Si la altura mide $1$, cada pedazo es la [cotangente](cociente) del ángulo de ese lado.
+1: En el dibujo, la altura desde $C$ parte la base. Si la altura mide $1$, cada tramo es la [cotangente](cociente) del ángulo de ese lado.
 
 d: 7 :: Con las tangentes de las mitades pasa lo mismo:
 =: A=0.9; B=1.2; C=pi-2.1; x=Math.tan(.45); y=Math.tan(.6); z=Math.tan((pi-2.1)/2)
@@ -118,16 +118,16 @@ d: 7 :: Con las tangentes de las mitades pasa lo mismo:
 1: A la izquierda usamos la [tangente de una suma](tansuma). :: \frac{x+y}{1-xy}=\frac1z
 1: [Multiplicamos en cruz](cruz). :: z\,(x+y)=1-xy
 1: [Repartimos](reparte) y pasamos $xy$ sumando. :: xy+yz+zx=1
-1: Regresamos a las tangentes. :: \tan\frac{\ca A}2\tan\frac{\cb B}2+\tan\frac{\cb B}2\tan\frac{\cc C}2+\tan\frac{\cc C}2\tan\frac{\ca A}2=1
-1: En el dibujo, cada tangente se lee en un triángulo rectángulo: el radio de la circunferencia de adentro entre el pedazo de lado que sale del vértice.
+1: Volvemos a escribir las tangentes. :: \tan\frac{\ca A}2\tan\frac{\cb B}2+\tan\frac{\cb B}2\tan\frac{\cc C}2+\tan\frac{\cc C}2\tan\frac{\ca A}2=1
+1: En el dibujo, cada tangente se lee en un triángulo rectángulo: el radio de la circunferencia de adentro entre el tramo de lado que sale del vértice.
 
 d: 8 :: Las cotangentes de las mitades suman lo mismo que multiplicadas:
 =: A=0.9; B=1.2; C=pi-2.1; x=Math.tan(.45); y=Math.tan(.6); z=Math.tan((pi-2.1)/2)
-1: Partimos de las [tangentes de las mitades](tanmit3). Otra vez las llamamos $x$, $y$, $z$. :: xy+yz+zx=1
-1: Dividimos todo entre el producto de las tres. Ninguna es $0$. :: \frac{xy}{xyz}+\frac{yz}{xyz}+\frac{zx}{xyz}=\frac1{xyz}
+1: Las cotangentes son las tangentes volteadas, así que partimos de las [tangentes de las mitades](tanmit3). Las llamamos $x$, $y$, $z$. :: xy+yz+zx=1
+1: Para voltearlas dividimos todo entre el producto de las tres. Ninguna es $0$. :: \frac{xy}{xyz}+\frac{yz}{xyz}+\frac{zx}{xyz}=\frac1{xyz}
 1: En cada fracción [se cancelan](cancela) dos letras. :: \frac1z+\frac1x+\frac1y=\frac1x\cdot\frac1y\cdot\frac1z
 1: Uno entre la tangente es [la cotangente](reciproca). :: \cot\frac{\ca A}2+\cot\frac{\cb B}2+\cot\frac{\cc C}2=\cot\frac{\ca A}2\cot\frac{\cb B}2\cot\frac{\cc C}2
-1: En el dibujo, si el radio de adentro mide $1$, cada pedazo de lado es una de estas cotangentes. Las tres juntas son la mitad del perímetro.
+1: En el dibujo, si el radio de adentro mide $1$, cada tramo de lado es una de estas cotangentes. Las tres juntas son la mitad del perímetro.
 `;
 const fin = (d, p = {}) => ({p, d: d.replace(/; $/, '')}), onda = u => Math.sin(2 * Math.PI * tr(u)), CAJA = [-1.2, -1.14, 1.2, 1.18], O = [0, 0], N = ['A', 'B', 'C'], K = ['#a', '#b', '#c'];
 // Un triángulo dentro de una circunferencia de radio 1. Al mover C por el borde, el ángulo C no cambia y los otros dos sí
