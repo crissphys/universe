@@ -164,7 +164,7 @@ body.sx-focus .sx-wrap { padding-top: 0; }
 .sx-tag { display: block; width: fit-content; margin-bottom: 8px; font-size: 12px; font-weight: 500; color: var(--fg-3); text-transform: uppercase; letter-spacing: .06em; }
 .sx-blank { display: inline-block; width: 4.5em; height: 1px; margin: 0 .25em; vertical-align: -.15em; border-bottom: 1.5px solid currentColor; opacity: .6; }
 .sx-items { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-.sx-items li { display: grid; grid-template-columns: 2.1em 1fr; }
+.sx-items li { display: grid; grid-template-columns: 2.1em minmax(0, 1fr); }
 .sx-items li > span { color: var(--fg-2); font-weight: 500; }
 .sx-after { margin: 14px 0 0; }
 .sx-nobr { white-space: nowrap; }

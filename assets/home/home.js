@@ -371,7 +371,7 @@
   // simulacros uno por uno: la misma lista y el mismo texto de búsqueda que /simulacrosuni
   var sims = [], simsLoading = null;
   function loadSims() {
-    if (!simsLoading) simsLoading = Promise.all([import('/simulacrosuni/exams.js?v=20261224-sx62'), import('/simulacrosuni/data/calculo-fc/index.js?v=20261218-sx53')])
+    if (!simsLoading) simsLoading = Promise.all([import('/simulacrosuni/exams.js?v=20261231-sx67'), import('/simulacrosuni/data/calculo-fc/index.js?v=20261218-sx53')])
       .then(function (m) {
         m[0].EXAMS.forEach(function (e) { e.tests.forEach(function (x) {
           var one = e.tests.length === 1;

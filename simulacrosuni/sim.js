@@ -2,9 +2,9 @@
 // El avance vive en este navegador; el cronómetro se guarda como hora de inicio, así que sigue corriendo aunque
 // se cierre la página. La clave de cada prueba se carga solo al calificar. Con sesión iniciada, cada prueba entregada
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
-import {EXAMS, worth, round2, grade, nota, searchText, deskText, norm} from '/simulacrosuni/exams.js?v=20261224-sx62';
-import {VERSION, LETTERS, num, esc, cache, loadTest, addScript, ensureKatex, ensureChem, typeset, fitMath, fitOptions, fitFigures, questionHTML} from '/simulacrosuni/pregunta.js?v=20261230-sx65';
-import {tablero} from '/simulacrosuni/tablero.js?v=20261230-sx66';
+import {EXAMS, worth, round2, grade, nota, searchText, deskText, norm} from '/simulacrosuni/exams.js?v=20261231-sx67';
+import {VERSION, LETTERS, num, esc, cache, loadTest, addScript, ensureKatex, ensureChem, typeset, fitMath, fitOptions, fitFigures, questionHTML} from '/simulacrosuni/pregunta.js?v=20261231-sx67';
+import {tablero} from '/simulacrosuni/tablero.js?v=20261231-sx67';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí
@@ -82,7 +82,7 @@ function face(e, t) {
     case 'intensivo-2026-1': return {type: 'int', tag: 'Intensivo CEPRE-UNI', big: INT_SHORT[t.id] || t.name, cycle: '2026-1', chip: /\d/.test(t.order) ? t.order : 'Ciclo intensivo'};
     case 'intensivo-2027-1': return {type: 'int', tag: 'Intensivo CEPRE-UNI', big: '1.ª PC', cycle: '2027-1', chip: `Tipo ${t.type} · ${t.order}`};
     case 'ien': return {type: 'ien', tag: 'Examen IEN', big: 'Ingreso escolar', cycle: t.id, chip: `${t.count} preguntas`};
-    case 'pc5': return {type: 'cepre', tag: 'CEPRE-UNI', big: '5.ª práctica', cycle: t.id, chip: `${t.count} preguntas`};
+    case 'pc5': case 'pc6': return {type: 'cepre', tag: 'CEPRE-UNI', big: `${e.id[2]}.ª práctica`, cycle: t.id, chip: `${t.count} preguntas`};
   }
   return {type: 'sim', tag: e.kind, big: e.short, cycle: '', chip: t.order};
 }

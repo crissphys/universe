@@ -1,5 +1,5 @@
 // Una pregunta de los simulacros: cargar la prueba, componer sus fórmulas y dibujarla. La usan /simulacrosuni, /simulacrosuni/retos y /practica.
-import {worth} from '/simulacrosuni/exams.js?v=20261224-sx62';
+import {worth} from '/simulacrosuni/exams.js?v=20261231-sx67';
 export const VERSION = '20261230-sx65';
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 export const LETTERS = ['A', 'B', 'C', 'D', 'E'];

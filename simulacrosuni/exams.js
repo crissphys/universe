@@ -122,6 +122,21 @@ export const EXAMS = [
       ['2013-2', 52], ['2012-2', 52], ['2012-1', 52], ['2011-2', 52], ['2011-1', 52], ['2010-2', 51], ['2010-1', 35], ['2009-2', 35],
       ['2009-1', 36], ['2008-2', 42], ['2008-1', 42], ['2007-2', 42], ['2007-1', 42], ['2006-2', 42], ['2006-1', 42]
     ].map(([id, count]) => ({id, name: `5.ª PC ${id}`, order: id, count, minutes: H3, scoring: pcScoring(id), goal: PC_RULE[id] && `cepre:${id}`}))
+  },
+  // 6.ª práctica calificada: igual que la 5.ª. Con puntaje solo los ciclos cuya regla se conoce por su carátula y que tenían estos
+  // ocho cursos con la escala nueva; el resto cuenta correctas.
+  {
+    id: 'pc6', kind: 'CEPRE-UNI', title: '6.ª práctica calificada', short: 'CEPRE-UNI', byYear: true,
+    data: '/simulacrosuni/data/pc6/',
+    tests: [
+      ['2026-2', 52], ['2026-1', 52], ['2025-2', 52], ['2025-1', 52], ['2024-2', 52], ['2024-1', 45], ['2023-2', 52], ['2023-1', 52],
+      ['2022-2', 35], ['2022-1', 35], ['2021-2', 34], ['2020-2', 50], ['2019-2', 49], ['2019-1', 52], ['2018-2', 45], ['2018-1', 52],
+      ['2017-2', 50], ['2017-1', 52], ['2016-2', 50], ['2016-1', 50], ['2015-2', 52], ['2015-1', 52], ['2014-2', 52], ['2014-1', 43],
+      ['2013-2', 45], ['2007-1', 42]
+    ].map(([id, count]) => {
+      const scoring = PC_RULE[id] === PC_NEW ? pcScoring(id, ['Lenguaje', 'Inglés']) : undefined;
+      return {id, name: `6.ª PC ${id}`, order: id, count, minutes: H3, scoring, goal: scoring && `cepre:${id}`};
+    })
   }
 ];
 
@@ -129,7 +144,7 @@ export const EXAMS = [
 // Se busca por inicio de palabra (" " + palabra; "ien" no debe dar "razonamiento"). Texto de cada prueba (en /simulacrosuni y en el buscador del inicio), con las formas en que se suele escribir.
 const ALIAS = [
   [/CEPRE/, 'cepreuni'], [/^1\.ª pr|^1\.er/, '1pc pc1 1ra 1er primera primer pc'], [/^2\.ª pr|^2\.º/, '2pc pc2 2da 2do segunda segundo pc'],
-  [/^5\.ª PC/, '5pc pc5 5ta quinta pc'], [/^IEN/, 'examen'], [/^Aptitud/, 'razonamiento matematico verbal']
+  [/^5\.ª PC/, '5pc pc5 5ta quinta pc'], [/^6\.ª PC/, '6pc pc6 6ta sexta pc'], [/^IEN/, 'examen'], [/^Aptitud/, 'razonamiento matematico verbal']
 ];
 export const searchText = (e, t) => {
   const s = [e.kind, e.title, e.short, e.tag, t.name, t.order].filter(Boolean).join(' ');
