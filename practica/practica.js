@@ -2,7 +2,7 @@
 import {$, esc, plural, read, write, json, icon} from '/assets/app/util.js';
 import {pools, ronda, semana, mix, rng, N} from '/assets/app/hoy.js';
 import {streak, review, due, dayN, iso} from '/assets/app/progreso.js';
-import {EXAMS, prepara, juega, repasa, tira} from '/simulacrosuni/jugar.js?v=3';
+import {EXAMS, prepara, juega, repasa, tira} from '/simulacrosuni/jugar.js?v=4';
 const app = $('#app'), KEY = 'universe_practica', VIAS = {uni: ['Admisión UNI', {via: 'uni'}], pre: ['CEPREUNI Pre', {via: 'cepre', cycle: 'pre'}], ien: ['IEN', {via: 'cepre', cycle: 'ien'}], intensivo: ['Intensivo', {via: 'cepre', cycle: 'intensivo'}]}, CUR = {ari: 'Aritmética', alg: 'Álgebra', geo: 'Geometría', tri: 'Trigonometría', fis: 'Física', qui: 'Química'};
 const hoy = () => new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10); // hora de Lima
 let S, TEMAS; const lee = () => { S = {via: 'uni', days: {}, wrong: {}, best: 0, ...read(KEY)}; if (!VIAS[S.via]) S.via = 'uni'; }, guarda = () => { S.t = Date.now(); write(KEY, S); };

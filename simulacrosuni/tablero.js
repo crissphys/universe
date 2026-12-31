@@ -1,6 +1,6 @@
 // La pizarra junto a la pregunta: panel a la derecha en computadora, hoja inferior en el teléfono. El dibujo de cada pregunta se guarda en este equipo.
 import {pizarra, saved, drawn, clear, capture} from '/assets/app/pizarra.js';
-import {fitFigures, ensureKatex} from '/simulacrosuni/pregunta.js?v=20261231-sx67';
+import {fitFigures, ensureKatex} from '/simulacrosuni/pregunta.js?v=20261231-sx68';
 // formulas(): si aquí se pueden escribir fórmulas; en los retos no.
 export function tablero(formulas = () => true) {
   const mate = t => window.katex ? katex.renderToString(t, {throwOnError: false, displayMode: true, errorColor: '#e0342f', maxSize: 20, maxExpand: 200}) : '';
