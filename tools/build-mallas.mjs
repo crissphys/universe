@@ -3,7 +3,7 @@
 import {readFileSync} from 'node:fs';
 import {RAIZ, pagina, mapa} from './pagina.mjs';
 import {slug, FAC, CORTO, figura} from '../mallas/piezas.js';
-const M = JSON.parse(readFileSync(RAIZ + '/assets/app/datos/mallas.json', 'utf8')), css = ['/mallas/figura.css?v=1', '/mallas/mallas.css?v=2'], js = ['/mallas/mallas.js?v=2'], rutas = ['/mallas/'], total = m => m.c.flat().length, L = Object.entries(M), con = L.filter(([, m]) => m.c.length);
+const M = JSON.parse(readFileSync(RAIZ + '/assets/app/datos/mallas.json', 'utf8')), css = ['/mallas/figura.css?v=1', '/mallas/mallas.css?v=3'], js = ['/mallas/mallas.js?v=2'], rutas = ['/mallas/'], total = m => m.c.flat().length, L = Object.entries(M), con = L.filter(([, m]) => m.c.length);
 pagina('/mallas/', {titulo: 'Mallas curriculares de la UNI, las 34 carreras por ciclo', desc: `Mallas curriculares de la UNI: cursos por ciclo de ${con.length} carreras, facultad por facultad. Marca los que ya aprobaste y arma tu horario.`, css, js, salto: 'Saltar a las carreras', main: `<main id="main" class="wrap m-hub">
     <header class="m-hero"><h1>Mallas<span class="h1-sub">Los cursos de cada carrera de la UNI, ciclo por ciclo</span></h1>
       <div class="m-ent"><form class="search" role="search"><div class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4 4"/></svg><input type="search" id="q" placeholder="Carrera o curso" aria-label="Buscar carrera o curso" autocomplete="off" enterkeyhint="search"></div></form><a class="btn ghost" id="soy" href="/account/cloud?uni=1#academico">Soy estudiante UNI</a></div></header>
