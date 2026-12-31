@@ -116,7 +116,7 @@
 
   document.addEventListener('account:ready', function (e) {
     var d = e.detail || {};
-    $('#tab-admin').hidden = !d.admin;
+    $('#tab-admin').hidden = !d.admin; $('#tab-malla').hidden = val('academic-track') !== 'uni-student';
     $('#welcome-name').textContent = (val('community-display-name') || val('profile-first') || '').split(/\s+/)[0] || '';
     if (!booted) { booted = true; setMode(d.onboarded ? 'profile' : 'onb'); }
     $('#acc-loading').hidden = true; body.classList.add('ready');

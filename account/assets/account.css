@@ -121,10 +121,10 @@ body.onb .idn-name { font-size: clamp(1.35rem, 5vw, 1.75rem); }
 .account-field > label, .field-label { font-size: 13.5px; font-weight: 500; color: var(--fg-2); }
 .account-field small { font-size: 12.5px; color: var(--fg-3); }
 .account-form input:not([type="checkbox"]):not([type="file"]), .account-form select, .account-form textarea, .acc select, .acc textarea {
-  width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; font-family: inherit; background: #0f0f12; border: 1px solid var(--line-2); color: var(--fg); font-size: 15.5px; outline: none; transition: border-color .16s ease, box-shadow .16s ease; }
+  width: 100%; height: 48px; padding: 0 14px; border-radius: 12px; font-family: inherit; background-color: var(--campo, #0f0f12); border: 1px solid var(--line-2); color: var(--fg); font-size: 15.5px; outline: none; transition: border-color .16s ease, box-shadow .16s ease; }
 .account-form textarea, .acc textarea { height: auto; min-height: 104px; padding: 12px 14px; line-height: 1.5; resize: vertical; }
 .account-form select, .acc select { appearance: none; padding-right: 40px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; }
-.account-form select option { background: #141418; color: var(--fg); }
+.account-form select option { background: var(--campo, #141418); color: var(--fg); }
 .account-form input:focus, .account-form select:focus, .account-form textarea:focus, .acc select:focus, .acc textarea:focus { border-color: rgba(var(--ink),.34); box-shadow: 0 0 0 4px rgba(255,107,74,.14); }
 .account-form input[readonly], .account-form input:disabled { color: var(--fg-3); background: transparent; }
 .account-form input::placeholder, .account-form textarea::placeholder { color: #6b6b74; }
@@ -174,7 +174,7 @@ body.onb .idn-name { font-size: clamp(1.35rem, 5vw, 1.75rem); }
 .account-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .admin-event-list { display: grid; gap: 8px; margin-top: 14px; }
 .admin-event-list > * { padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
-.com-editor-box { border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: #0f0f12; }
+.com-editor-box { border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; background: var(--campo, #0f0f12); }
 .com-toolbar { display: flex; flex-wrap: wrap; gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); }
 .com-toolbar button { min-width: 34px; height: 32px; border-radius: 8px; color: var(--fg-2); }
 .com-toolbar button[aria-pressed="true"] { background: var(--surface-2); color: var(--fg); }
@@ -200,3 +200,14 @@ body.onb .idn-name { font-size: clamp(1.35rem, 5vw, 1.75rem); }
 .sim-list a b { font-weight: 600; font-size: 15px; }
 .sim-list a small { color: var(--fg-2); font-size: 13px; }
 .sim-list span { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+
+/* estudiante UNI: interruptor y Mi malla (malla.js) */
+.uni-row { margin: 18px 0 4px; border-top: 1px solid var(--line); font-weight: 500; } .uni-row small { font-weight: 400; } .uni-row + .account-form { margin-top: 20px; }
+.mm { display: grid; gap: 16px; margin-top: 18px; justify-items: start; } .mm > .m-f, .mm > ul, .mm-top { width: 100%; } .mm .m-f { gap: 4px; max-width: 640px; } .mm .m-f i { gap: 4px; } .mm .m-f b { border-radius: 4px; }
+.mm h3 { margin: 0; font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; } .mm-top p { margin: 6px 0 0; font-size: 15px; color: var(--fg-2); } .mm-top p b { font-weight: 600; color: var(--fg); } .mm h4 { margin: 8px 0 -6px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.mm-c { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; } .mm-c button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px; height: 100%; padding: 10px 16px; border: 0; border-radius: 12px; background: rgba(var(--ink), .06); color: var(--fg); text-align: left; font-size: 15.5px; line-height: 1.25; transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease); } .mm-c button:active { transform: scale(.98); } .mm-c svg { flex: none; width: 19px; height: 19px; stroke-width: 2.4; opacity: 0; } .mm-c [aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); } .mm-c [aria-pressed="true"] svg { opacity: 1; }
+.mm-ir { display: flex; flex-wrap: wrap; gap: 8px; } .mm-ir .btn, .mm > .btn { min-height: 44px; } @media (min-width: 620px) { .mm-c { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html[data-theme="light"] { --campo: #fff; }
+.btn-g, .btn-t { background: none; } .account-avatar { color: #f4f4f5; } html[data-theme="light"] :is(.danger-zone .btn-g, #universe-animations-status.warn) { color: #a8320f; } html[data-theme="light"] #universe-animations-status.good { color: #17603a; } html[data-theme="light"] #unified-status[data-state="good"], html[data-theme="light"] .account-status.good { color: #17603a; }
+@media (max-width: 420px) { .onb .savebar-actions { gap: 6px; } .onb .savebar-actions .btn { padding: 0 12px; } .onb .savebar-actions .btn-t { padding: 0 6px; font-size: 14px; } }
+@media (max-width: 350px) { .onb .savebar-actions .btn { padding: 0 9px; } .onb .savebar-actions .btn-t { padding: 0; font-size: 13.5px; } } @media (hover: hover) and (pointer: fine) { html[data-theme="light"] .btn-p:hover { background: #a8320f; } }
