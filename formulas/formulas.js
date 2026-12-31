@@ -79,6 +79,7 @@ async function tema() {
   });
   // Tres partes: fórmulas, demostraciones y conceptos; una a la vista
   const pes = $('.f-pes'), pon = p => { if (main.dataset.ver === p) return; main.dataset.ver = p; for (const b of pes.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.p === p); fit($(`.f-p[data-p="${p}"]`)); };
+  // Reemplaza al onclick escrito en la página, que atiende las pestañas mientras esto carga
   pes.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (largo && P && b.dataset.p === 'dem' && J >= 0) lista(); pon(b.dataset.p); history.replaceState(null, '', location.pathname); if (pes.getBoundingClientRect().top <= 1) scrollTo(0, pes.offsetTop); };
   const ir = h => { if (largo && (/^#d\d+$/.test(h) || !h && J >= 0)) { if (P && (!h || P.l[h.slice(2)])) { pon('dem'); va(h); } return; } const e = /^#[a-z]\d*$/.test(h) && $(h), p = e?.closest('.f-p')?.dataset.p; if (p) pon(p); e?.scrollIntoView({behavior: calm.matches ? 'auto' : 'smooth'}); };
   salta = ir; if (location.hash) ir(location.hash); listo.then(() => /^#[de]\d+$/.test(location.hash) && ir(location.hash), () => { $('#dem').innerHTML = FAIL; });
