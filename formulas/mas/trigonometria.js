@@ -1,6 +1,6 @@
 // Lo que la web agrega a Trigonometría para cubrir el temario de la UNI. El formato está en assets/app/datos/formu/indice.js y cómo se une, en formulas/mas.js
 const T = t => Math.tan(t * Math.PI / 180), NS = [-.9, -.5, 0, .5, .7, .9];
-export const TRAS = {verticales: 'notables', horizontales: 'radios', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones'};
+export const TRAS = {verticales: 'notables', horizontales: 'radios', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones', 'auxiliares-t': 'funciones'};
 export const texto = String.raw`
 ## Razones trigonométricas
 # verticales :: Ángulos verticales :: ángulo de elevación depresión observación línea visual horizontal torre edificio altura distancia
@@ -19,6 +19,24 @@ v: \alpha :: ángulo de elevación
 v: \beta :: ángulo de depresión, o la segunda elevación
 v: \theta :: ángulo de observación
 o: El ángulo de depresión se mide desde la horizontal hacia abajo, no desde la pared.
+
+## Funciones
+# auxiliares-t :: Verso, coverso y exsecante :: seno verso coseno verso versin vers cov exsec funciones trigonométricas auxiliares
+w: $x$ es cualquier ángulo. En la exsecante, $\cos x$ no puede ser $0$.
+f: Verso :: \text{vers }x=1-\cos x :: También se llama seno verso
+f: Coverso :: \text{cov }x=1-\sen x :: También se llama coseno verso
+f: Exsecante :: \text{exsec }x=\sec x-1
+f: Valores del verso y del coverso :: 0\le\text{vers }x\le2\qquad0\le\text{cov }x\le2
+f: Valores de la exsecante :: \text{exsec }x\le-2\qquad\text{exsec }x\ge0 :: Cumple una o la otra
+f: Verso con la mitad del ángulo :: \text{vers }x=2\sen^2\frac x2
+f: Coverso y complemento :: \text{cov }x=\text{vers}\left(\frac\pi2-x\right)
+f: Exsecante con el verso :: \text{exsec }x=\text{vers }x\cdot\sec x
+f: Exsecante con tangentes :: \text{exsec }x=\tan x\tan\frac x2
+f: Ángulo negativo :: \text{vers}(-x)=\text{vers }x\qquad\text{exsec}(-x)=\text{exsec }x\qquad\text{cov}(-x)=1+\sen x
+f: Periodo :: T=2\pi :: Para las tres
+v: x :: ángulo
+v: T :: periodo
+o: El verso y el coverso nunca son negativos. La exsecante sí puede serlo, cuando el coseno es negativo.
 
 ## Ecuaciones
 # inecuaciones-t :: Inecuaciones trigonométricas :: desigualdad mayor menor arco solución intervalo circunferencia seno coseno tangente comparar
@@ -89,4 +107,5 @@ export const figs = {
   horizontales: {s: ['Rumbo N θ E', 0, 90, 37, '°'], f: t => { const x = 6 * Math.sin(t * Math.PI / 180), y = 6 * Math.cos(t * Math.PI / 180); return {p: {A: [0, 0], B: [x, y], C: [0, y]}, box: [-2.4, -2.4, 7.4, 7.4], h: 250, d: `seg 0,-1.6 0,6.6 !; seg -1.6,0 6.6,0 !; txt 0,7.1 "N"; txt 7.1,0 "E"; txt 0,-2.1 "S"; txt -2.1,0 "O"; seg C B ~ #c; seg A C #a; seg A B #b; dot A B${t > 6 ? '; ang C A B "θ" 40' : ''}`}; }, out: t => [['norte con d = 10', 10 * Math.cos(t * Math.PI / 180)], ['este con d = 10', 10 * Math.sin(t * Math.PI / 180)]]},
   'inecuaciones-t': {s: ['Altura N', 0, 5, 3, '', ['−0,9', '−0,5', '0', '0,5', '0,7', '0,9'], 1], f: t => { const N = NS[t], a = Math.asin(N) * 180 / Math.PI, x = Math.sqrt(1 - N * N); return {p: {}, box: [-1.35, -1.2, 1.35, 1.2], h: 250, d: `axes; circ 0,0 1 !; seg -1.25,${N} 1.25,${N} ~ #c; txt 1.27,${N} "N" n #c; sec 0,0 1 ${a} ${180 - a} #t; arc 0,0 1 ${a} ${180 - a} #t; arc 0,0 1.015 ${a} ${180 - a} #t; seg 0,0 ${x},${N} #a; seg 0,0 ${-x},${N} #b; dot ${x},${N} ${-x},${N}`}; }, out: t => [['empieza en', Math.asin(NS[t]) * 180 / Math.PI, '°'], ['termina en', 180 - Math.asin(NS[t]) * 180 / Math.PI, '°']]},
   'sistemas-t': {s: ['Mitad de la resta', 5, 60, 30, '°'], f: t => { const P = g => [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)]; return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${P(60 + t)} #a; seg 0,0 ${P(60 - t)} #b; seg 0,0 ${P(60)} ~ #t; arc 0,0 .5 60 ${60 + t} #a; arc 0,0 .44 ${60 - t} 60 #b; dot ${P(60 + t)} ${P(60 - t)}; txt ${P(60 + t).map(v => v * 1.14)} "x" #a; txt ${P(60 - t).map(v => v * 1.14)} "y" #b`}; }, out: t => [['x + y', 120, '°'], ['x − y', 2 * t, '°'], ['x', 60 + t, '°'], ['y', 60 - t, '°']]},
+  'auxiliares-t': {s: ['Ángulo x', 0, 360, 50, '°'], f: t => { const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180); return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${c},${s}; seg ${c},${s} ${c},0 ~; seg ${c},${s} 0,${s} ~; seg ${c},0 1,0 #a; seg 0,${s} 0,1 #b; dot ${c},${s}; txt ${(1 + c) / 2},-.03 "vers x" s #a; txt -.04,${(1 + s) / 2} "cov x" w #b`}; }, out: t => { const c = Math.cos(t * Math.PI / 180); return [['vers x', 1 - c], ['cov x', 1 - Math.sin(t * Math.PI / 180)], ['exsec x', Math.abs(c) < 1e-9 ? 'no existe' : 1 / c - 1]]; }},
 };

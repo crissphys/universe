@@ -9,7 +9,7 @@ const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Mat
 export function valor(t, v = {}) {
   // 37^\circ=... en «=:» da el valor exacto de un ángulo que se redondea
   t = t.replace(/((?:\\theta|[A-Za-z])(?:_[a-z])?)'/g, (m, a) => a + "'" in v ? `(${v[a + "'"]})` : m); // x', v_a': otra letra, no minutos
-  t = t.replace(/\\text\{(arcsec|arccsc|vers|cov|exsec) \}/g, '\\$1 ').replace(/\d+\^\\circ/g, a => a in v ? `(${v[a]})` : a).replace(/(\d+\^\\circ)(\d+')/g, '($1+$2)');
+  t = t.replace(/\\text\{(arcsec|arccsc|vers|cov|exsec) ?\}/g, '\\$1 ').replace(/\d+\^\\circ/g, a => a in v ? `(${v[a]})` : a).replace(/(\d+\^\\circ)(\d+')/g, '($1+$2)');
   t = t.replace(/\|([^|]*)\|/g, '\\abs($1)').replace(/(?<![A-Za-z\\])[A-Z]{2}(?![A-Za-z])/g, a => a in v ? `«${a}»` : a).replace(/\\(sen|cos) n\\pi/g, '\\$1(n\\pi)').replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\[a-zA-Z]+|[A-Z]+|[a-z])_([a-zA-Z\d])/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\mp/g, '-').replace(/\\left|\\right|\\[ ,;]/g, ' ').replace(/^\s*\+/, '');
   const T = t.match(/«[^»]*»|\\[a-zA-Z]+|@\w|\d+(?:\.\d+)?|\S/g) || []; let i = 0;
   const U = {'@d': G, '@g': C, '@p': G / 60, '@q': G / 3600, '@m': C / 100, '@s': C / 1e4}, val = x => { if (!(x in v)) throw new Error('letra sin valor: ' + x); return v[x]; };
