@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble', 'trigonometria/mitad'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -104,6 +104,12 @@ prodcos :: Cosenos que se duplican :: trigonometria/doble/f11 :: Al multiplicar 
 cuartapot :: Cuartas potencias :: trigonometria/fundamentales/f5 :: Sale de elevar al cuadrado la identidad pitagórica. // Queda: $\sen^4x+\cos^4x=1-2\sen^2x\cos^2x$.
 sextapot :: Sextas potencias :: trigonometria/fundamentales/f6 :: Sale de elevar al cubo la identidad pitagórica. // Queda: $\sen^6x+\cos^6x=1-3\sen^2x\cos^2x$.
 mediana :: Punto medio de la hipotenusa ::  :: Un triángulo rectángulo es la mitad de un rectángulo, y la hipotenusa es su diagonal. // Las diagonales se cortan por la mitad. Por eso ese punto está a la misma distancia de los tres vértices.
+raizpm :: Quitar un cuadrado ::  :: Si $m^2=9$, el número puede ser $3$ o $-3$, porque los dos al cuadrado dan $9$. // Por eso se escribe: $m=\pm\sqrt9$. Después se escoge el signo que corresponde.
+senmitad :: Seno de la mitad :: trigonometria/mitad/f0 :: Sale del coseno del doble: $\sen^2\frac x2=\frac{1-\cos x}2$. // Al quitar el cuadrado aparece $\pm$, y el signo depende de dónde cae $\frac x2$.
+cosmitad :: Coseno de la mitad :: trigonometria/mitad/f1 :: Sale del coseno del doble: $\cos^2\frac x2=\frac{1+\cos x}2$. // Al quitar el cuadrado aparece $\pm$, y el signo depende de dónde cae $\frac x2$.
+tanmitad :: Tangente de la mitad :: trigonometria/mitad/f3 :: No tiene raíz: $\tan\frac x2=\frac{\sen x}{1+\cos x}$. // También: $\tan\frac x2=\frac{1-\cos x}{\sen x}=\csc x-\cot x$.
+cotmitad :: Cotangente de la mitad :: trigonometria/mitad/f4 :: Es la tangente de la mitad volteada: $\cot\frac x2=\frac{1+\cos x}{\sen x}$. // Al separarla queda: $\cot\frac x2=\csc x+\cot x$.
+dostan :: Dos rectas que tocan a la circunferencia ::  :: Desde un punto de afuera salen dos rectas que tocan a la circunferencia, y miden lo mismo. // El dibujo es igual a los dos lados de la línea que va al centro. Por eso esa línea parte el ángulo por la mitad.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;
