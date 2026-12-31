@@ -106,6 +106,9 @@
     'plan.today': ['hoy', 'today', 'heute', 'hoje'], 'plan.tom': ['mañana', 'tomorrow', 'morgen', 'amanhã'],
     'study.syl': ['Temario', 'Syllabus', 'Themenplan', 'Temário'],
     'study.syl.s': ['Temas de admisión y CEPREUNI', 'Admission and CEPREUNI topics', 'Themen für Zulassung und CEPREUNI', 'Temas de admissão e CEPREUNI'],
+    'study.form': ['Fórmulas', 'Formulas', 'Formeln', 'Fórmulas'],
+    'study.form.s': ['Matemática, Física y Química con demostración', 'Math, Physics and Chemistry with proofs', 'Mathe, Physik und Chemie mit Beweisen', 'Matemática, Física e Química com demonstração'],
+    'r.form': ['Buscar “{x}” en fórmulas', 'Search “{x}” in formulas', '„{x}“ in Formeln suchen', 'Buscar “{x}” em fórmulas'],
     'study.room': ['Guía de aulas', 'Classroom guide', 'Raumführer', 'Guia de salas'],
     'study.room.s': ['Docentes, salones y horarios', 'Teachers, rooms and timetables', 'Lehrkräfte, Räume und Zeiten', 'Professores, salas e horários'],
     'study.info': ['Información CEPREUNI', 'CEPREUNI information', 'CEPREUNI-Infos', 'Informações CEPREUNI'],
@@ -289,7 +292,8 @@
     ['/planificador', 'study.plan', 'study.plan.s', 'plan', 'planificador plan semana tareas organizar horario estudio academia cronograma calendario rutina repaso pendientes'],
     ['/temariouni', 'study.syl', 'study.syl.s', 'plan', 'temario temas silabo contenidos admision cepreuni'],
     ['/docentes-cepreuni', 'study.room', 'study.room.s', 'info', 'docentes profesores aulas salones guia horario'],
-    ['/cepreuni/informacion', 'study.info', 'study.info.s', 'info', 'informacion cepreuni normas reglamento consejos estrategia']
+    ['/cepreuni/informacion', 'study.info', 'study.info.s', 'info', 'informacion cepreuni normas reglamento consejos estrategia'],
+    ['/formulas', 'study.form', 'study.form.s', 'calc', 'formulas formulario formuverse demostracion leyes teoremas matematica aritmetica algebra geometria trigonometria fisica quimica economia razonamiento']
   ];
   var POPULAR = [0, 5, 7, 11];
   // claro / oscuro: se guarda por equipo
@@ -338,6 +342,14 @@
       .catch(function () { examsLoading = null; });
     return examsLoading;
   }
+  // temas de fórmulas
+  var forms = [], formsLoading = null;
+  function loadForms() {
+    if (!formsLoading) formsLoading = fetch('/formulas/temas.json').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { forms = d.map(function (x) { return { h: '/formulas/' + x[0] + '/', t: x[1], s: x[2], k: ' ' + norm(x[1] + ' ' + x[2] + ' formulas ' + x[3]) }; }); if (input.value.trim()) render(); })
+      .catch(function () { formsLoading = null; });
+    return formsLoading;
+  }
   // simulacros uno por uno: la misma lista y el mismo texto de búsqueda que /simulacrosuni
   var sims = [], simsLoading = null;
   function loadSims() {
@@ -382,6 +394,10 @@
     if (pages.length) html += '<div class="r-group">' + t('r.pages') + '</div>';
     pages.forEach(function (p) { current.push({ href: p[0] }); html += item(current.length - 1, pageIcon(p), hl(pageTitle(p), words), esc(t(p[2]))); });
     if (nq.length > 1) {
+      var fs = forms.filter(function (x) { return words.every(function (w) { return x.k.indexOf(' ' + w) >= 0; }); }).sort(function (a, b) { return (norm(b.t).indexOf(words[0]) >= 0) - (norm(a.t).indexOf(words[0]) >= 0); }).slice(0, 6), eq = /[=^²³√]/.test(q);
+      if (fs.length || eq) html += '<div class="r-group">' + t('study.form') + '</div>';
+      if (eq) { current.push({ href: '/formulas/?q=' + encodeURIComponent(q) }); html += item(current.length - 1, pageIcon([0, 0, 0, 'calc']), esc(t('r.form', { x: q })), esc(t('study.form.s'))); }
+      fs.forEach(function (x) { current.push({ href: x.h }); html += item(current.length - 1, pageIcon([0, 0, 0, 'calc']), hl(x.t, words), esc(x.s)); });
       var tests = sims.filter(function (x) { return words.every(function (w) { return x.h.indexOf(' ' + w) >= 0; }); });
       if (tests.length) html += '<div class="r-group">' + t('r.sims') + ' · ' + tests.length + '</div>';
       tests.forEach(function (x) { current.push({ href: '/simulacrosuni#' + x.id }); html += item(current.length - 1, pageIcon([0, 0, 0, 'exam']), hl(x.t, words), esc(x.s)); });
@@ -440,11 +456,11 @@
     input.setAttribute('aria-activedescendant', opts[sel].id);
   }
   input.addEventListener('focus', function () {
-    loadBooks(); loadExams(); loadSims(); render();
+    loadBooks(); loadExams(); loadSims(); loadForms(); render();
     // en teléfono el buscador sube bajo la cabecera para que los resultados (que abren hacia abajo) no queden tapados
     if (innerWidth < 1000) setTimeout(function () { form.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
   });
-  input.addEventListener('input', function () { loadBooks(); loadExams(); loadSims(); renderSoon(); });
+  input.addEventListener('input', function () { loadBooks(); loadExams(); loadSims(); loadForms(); renderSoon(); });
   input.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) render(); move(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }

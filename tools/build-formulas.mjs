@@ -1,0 +1,20 @@
+// Genera /formulas: portada, una página por curso y una por tema, y los datos del buscador. node tools/build-formulas.mjs
+// Los datos de assets/app/ son copia exacta de app/ (rama feature/app-android): se corrigen allá y se vuelven a copiar.
+import {createRequire} from 'node:module';
+import {writeFileSync, readdirSync, rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {RAIZ, pagina, mapa} from './pagina.mjs';
+const require = createRequire(import.meta.url); globalThis.katex = require('../assets/katex/katex.min.js'); { const M = require('node:module'), r = M._resolveFilename; M._resolveFilename = (n, ...a) => n === 'katex' ? require.resolve('../assets/katex/katex.min.js') : r(n, ...a); require('../assets/katex/mhchem.min.js'); }
+const {CURSOS, curso} = await import('../assets/app/datos/formu/indice.js'), {indice} = await import('../assets/app/formu-buscar.js'), {ficha, lista, portada, url, cuantas} = await import('../formulas/piezas.js');
+const all = await Promise.all(CURSOS.map(c => curso(c[0]))), css = ['/assets/katex/katex.min.css', '/formulas/formulas.css'], js = ['/formulas/formulas.js'], rutas = ['/formulas/']; let peso = 0, max = [0];
+const limpia = s => s.replace(/\$([^$]*)\$/g, (_, t) => t.replace(/\\[a-zA-Z]+|[{}\\]/g, '')).replace(/\s+/g, ' ').trim(), corta = s => s.length < 158 ? s : s.slice(0, s.lastIndexOf(' ', 154)).replace(/[,;:.]$/, '') + '…';
+pagina('/formulas/', {titulo: 'FormuVerse: fórmulas de Matemática, Física y Química', desc: 'Fórmulas de Aritmética, Álgebra, Geometría, Trigonometría, Física, Química y Economía para la UNI y CEPREUNI, con dibujos animados y demostración.', main: portada(all), css, js});
+for (const c of all) {
+  pagina(url(c.k), {titulo: `Fórmulas de ${c.n}`, desc: corta(`Fórmulas de ${c.n} para la UNI y CEPREUNI con demostración: ${c.l.map(x => x.t.toLowerCase()).join(', ')}.`), main: lista(c), css, js}); rutas.push(url(c.k));
+  c.l.forEach((x, i) => { const n = pagina(url(c.k, x.id), {titulo: `${x.t}: fórmulas y demostraciones de ${c.n}`, desc: corta(`Fórmulas de ${x.t} (${c.n}): ${x.f.map(f => limpia(f[0]).toLowerCase()).join(', ') || limpia(x.w)}.`), main: ficha(c, i), css, js}); peso += n; if (n > max[0]) max = [n, c.k, x.id]; rutas.push(url(c.k, x.id)); });
+}
+const r3 = i => [i.clase, i.k2, i.x.id, i.a, i.n || i.x.t, i.f || '', cuantas(i.x), i.t, i.m, i.d || '', i.p || 0];
+writeFileSync(join(RAIZ, 'formulas/buscar.json'), JSON.stringify(indice(all).l.map(r3)));
+writeFileSync(join(RAIZ, 'formulas/temas.json'), JSON.stringify(all.flatMap(c => c.l.map(x => [c.k + '/' + x.id, x.t, c.n, x.k]))));
+for (const d of readdirSync(join(RAIZ, 'formulas'), {recursive: true, withFileTypes: true})) if (d.name === 'index.html' && !rutas.includes(join(d.parentPath, '/').slice(RAIZ.length).replaceAll('\\', '/'))) rmSync(d.parentPath, {recursive: true});
+mapa('/formulas/', rutas); console.log(rutas.length, 'páginas,', Math.round(peso / 1024), 'KB; la mayor', max.join(' '));

@@ -33,3 +33,6 @@
 /informacion-cepreuni.html /cepreuni/informacion 301
 /autores/luhana-belen /quienessomos 301
 /autores/luhana-belen/ /quienessomos 301
+/formuverse /formulas/ 301
+/formuverse/* /formulas/:splat 301
+/formulario /formulas/ 301
