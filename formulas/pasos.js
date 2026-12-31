@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble', 'trigonometria/mitad', 'trigonometria/triple'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t', 'trigonometria/fundamentales', 'trigonometria/compuestos', 'trigonometria/doble', 'trigonometria/mitad', 'trigonometria/triple', 'trigonometria/transformaciones', 'trigonometria/identidades-triangulo', 'trigonometria/funciones', 'trigonometria/inversas', 'trigonometria/ecuaciones'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -118,6 +118,28 @@ tantriple :: Tangente del triple :: trigonometria/triple/f2 :: Con $t=\tan x$ es
 factriple :: El triple como producto :: trigonometria/triple/f3 :: Para el seno: $\sen3x=\sen x(2\cos2x+1)$. // Para el coseno: $\cos3x=\cos x(2\cos2x-1)$.
 prodsen3 :: Tres senos que dan el triple :: trigonometria/triple/f4 :: Se multiplican así: $4\sen x\sen(60^\circ-x)\sen(60^\circ+x)=\sen3x$.
 prodcos3 :: Tres cosenos que dan el triple :: trigonometria/triple/f5 :: Se multiplican así: $4\cos x\cos(60^\circ-x)\cos(60^\circ+x)=\cos3x$.
+prodsum :: De producto a suma :: trigonometria/transformaciones/f4 :: Con seno y coseno: $2\sen x\cos y=\sen(x+y)+\sen(x-y)$. // Con dos cosenos: $2\cos x\cos y=\cos(x+y)+\cos(x-y)$. // Con dos senos: $2\sen x\sen y=\cos(x-y)-\cos(x+y)$.
+sumprod :: De suma a producto :: trigonometria/transformaciones/f0 :: Se usa la mitad de la suma y la mitad de la resta: $\sen A+\sen B=2\sen\frac{A+B}2\cos\frac{A-B}2$. // Con cosenos: $\cos A+\cos B=2\cos\frac{A+B}2\cos\frac{A-B}2$. // La resta de cosenos lleva un menos: $\cos A-\cos B=-2\sen\frac{A+B}2\sen\frac{A-B}2$.
+seriecos :: Serie de cosenos :: trigonometria/transformaciones/f8 :: Son $n$ cosenos y cada ángulo es el anterior más $r$. El primero es $P$ y el último es $U$. // Su suma es: $\frac{\sen\frac{nr}2}{\sen\frac r2}\cos\frac{P+U}2$.
+raicesu :: Puntos que resuelven una ecuación ::  :: Cada punto del plano se puede ver como un número complejo. Al multiplicar dos puntos de la circunferencia de radio $1$, sus ángulos se suman. // Si un punto está en $\frac{2\pi}7$ y se multiplica $7$ veces por sí mismo, da una vuelta completa y llega a $1$. // Por eso los $7$ puntos bien repartidos cumplen: $z^7=1$.
+prodcosn :: Producto de cosenos :: trigonometria/transformaciones/f12 :: Si $\theta=\frac\pi{2n+1}$, los $n$ cosenos multiplicados dan $\frac1{2^n}$.
+prodsenn :: Producto de senos :: trigonometria/transformaciones/f13 :: Si $\theta=\frac\pi{2n+1}$, los $n$ senos multiplicados dan $\frac{\sqrt{2n+1}}{2^n}$.
+tercero :: El tercer ángulo :: geometria/triangulo/f0 :: Como $A+B+C=180^\circ$, lo que miden $A$ y $B$ juntos es lo que le falta a $C$ para media vuelta. // El seno es igual: $\sen(A+B)=\sen C$. // El coseno y la cotangente cambian de signo: $\cos(A+B)=-\cos C$ y $\cot(A+B)=-\cot C$.
+mediatres :: La mitad de los tres ángulos ::  :: Como $A+B+C=180^\circ$, las tres mitades suman $90^\circ$. // Entonces $\frac{A+B}2$ y $\frac C2$ son complementarios. El seno de uno es el coseno del otro. // Así: $\sen\frac{A+B}2=\cos\frac C2$ y $\cos\frac{A+B}2=\sen\frac C2$.
+central :: Un ángulo visto desde el centro ::  :: Si un ángulo tiene su vértice en la circunferencia, desde el centro se ve el mismo arco con el doble de ángulo. // Los radios forman triángulos con dos lados iguales. Sus ángulos de afuera suman dos veces el ángulo del borde.
+ladoseno :: Un lado y su ángulo :: trigonometria/senos/f0 :: En un triángulo dentro de una circunferencia de radio $R$, cada lado es el diámetro por el seno del ángulo que tiene al frente: $a=2R\sen A$. // Si el diámetro mide $1$, el lado es justo el seno.
+sumacos3 :: Suma de los tres cosenos :: trigonometria/identidades-triangulo/f1 :: En todo triángulo: $\cos A+\cos B+\cos C=1+4\sen\frac A2\sen\frac B2\sen\frac C2$.
+sumacosdob :: Suma de los cosenos dobles :: trigonometria/identidades-triangulo/f3 :: En todo triángulo: $\cos2A+\cos2B+\cos2C=-1-4\cos A\cos B\cos C$.
+cuadsen3 :: Cuadrados de los tres senos :: trigonometria/identidades-triangulo/f4 :: En todo triángulo: $\sen^2A+\sen^2B+\sen^2C=2+2\cos A\cos B\cos C$.
+cuadmit3 :: Cuadrados de los senos de las mitades :: trigonometria/identidades-triangulo/f10 :: En todo triángulo: $\sen^2\frac A2+\sen^2\frac B2+\sen^2\frac C2=1-2\sen\frac A2\sen\frac B2\sen\frac C2$.
+tanmit3 :: Tangentes de las mitades :: trigonometria/identidades-triangulo/f7 :: Multiplicadas de dos en dos y sumadas dan $1$: $\tan\frac A2\tan\frac B2+\tan\frac B2\tan\frac C2+\tan\frac C2\tan\frac A2=1$.
+periodo :: Periodo de una onda :: trigonometria/funciones/f2 :: Es lo que avanza $x$ hasta que la curva vuelve a empezar igual. // El seno y el coseno repiten cuando su ángulo da una vuelta completa, que es $2\pi$. // Con $\sen(Bx)$ hace falta: $|B|\,T=2\pi$.
+arcos :: Función inversa :: trigonometria/inversas/f0 :: Le damos el valor y devuelve el ángulo. Si $\sen\theta=x$, entonces $\theta=\arcsen x$. // Para que haya una sola respuesta, cada una usa un tramo. El arcoseno y el arcotangente van de $-\frac\pi2$ a $\frac\pi2$. // El arcocoseno y el arcocotangente van de $0$ a $\pi$.
+sumarctan :: Suma de arcotangentes :: trigonometria/inversas/f4 :: Sale de la tangente de una suma: $\arctan x+\arctan y=\arctan\frac{x+y}{1-xy}$. // Vale así si $xy<1$. // Si $xy>1$ se corrige con $\pi$: se suma cuando los dos son positivos y se resta cuando son negativos.
+senarccos :: Seno y coseno de la otra inversa :: trigonometria/inversas/f6 :: Salen con Pitágoras, en un triángulo de hipotenusa $1$. // Los dos valen lo mismo: $\sen(\arccos x)=\cos(\arcsen x)=\sqrt{1-x^2}$.
+solsen :: Solución con seno :: trigonometria/ecuaciones/f0 :: Si $\sen x=N$, llamamos $V_p$ a $\arcsen N$. // Todas las soluciones son $x=n\pi+(-1)^nV_p$, con $n$ entero.
+solcos :: Solución con coseno :: trigonometria/ecuaciones/f1 :: Si $\cos x=N$, llamamos $V_p$ a $\arccos N$. // Todas las soluciones son $x=2n\pi\pm V_p$, con $n$ entero.
+soltan :: Solución con tangente :: trigonometria/ecuaciones/f2 :: Si $\tan x=N$, llamamos $V_p$ a $\arctan N$. // Todas las soluciones son $x=n\pi+V_p$, con $n$ entero.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;
