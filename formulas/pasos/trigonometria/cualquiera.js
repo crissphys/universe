@@ -1,6 +1,6 @@
 // Ángulos de cualquier magnitud, paso a paso. El formato está en formulas/pasos.js
 import {pol} from '../../../assets/app/figura.js';
-import {viva, tr} from '../viva.js';
+import {viva, tr, vuelta} from '../viva.js?v=2';
 export const texto = String.raw`
 d: 0 :: El radio vector es la distancia del origen a un punto $P$. Se halla con sus coordenadas:
 =: x=-3; y=4; r=5
@@ -118,7 +118,6 @@ const plano = (t, ver = 'xyr', k = 1, mas = '') => {
   const P = pol(k, t), hay = Math.abs(P[1]) > .05 && Math.abs(P[0]) > .05;
   return {p: {O: [0, 0], P, M: [P[0], 0]}, d: `axes; ${hay && /[xy]/.test(ver) ? 'fill O M P; ' : ''}${ver.includes('x') && Math.abs(P[0]) > .05 ? `seg O M #b; txt ${P[0] / 2},0 "x" ${P[1] < 0 ? 'n' : 's'} #b; ` : ''}${ver.includes('y') && Math.abs(P[1]) > .05 ? `seg M P #a; txt ${P[0]},${P[1] / 2} "y" ${P[0] < 0 ? 'w' : 'e'} #a; ` : ''}seg O P #c; ${ver.includes('r') ? `txt ${pol(k * .55, t + (P[0] < 0 === P[1] < 0 ? 16 : -16))} "r" #c; ` : ''}${Math.abs(t) > 2 ? `arc O .2 0 ${t} ${t > 25 && k > .9 ? '"θ" ' : ''}#t; ` : ''}dot P; txt ${pol(k + .15, t)} "P"${mas}`};
 };
-const vuelta = t => { const n = Math.ceil(Math.abs(t) / 9) + 1; return Array.from({length: n + 1}, (_, i) => pol(.2 + .05 * Math.abs(t) * i / n / 90, t * i / n).map(v => +v.toFixed(3)).join(',')).join(' '); };
 // Una razón: 1 ángulo agudo, 2 otro punto del mismo lado, 3 pasa de 90°, 4 da la vuelta, 5 quieto, 6 cae en el eje donde la inversa no existe
 const razon = (pasos, ver, eje) => viva(pasos, (e, u) => {
   const v = tr(u);

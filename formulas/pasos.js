@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -62,6 +62,13 @@ tanplano :: Tangente en el plano :: trigonometria/cualquiera/f3 :: Es la altura 
 fracfrac :: Dividir entre una fracción ::  :: Es multiplicar por la fracción volteada. // Así: $\frac ab\div\frac cd=\frac ab\cdot\frac dc$.
 signos :: Signos al dividir ::  :: Si los dos números tienen el mismo signo, el resultado es positivo: $\frac{-4}{-2}=2$. // Si tienen signos distintos, es negativo: $\frac{-4}2=-2$. // Al multiplicar pasa lo mismo.
 signoscuad :: Signos en cada cuadrante ::  :: El seno tiene el signo de la altura $y$. Es positivo arriba. // El coseno tiene el signo del avance $x$. Es positivo a la derecha.
+vueltas :: Quitar vueltas completas :: trigonometria/reduccion/f4 :: Una vuelta completa mide $360^\circ$ y deja el lado en el mismo lugar. // Por eso se puede sumar o quitar sin que cambie ninguna razón: $\sen390^\circ=\sen30^\circ$.
+negativos :: Ángulos negativos :: trigonometria/reduccion/f3 :: El punto queda reflejado hacia abajo: avanza lo mismo, pero su altura cambia de signo. // Entonces: $\sen(-\alpha)=-\sen\alpha$, $\cos(-\alpha)=\cos\alpha$ y $\tan(-\alpha)=-\tan\alpha$.
+mediavuelta :: Dar media vuelta :: trigonometria/cualquiera/f6 :: Media vuelta lleva el punto al frente, al otro lado del origen y a la misma distancia. // Sus dos coordenadas cambian de signo: $(x,\ y)$ pasa a $(-x,\ -y)$.
+congru :: Triángulos rectángulos iguales ::  :: Si dos triángulos rectángulos tienen la misma hipotenusa y el mismo ángulo agudo, son iguales. // Uno se puede poner encima del otro. Por eso sus catetos miden lo mismo.
+reflejo :: Reflejo ::  :: Es como mirarse en un espejo. El punto pasa al otro lado del eje y queda a la misma distancia. // Al reflejar en el eje $y$ cambia el signo de $x$. Al reflejar en el eje $x$ cambia el signo de $y$.
+conserva :: Con 180° o 360° :: trigonometria/reduccion/f0 :: La altura sigue siendo altura y el avance sigue siendo avance. // Por eso la razón conserva su nombre. Solo se pone el signo del cuadrante.
+cofuncion :: Con 90° o 270° :: trigonometria/reduccion/f1 :: La altura y el avance se intercambian. // Por eso cada razón cambia a su pareja: seno con coseno, tangente con cotangente y secante con cosecante.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;
@@ -74,7 +81,7 @@ export function leer(texto) {
 const CLASES = Object.fromEntries(['ca', 'cb', 'cc', 'ct'].map(k => ['\\' + k, `\\htmlClass{${k}}{#1}`]));
 export const linea = t => t.split('\\qquad').map(x => `<div class="ecu">${globalThis.katex.renderToString(x, {throwOnError: false, displayMode: true, strict: 'ignore', trust: o => o.command === '\\htmlClass', macros: {...MACROS, ...CLASES}})}</div>`).join('');
 const dice = s => s.split(/(\[[^\]]+\]\(\w+\))/).map(p => { const [, w, k] = p.match(/^\[(.+)\]\((\w+)\)$/) || []; return k ? `<span class="co" role="button" tabindex="0" data-p="${k}">${esc(w)}</span>` : rich(p); }).join('');
-const FLECHA = icon('<path d="m9 6 6 6-6 6"/>'), VUELVE = icon('<path d="m15 6-6 6 6 6"/>'), formula = f => f[1].split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('');
+const FLECHA = icon('<path d="m9 6 6 6-6 6"/>'), VUELVE = icon('<path d="m15 6-6 6 6 6"/>'), formula = f => f[1].split(/\\q?quad/).map(t => `<div class="ecu">${tex(t, true)}</div>`).join('');
 // Primero se elige la fórmula; después su demostración ocupa la pantalla
 export const indice = l => `<div class="pp-i"><h2>Elige una fórmula</h2><nav aria-label="Demostraciones">${l.map(([f, n, j]) => `<a href="#d${j}"><span><b>${rich(f[0])}</b><span class="pp-e">${formula(f)}</span></span><small>${n} pasos</small>${FLECHA}</a>`).join('')}</nav></div>`;
 // Un paso a la vez. Todos ocupan el mismo sitio, así los botones no cambian de lugar. El primero dice qué se va a demostrar.

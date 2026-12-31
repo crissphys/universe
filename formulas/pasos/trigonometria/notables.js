@@ -1,5 +1,5 @@
 // Ángulos notables, paso a paso. El formato está en formulas/pasos.js. El orden del texto es el de la lista: primero los triángulos de los que salen los demás
-import {viva, tr} from '../viva.js';
+import {viva, tr} from '../viva.js?v=2';
 export const texto = String.raw`
 d: 5 :: En un triángulo rectángulo de $30^\circ$ y $60^\circ$, los lados son proporcionales a $1$, $\sqrt3$ y $2$. Por eso:
 f: 30° y 60° :: \sen30^\circ=\frac12\qquad\sen60^\circ=\frac{\sqrt3}2\qquad\tan60^\circ=\sqrt3

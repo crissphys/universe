@@ -1,6 +1,6 @@
 // Longitud de arco y sector circular, paso a paso. El formato está en formulas/pasos.js
 import {pol} from '../../../assets/app/figura.js';
-import {viva, tr, rep} from '../viva.js';
+import {viva, tr, rep} from '../viva.js?v=2';
 export const texto = String.raw`
 d: 0 :: Un ángulo central de $\theta$ radianes, en una circunferencia de radio $R$, abre un arco de longitud:
 =: \theta=1.2; R=3; L=3.6; ángulo=2*pi; arco=6*pi

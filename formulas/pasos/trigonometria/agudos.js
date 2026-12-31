@@ -1,5 +1,5 @@
 // Razones trigonométricas de ángulos agudos, paso a paso. El formato está en formulas/pasos.js
-import {viva, tr} from '../viva.js';
+import {viva, tr} from '../viva.js?v=2';
 export const texto = String.raw`
 d: 0 :: En un triángulo rectángulo, el seno de un ángulo agudo $\theta$ es:
 =: \theta=Math.atan(3/4); a=3; b=4; c=5; a_1=1.5; c_1=2.5; opuesto=3; hipotenusa=5

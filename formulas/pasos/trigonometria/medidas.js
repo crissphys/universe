@@ -1,6 +1,6 @@
 // Sistemas de medida angular, paso a paso. El formato está en formulas/pasos.js
 import {pol} from '../../../assets/app/figura.js';
-import {viva, tr} from '../viva.js';
+import {viva, tr} from '../viva.js?v=2';
 export const texto = String.raw`
 d: 0 :: Un ángulo mide $S$ grados sexagesimales, $C$ grados centesimales y $R$ radianes. Entonces:
 =: S=54; C=60; R=3*pi/10; k=3/10; ángulo=3*pi/10; media vuelta=pi
