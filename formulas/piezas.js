@@ -63,12 +63,12 @@ const TONOS = ['#ff6b4a', '#ffb829', '#3ddc97', '#78a4ff', '#b9a0ff', '#ff8abf',
 const tono = (c, g) => TONOS[(TC[c.k] + (g ? grupos(c).indexOf(g) : 0)) % 8];
 // Ancho de cada tema en doce columnas, para que ninguna fila quede coja
 const ANCHOS = {2: [7, 5], 3: [6, 3, 3], 4: [3, 3, 3, 3], 5: [6, 3, 3, 5, 7], 6: [4, 4, 4, 4, 4, 4], 7: [6, 3, 3, 3, 3, 3, 3], 8: [3, 3, 3, 3, 3, 3, 3, 3], 11: [6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]};
-const bien = t => t.includes('=') && !/text|iff/.test(t), cara = (c, x) => dibujo(c, x) || `<span class="ecu">${sinMath(tex((l => l.find(t => t.length < 34) || l.sort((a, b) => a.length - b.length)[0])(x.f.flatMap(f => f[1].split('\\qquad')).filter((t, _, l) => !l.some(bien) || bien(t))), true))}</span>`;
+const bien = t => t.includes('=') && !/text|iff/.test(t), cara = (c, x) => c.caras?.[x.id] || dibujo(c, x) || `<span class="ecu">${sinMath(tex((l => l.find(t => t.length < 34) || l.sort((a, b) => a.length - b.length)[0])(x.f.flatMap(f => f[1].split('\\qquad')).filter((t, _, l) => !l.some(bien) || bien(t))), true))}</span>`;
 // El curso: sus temas por grupos. Las fórmulas están dentro de cada tema
 export function lista(c) {
   const gs = grupos(c), n = suma(c);
   return `<main id="main" class="wrap f-temas" data-c="${c.k}">
-    <header class="f-cab" style="--tone:${tono(c)}"><div><a class="crumb" href="/formulas/">Fórmulas</a><h1>${esc(c.n)}<span class="h1-sub">Formulario de ${esc(c.n)}: ${n} fórmulas en ${c.l.length} temas</span></h1></div><span class="tt" aria-hidden="true">${draw(first(c.figs[PORTADA[c.k]]))}</span></header>
+    <header class="f-cab" style="--tone:${tono(c)}"><div><a class="crumb" href="/formulas/">Fórmulas</a><h1>${esc(c.n)}<span class="h1-sub">Formulario de ${esc(c.n)}: ${n} fórmulas en ${c.l.length} temas</span></h1></div><span class="tt" aria-hidden="true">${c.cabecera || draw(first(c.figs[PORTADA[c.k]]))}</span></header>
     ${busca(`Buscar en ${c.n}`, c.k)}
     ${RES}
     <div id="fo-h"><div class="f-gs" role="group" aria-label="Qué temas ver"><button type="button" class="chip" data-g="" aria-pressed="true">Todos</button>${gs.map((g, i) => `<button type="button" class="chip" data-g="${i}" aria-pressed="false">${esc(g)}</button>`).join('')}</div>
