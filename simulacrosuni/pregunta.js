@@ -1,6 +1,6 @@
 // Una pregunta de los simulacros: cargar la prueba, componer sus fórmulas y dibujarla. La usan /simulacrosuni, /simulacrosuni/retos y /practica.
-import {worth} from '/simulacrosuni/exams.js?v=20261231-sx68';
-export const VERSION = '20261231-sx68';
+import {worth} from '/simulacrosuni/exams.js?v=20261231-sx69';
+export const VERSION = '20261231-sx69';
 const KATEX = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
 export const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
@@ -15,11 +15,14 @@ export const num = (v, d = 2) => {
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 // «a<b» dentro de una fórmula no es una etiqueta: sin escapar el <, el navegador borra el resto del texto.
 const safeMath = v => typeof v === 'string' ? v.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, m => m.replace(/</g, '&lt;')) : Array.isArray(v) ? v.map(safeMath) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, safeMath(x)])) : v;
+// Enunciados en inglés (tools/i18n/examenes.mjs): los ve todo idioma salvo es, pt e it, que leen mejor el original. Si falta el archivo, queda el original.
+const traducido = ruta => /^(es|pt|it)$/.test(window.UT_I18N?.lang || 'es') ? null : fetch(`${ruta}.en.json?v=${VERSION}`).then(r => r.ok ? r.json() : null).catch(() => null);
 export const cache = new Map();
 export function loadTest(e, t) {
   const k = e.id + '/' + t.id;
-  if (!cache.has(k)) cache.set(k, import(`${e.data}${t.id}.js?v=${VERSION}`).then(m => {
+  if (!cache.has(k)) cache.set(k, Promise.all([import(`${e.data}${t.id}.js?v=${VERSION}`), traducido(`${e.data}${t.id}`)]).then(([m, tr]) => {
     const d = m.default;
+    for (const i in tr) d.questions[i] = {...d.questions[i], ...tr[i], lang: 'en'};
     d.answers = [...atob(d.key)].reverse();
     d.questions = d.questions.map(safeMath);
     d.sectionOf = i => d.sections.find(s => i + 1 >= s[1] && i + 1 <= s[2]);
@@ -114,16 +117,16 @@ export function fitFigures(scope) {
 const visible = html => html.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, ' ').replace(/\\[a-zA-Z]+/g, '').replace(/[{}\\()^_]/g, '').trim().length;
 const layoutOf = q => q.ofig ? 'letters' : q.cols === 1 ? 'list' : Math.max(...q.o.map(visible)) <= 16 ? 'cols' : 'list';
 export function questionHTML(d, e, t, i, answer, review) {
-  const q = d.questions[i], s = d.sectionOf(i), key = d.answers[i], n = d.questions.length;
-  const items = q.items ? `<ol class="sx-items">${q.items.map((x, k) => `<li><span>${ROMAN[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
-  const list2 = q.list2 ? `<ol class="sx-items sx-items--alpha">${q.list2.map((x, k) => `<li><span>${ALPHA[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
+  const q = d.questions[i], lang = q.lang ? 'lang="en" data-hecho' : 'lang="es"', s = d.sectionOf(i), key = d.answers[i], n = d.questions.length;
+  const items = q.items ? `<ol class="sx-items" ${lang}>${q.items.map((x, k) => `<li><span>${ROMAN[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
+  const list2 = q.list2 ? `<ol class="sx-items sx-items--alpha" ${lang}>${q.list2.map((x, k) => `<li><span>${ALPHA[k]}.</span><div>${x}</div></li>`).join('')}</ol>` : '';
   const layout = layoutOf(q);
   const opts = LETTERS.slice(0, q.o?.length || 5).map((L, k) => {
     const cls = ['sx-opt'];
     if (answer === L) cls.push('is-picked');
     if (review && !q.void && L === key) cls.push('is-key');
     if (review && !q.void && answer === L && L !== key) cls.push('is-miss');
-    const body = layout === 'letters' ? '' : `<span class="sx-otext" lang="es">${q.o[k]}</span>`;
+    const body = layout === 'letters' ? '' : `<span class="sx-otext" ${lang}>${q.o[k]}</span>`;
     return `<button type="button" class="${cls.join(' ')}" role="radio" aria-checked="${answer === L}" data-letter="${L}"${review ? ' disabled' : ''}><span class="sx-letter">${L}</span>${body}</button>`;
   }).join('');
   let verdict = '';
@@ -135,7 +138,7 @@ export function questionHTML(d, e, t, i, answer, review) {
       : `<p class="sx-verdict is-wrong">Marcaste <b>${answer}</b> · Correcta: <b>${key}</b>${pts(v?.w)}</p>`;
   }
   return `<header class="sx-qhead"><span class="sx-qnum">${i + 1}<small>/${n}</small></span><span class="sx-subject">${s[0]}</span></header>
-    <div class="sx-stem" lang="es">${q.q.replace(/\[\[(?:fig|svg):(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${list2}${q.after ? `<p class="sx-after">${q.after}</p>` : ''}
+    <div class="sx-stem" ${lang}>${q.q.replace(/\[\[(?:fig|svg):(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${list2}${q.after ? `<p class="sx-after" ${lang}>${q.after}</p>` : ''}
     ${q.ofig ? figure(d, e, q.ofig, 'sx-fig--options') : ''}
     <div class="sx-opts sx-opts--${layout}" role="radiogroup" aria-label="Alternativas de la pregunta ${i + 1}">${opts}</div>${review || q.void ? verdict : ''}`;
 }

@@ -76,7 +76,7 @@
     memo.set(str, out); return out;
   }
 
-  var SKIP = 'script,style,noscript,textarea,code,math-field,.katex,[translate="no"],[lang="es"],[contenteditable]', ATTR = ['aria-label', 'placeholder', 'title', 'alt', 'label'];
+  var SKIP = 'script,style,noscript,textarea,code,math-field,.katex,[translate="no"],[lang="es"],[data-hecho],[contenteditable]', ATTR = ['aria-label', 'placeholder', 'title', 'alt', 'label'];
   var mine = new WeakMap(); // lo que escribió el traductor, para no traducir dos veces
   function text(n) {
     var v = n.nodeValue; if (mine.get(n) === v) return;

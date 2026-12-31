@@ -1,7 +1,7 @@
 // Responder una tanda corta de preguntas con la clave al instante. La usan los retos y la práctica diaria.
-import {EXAMS} from '/simulacrosuni/exams.js?v=20261231-sx68';
-import {loadTest, ensureKatex, ensureChem, typeset, fitMath, fitOptions, fitFigures, questionHTML, LETTERS} from '/simulacrosuni/pregunta.js?v=20261231-sx68';
-import {tablero} from '/simulacrosuni/tablero.js?v=20261231-sx68';
+import {EXAMS} from '/simulacrosuni/exams.js?v=20261231-sx69';
+import {loadTest, ensureKatex, ensureChem, typeset, fitMath, fitOptions, fitFigures, questionHTML, LETTERS} from '/simulacrosuni/pregunta.js?v=20261231-sx69';
+import {tablero} from '/simulacrosuni/tablero.js?v=20261231-sx69';
 import {esc, icon, calm, vibrate} from '/assets/app/util.js';
 export {EXAMS};
 let enReto = false; const T = tablero(() => !enReto), X = '<path d="m6 6 12 12M18 6 6 18"/>', LAPIZ = '<path d="M4.500 19.500 6 14.500 16 4.500l3.500 3.500-10 10z"/>';

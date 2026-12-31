@@ -1,0 +1,413 @@
+Determine el número faltante en el siguiente arreglo: {1} ⇒ Determine the missing number in the following arrangement: {1}
+A partir de las posiciones iniciales mostradas en la figura, el círculo blanco se mueve dos vértices en sentido antihorario y el círculo negro, un vértice en sentido horario. Si ambos movimientos constituyen un “paso”, ¿cuántos pasos se requiere para que los dos círculos coincidan por primera vez en un vértice? {1} ⇒ From the initial positions shown in the figure, the white circle moves two vertices counterclockwise and the black circle moves one vertex clockwise. If both moves make up one “step”, how many steps are needed for the two circles to meet at a vertex for the first time? {1}
+Determine el valor de {1} en la distribución mostrada. {2} ⇒ Determine the value of {1} in the arrangement shown. {2}
+Cuando naciste, yo tenía la edad que tú tienes ahora; dentro de {1} años tendré 65 y tú 40. Determine la edad que tengo. ⇒ When you were born, I was the age you are now; in {1} years I will be 65 and you will be 40. Determine my age.
+Si {1}x{2}7{3}− {4}x{5}{6},{7}determine el valor de {8}4{9} ⇒ If {1}x{2}7{3}− {4}x{5}{6},{7}determine the value of {8}4{9}
+Dado {1} natural, se desea conocer explícitamente la edad de Luis dentro de {2} años.{3}Información brindada: ⇒ Given a natural number {1}, we want to know explicitly Luis’s age in {2} years.{3}Information provided:
+La edad actual de Luis es el exceso de {1} sobre 25. ⇒ Luis’s current age is the excess of {1} over 25.
+La relación de las edades, entre la que tendrá dentro de {1} años y la que tenía hace {2} años, es de 5 a 2. ⇒ The ratio of his age in {1} years to his age {2} years ago is 5 to 2.
+se requieren ambas informaciones. ⇒ both pieces of information are required.
+cada información por sí sola es suficiente. ⇒ each piece of information is sufficient on its own.
+Se define el operador sobre {1} dado por {2}x{3}− 1{4}= 4{5}x{6}+ 3{7}Halle la solución de la ecuación {8}4{9}x{10}+ {11}2{12}x{13}= {14}12{15}Dé como respuesta la suma de las cifras de la fracción irreductible que la resuelve. ⇒ The operator on {1} is defined by {2}x{3}− 1{4}= 4{5}x{6}+ 3{7}Find the solution of the equation {8}4{9}x{10}+ {11}2{12}x{13}= {14}12{15}Give as your answer the sum of the digits of the irreducible fraction that solves it.
+El gráfico muestra la distribución de los gastos de una familia tal como se especifica en el siguiente diagrama circular: {1} De acuerdo al mismo, determine el valor de verdad (V) o falsedad (F) de las siguientes proposiciones: ⇒ The chart shows how a family’s expenses are distributed, as specified in the following pie chart: {1} Based on it, determine whether each of the following propositions is true (V) or false (F):
+Los ahorros ascienden al 15&nbsp;% del total. ⇒ Savings amount to 15&nbsp;% of the total.
+En ropa se invierte el 12&nbsp;% del total. ⇒ 12&nbsp;% of the total is spent on clothing.
+Entre ahorros y ropa se gasta tanto como en salud. ⇒ As much is spent on savings and clothing together as on health.
+Determine el valor de {1} que continúa en la siguiente sucesión numérica.{2}4, 9, 15, 22, 30, 39, 49, 60, {3}{4} ⇒ Determine the value of {1} that comes next in the following number sequence.{2}4, 9, 15, 22, 30, 39, 49, 60, {3}{4}
+En el histograma siguiente, en el que se consideran los géneros y cuatro marcas de celulares (Samsung, OPPO, Xiaomi y iPhone), se muestra la cantidad de personas (en miles) que utilizan estos equipos celulares en el Perú. {1} Indique la veracidad (V) o falsedad (F) de las siguientes proposiciones: ⇒ The following histogram, which considers gender and four cell phone brands (Samsung, OPPO, Xiaomi and iPhone), shows the number of people (in thousands) who use these phones in Peru. {1} State whether each of the following propositions is true (V) or false (F):
+Comparando únicamente las marcas Samsung y Xiaomi, porcentualmente, las mujeres que usan Samsung superan a las que usan Xiaomi. ⇒ Comparing only the Samsung and Xiaomi brands, in percentage terms, the women who use Samsung outnumber those who use Xiaomi.
+La cantidad de varones que usan OPPO es igual a la mitad de la cantidad de varones que usan iPhone. ⇒ The number of men who use OPPO is equal to half the number of men who use iPhone.
+La popularidad del uso del iPhone en las mujeres no supera a la del total de varones que usan OPPO y Xiaomi. ⇒ The popularity of the iPhone among women does not exceed that of all the men who use OPPO and Xiaomi.
+Se define el siguiente operador: {1} Además se tiene {2}x{3}= 10{4}x{5}− 1{6}Determine {7}16{8}+ {9}−16{10} ⇒ The following operator is defined: {1} In addition, {2}x{3}= 10{4}x{5}− 1{6}Determine {7}16{8}+ {9}−16{10}
+Si {1}n{2}2{3}+ 5{4}= 3{5}n{6},{7}calcule {8}9{9}&nbsp;+ 3{10} ⇒ If {1}n{2}2{3}+ 5{4}= 3{5}n{6},{7}calculate {8}9{9}&nbsp;+ 3{10}
+Sean {1} y {2} números primos menores que 10. Además, se tiene la siguiente distribución numérica: {3} Determine el valor de {4}. ⇒ Let {1} and {2} be prime numbers less than 10. In addition, consider the following numerical arrangement: {3} Determine the value of {4}.
+La siguiente información representa la composición de una dieta alimenticia: {1}Cantidad (g){2}N.° calorías{3}Carbohidratos{4}450{5}1&nbsp;845{6}Proteínas{7}120{8}492{9}Grasas{10}100{11}930{12}¿Qué cantidad aproximada de carbohidratos es necesaria, para tener el mismo número de calorías que 1&nbsp;000 gramos de grasa? ⇒ The following information shows the composition of a diet: {1}Amount (g){2}No. of calories{3}Carbohydrates{4}450{5}1&nbsp;845{6}Proteins{7}120{8}492{9}Fats{10}100{11}930{12}Approximately what amount of carbohydrates is needed to have the same number of calories as 1&nbsp;000 grams of fat?
+En base a la gráfica mostrada, determine el valor de verdad (V) o falsedad (F) de las siguientes proposiciones: {1} ⇒ Based on the graph shown, determine whether each of the following propositions is true (V) or false (F): {1}
+El número de mujeres en la sección A es un tercio del total de mujeres. ⇒ The number of women in section A is one third of the total number of women.
+En la sección C, el porcentaje de mujeres es menor al porcentaje de varones. ⇒ In section C, the percentage of women is lower than the percentage of men.
+En la sección B, el número de mujeres es igual a la mitad de la suma del número de mujeres en A y C. ⇒ In section B, the number of women is equal to half the sum of the numbers of women in A and C.
+Determine el número de triángulos que se puede observar en la siguiente figura: {1} ⇒ Determine the number of triangles that can be seen in the following figure: {1}
+De la sección económica de un diario se toma la siguiente expresión: “Si el aumento de la inflación implica la disminución de la balanza de pagos; entonces, si no disminuye la balanza de pagos, no aumenta la inflación”.{1}Tenga en cuenta lo siguiente: {2}p: Aumenta la inflación.{3}q: Disminuye la balanza de pagos.{4}Entonces, ¿cuál es la simbología correcta para el enunciado dado? ⇒ The following expression is taken from the business section of a newspaper: “If the increase in inflation implies the decrease in the balance of payments; then, if the balance of payments does not decrease, inflation does not increase”.{1}Consider the following: {2}p: Inflation increases.{3}q: The balance of payments decreases.{4}Then, what is the correct symbolic form of the given statement?
+Tres corredores disputan una carrera en una ruta rectilínea donde hay tres puntos de hidratación: A, B y C. Se quiere conocer la distancia entre los puntos A y B.{1}Información brindada: ⇒ Three runners compete in a race on a straight route with three hydration points: A, B and C. We want to know the distance between points A and B.{1}Information provided:
+La distancia de A a C es 6 km. ⇒ The distance from A to C is 6 km.
+La distancia de C a B es 2 km. ⇒ The distance from C to B is 2 km.
+Alicia, Beto, Carmen, David y Elena se sientan en una fila de cinco asientos. Al respecto, considere las siguientes proposiciones: ⇒ Alicia, Beto, Carmen, David and Elena sit in a row of five seats. Consider the following propositions:
+Alicia está primera en la fila y ninguna mujer se sienta al lado de otra mujer. ⇒ Alicia is first in the row and no woman sits next to another woman.
+David está sentado junto a Alicia. ⇒ David is seated next to Alicia.
+Contando desde Alicia, ¿quién se encuentra en el cuarto asiento? ⇒ Counting from Alicia, who is in the fourth seat?
+Beto ⇒ Beto
+Carmen ⇒ Carmen
+David ⇒ David
+Elena ⇒ Elena
+Alicia ⇒ Alicia
+Determine la sucesión de letras que, al reemplazarlas en los espacios señalados por ␣, conforman, en el orden mostrado, una secuencia lógica.{1}AZB{2}␣, {3}AZ{4}␣{5}Y{6}, {7}A{8}␣{9}BY{10}, ␣{11}ZBY{12} ⇒ Determine the sequence of letters that, when placed in the spaces marked ␣, form a logical sequence in the order shown.{1}AZB{2}␣, {3}AZ{4}␣{5}Y{6}, {7}A{8}␣{9}BY{10}, ␣{11}ZBY{12}
+Un padre de familia dispone que cada uno de sus hijos reciba S/&nbsp;12&nbsp;200 de herencia. Cuando se hace el reparto, el hijo mayor renuncia a su parte y cada uno de sus hermanos recibe S/&nbsp;15&nbsp;250. ¿Cuántos hijos tiene el padre de familia? ⇒ A father arranges for each of his children to receive an inheritance of S/&nbsp;12&nbsp;200. When the distribution is made, the eldest child gives up their share and each of the siblings receives S/&nbsp;15&nbsp;250. How many children does the father have?
+Para obtener un metro cúbico de concreto se requieren 10 bolsas de cemento, 18 carretillas de piedra chancada, 24 carretillas de arena y el resto de agua. Tenga en cuenta las siguientes equivalencias: 1 bolsa de cemento equivale a 1 pie cúbico; 1 carretilla de arena o piedra chancada, a 2 pies cúbicos.{1}Determine la proporción en volumen de los materiales en seco. Dé como respuesta la relación de la forma cemento/piedra/arena, respectivamente. ⇒ To obtain one cubic meter of concrete, 10 bags of cement, 18 wheelbarrows of crushed stone, 24 wheelbarrows of sand and the rest in water are required. Use the following equivalences: 1 bag of cement equals 1 cubic foot; 1 wheelbarrow of sand or crushed stone equals 2 cubic feet.{1}Determine the proportion by volume of the dry materials. Give your answer as the ratio cement/stone/sand, respectively.
+La proposición “Carlos estudia pero trabaja” es de tipo ⇒ The proposition “Carlos studies but works” is of the type
+condicional. ⇒ conditional.
+disyuntiva. ⇒ disjunctive.
+negativa. ⇒ negative.
+conjuntiva. ⇒ conjunctive.
+bicondicional. ⇒ biconditional.
+Determine la figura que no guarda relación con las demás. ⇒ Determine the figure that has no relation to the others.
+Un comerciante, al vender un artículo, realizó un descuento de 12,5&nbsp;% sobre el precio fijado. El artículo le costó 210 soles y al venderlo con dicho descuento obtuvo una ganancia del 20&nbsp;%. Determine el precio fijado en soles de dicho artículo. ⇒ When selling an item, a merchant gave a 12,5&nbsp;% discount on the marked price. The item cost the merchant 210 soles, and selling it at that discount gave a profit of 20&nbsp;%. Determine the marked price of the item in soles.
+Las dos grandes divisiones de los tipos de datos que se utilizan en los programas que ejecuta un computador son ⇒ The two main divisions of the data types used in the programs run by a computer are
+caracteres y enteros. ⇒ characters and integers.
+numéricos y alfanuméricos. ⇒ numeric and alphanumeric.
+booleanos y numéricos. ⇒ Boolean and numeric.
+reales y cadenas. ⇒ reals and strings.
+numéricos y arreglos. ⇒ numeric and arrays.
+Si el lado de un cubo se duplica, ¿en qué porcentaje se incrementa el área de la superficie del cubo? ⇒ If the edge of a cube is doubled, by what percentage does the surface area of the cube increase?
+Dados los siguientes operadores: {1} Calcule el valor de {2}. ⇒ Given the following operators: {1} Calculate the value of {2}.
+Determine qué gráfico ocuparía el lugar de UNI para que se complete correctamente el cuadro. {1} ⇒ Determine which graphic would take the place of UNI to complete the table correctly. {1}
+Determine la figura N.° 6. {1} ⇒ Determine figure No. 6. {1}
+En un minimarket se ofrece cierta cantidad de productos entre arroz, azúcar, aceite y leche. Para el arroz y el azúcar existen tres marcas A, B y C. ¿Cuál es la relación entre la cantidad de productos de las marcas A y B respectivamente, según los siguientes gráficos circulares? {1} ⇒ A mini-market offers a certain quantity of products among rice, sugar, oil and milk. For rice and sugar there are three brands, A, B and C. What is the ratio between the quantities of products of brands A and B, respectively, according to the following pie charts? {1}
+Sea {1} un número natural. Se desea determinar si es divisible por 9.{2}Información brindada: ⇒ Let {1} be a natural number. We want to determine whether it is divisible by 9.{2}Information provided:
+El complemento aritmético de {1} es múltiplo de nueve, más uno. ⇒ The arithmetic complement of {1} is a multiple of nine, plus one.
+La suma de las cifras de {1} es divisible por 9. ⇒ The sum of the digits of {1} is divisible by 9.
+cada una de las informaciones por sí sola es suficiente. ⇒ each piece of information is sufficient on its own.
+Se desea conocer las dimensiones de un rectángulo de lados {1} e {2}.{3}Información brindada: ⇒ We want to know the dimensions of a rectangle with sides {1} and {2}.{3}Information provided:
+La tangente de uno de sus ángulos agudos formado por su diagonal y uno de sus lados es 0,75. ⇒ The tangent of one of the acute angles formed by its diagonal and one of its sides is 0,75.
+El radio de la circunferencia circunscrita al rectángulo es igual a 10 u. ⇒ The radius of the circle circumscribed about the rectangle is equal to 10 u.
+Se quiere calcular el tiempo en que Juan realiza un trabajo.{1}Información brindada: ⇒ We want to calculate the time Juan takes to do a job.{1}Information provided:
+Juan y Pedro demoran 6 horas en hacer el trabajo. ⇒ Juan and Pedro take 6 hours to do the job.
+Pedro realiza el trabajo en 10 horas. ⇒ Pedro does the job in 10 hours.
+¿Cuál es el final en la obra {1}Edipo rey{2}? ⇒ How does the play {1}Oedipus Rex{2} end?
+Yocasta asesina a Edipo y se arranca los ojos. ⇒ Jocasta murders Oedipus and gouges out her eyes.
+Edipo asesina a Yocasta y se arranca los ojos. ⇒ Oedipus murders Jocasta and gouges out his eyes.
+Edipo, ciego, pide a Creonte que lo destierre. ⇒ Oedipus, blind, asks Creon to banish him.
+Ruego de los ancianos para que Edipo calme la plaga en Tebas. ⇒ The elders plead with Oedipus to end the plague in Thebes.
+Edipo asesina a Layo. ⇒ Oedipus murders Laius.
+Indique cuál es una característica de la narrativa de José María Arguedas. ⇒ Choose a characteristic of the narrative works of José María Arguedas.
+Ausencia de elementos autobiográficos ⇒ Absence of autobiographical elements
+Incorporación de palabras quechuas ⇒ Incorporation of Quechua words
+Enaltecimiento del mundo europeo ⇒ Exaltation of the European world
+Composiciones predominantes en verso ⇒ Works predominantly in verse
+Representación de la armonía en el mundo occidental ⇒ Representation of harmony in the Western world
+Indique el autor de la reconocida obra teatral titulada {1}Bodas de sangre{2}. ⇒ Name the author of the renowned play titled {1}Bodas de sangre{2} (Blood Wedding).
+José Martínez Ruiz ⇒ José Martínez Ruiz
+Federico García Lorca ⇒ Federico García Lorca
+Pedro Calderón de la Barca ⇒ Pedro Calderón de la Barca
+Fray Luis de León ⇒ Fray Luis de León
+Miguel de Cervantes Saavedra ⇒ Miguel de Cervantes Saavedra
+La cultura chavín fue un Estado teocrático cuyo centro principal fue el Templo Chavín de Huántar. Este lugar logró convertirse en el principal centro de peregrinación de ese entonces. A continuación, elija qué alternativa presenta una de las razones por la que este lugar era muy visitado. ⇒ The Chavín culture was a theocratic State whose main center was the Temple of Chavín de Huántar. This place became the main pilgrimage center of its time. Choose the option that gives one of the reasons why this place was so widely visited.
+El templo nuevo de Chavín de Huántar ⇒ The new temple of Chavín de Huántar
+Los sacrificios humanos en honor a las deidades ⇒ Human sacrifices in honor of the deities
+El poder y prestigio de la casta sacerdotal ⇒ The power and prestige of the priestly caste
+La presencia de la estela de Raimondi ⇒ The presence of the Raimondi Stela
+Los intercambios comerciales del {1}mullu{2}o {3}spondylus{4} ⇒ The trade in {1}mullu{2}or {3}spondylus{4}
+Entre 1939 y 1975, ¿quién dirigió el gobierno fascista español? ⇒ Between 1939 and 1975, who led the Spanish fascist government?
+Benito Mussolini ⇒ Benito Mussolini
+Charles de Gaulle ⇒ Charles de Gaulle
+Francisco Franco ⇒ Francisco Franco
+Winston Churchill ⇒ Winston Churchill
+Manuel Azaña ⇒ Manuel Azaña
+Se llama Edad de Bronce porque en ese periodo se logró la aleación del ⇒ The Bronze Age is so called because in that period people succeeded in alloying
+hierro con el zinc. ⇒ iron with zinc.
+cobre con el hierro. ⇒ copper with iron.
+zinc con el cobre. ⇒ zinc with copper.
+cobre con el estaño. ⇒ copper with tin.
+zinc con el estaño. ⇒ zinc with tin.
+Durante el Imperio Medio, desde la ciudad de Tebas, Mentuhotep II logró la segunda unificación de Egipto. También, durante este periodo, se estableció el culto al dios Amón-Ra. A continuación, señale el hecho que provocó el fin de este Imperio. ⇒ During the Middle Kingdom, from the city of Thebes, Mentuhotep II achieved the second unification of Egypt. The worship of the god Amun-Ra was also established during this period. Choose the event that brought this Kingdom to an end.
+La crisis agrícola en el Bajo Egipto ⇒ The agricultural crisis in Lower Egypt
+El fin de la construcción de pirámides ⇒ The end of pyramid building
+La invasión progresiva de los hicsos ⇒ The progressive invasion of the Hyksos
+La rebelión de los nomarcas ⇒ The rebellion of the nomarchs
+La decadencia del poder de Amenofis IV ⇒ The decline of the power of Amenhotep IV
+¿Qué investigador propuso que el origen de las culturas del Perú antiguo proviene de Mesoamérica? ⇒ Which researcher proposed that the cultures of ancient Peru originated in Mesoamerica?
+Luis G. Lumbreras ⇒ Luis G. Lumbreras
+Federico Kauffmann ⇒ Federico Kauffmann
+Julio C. Tello ⇒ Julio C. Tello
+Max Uhle ⇒ Max Uhle
+Pablo Macera ⇒ Pablo Macera
+Respecto a la Edad de Piedra, señale la verdad (V) o falsedad (F) de los siguientes enunciados: ⇒ Regarding the Stone Age, state whether each of the following statements is true (V) or false (F):
+Los seres humanos se organizaron inicialmente en tribus. ⇒ Human beings were initially organized in tribes.
+Los primeros entierros surgieron durante el Paleolítico Medio. ⇒ The first burials appeared during the Middle Paleolithic.
+Uno de los focos de la revolución neolítica fue el Próximo Oriente. ⇒ One of the centers of the Neolithic Revolution was the Near East.
+Relacione las siguientes unidades geomorfológicas con su ubicación geográfica o su nombre correspondiente. {1}I. Ubinas{2}a. Loma{3}II. Lachay{4}b. Volcán{5}III. Paracas{6}c. Desierto{7}Elija la alternativa correcta. ⇒ Match the following geomorphological units with their geographical location or their corresponding name. {1}I. Ubinas{2}a. Loma (fog oasis){3}II. Lachay{4}b. Volcano{5}III. Paracas{6}c. Desert{7}Choose the correct option.
+De los siguientes productos de exportación, elija la alternativa que contenga a los no tradicionales. ⇒ From the following export products, choose the option that contains the non-traditional ones.
+Harina de pescado ⇒ Fishmeal
+Lúcuma ⇒ Lucuma
+Café ⇒ Coffee
+Son formas de manifestar la discriminación, excepto ⇒ The following are ways of showing discrimination, except
+exclusión basada en el origen étnico. ⇒ exclusion based on ethnic origin.
+preferencias por el color de cabello. ⇒ preferences based on hair color.
+diferenciación por el color de piel. ⇒ differentiation by skin color.
+restricción por preferencias sexuales. ⇒ restriction because of sexual preferences.
+construcción de veredas con accesibilidad para discapacitados. ⇒ construction of sidewalks accessible to people with disabilities.
+Las autoridades municipales y regionales convocan, una vez al año, a las organizaciones de la sociedad civil para cooperar y dar opinión sobre problemas comunes que requieren solución y poder asignarles una partida de dinero.{1}La anterior definición hace referencia al ⇒ Once a year, municipal and regional authorities call on civil society organizations to cooperate and give their opinion on common problems that require a solution, so that funds can be allocated to them.{1}The above definition refers to
+presupuesto público. ⇒ the public budget.
+presupuesto participativo. ⇒ the participatory budget.
+cabildo abierto. ⇒ the open town hall meeting.
+acceso a la información. ⇒ access to information.
+voto popular. ⇒ the popular vote.
+Los partidos políticos son organizaciones que buscan el bien común y actúan a nivel ⇒ Political parties are organizations that seek the common good and act at the
+local, regional y nacional. ⇒ local, regional and national levels.
+regional, nacional y rural. ⇒ regional, national and rural levels.
+nacional, local y distrital. ⇒ national, local and district levels.
+regional, local y urbano. ⇒ regional, local and urban levels.
+local, rural y regional. ⇒ local, rural and regional levels.
+La exclusión social es ⇒ Social exclusion is
+la carencia de información en una sociedad. ⇒ the lack of information in a society.
+la imaginación o exageración de una persona en sociedad. ⇒ a person’s imagination or exaggeration in society.
+el proceso en el cual los individuos están segregados de la sociedad. ⇒ the process in which individuals are segregated from society.
+el temor o rechazo a la comunidad de individuos. ⇒ the fear or rejection of the community of individuals.
+la ayuda para construir una posición ética cambiando el sentido de lo que es justo. ⇒ help in building an ethical position by changing the sense of what is fair.
+¿Qué mecanismo utilizan los ciudadanos para retirar autoridades que son elegidas por voto popular? ⇒ What mechanism do citizens use to remove authorities who were elected by popular vote?
+El referéndum ⇒ The referendum
+La remoción ⇒ Removal from office
+La demanda de rendición de cuentas ⇒ The demand for accountability
+La revocatoria ⇒ The recall
+La consulta previa ⇒ Prior consultation
+El mecanismo de resolución de conflictos que involucra a una tercera persona para que intervenga de forma neutral, solo para una comunicación activa entre las partes, pero no para proponer soluciones, se denomina ⇒ The conflict resolution mechanism that involves a third person who intervenes neutrally, only to enable active communication between the parties and not to propose solutions, is called
+arbitraje. ⇒ arbitration.
+conciliación. ⇒ conciliation.
+mediación. ⇒ mediation.
+negociación. ⇒ negotiation.
+tutoría. ⇒ tutoring.
+La corrupción afecta el principio de igualdad de todos ante la ley.{1}En el caso de que un funcionario público acuerde con un particular una contratación pública cuyas bases se amañan en su beneficio para recibir dinero, esto se denominaría ⇒ Corruption affects the principle of equality of all before the law.{1}If a public official agrees with a private party on a public contract whose terms are rigged in that party’s favor in order to receive money, this would be called
+cohecho. ⇒ bribery.
+peculado. ⇒ embezzlement.
+malversación de fondos. ⇒ misappropriation of funds.
+tráfico de influencias. ⇒ influence peddling.
+colusión. ⇒ collusion.
+¿Qué organismo constitucional autónomo se encarga de supervisar la legalidad de la ejecución del presupuesto del Estado y operaciones de la deuda pública? ⇒ Which autonomous constitutional body is responsible for supervising the legality of the execution of the State budget and of public debt operations?
+Banco Central de Reserva ⇒ Central Reserve Bank
+Superintendencia de Banca y Seguros ⇒ Superintendency of Banking and Insurance
+Ministerio Público ⇒ Public Prosecutor’s Office
+Defensoría del Pueblo ⇒ Ombudsman’s Office
+Contraloría General de la República ⇒ Office of the Comptroller General of the Republic
+Según la tipología de las emociones, el miedo se define como ⇒ According to the typology of emotions, fear is defined as
+angustia, incertidumbre, preocupación y pánico. ⇒ anguish, uncertainty, worry and panic.
+angustia, incertidumbre, preocupación y nerviosismo. ⇒ anguish, uncertainty, worry and nervousness.
+preocupación, fatiga, sentimiento y trauma. ⇒ worry, fatigue, feeling and trauma.
+preocupación, angustia, pánico y tristeza. ⇒ worry, anguish, panic and sadness.
+preocupación, incertidumbre, pánico y pavor. ⇒ worry, uncertainty, panic and dread.
+El {1}es el órgano del Estado encargado de dirigir y ejecutar la marcha política del país. ⇒ The {1}is the State body responsible for directing and carrying out the country’s policies.
+Poder Legislativo ⇒ Legislative Branch
+Tribunal Constitucional ⇒ Constitutional Court
+Poder Judicial ⇒ Judicial Branch
+Poder Ejecutivo ⇒ Executive Branch
+Determine la alternativa que describe el concepto de políticas para-arancelarias. ⇒ Determine the option that describes the concept of para-tariff policies.
+Son impuestos que se aplican a los productos importados. ⇒ They are taxes applied to imported products.
+Son cuotas que limitan la cantidad de productos que serán exportados. ⇒ They are quotas that limit the quantity of products to be exported.
+Son aquellas que aumentan el costo de las importaciones de manera similar a los aranceles. ⇒ They are those that increase the cost of imports in a way similar to tariffs.
+Son subsidios que reducen el costo de exportación de un producto. ⇒ They are subsidies that reduce the cost of exporting a product.
+Son impuestos aplicados a todos los productos exportados. ⇒ They are taxes applied to all exported products.
+¿En qué nivel de integración económica se encuentra la Unión Europea? ⇒ At what level of economic integration is the European Union?
+Zona de Libre Comercio ⇒ Free Trade Area
+Unión Aduanera ⇒ Customs Union
+Mercado Común ⇒ Common Market
+Unión Económica y Monetaria ⇒ Economic and Monetary Union
+Área de Preferencia Arancelaria ⇒ Preferential Tariff Area
+De acuerdo con el sistema monetario, determine si las siguientes proposiciones son verdaderas (V) o falsas (F): ⇒ In relation to the monetary system, determine whether the following propositions are true (V) or false (F):
+El valor real es aquel que el Estado le asigna a cada billete o moneda. ⇒ Real value is the value that the State assigns to each banknote or coin.
+La deflación es beneficiosa para los consumidores porque los precios bajan. ⇒ Deflation is beneficial for consumers because prices fall.
+Nuestra moneda peruana, el sol, tiene la característica de aceptabilidad por su curso legal. ⇒ Our Peruvian currency, the sol, has the characteristic of acceptability because it is legal tender.
+Los siguientes son valores éticos fundamentales, excepto ⇒ The following are fundamental ethical values, except
+la dignidad. ⇒ dignity.
+la igualdad. ⇒ equality.
+el respeto. ⇒ respect.
+la justicia. ⇒ justice.
+la libertad. ⇒ freedom.
+¿Cuál de los siguientes enunciados se relaciona con el Renacimiento filosófico? ⇒ Which of the following statements is related to the philosophical Renaissance?
+De acuerdo con las primeras causas del cosmos, el saber científico está subordinado a la filosofía. ⇒ According to the first causes of the cosmos, scientific knowledge is subordinate to philosophy.
+El control religioso se fortalece e influye sobre el conocimiento científico. ⇒ Religious control grows stronger and influences scientific knowledge.
+Se recupera el uso de la razón y el pensamiento crítico para comprender los hechos reales, además centra su atención en la persona y su libertad. ⇒ The use of reason and critical thinking to understand real facts is recovered, and attention is centered on the person and their freedom.
+El saber filosófico tiene como principio la naturaleza y sus fines. ⇒ Philosophical knowledge has nature and its ends as its principle.
+El hombre y sus estados irracionales como principios se consideran fundamentos para explicar el comportamiento humano. ⇒ Man and his irrational states, as principles, are considered the basis for explaining human behavior.
+Respecto al racionalismo, determine el valor de verdad (V) o falsedad (F) de las siguientes proposiciones: ⇒ Regarding rationalism, determine whether each of the following propositions is true (V) or false (F):
+La razón y la experiencia sobre los hechos son el fundamento del conocimiento. ⇒ Reason and experience of facts are the foundation of knowledge.
+Los fundamentos lógicos y matemáticos permiten alcanzar las verdades universales, considerando saberes innatos en la mente. ⇒ Logical and mathematical foundations make it possible to reach universal truths, considering knowledge innate in the mind.
+La fuente primordial del conocimiento es la razón, con lo cual se relega la experiencia a un segundo orden. ⇒ The primary source of knowledge is reason, so experience is relegated to second place.
+El psicoanálisis, fundado por Sigmund Freud, estudia el inconsciente basado en la ⇒ Psychoanalysis, founded by Sigmund Freud, studies the unconscious on the basis of
+interpretación de los sueños. ⇒ the interpretation of dreams.
+imaginación creativa. ⇒ creative imagination.
+reflexión de los actos morales. ⇒ reflection on moral acts.
+conducta aprendida. ⇒ learned behavior.
+genética sexual. ⇒ sexual genetics.
+Cuando el estudiante Juan cree recordar algo que recién está viendo, estamos ante la anomalía de la memoria denominada ⇒ When the student Juan believes he remembers something he is seeing for the first time, this is the memory disorder called
+paramnesia. ⇒ paramnesia.
+amnesia. ⇒ amnesia.
+hipermnesia. ⇒ hypermnesia.
+olvido. ⇒ forgetting.
+sueño. ⇒ sleep.
+Aplicando los conceptos de Freud, ¿cuál sería el mecanismo de defensa empleado en el siguiente caso?{1}Un trabajador tiene problemas en su centro laboral y, al regresar a su casa, discute con su esposa o hijos sin que haya una razón para ello.{2} ⇒ Applying Freud’s concepts, which defense mechanism is used in the following case?{1}A worker has problems at work and, on returning home, argues with his wife or children for no reason.{2}
+Negación ⇒ Denial
+Desplazamiento ⇒ Displacement
+Formación reactiva ⇒ Reaction formation
+Represión ⇒ Repression
+Proyección ⇒ Projection
+En la actualidad, somos el primer país agroexportador del mundo de ⇒ Peru is currently the world’s leading agricultural exporter of
+tomate. ⇒ tomatoes.
+tuna. ⇒ prickly pears.
+palta. ⇒ avocados.
+arándano. ⇒ blueberries.
+limón. ⇒ lemons.
+¿Qué problema crítico está afectando actualmente a Cuba? ⇒ What critical problem is currently affecting Cuba?
+Crisis presidencial ⇒ Presidential crisis
+Presencia de huracanes ⇒ Presence of hurricanes
+Desempleo juvenil ⇒ Youth unemployment
+Desabastecimiento de combustibles ⇒ Fuel shortages
+La baja del turismo gastronómico ⇒ The decline of culinary tourism
+Uno de los problemas más graves que enfrenta la Amazonía es la tala y la minería ilegal. De acuerdo con ello, ¿cuál es la zona notablemente afectada? ⇒ One of the most serious problems facing the Amazon is illegal logging and mining. Accordingly, which area is notably affected?
+Cusco ⇒ Cusco
+Madre de Dios ⇒ Madre de Dios
+Huánuco ⇒ Huánuco
+Junín ⇒ Junín
+Pasco ⇒ Pasco
+¿Cuál de los siguientes hechos es contrario a la protección ambiental a nivel mundial? ⇒ Which of the following events runs counter to environmental protection worldwide?
+La guerra de Rusia con Ucrania ⇒ Russia’s war with Ukraine
+El desabastecimiento mundial de petróleo ⇒ The worldwide oil shortage
+La derogación de normas ambientales por el gobierno americano ⇒ The repeal of environmental regulations by the U.S. government
+Los incendios forestales ⇒ Forest fires
+La contaminación por actividades mineras ⇒ Pollution from mining activities
+¿Cuál es la playa que, por exceso de acumulación de desperdicios sólidos dejados por los bañistas, ha sido programada para su cierre preliminar? ⇒ Which beach has been scheduled for preliminary closure because of the excessive buildup of solid waste left by beachgoers?
+Pucusana ⇒ Pucusana
+Agua Dulce ⇒ Agua Dulce
+San Bartolo ⇒ San Bartolo
+La Herradura ⇒ La Herradura
+La Punta ⇒ La Punta
+Con relación al puerto de Chancay, determine el valor de verdad (V) o falsedad (F) de las siguientes proposiciones: ⇒ Regarding the port of Chancay, determine whether each of the following propositions is true (V) or false (F):
+Solo puede ser operado por el gobierno de China. ⇒ It can only be operated by the government of China.
+OSITRAN no tiene competencia sobre la supervisión de calidad de los servicios del puerto. ⇒ OSITRAN has no authority to supervise the quality of the port’s services.
+La empresa Cosco Shipping es la que realiza las operaciones del puerto. ⇒ The company Cosco Shipping carries out the port’s operations.
+En las máquinas térmicas, una parte de la potencia que absorben o reciben se pierde, y el resto se utiliza para hacer trabajo. Así podemos definir la eficiencia de la máquina como la razón entre la potencia utilizada para hacer trabajo ({1}) y la potencia absorbida por la máquina ({2}). Si conectamos dos motores de igual eficiencia, de la forma que se muestra en la figura, sabiendo que la potencia que absorbe el primer motor es 800 W, calcule la potencia (en W) que se pierde en el segundo motor si la potencia útil de este es 50 W. {3} ⇒ In heat engines, part of the power they absorb or receive is lost, and the rest is used to do work. We can therefore define the efficiency of the engine as the ratio of the power used to do work ({1}) to the power absorbed by the engine ({2}). If two engines of equal efficiency are connected as shown in the figure, and the power absorbed by the first engine is 800 W, calculate the power (in W) lost in the second engine if its useful power is 50 W. {3}
+Calcule, aproximadamente, la energía cinética traslacional media (en {1} J) de una molécula monoatómica de un gas ideal que se encuentra a 30&nbsp;°C. Considere que el valor de la constante de Boltzmann es {2} J/K. ⇒ Calculate, approximately, the mean translational kinetic energy (in {1} J) of a monatomic molecule of an ideal gas at 30&nbsp;°C. Take Boltzmann’s constant to be {2} J/K.
+Determine la distancia focal (en cm) de una lente bicóncava de vidrio. Considere que el índice de refracción del vidrio es {1} y que las superficies de la lente tienen radios de curvatura de 14 cm y 9 cm. {2} ⇒ Determine the focal length (in cm) of a biconcave glass lens. Take the refractive index of the glass to be {1} and the radii of curvature of the lens surfaces to be 14 cm and 9 cm. {2}
+Sobre una superficie de cobre, cuya función trabajo es 4,7 eV, inciden fotones con longitud de onda {1}. Si el potencial de frenado es 1,3 V, calcule aproximadamente {2} (en nm).{3}Considere que {4}, {5} y {6}. ⇒ Photons of wavelength {1} strike a copper surface whose work function is 4,7 eV. If the stopping potential is 1,3 V, calculate, approximately, {2} (in nm).{3}Take {4}, {5} and {6}.
+Si el nivel de intensidad de una onda sonora en un punto es 120 dB, calcule el valor de su correspondiente intensidad en dicho punto (en W/m²). Considere que la intensidad del sonido en el umbral de audición es {1} W/m². ⇒ If the intensity level of a sound wave at a point is 120 dB, calculate its corresponding intensity at that point (in W/m²). Take the intensity of sound at the threshold of hearing to be {1} W/m².
+Dos placas metálicas, con coeficientes de dilatación lineal {1} y {2} ({3}), tienen la misma área {4} cuando se encuentran a la temperatura {5}. Determine el valor del incremento en la temperatura, {6}, necesario para que la diferencia entre sus áreas finales sea {7}. ⇒ Two metal plates, with coefficients of linear expansion {1} and {2} ({3}), have the same area {4} when they are at temperature {5}. Determine the temperature increase {6} needed for the difference between their final areas to be {7}.
+De acuerdo con el fenómeno del magnetismo, determine la verdad (V) o falsedad (F) de las siguientes proposiciones: ⇒ In relation to magnetism, determine whether each of the following propositions is true (V) or false (F):
+Una carga eléctrica en reposo produce un campo magnético a su alrededor. ⇒ An electric charge at rest produces a magnetic field around it.
+La magnitud del campo magnético en un punto debido a la corriente eléctrica que circula por un alambre conductor recto muy largo varía en razón inversa con la distancia desde el alambre a dicho punto. ⇒ The magnitude of the magnetic field at a point due to the electric current flowing through a very long straight conducting wire varies inversely with the distance from the wire to that point.
+La magnitud del campo magnético en un punto debido a la corriente eléctrica que circula por un alambre conductor recto muy largo varía en razón inversa con dicha corriente. ⇒ The magnitude of the magnetic field at a point due to the electric current flowing through a very long straight conducting wire varies inversely with that current.
+Indique la alternativa que contiene las proposiciones correctas. ⇒ Choose the option that contains the correct propositions.
+La gráfica adjunta muestra la posición {1} en función del tiempo {2} de dos móviles. Si el móvil 2 realiza un MRUV, determine la ecuación de la posición en función del tiempo para el móvil 1. {3} ⇒ The graph shows the position {1} as a function of time {2} for two moving objects. If object 2 moves with uniformly accelerated rectilinear motion, determine the equation of position as a function of time for object 1. {3}
+A un bloque de masa {1} en reposo sobre una superficie horizontal lisa y ubicado en el origen de coordenadas, se le aplica una fuerza de la forma {2} N que varía con la posición {3} expresada en metros. ¿Cuál es el trabajo (en J) realizado por la fuerza {4} desde {5} m hasta {6} m? ⇒ A block of mass {1}, at rest on a smooth horizontal surface and located at the origin of coordinates, is subjected to a force of the form {2} N, which varies with the position {3} expressed in meters. What is the work (in J) done by the force {4} from {5} m to {6} m?
+Un bloque oscila realizando un MAS con una energía mecánica de 160 J. Si {1} es la amplitud de las oscilaciones, determine los valores de la energía cinética y potencial (en J) respectivamente, cuando el bloque se encuentra a una distancia {2} de la posición de equilibrio. ⇒ A block oscillates in SHM with a mechanical energy of 160 J. If {1} is the amplitude of the oscillations, determine the kinetic and potential energies (in J), respectively, when the block is at a distance {2} from the equilibrium position.
+Un rayo de luz se transmite desde un medio de índice de refracción {1} hacia el aire. El ángulo de incidencia es de {2} y el seno del ángulo de refracción es 3/5. Calcule el coseno del ángulo de incidencia para que la reflexión sea total. ⇒ A ray of light passes from a medium of refractive index {1} into air. The angle of incidence is {2} and the sine of the angle of refraction is 3/5. Calculate the cosine of the angle of incidence for total reflection to occur.
+Un cilindro de madera, con una densidad de 900 kg/m³, se encuentra en equilibrio flotando en el agua. Su altura es {1} cm y el área de su base es {2} cm². Si el cilindro se sumerge lentamente en el agua por efecto de una fuerza variable {3}, de tal forma que en todo momento la fuerza neta sobre el cilindro es cero, determine aproximadamente el trabajo (en J) que realiza {4} para sumergirlo hasta que la tapa superior quede al nivel del agua. Considere que la magnitud de la aceleración de la gravedad es {5} m/s². {6} ⇒ A wooden cylinder with a density of 900 kg/m³ is floating in equilibrium in water. Its height is {1} cm and the area of its base is {2} cm². If the cylinder is slowly submerged in the water by a variable force {3}, such that the net force on the cylinder is zero at all times, determine, approximately, the work (in J) done by {4} to submerge it until its top face is level with the water. Take the magnitude of the acceleration due to gravity to be {5} m/s². {6}
+Si un móvil tiene rapidez constante, necesariamente sigue una trayectoria rectilínea. ⇒ If a moving object has constant speed, it necessarily follows a straight path.
+La velocidad media de un móvil se calcula como la razón entre la distancia recorrida y el tiempo transcurrido. ⇒ The average velocity of a moving object is calculated as the ratio of the distance traveled to the time elapsed.
+Un móvil que realiza una trayectoria curvilínea puede tener rapidez constante, pero su velocidad no es constante. ⇒ An object moving along a curved path can have constant speed, but its velocity is not constant.
+Calcule aproximadamente la intensidad promedio de una radiación electromagnética {1} si la amplitud de su componente eléctrica es 2 V/m y se está propagando en el vacío. Considere que la permitividad eléctrica del vacío es {2} y la rapidez de la luz en el vacío es {3} m/s. ⇒ Calculate, approximately, the average intensity of electromagnetic radiation {1} if the amplitude of its electric component is 2 V/m and it is propagating in vacuum. Take the electric permittivity of vacuum to be {2} and the speed of light in vacuum to be {3} m/s.
+La masa de un planeta desconocido es igual a la masa de la Tierra, mientras que su radio es la tercera parte del radio terrestre. Calcule (en m/s²) la aceleración de la gravedad en la superficie de dicho planeta. Considere la magnitud de la aceleración de la gravedad en la superficie de la Tierra igual a 9,81 m/s². ⇒ The mass of an unknown planet is equal to the mass of the Earth, while its radius is one third of the Earth’s radius. Calculate (in m/s²) the acceleration due to gravity on the surface of that planet. Take the magnitude of the acceleration due to gravity on the Earth’s surface to be 9,81 m/s².
+En el sistema de condensadores mostrado en la figura, calcule la capacitancia equivalente (en μF) entre los puntos A y B. Considere que el valor de la capacitancia {1} es 2 μF. {2} ⇒ In the capacitor system shown in the figure, calculate the equivalent capacitance (in μF) between points A and B. Take the capacitance {1} to be 2 μF. {2}
+Determine el costo en soles por mantener encendido un foco de 100 W durante un mes, sabiendo que un kilowatt hora cuesta S/&nbsp;1,20. Considere un mes de 30 días. ⇒ Determine the cost in soles of keeping a 100 W light bulb on for one month, given that one kilowatt-hour costs S/&nbsp;1,20. Assume a 30-day month.
+Un bloque de masa {1} kg se encuentra sobre un plano inclinado cuyo ángulo de inclinación es {2}. Los coeficientes de rozamiento estático y cinético entre las superficies del bloque y del plano son 0,80 y 0,50 respectivamente. Si sobre el bloque se aplica una fuerza {3} paralela al plano, como indica la figura, y el módulo de dicha fuerza es 49,05 N, determine la magnitud de la aceleración (en m/s²) con la cual sube el bloque por el plano inclinado. Considere que la magnitud de la aceleración debido a la gravedad es {4} m/s². {5} ⇒ A block of mass {1} kg is on an inclined plane whose angle of inclination is {2}. The coefficients of static and kinetic friction between the surfaces of the block and the plane are 0,80 and 0,50, respectively. If a force {3} parallel to the plane is applied to the block, as shown in the figure, and the magnitude of that force is 49,05 N, determine the magnitude of the acceleration (in m/s²) with which the block moves up the inclined plane. Take the magnitude of the acceleration due to gravity to be {4} m/s². {5}
+En la figura se muestra un bloque de 10 kg de masa sometido a una fuerza constante {1} que actúa durante 5 s proporcionándole un impulso de {2} N·s. Calcule el módulo de la fuerza {3} (en N). {4} ⇒ The figure shows a block of mass 10 kg subjected to a constant force {1} that acts for 5 s, giving it an impulse of {2} N·s. Calculate the magnitude of the force {3} (in N). {4}
+En la figura se muestra el movimiento de dos proyectiles, uno con velocidad inicial horizontal y otro con velocidad inicial con ángulo {1} respecto a la horizontal. Si la rapidez inicial de los proyectiles es la misma y llegan al suelo en el mismo punto {2}, halle aproximadamente el cociente {3} de los tiempos de vuelo de los proyectiles 1 y 2 respectivamente. {4} ⇒ The figure shows the motion of two projectiles, one with a horizontal initial velocity and the other with an initial velocity at an angle {1} to the horizontal. If the initial speed of the projectiles is the same and they reach the ground at the same point {2}, find, approximately, the ratio {3} of the flight times of projectiles 1 and 2, respectively. {4}
+Los recubrimientos tienen diferentes funciones: decorativos, anticorrosivos, antifricción y protectores de soldadura. Un recubrimiento de plomo se obtiene al sumergir una pieza soldada en una solución acuosa de iones {1} por un tiempo de 2&nbsp;000 s y con una intensidad de corriente de 4,825 A. Calcule la masa (en g) de plomo depositado sobre la pieza metálica.{2}Masa atómica: Pb = 208; F = 96&nbsp;500 C/mol ⇒ Coatings have different functions: decorative, anticorrosive, antifriction and solder protection. A lead coating is obtained by immersing a soldered part in an aqueous solution of {1} ions for 2&nbsp;000 s with a current of 4,825 A. Calculate the mass (in g) of lead deposited on the metal part.{2}Atomic mass: Pb = 208; F = 96&nbsp;500 C/mol
+Respecto a una solución acuosa de HCN 0,25 M ({1} a 25&nbsp;°C): {2} Se tienen las siguientes proposiciones: ⇒ Regarding a 0,25 M aqueous solution of HCN ({1} at 25&nbsp;°C): {2} Consider the following propositions:
+La concentración de iones {1} en el equilibrio es 0,98 M. ⇒ The equilibrium concentration of {1} ions is 0,98 M.
+El grado de ionización ({1}) es mayor a {2}. ⇒ The degree of ionization ({1}) is greater than {2}.
+La solución acuosa tiene carácter ácido. ⇒ The aqueous solution is acidic.
+Marque la alternativa que contenga las proposiciones correctas. ⇒ Choose the option that contains the correct propositions.
+¿Cuál es la característica de los sólidos cristalinos cuyos valores de sus propiedades (conductividad eléctrica, índice de refracción) varían según la dirección en la que son medidos? ⇒ What characteristic do crystalline solids have when the values of their properties (electrical conductivity, refractive index) vary according to the direction in which they are measured?
+Alotropía ⇒ Allotropy
+Anisotropía ⇒ Anisotropy
+Polimorfismo ⇒ Polymorphism
+Isotropía ⇒ Isotropy
+Isomorfismo ⇒ Isomorphism
+La celda de óxido de plata-zinc que se emplea en los aparatos auditivos y en los relojes eléctricos se basa en las siguientes semirreacciones: {1} Indique la especie química que se oxida y la especie química que se reduce, respectivamente, en la celda durante la descarga. ⇒ The silver oxide–zinc cell used in hearing aids and electric watches is based on the following half-reactions: {1} Indicate the chemical species that is oxidized and the chemical species that is reduced, respectively, in the cell during discharge.
+Realizando una comparación genérica entre los compuestos orgánicos e inorgánicos de masa molar comparable, se tienen las siguientes proposiciones: ⇒ In a general comparison between organic and inorganic compounds of comparable molar mass, consider the following propositions:
+Los puntos de fusión y ebullición de los compuestos orgánicos son bajos y de los inorgánicos, elevados. ⇒ The melting and boiling points of organic compounds are low, and those of inorganic compounds are high.
+Los compuestos orgánicos son covalentes, mientras que los inorgánicos tienen acentuada su característica iónica. ⇒ Organic compounds are covalent, while inorganic compounds have a marked ionic character.
+Los compuestos orgánicos son solubles en el agua y los inorgánicos no lo son. ⇒ Organic compounds are soluble in water and inorganic compounds are not.
+El yoduro de potasio es un compuesto iónico. Indique una propiedad general de este compuesto. ⇒ Potassium iodide is an ionic compound. Choose a general property of this compound.
+Es líquido a 25&nbsp;°C de temperatura. ⇒ It is liquid at a temperature of 25&nbsp;°C.
+Es buen conductor eléctrico en estado sólido. ⇒ It is a good electrical conductor in the solid state.
+Está formado por unidades discretas llamadas moléculas. ⇒ It is made up of discrete units called molecules.
+Es soluble en el solvente polar agua. ⇒ It is soluble in the polar solvent water.
+Presenta ductilidad y maleabilidad. ⇒ It is ductile and malleable.
+Respecto a los radios de los iones {1}, {2}, {3}, {4}, con número atómico 11, 9, 12 y 8, respectivamente, se tienen las siguientes proposiciones: ⇒ Regarding the radii of the ions {1}, {2}, {3}, {4}, with atomic numbers 11, 9, 12 and 8, respectively, consider the following propositions:
+El radio de {1} es más pequeño que el de {2}. ⇒ The radius of {1} is smaller than that of {2}.
+El radio de {1} es el más pequeño de todos. ⇒ The radius of {1} is the smallest of all.
+Un estudiante de química está repasando los conceptos fundamentales sobre la composición de la materia. Para verificar su comprensión, se le presentan las siguientes afirmaciones. Determine el valor de verdad (V) o falsedad (F) de cada una de ellas. ⇒ A chemistry student is reviewing the fundamental concepts of the composition of matter. To check the student’s understanding, the following statements are presented. Determine whether each of them is true (V) or false (F).
+Los elementos están formados por un solo tipo de átomo. ⇒ Elements are made up of a single type of atom.
+Las mezclas tienen composición fija. ⇒ Mixtures have a fixed composition.
+Los compuestos pueden separarse por métodos químicos. ⇒ Compounds can be separated by chemical methods.
+Para el equilibrio {1} Determine el valor de verdad (V) o falsedad (F) de las siguientes proposiciones: ⇒ For the equilibrium {1} Determine whether each of the following propositions is true (V) or false (F):
+Cuando se incrementa la presión disminuyendo el volumen a temperatura constante, el equilibrio se desplaza hacia la izquierda. ⇒ When the pressure is increased by reducing the volume at constant temperature, the equilibrium shifts to the left.
+Al incrementar la temperatura, el equilibrio se desplaza hacia la derecha. ⇒ When the temperature is increased, the equilibrium shifts to the right.
+Cuando se adiciona un catalizador, no afecta el estado de equilibrio. ⇒ When a catalyst is added, it does not affect the state of equilibrium.
+Un elemento X, al oxidarse en el aire, genera un compuesto de fórmula {1}. Si 1,00 g de este elemento reacciona con 0,89 g de oxígeno, calcule la masa molar (en g/mol) del elemento X.{2}Masa atómica: O = 16 ⇒ An element X, when oxidized in air, produces a compound with formula {1}. If 1,00 g of this element reacts with 0,89 g of oxygen, calculate the molar mass (in g/mol) of element X.{2}Atomic mass: O = 16
+Calcule la concentración molar (en mol/L) de iones {1} en el equilibrio de una solución acuosa de ácido hipocloroso (HClO) 0,1 M, si {2}. ⇒ Calculate the molar concentration (in mol/L) of {1} ions at equilibrium in a 0,1 M aqueous solution of hypochlorous acid (HClO), if {2}.
+En un recipiente de reacción a 450&nbsp;°C, al colocar 0,60 mol de nitrógeno ({1}) y 1,80 mol de hidrógeno ({2}), se produce la reacción: {3} Calcule el número de moles de nitrógeno presentes en el equilibrio si existen 0,048 mol de amoniaco. ⇒ In a reaction vessel at 450&nbsp;°C, when 0,60 mol of nitrogen ({1}) and 1,80 mol of hydrogen ({2}) are placed together, the following reaction occurs: {3} Calculate the number of moles of nitrogen present at equilibrium if there are 0,048 mol of ammonia.
+El átomo de un elemento encontrado en el ADN posee 6 orbitales llenos y 3 orbitales semillenos en su estado basal. Determine el valor del número atómico del elemento. ⇒ The atom of an element found in DNA has 6 filled orbitals and 3 half-filled orbitals in its ground state. Determine the atomic number of the element.
+¿Cuáles de los siguientes compuestos orgánicos presentan isomería cis-trans? ⇒ Which of the following organic compounds show cis-trans isomerism?
+1-buteno ⇒ 1-butene
+2-buteno ⇒ 2-butene
+2-metil-2-buteno ⇒ 2-methyl-2-butene
+El perclorato de bario es un fuerte agente oxidante. Indique la fórmula química de este compuesto.{1}Considere que el bario es un alcalino-térreo y el cloro es un halógeno. ⇒ Barium perchlorate is a strong oxidizing agent. Give the chemical formula of this compound.{1}Note that barium is an alkaline earth metal and chlorine is a halogen.
+La ecología es la ciencia que estudia la interrelación entre los seres bióticos y abióticos, además de los factores que influyen en ellos. Indique un ejemplo de un ser abiótico. ⇒ Ecology is the science that studies the interrelationship between biotic and abiotic components, as well as the factors that influence them. Choose an example of an abiotic component.
+Los pastizales ⇒ Grasslands
+Las algas ⇒ Algae
+Las piedras ⇒ Stones
+Los cactus ⇒ Cacti
+Los totorales ⇒ Totora reed beds
+Respecto a la corrosión, determine el valor de verdad (V) o falsedad (F) de las siguientes proposiciones: ⇒ Regarding corrosion, determine whether each of the following propositions is true (V) or false (F):
+Para que se produzca corrosión, es indispensable la presencia de oxígeno. ⇒ For corrosion to occur, the presence of oxygen is indispensable.
+La protección catódica es un método de protección muy empleado; utiliza un metal de alto potencial de oxidación llamado cátodo de sacrificio. ⇒ Cathodic protection is a widely used protection method; it uses a metal with a high oxidation potential called a sacrificial cathode.
+La corrosión puede disminuir al sumergir la pieza a proteger en una solución reductora de baja concentración. ⇒ Corrosion can be reduced by immersing the part to be protected in a reducing solution of low concentration.
+Cuando un ácido poliprótico, como el ácido fosfórico ({1}), reacciona con una base, como el hidróxido de sodio (NaOH), se forman diferentes tipos de compuestos dependiendo de la cantidad de iones {2} que reaccionen. Indique el nombre del producto principal que se forma en la siguiente reacción química balanceada: {3} ⇒ When a polyprotic acid, such as phosphoric acid ({1}), reacts with a base, such as sodium hydroxide (NaOH), different types of compounds are formed depending on the number of {2} ions that react. Give the name of the main product formed in the following balanced chemical reaction: {3}
+Fosfato de sodio ⇒ Sodium phosphate
+Fosfato ácido de sodio ⇒ Sodium hydrogen phosphate
+Fosfato diácido de sodio ⇒ Sodium dihydrogen phosphate
+Monofosfato de sodio ⇒ Sodium monophosphate
+Difosfato de sodio ⇒ Sodium diphosphate
+Con relación a las soluciones acuosas, determine el valor de verdad (V) o falsedad (F) de las siguientes proposiciones: ⇒ Regarding aqueous solutions, determine whether each of the following propositions is true (V) or false (F):
+Si una solución está al 2&nbsp;% m/v, esto significa que hay 2 g de soluto en 98 mL de solución. ⇒ If a solution is 2&nbsp;% m/v, this means that there are 2 g of solute in 98 mL of solution.
+Si una solución es 2 M, esto significa que hay 2 moles de soluto por cada 1&nbsp;000 mL de solución. ⇒ If a solution is 2 M, this means that there are 2 moles of solute per 1&nbsp;000 mL of solution.
+Si una solución es 5 m, esto quiere decir que hay 5 moles de soluto por cada kg de solución. ⇒ If a solution is 5 m, this means that there are 5 moles of solute per kg of solution.
+En una práctica de laboratorio, un estudiante agrega en un vaso 70 g de glicerina ({1}), 20 g de metanol ({2}) y 250 g de agua ({3}). Calcule la fracción molar de la glicerina y del metanol, respectivamente, en la mezcla resultante.{4}Masas atómicas: H = 1; C = 12; O = 16 ⇒ In a laboratory session, a student adds 70 g of glycerin ({1}), 20 g of methanol ({2}) and 250 g of water ({3}) to a beaker. Calculate the mole fractions of glycerin and methanol, respectively, in the resulting mixture.{4}Atomic masses: H = 1; C = 12; O = 16
+¿Cuántos números primos existen entre 80 y 120? ⇒ How many prime numbers are there between 80 and 120?
+Determine la suma de las cifras del mayor número de cinco cifras en base 10, de modo que al calcular su raíz cuadrada entera, el residuo por defecto es igual al menor número de cinco cifras en el sistema de numeración en base 4. ⇒ Determine the sum of the digits of the largest five-digit number in base 10 such that, when its integer square root is calculated, the remainder by defect is equal to the smallest five-digit number in base 4.
+Determine el menor valor de {1} que satisface {2} donde {3}. ⇒ Determine the smallest value of {1} that satisfies {2} where {3}.
+Se seleccionó una muestra representativa de las generaciones Baby Boomers, Generación X, Millennials y Generación Z. Se encontró que los promedios de las horas semanales de conexión a redes sociales fueron, respectivamente, {1} y {2}. La distribución poblacional de estos grupos es la siguiente: {3} Como dato adicional se sabe que {4} donde {5} es igual a 8. Determine la media ponderada de las horas semanales de conexión a redes sociales del total de los grupos en estudio. ⇒ A representative sample was selected from the Baby Boomers, Generation X, Millennials and Generation Z. The average weekly hours connected to social media were found to be, respectively, {1} and {2}. The population distribution of these groups is as follows: {3} It is also known that {4} where {5} is equal to 8. Determine the weighted mean of the weekly hours connected to social media for all the groups studied.
+Si {1} y {2} son números naturales de modo que el complemento aritmético del número {3} es igual a {4}, determine el valor de {5}. ⇒ If {1} and {2} are natural numbers such that the arithmetic complement of the number {3} is equal to {4}, determine the value of {5}.
+Determine la cantidad de fracciones {1}, de términos naturales, con numerador de dos cifras, cuyos términos satisfacen {2} ⇒ Determine the number of fractions {1}, with natural terms and a two-digit numerator, whose terms satisfy {2}
+En una fábrica se producen clavos, pernos y tornillos. Se sabe que por cada 6 kg de clavos se producen 4 kg de tornillos y por cada 3 kg de tornillos se producen 2 kg de pernos. Cierto día, la diferencia entre la producción de clavos y pernos fue 130 kg, ¿cuántos kilogramos de tornillos se produjeron ese día? ⇒ A factory produces nails, bolts and screws. It is known that for every 6 kg of nails, 4 kg of screws are produced, and for every 3 kg of screws, 2 kg of bolts are produced. On a certain day, the difference between the production of nails and bolts was 130 kg. How many kilograms of screws were produced that day?
+Misha recibió una bonificación de S/&nbsp;4&nbsp;000 y decidió gastar parte de este dinero en ropa y zapatillas. Destinó {1}&nbsp;‰ (tanto por mil) del total en ropa y {2}&nbsp;‰ (tanto por mil) en zapatillas. Si se sabe que {3} y {4} son números de dos cifras, y que además {5} es el complemento aritmético de {6}, calcule la suma de las cifras de la cantidad de dinero que le queda disponible después de realizar estas compras. ⇒ Misha received a bonus of S/&nbsp;4&nbsp;000 and decided to spend part of this money on clothes and sneakers: {1}&nbsp;‰ (per thousand) of the total on clothes and {2}&nbsp;‰ (per thousand) on sneakers. If {3} and {4} are two-digit numbers, and {5} is the arithmetic complement of {6}, calculate the sum of the digits of the amount of money left after these purchases.
+Luana ha ganado 6 entradas para el cine y desea invitar a 5 de sus 8 mejores amigas para que la acompañen. Sin embargo, dos de ellas no pueden asistir juntas bajo ninguna circunstancia. ¿De cuántas maneras diferentes puede Luana hacer la invitación considerando que estas dos amigas no asistan juntas? ⇒ Luana has won 6 movie tickets and wants to invite 5 of her 8 best friends to go with her. However, two of them cannot attend together under any circumstances. In how many different ways can Luana make the invitation so that these two friends do not attend together?
+Un examen consta de 100 preguntas y no se admiten respuestas en blanco. Cada respuesta correcta suma 1 punto, mientras que cada respuesta incorrecta resta 0,5 puntos. Al finalizar, la nota alcanzada por un alumno es 80,5 puntos sobre 100. Calcule la diferencia entre el número de preguntas correctas e incorrectas. ⇒ An exam has 100 questions and no blank answers are allowed. Each correct answer adds 1 point, while each incorrect answer subtracts 0,5 points. At the end, a student’s grade is 80,5 points out of 100. Calculate the difference between the number of correct and incorrect answers.
+Sean {1} y {2} dos polinomios tal que la suma de los mismos es {3} y la diferencia es {4}. Determine el coeficiente principal de {5}. ⇒ Let {1} and {2} be two polynomials whose sum is {3} and whose difference is {4}. Determine the leading coefficient of {5}.
+Sea {1} una función definida por {2} donde {3}. ¿Cuál es la cantidad de números enteros que posee el conjunto {4}? ⇒ Let {1} be a function defined by {2} where {3}. How many integers are there in the set {4}?
+Sea la matriz {1}, donde {2} Determine {3}. ⇒ Consider the matrix {1}, where {2} Determine {3}.
+{1} (matriz nula de orden {2}). ⇒ {1} (zero matrix of order {2}).
+{1} (matriz identidad de orden {2}). ⇒ {1} (identity matrix of order {2}).
+Obtenga el punto {1} donde la función objetivo {2} alcanza su máximo valor, sujeto a las siguientes restricciones: {3} Dé como respuesta {4}. ⇒ Find the point {1} where the objective function {2} reaches its maximum value, subject to the following constraints: {3} Give {4} as your answer.
+Sean {1} y {2} los conjuntos de los números enteros negativos y positivos, respectivamente. Indique el valor de verdad de las siguientes proposiciones: ⇒ Let {1} and {2} be the sets of negative and positive integers, respectively. State the truth value of the following propositions:
+Señale la alternativa que contiene la secuencia correcta. ⇒ Choose the option that contains the correct sequence.
+Sea {1} una sucesión que converge a un número real {2} y {3} una serie que converge a 1. Calcule {4} ⇒ Let {1} be a sequence that converges to a real number {2} and {3} a series that converges to 1. Calculate {4}
+La función {1}, definida por {2}, es tal que {3} Determine {4}. ⇒ The function {1}, defined by {2}, is such that {3} Determine {4}.
+Indique el valor de verdad (V) o falsedad (F) de las siguientes proposiciones: ⇒ State whether each of the following propositions is true (V) or false (F):
+Si {1} es una ecuación recíproca, entonces {2} es una ecuación recíproca. ⇒ If {1} is a reciprocal equation, then {2} is a reciprocal equation.
+Marque la alternativa que contiene la secuencia correcta. ⇒ Choose the option that contains the correct sequence.
+Halle el dominio de la función {1} definida por {2} ⇒ Find the domain of the function {1} defined by {2}
+En un triángulo {1}, se traza la bisectriz interior {2}. Si {3}, {4} y {5}, entonces calcule {6}. ⇒ In a triangle {1}, the interior bisector {2} is drawn. If {3}, {4} and {5}, calculate {6}.
+Las aristas de un ángulo triedro de vértice {1} son intersecadas por un plano en los puntos {2} y {3} de modo que {4} es perpendicular al plano. El área de la región triangular {5} es {6} veces el área de la región triangular {7}. ¿Cuál es la medida en grados sexagesimales del ángulo diedro {8}? ⇒ The edges of a trihedral angle with vertex {1} are intersected by a plane at the points {2} and {3} such that {4} is perpendicular to the plane. The area of the triangular region {5} is {6} times the area of the triangular region {7}. What is the measure, in sexagesimal degrees, of the dihedral angle {8}?
+En una esfera de radio {1}, calcule el área de un huso esférico determinado por dos meridianos que forman un ángulo de {2} radianes. ⇒ In a sphere of radius {1}, calculate the area of a spherical lune determined by two meridians that form an angle of {2} radians.
+Un pentágono regular {1} está inscrito en una circunferencia de centro {2}. Con centro en el vértice {3} y radio {4} se traza la circunferencia {5} que interseca el arco {6} en el punto {7}. Del vértice {8} se traza el segmento tangente {9} a la circunferencia {10} ({11} punto de tangencia). Y con centro en {12} y radio {13}, se traza la circunferencia {14} que interseca el arco {15} en el punto {16}. Calcule en grados sexagesimales la medida del arco {17}. ⇒ A regular pentagon {1} is inscribed in a circle with center {2}. With center at the vertex {3} and radius {4}, the circle {5} is drawn, which intersects the arc {6} at the point {7}. From the vertex {8}, the tangent segment {9} is drawn to the circle {10} ({11} is the point of tangency). With center at {12} and radius {13}, the circle {14} is drawn, which intersects the arc {15} at the point {16}. Calculate, in sexagesimal degrees, the measure of the arc {17}.
+Calcule (en {1}) el volumen del sólido determinado por un cilindro circular recto, si la media aritmética entre las longitudes del radio y la altura es {2} y su área total es {3}. ⇒ Calculate (in {1}) the volume of the solid bounded by a right circular cylinder, if the arithmetic mean of the lengths of its radius and height is {2} and its total surface area is {3}.
+En la figura mostrada, {1} es un cuadrado. Si {2}, {3} y {4}, entonces calcule el área (en {5}) de la región limitada por el trapecio {6}. {7} ⇒ In the figure shown, {1} is a square. If {2}, {3} and {4}, calculate the area (in {5}) of the region bounded by the trapezoid {6}. {7}
+En una pirámide regular {1}, todas las aristas son congruentes. En {2} y {3} se ubican los puntos {4} y {5} respectivamente, tal que {6} interseca a {7} en el punto {8}. Si {9} y las áreas de las regiones triangulares {10} y {11} son {12} y {13}, respectivamente, entonces calcule el volumen (en {14}) del sólido limitado por la pirámide. ⇒ In a regular pyramid {1}, all the edges are congruent. On {2} and {3} lie the points {4} and {5} respectively, such that {6} intersects {7} at the point {8}. If {9} and the areas of the triangular regions {10} and {11} are {12} and {13}, respectively, calculate the volume (in {14}) of the solid bounded by the pyramid.
+Sean los planos {1} y {2} paralelos, cuya distancia entre ellos es de {3}. Se ubica el punto {4} en el plano {5} y el punto {6} en el plano {7}. Si {8}, determine aproximadamente la medida en grados sexagesimales del ángulo entre la recta {9} y el plano {10}. ¿Cuál es la suma de las cifras del complemento de dicho ángulo? ⇒ Let {1} and {2} be parallel planes, with a distance of {3} between them. Point {4} lies in plane {5} and point {6} lies in plane {7}. If {8}, determine, approximately, the measure in sexagesimal degrees of the angle between the line {9} and the plane {10}. What is the sum of the digits of the complement of that angle?
+Determine el valor de verdad (V) o falsedad (F) de cada una de las siguientes proposiciones: ⇒ Determine whether each of the following propositions is true (V) or false (F):
+Si dos circunferencias no congruentes son tangentes exteriores, entonces los segmentos tangentes no comunes trazados desde un punto exterior a ambas son congruentes. ⇒ If two non-congruent circles are externally tangent, then the non-common tangent segments drawn to both from an exterior point are congruent.
+Si dos circunferencias no congruentes son tangentes, entonces toda recta que contiene al punto de tangencia, secante a ambas circunferencias, determina sobre cada una de ellas arcos que tomados dos a dos son de igual medida en grados sexagesimales. ⇒ If two non-congruent circles are tangent, then every line that contains the point of tangency and is secant to both circles determines arcs on each of them that, taken two by two, have equal measures in sexagesimal degrees.
+Desde un punto exterior a una circunferencia, se trazan las rectas tangentes. Si se traza la recta bisectriz del ángulo determinado por dichas rectas, entonces el cuadrilátero determinado por los puntos de tangencia y los puntos de intersección de la bisectriz con la circunferencia es un trapezoide simétrico. ⇒ The tangent lines are drawn to a circle from an exterior point. If the bisector of the angle determined by these lines is drawn, then the quadrilateral determined by the points of tangency and the points where the bisector intersects the circle is a symmetric trapezium (kite).
+Indique la secuencia correcta. ⇒ Choose the correct sequence.
+En un triángulo {1}, exterior y relativo al lado {2}, se ubica el punto {3}, tal que {4}, {5} y {6}. Si {7}, calcule la longitud (en {8}) del lado {9}. ⇒ In a triangle {1}, the point {3} lies outside the triangle, relative to side {2}, such that {4}, {5} and {6}. If {7}, calculate the length (in {8}) of side {9}.
+Determine la variación de la expresión {1} sabiendo que {2}. ⇒ Determine the range of variation of the expression {1} given that {2}.
+En la figura adjunta {1} son sectores circulares cuyos radios miden {2} y sus ángulos centrales miden {3}, respectivamente. Si {4} y {5}; además {6} {7} {8} Calcule: {9} ⇒ In the figure, {1} are circular sectors whose radii measure {2} and whose central angles measure {3}, respectively. If {4} and {5}; and also {6} {7} {8} Calculate: {9}
+De la figura adjunta {1} calcule {2}. ⇒ From the figure {1} calculate {2}.
+Dada la hipérbola de ecuación {1} Determine la ecuación de la circunferencia que pasa por los focos de la hipérbola y por un extremo de su eje conjugado. ⇒ Given the hyperbola with equation {1} Determine the equation of the circle that passes through the foci of the hyperbola and through one endpoint of its conjugate axis.
+Sean los ángulos {1} y {2} positivos y menores que una vuelta, si sus lados finales se ubican respectivamente en el IIC y IVC. Indique el cuadrante en el que se ubica el lado final del ángulo {3}. ⇒ Let the angles {1} and {2} be positive and less than one full turn. If their terminal sides lie in the second and fourth quadrants respectively, state the quadrant in which the terminal side of the angle {3} lies.
+el ángulo es cuadrantal ⇒ the angle is quadrantal
+Determine el conjunto solución {1}, con {2}, tal que verifiquen el siguiente sistema de ecuaciones {3} ⇒ Determine the solution set {1}, with {2}, that satisfies the following system of equations {3}
+Dada la función {1} definida por {2} calcule el mínimo valor de {3}. ⇒ Given the function {1} defined by {2} calculate the minimum value of {3}.
+Calcule el valor de {1} para que se cumpla la siguiente igualdad: {2} ⇒ Calculate the value of {1} for which the following equality holds: {2}
+En un triángulo {1}, las longitudes de la bisectriz interior y bisectriz exterior del ángulo {2} son {3} y {4} respectivamente. Sabiendo que {5}, indique el equivalente de {6} ⇒ In a triangle {1}, the lengths of the interior bisector and the exterior bisector of angle {2} are {3} and {4} respectively. Given that {5}, find the equivalent of {6}
+Un ingeniero civil se encuentra diseñando una placa cuadrangular de acero de lado 8 unidades ({1}), que será utilizada como parte de una estructura metálica para un puente. Los vértices de la placa están identificados como {2} y {3} formando un cuadrado.{4}Para reforzar la placa, se ha colocado un tensor metálico que une el punto {5} con el vértice {6}; así mismo, desde el vértice {7} se ha colocado otro cable que se une con el punto {8}, que es el punto medio del lado {9}.{10}El ingeniero necesita calcular la medida del ángulo {11} (ver figura) para evaluar la tensión angular entre los elementos. Si {12}, calcule el valor de {13}. {14} ⇒ A civil engineer is designing a square steel plate with sides of 8 units ({1}), which will be used as part of a metal structure for a bridge. The vertices of the plate are labeled {2} and {3}, forming a square.{4}To reinforce the plate, a metal tensioner has been placed joining point {5} to vertex {6}; likewise, another cable has been placed from vertex {7} to point {8}, which is the midpoint of side {9}.{10}The engineer needs to calculate the measure of angle {11} (see figure) to evaluate the angular tension between the elements. If {12}, calculate the value of {13}. {14}
