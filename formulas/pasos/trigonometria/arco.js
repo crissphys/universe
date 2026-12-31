@@ -13,7 +13,6 @@ d: 0 :: Un ángulo central de $\theta$ radianes, en una circunferencia de radio 
 1: A la derecha, todo el $2\pi R$ [se cancela](cancela) y queda $L$. :: 2\pi\,\cb R\cdot\frac{\ct\theta}{2\pi}=\cancel{2\pi\,\cb R}\cdot\frac{\ca L}{\cancel{2\pi\,\cb R}}=\ca L
 1: A la izquierda solo se cancela $2\pi$. Quedan $R$ y $\theta$. :: \cancel{2\pi}\,\cb R\cdot\frac{\ct\theta}{\cancel{2\pi}}=\ct\theta\,\cb R
 1: Los dos lados siguen siendo iguales. :: \ca L=\ct\theta\,\cb R
-1: Comprobamos con un ángulo de $1$ radián: el arco mide lo mismo que el radio. Así se define el radián. :: \ct1\cdot\cb R=\cb R
 
 d: 1 :: El área de un sector de ángulo $\theta$ radianes, radio $R$ y arco $L$ es:
 =: \theta=1.2; R=3; L=3.6; A=5.4; base=3.6; altura=3; área del círculo=9*pi
@@ -29,7 +28,6 @@ d: 1 :: El área de un sector de ángulo $\theta$ radianes, radio $R$ y arco $L$
 1: Buscamos la tercera forma, sin $R$. De $L=\theta R$, dividimos entre $\theta$ en cada lado. :: \frac{\ca L}{\ct\theta}=\frac{\cancel{\ct\theta}\,\cb R}{\cancel{\ct\theta}}=\cb R
 1: [Reemplazamos](reemplaza) ese $R$ en la segunda forma. :: \cc A=\frac{\ca L\cdot\frac{\ca L}{\ct\theta}}2
 1: Arriba, $L$ por $L$ es $L^2$. Y como es [una fracción dividida entre un número](divfrac), el $2$ pasa a multiplicar a $\theta$. :: \cc A=\frac{\ca L^2}{2\,\ct\theta}
-1: Comprobamos con $\theta=2$ y $R=3$. El arco mide $2\cdot3=6$. Las tres formas dan lo mismo. :: \frac{\ct2\cdot\cb3^2}2=\frac{\ca6\cdot\cb3}2=\frac{\ca6^2}{2\cdot\ct2}=9
 
 d: 2 :: Un trapecio circular es la región entre dos arcos del mismo ángulo. Si los arcos miden $B$ y $b$ y el ancho es $h$, su área es:
 =: \theta=1.2; R=5; r=3; h=2; B=6; b=3.6; A=9.6; sector grande=15; sector pequeño=5.4
@@ -49,7 +47,6 @@ v: \theta :: ángulo en radianes
 1: Ángulo por radio es [longitud de arco](larco). El primero es el arco grande y el segundo, el pequeño. :: \ct\theta\,R=\ca B\qquad\ct\theta\,r=\cb b
 1: Reemplazamos los dos. Queda la fórmula. :: \cc A=\frac{\ca B+\cb b}2\,h
 1: Si estiramos los arcos hasta que queden rectos, sale un trapecio común de bases $B$ y $b$ y altura $h$. Por eso la fórmula es la misma.
-1: Comprobamos con $\theta=2$, $R=5$ y $r=3$. Los arcos miden $10$ y $6$, y el ancho es $2$. Con la fórmula y con la resta de sectores sale igual. :: \frac{\ca{10}+\cb6}2\cdot2=16\qquad\frac{\ct2\cdot5^2}2-\frac{\ct2\cdot3^2}2=25-9=16
 
 d: 3 :: El ángulo de un trapecio circular, en radianes, se halla con sus arcos y su ancho:
 =: \theta=1.2; R=5; r=3; h=2; B=6; b=3.6
@@ -62,7 +59,6 @@ v: r :: radio del arco pequeño
 1: La [reemplazamos](reemplaza) por $h$. :: \ca B-\cb b=\ct\theta\,h
 1: Queremos $\theta$ solo. Dividimos entre $h$ [en cada lado](lados) y a la derecha $h$ [se cancela](cancela). :: \frac{\ca B-\cb b}h=\frac{\ct\theta\,\cancel h}{\cancel h}=\ct\theta
 1: Queda la fórmula. No hace falta conocer los radios, solo cuánto crece el arco al avanzar $h$. :: \ct\theta=\frac{\ca B-\cb b}h
-1: Comprobamos con $R=5$, $r=3$ y $\theta=2$. Los arcos miden $10$ y $6$ y el ancho es $2$. :: \frac{\ca{10}-\cb6}2=\frac42=\ct2
 
 d: 4 :: Una rueda de radio $r$ avanza sin resbalar. Si su centro avanza una distancia $d$, el número de vueltas es:
 =: r=1; n=1.5; d=3*pi; avance en una vuelta=2*pi
@@ -74,7 +70,6 @@ v: n :: número de vueltas
 1: En $2$ vueltas avanza el doble, en $3$ vueltas el triple, y en $n$ vueltas avanza $n$ veces. :: \ca d=\ct n\cdot2\pi\,\cb r
 1: Queremos $n$ solo. Dividimos entre $2\pi r$ [en cada lado](lados) y a la derecha [se cancela](cancela). :: \frac{\ca d}{2\pi\,\cb r}=\frac{\ct n\cdot\cancel{2\pi\,\cb r}}{\cancel{2\pi\,\cb r}}=\ct n
 1: Queda la fórmula. :: \ct n=\frac{\ca d}{2\pi\,\cb r}
-1: Comprobamos con una rueda de radio $\frac12$ m que avanza $10\pi$ m. Cada vuelta avanza $\pi$ m, así que deben ser $10$. :: \frac{\ca{10\pi}}{2\pi\cdot\cb{\frac12}}=\frac{10\pi}\pi=10
 
 d: 5 :: Una rueda de radio $r$ da una vuelta completa a una pista circular de radio $R$. Las vueltas que gira la rueda son:
 =: R=4; r=1; n=5; d=10*pi; radio del centro=5
@@ -87,8 +82,7 @@ v: d :: lo que recorre el centro de la rueda
 1: La rueda no resbala. Usamos la fórmula de [las vueltas de una rueda](ruedas). :: \ct n=\frac d{2\pi\,\ca r}
 1: [Reemplazamos](reemplaza) $d$. :: \ct n=\frac{2\pi\,(\cb R\pm\ca r)}{2\pi\,\ca r}
 1: El $2\pi$ está arriba y abajo: [se cancela](cancela). :: \ct n=\frac{\cancel{2\pi}\,(\cb R\pm\ca r)}{\cancel{2\pi}\,\ca r}=\frac{\cb R\pm\ca r}{\ca r}
-1: Comprobamos con $R=4$ y $r=1$. Por fuera da $5$ vueltas y por dentro da $3$. :: \frac{\cb4+\ca1}{\ca1}=5\qquad\frac{\cb4-\ca1}{\ca1}=3
-1: En un piso recto del mismo largo que la pista daría $\frac Rr=4$ vueltas. Por fuera da una más, porque además de rodar gira alrededor de la pista. Por dentro da una menos.
+1: En un piso recto del mismo largo que la pista daría $\frac Rr$ vueltas. Por fuera da una más, porque además de rodar gira alrededor de la pista. Por dentro da una menos.
 
 d: 6 :: Dos ruedas unidas por una faja, o en contacto, giran sin resbalar. Entonces:
 =: \theta_1=3; r_1=1; \theta_2=1.5; r_2=2; L_1=3; L_2=3
@@ -100,7 +94,6 @@ v: r_1,\ r_2 :: radio de cada rueda
 1: [Reemplazamos](reemplaza) los dos arcos. Queda la fórmula. :: \ca{\theta_1r_1}=\cb{\theta_2r_2}
 1: Para ver cuál gira más, dividimos entre $r_1$ [en cada lado](lados). A la izquierda [se cancela](cancela). :: \frac{\ca{\theta_1}\,\cancel{\ca{r_1}}}{\cancel{\ca{r_1}}}=\frac{\cb{\theta_2r_2}}{\ca{r_1}}
 1: Si $r_2$ es el doble de $r_1$, entonces $\theta_1$ es el doble de $\theta_2$. La rueda pequeña gira más. :: \ca{\theta_1}=\cb{\theta_2}\cdot\frac{\cb{r_2}}{\ca{r_1}}
-1: Comprobamos con radios $1$ y $2$. Si la grande gira $3$ rad, la pequeña gira $6$ rad. Los arcos son iguales. :: \ca{6\cdot1}=\cb{3\cdot2}
 
 d: 7 :: Dos ruedas fijas al mismo eje giran juntas. Entonces:
 =: \theta_1=1.5; r_1=1; \theta_2=1.5; r_2=2; L_1=1.5; L_2=3
@@ -112,7 +105,6 @@ v: r_1,\ r_2 :: radio de cada rueda
 1: Despejamos el ángulo en la primera: dividimos entre $r_1$ [en cada lado](lados) y [se cancela](cancela). :: \frac{\ca{L_1}}{\ca{r_1}}=\frac{\ca{\theta_1}\,\cancel{\ca{r_1}}}{\cancel{\ca{r_1}}}=\ca{\theta_1}
 1: Hacemos lo mismo en la segunda, con $r_2$. :: \frac{\cb{L_2}}{\cb{r_2}}=\frac{\cb{\theta_2}\,\cancel{\cb{r_2}}}{\cancel{\cb{r_2}}}=\cb{\theta_2}
 1: Los ángulos son iguales, así que las dos fracciones también [son iguales entre sí](iguales). :: \frac{\ca{L_1}}{\ca{r_1}}=\frac{\cb{L_2}}{\cb{r_2}}
-1: Comprobamos con radios $1$ y $2$ y un giro de $3$ rad. Los arcos miden $3$ y $6$: el borde de la rueda grande recorre el doble. :: \frac{\ca3}{\ca1}=\frac{\cb6}{\cb2}=3
 
 d: 8 :: Un sector se parte con arcos de radios $r$, $2r$, $3r$ y así. Si el primer pedazo tiene área $S$, las áreas de los pedazos son:
 =: S=0.5; r=1; \theta=1; n=3; sector 1=0.5; sector 2=2; sector 3=4.5; sector 4=8; franja 2=1.5; franja 3=2.5; franja 4=3.5; franja $n$=2.5
@@ -129,7 +121,6 @@ v: S :: área del primer pedazo, el sector de radio r
 1: Sacamos $S$ como [factor común](factor). :: \text{franja $n$}=(n^2-(n-1)^2)\,S
 1: Desarrollamos [el cuadrado de la resta](resta2). El signo menos cambia los tres signos. :: n^2-(n^2-2n+1)=n^2-n^2+2n-1
 1: Los dos $n^2$ se van y queda $2n-1$. Con $n=1,2,3,4$ sale $1,3,5,7$: los impares. :: \text{franja $n$}=(2n-1)\,S
-1: Comprobamos: las cuatro franjas juntas deben dar el sector de radio $4r$. :: S+3S+5S+7S=16S
 `;
 
 const O = [0, 0], G = 180 / Math.PI, C = pol, UNO = [-1.25, -1.2, 1.25, 1.2], sec = (a, r = 1, c = '#c') => `sec O ${r} 0 ${a} ${c}`, base = {O, A: [1, 0]};
@@ -154,7 +145,7 @@ const trapecio = pasos => viva(pasos, (e, u) => {
 }, TRAP, {h: 200});
 
 export const figs = [
-  viva([1, 2, 2, 3, 4, 4, 4, 4, 4, 5], (e, u) => {
+  viva([1, 2, 2, 3, 4, 4, 4, 4, 4], (e, u) => {
     const v = tr(u);
     if (e === 1) return {p: base, d: `circ O 1 !; seg O A "R" - #b; seg O ${C(1, 69 * v || .5)}; dot O; ${angulo(69 * v || .5)}; arc O 1 0 ${69 * v || .5} "L" #a`};
     if (e === 2) return {p: base, d: `circ O 1 !; seg O A "R" - #b; dot O; arc O .3 0 ${360 * v || 1} #t; arc O 1 0 ${360 * v || 1} #a; seg O ${C(1, 360 * v)}; txt -.1,-.5 "2π rad" #t; txt -1.75,0 "2πR" #a`};
@@ -162,29 +153,29 @@ export const figs = [
     if (e === 4) return {p: base, d: `circ O 1 !; seg O A "R" - #b; seg O ${C(1, 69)}; dot O; ${angulo(69 * v || .5)}; arc O 1 0 ${69 * v || .5} "L" #a`};
     return {p: base, d: `circ O 1 !; seg O A "R" - #b; seg O ${C(1, G)}; dot O; ang A O ${C(1, G)} "1 rad" 26 #t; arc O 1 0 ${G * v || .5} "R" #a`};
   }, UNO),
-  viva([1, 2, 3, 4, 4, 4, 4, 4, 5, 6, 6, 6, 6], (e, u) => {
+  viva([1, 2, 3, 4, 4, 4, 4, 4, 5, 6, 6, 6], (e, u) => {
     const v = tr(u), a = e === 2 ? 359.9 * v || .5 : e === 3 ? 40 + 40 * v : 69 * v || .5;
     if (e === 5) return {p: {}, box: UNO, d: `${estira(0, 1, 1.2, pasaU(u), 'L')}; seg 0,0 0,1 ~ #b; txt .12,.55 "R" #b`};
     return {p: base, d: `circ O 1 !; ${sec(a)}; seg O A ${e === 3 ? '' : '"R" -'} #b; seg O ${C(1, a)}; dot O; ${angulo(a, e === 2 ? '' : e === 3 && v > .5 ? '2θ' : 'θ')}; ${e === 2 ? 'txt -1.75,0 "πR^2" #c' : e === 3 ? `seg O ${C(1, 40)} ~; ${v > .3 ? `txt ${C(.7, 60)} "A" #c; ` : ''}txt ${C(.7, 20)} "A" #c` : `arc O 1 0 ${a} "L" #a; txt ${C(.62, a / 2 - 4)} "A" #c`}`};
   }, UNO),
-  trapecio([1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6, 6]),
-  trapecio([5, 5, 3, 4, 4, 4, 4, 4]),
-  viva([1, 2, 3, 4, 5, 5, 5, 5], (e, u) => {
+  trapecio([1, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 5, 6]),
+  trapecio([5, 5, 3, 4, 4, 4, 4]),
+  viva([1, 2, 3, 4, 5, 5, 5], (e, u) => {
     const t = e === 5 ? 1.5 : e === 1 ? .35 : 1, v = tr(u, 0, .85) * t, r = 1, x = 1.4 + 2 * Math.PI * r * v, g = -90 - 360 * v, L = 1.4, k = Math.min(1, v);
     return {d: `ground 0,0 12.4,0; ${rueda(x, r, r, g)}; ${v > .01 ? `arc ${x},${r} ${r} ${-90 - 360 * k} -90 #a; seg ${L},0 ${x},0 #a` : `dot ${L},0`}; ${e === 4 ? `seg ${L},1 ${x},1 ~; seg ${x},1 ${x},0 #b; ` : ''}txt ${e === 5 ? 6 : 4.6},-.75 "${e === 5 ? 'd = n vueltas' : e === 1 ? 'avanza' : '2πr en una vuelta'}" #a; txt ${x},2.45 "${dec(v)} ${dec(v) === '1' ? 'vuelta' : 'vueltas'}" #t`};
   }, [0, -1, 12.6, 2.8], {h: 170}),
-  viva([1, 2, 3, 4, 5, 5, 5, 6, 6], (e, u) => {
+  viva([1, 2, 3, 4, 5, 5, 5, 6], (e, u) => {
     const v = tr(u, 0, .9), R = 1, r = .25, den = e === 3 || e === 6 && u >= .5, w = e === 6 ? (u < .5 ? u / .47 : (u - .5) / .47) : v, m = Math.min(1, w), q = den ? R - r : R + r, f = e === 2 || e === 3 ? 50 : 360 * m, P = C(q, f), g = den ? f * (1 - R / r) : f * (1 + R / r);
     return {p: {O}, d: `circ O 1 #b; dot O; ${rueda(...P, r, g)}; ${e === 2 || e === 3 ? `seg O ${C(v || .01, 50)} #b; txt ${C(.5, 72)} "R" #b; ${v === 1 && !den ? `seg ${C(1, 50)} ${P} #t; ` : ''}arc O ${q} 0 359.9 ! ~; txt 1.95,-.95 "${den ? 'R − r' : 'R + r'}" #t` : `arc O ${q} 0 ${f || .5} #t; seg O ${P} ~ !; txt 0,.3 "${e === 6 ? (den ? 'por dentro' : 'por fuera') : 'el centro'}" #t; txt 0,-.3 "${e === 6 ? `${dec((den ? 3 : 5) * m)} vueltas` : e >= 4 ? 'recorre d' : 'también gira'}" #t`}`};
   }, [-1.55, -1.55, 1.55, 1.55], {h: 250}),
-  viva([1, 2, 3, 3, 4, 4, 4], (e, u) => {
+  viva([1, 2, 3, 3, 4, 4], (e, u) => {
     const s = 3 * tr(u, 0, .9), A = [-2.6, 0], B = [2.4, 0], r = .8, q = 1.6, k = Math.asin((q - r) / 5) * G, a1 = C(r, 90 + k, A), b1 = C(q, 90 + k, B), a2 = C(r, -90 - k, A), b2 = C(q, -90 - k, B), g = s / r * G, h = s / q * G, z = 180;
     return {d: `circ ${A} ${r}; circ ${B} ${q}; seg ${a1} ${b1} #t; seg ${a2} ${b2} #t; arc ${A} ${r} ${90 + k} ${270 - k} #t; arc ${B} ${q} ${-90 - k} ${90 + k} #t; dot ${A} ${B}; ${s > .02 ? `${e >= 3 ? `sec ${A} ${r} ${z - g} ${z} #a; sec ${B} ${q} ${z - h} ${z} #b; ` : ''}arc ${A} ${r - .12} ${z - g} ${z} #a; arc ${B} ${q - .12} ${z - h} ${z} #b; ` : ''}seg ${A} ${C(r, z - g, A)} #a; seg ${B} ${C(q, z - h, B)} #b; dot ${C(Math.max(0, 1), 0, C(r, 90 + k, A)).map((_, i) => a1[i] + (b1[i] - a1[i]) * Math.min(1, s / 5 + .1))}; txt -2.6,-1.75 "${e === 4 ? `gira ${Math.round(g)}°` : 'L_1'}" #a; txt 2.4,-2.15 "${e === 4 ? `gira ${Math.round(h)}°` : 'L_2'}" #b`};
   }, [-3.7, -2.3, 4.2, 1.9], {h: 210}),
-  viva([1, 2, 3, 4, 5, 6, 6], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6], (e, u) => {
     const a = 100 * tr(u, 0, .85) || .5, s1 = e === 4 ? '' : ' !', x = 0; return {p: {O}, d: `circ O 1; circ O .5; dot O; ${e !== 5 ? `sec O .5 0 ${a} #a; ` : ''}${e !== 4 ? `sec O 1 0 ${a} #b; ` : ''}seg O 1,0 ~; seg O ${C(1, a)} #b; seg O ${C(.5, a)} #a; ${e > 1 ? `arc O 1 0 ${a} "L_2" #b; arc O .5 0 ${a} "L_1" #a; ` : ''}txt -1.75,.2 "${Math.round(a)}°" #a; txt -1.75,-.2 "${Math.round(a)}°" #b`};
   }, UNO),
-  viva([1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 9], (e, u) => {
+  viva([1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8], (e, u) => {
     const v = tr(u, 0, .5), a = 58, b = 122, K = ['#t', '#b', '#c', '#a'], fr = (i, c) => `fill ${rep(17, j => C(i + 1, a + (b - a) * j / 16), ' ')} ${i ? rep(17, j => C(i, b - (b - a) * j / 16), ' ') : '0,0'} ${c}`, ar = rep(4, i => `arc O ${i + 1} ${a} ${b}`), ld = `seg O ${C(4, a)}; seg O ${C(4, b)}; dot O`, rd = rep(4, i => `txt ${C(i + .5, a - 9 - (4 - i) * 4)} "${'r'}" !`, '; ');
     let s = ''; if (e <= 4) s = `sec O ${e * (.3 + .7 * v)} ${a} ${b} ${K[e - 1]}; txt 0,${Math.max(.62, e * .62)} "${['S', '4S', '9S', '16S'][e - 1]}"`; else if (e <= 7) { const i = e - 4; s = `${u < .35 ? `sec O ${i + 1} ${a} ${b} ${K[i]}` : fr(i, K[i])}; txt 0,${i + .5} "${u < .35 ? (i + 1) ** 2 + 'S' : 2 * i + 1 + 'S'}"`; } else { const n = Math.min(4, 1 + Math.floor(u * 6)); s = `${rep(n, i => fr(i, K[i]))}; ${rep(n, i => `txt 0,${i + (i ? .5 : .62)} "${i ? 2 * i + 1 : ''}S"`)}${e === 9 ? `; txt 2.5,1 "en total"; txt 2.5,.45 "${n * n}S"` : ''}`; }
     return {p: {O}, d: `${s}; ${ar}; ${ld}; txt -2.6,1 "radios" ; txt -2.6,.45 "r, 2r, 3r, 4r"`};

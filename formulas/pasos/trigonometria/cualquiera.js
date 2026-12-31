@@ -14,7 +14,6 @@ v: y :: cuánto sube $P$
 1: Por eso podemos usar el [teorema de Pitágoras](pitagoras) con las coordenadas, aunque sean negativas. :: \cc r^2=\cb x^2+\ca y^2
 1: Sacamos la raíz. Tomamos solo la positiva, porque $r$ es una distancia. :: \cc r=\sqrt{\cb x^2+\ca y^2}
 1: Movemos $P$ por todo el plano. El triángulo cambia de lugar, pero la cuenta es la misma.
-1: Comprobamos con el punto $P(-3,\ 4)$. :: \cc r=\sqrt{(-3)^2+4^2}=\sqrt{9+16}=\sqrt{25}=5
 
 d: 1 :: Si $P(x,\ y)$ está en el lado final del ángulo $\theta$ y su distancia al origen es $r$, entonces:
 =: x=-3; y=4; r=5; y_1=2.4; r_1=3; \theta=Math.atan2(4,-3)
@@ -26,7 +25,6 @@ d: 1 :: Si $P(x,\ y)$ está en el lado final del ángulo $\theta$ y su distancia
 1: La cosecante es el inverso del seno. :: \csc\ct\theta=\frac1{\sen\ct\theta}=\frac1{\,\frac{\ca y}{\cc r}\,}
 1: Al dividir $1$ [entre una fracción](invierte), la fracción se voltea. :: \csc\ct\theta=\frac{\cc r}{\ca y}
 1: Si $P$ cae sobre el eje $x$, su altura es $0$. No se puede dividir entre $0$, así que ahí la cosecante no existe.
-1: Comprobamos con el punto $P(-3,\ 4)$. Su [radio vector](radiovector) es $5$. :: \sen\ct\theta=\frac{\ca4}{\cc5}\qquad\csc\ct\theta=\frac{\cc5}{\ca4}
 
 d: 2 :: Si $P(x,\ y)$ está en el lado final del ángulo $\theta$ y su distancia al origen es $r$, entonces:
 =: x=-3; y=4; r=5; x_1=-1.8; r_1=3; \theta=Math.atan2(4,-3)
@@ -37,7 +35,6 @@ d: 2 :: Si $P(x,\ y)$ está en el lado final del ángulo $\theta$ y su distancia
 1: La secante es el inverso del coseno. :: \sec\ct\theta=\frac1{\cos\ct\theta}=\frac1{\,\frac{\cb x}{\cc r}\,}
 1: Al dividir $1$ [entre una fracción](invierte), la fracción se voltea. :: \sec\ct\theta=\frac{\cc r}{\cb x}
 1: Si $P$ cae sobre el eje $y$, su avance es $0$. No se puede dividir entre $0$, así que ahí la secante no existe.
-1: Comprobamos con el punto $P(-3,\ 4)$. Su [radio vector](radiovector) es $5$. :: \cos\ct\theta=\frac{\cb{-3}}{\cc5}=-\frac35\qquad\sec\ct\theta=\frac{\cc5}{\cb{-3}}=-\frac53
 
 d: 3 :: La tangente y la cotangente usan solo las coordenadas del punto $P(x,\ y)$:
 =: x=-3; y=4; r=5; \theta=Math.atan2(4,-3)
@@ -49,7 +46,6 @@ d: 3 :: La tangente y la cotangente usan solo las coordenadas del punto $P(x,\ y
 1: Si $P$ cae sobre el eje $y$, su avance es $0$. No se puede dividir entre $0$: la tangente no existe.
 1: La cotangente es el inverso de la tangente. Volteamos [la fracción](invierte). :: \cot\ct\theta=\frac1{\,\frac{\ca y}{\cb x}\,}=\frac{\cb x}{\ca y}
 1: Si $P$ cae sobre el eje $x$, su altura es $0$. Ahí la cotangente no existe.
-1: Comprobamos con el punto $P(-3,\ 4)$. :: \tan\ct\theta=\frac{\ca4}{\cb{-3}}=-\frac43\qquad\cot\ct\theta=\frac{\cb{-3}}{\ca4}=-\frac34
 
 d: 7 :: El signo de cada razón depende solo del cuadrante donde termina el ángulo:
 f: Signos en cada cuadrante :: \sen\theta>0\ \text{en I y II}\qquad\cos\theta>0\ \text{en I y IV}\qquad\tan\theta>0\ \text{en I y III}
@@ -62,7 +58,6 @@ f: Signos en cada cuadrante :: \sen\theta>0\ \text{en I y II}\qquad\cos\theta>0\
 1: La [tangente](tanplano) es $\frac yx$. Al dividir, [signos iguales dan más](signos). En I los dos son positivos y en III los dos son negativos.
 1: En II y IV los signos de $x$ e $y$ son distintos. Ahí la tangente es negativa.
 1: Cada razón y su inversa dan $1$ al multiplicarse. Como $1$ es positivo, las dos tienen el mismo signo. :: \sen\ct\theta\cdot\csc\ct\theta=1
-1: Comprobamos con $P(-3,\ -4)$, que está en III. Solo la tangente sale positiva. :: \sen\ct\theta=-\frac45\qquad\cos\ct\theta=-\frac35\qquad\tan\ct\theta=\frac{\ca{-4}}{\cb{-3}}=\frac43
 
 d: 8 :: Si el ángulo termina justo sobre un eje, no hay triángulo. Sus razones salen de las coordenadas:
 f: Ángulos de 0°, 90°, 180° y 270° :: \sen90^\circ=1\qquad\cos90^\circ=0\qquad\sen180^\circ=0\qquad\cos180^\circ=-1
@@ -75,7 +70,6 @@ f: Ángulos de 0°, 90°, 180° y 270° :: \sen90^\circ=1\qquad\cos90^\circ=0\qq
 1: La [tangente](tanplano) es $\frac yx$. En $0^\circ$ y $180^\circ$ la altura es $0$. :: \tan0^\circ=\frac01=0\qquad\tan180^\circ=\frac0{-1}=0
 1: En $90^\circ$ y $270^\circ$ el avance es $0$. Habría que dividir entre $0$, así que la tangente no existe.
 1: En $360^\circ$ se completa [la vuelta](vuelta). El punto vuelve a $P(1,\ 0)$ y todo sale igual que en $0^\circ$. :: \sen360^\circ=\sen0^\circ=0\qquad\cos360^\circ=\cos0^\circ=1
-1: Comprobamos con otro punto en $90^\circ$, a distancia $5$: $P(0,\ 5)$. Sale lo mismo. :: \sen90^\circ=\frac55=1\qquad\cos90^\circ=\frac05=0
 
 d: 4 :: Dos ángulos son coterminales si empiezan y terminan en los mismos lados. Entonces:
 =: \theta=pi/6; \alpha=pi/6+4*pi; k=2; x=Math.sqrt(3)/2; y=0.5; r=1
@@ -88,7 +82,6 @@ v: k :: vueltas completas de diferencia
 1: Restamos $\theta$ [en cada lado](lados). La diferencia entre los dos son vueltas completas. :: \ct\alpha-\theta=360^\circ k
 1: También se puede girar al revés, a favor de las agujas del reloj. En ese caso $k$ es negativo.
 1: Los dos ángulos tienen el mismo punto $P$: las mismas $x$, $y$ y $r$. Por eso [todas sus razones](senoplano) son iguales. :: \sen\ct\alpha=\frac{\ca y}{\cc r}=\sen\theta\qquad\cos\ct\alpha=\frac{\cb x}{\cc r}=\cos\theta
-1: Comprobamos con $750^\circ$ y $30^\circ$. Su diferencia son dos vueltas exactas. :: 750^\circ-30^\circ=720^\circ=360^\circ\cdot2\qquad\sen750^\circ=\sen30^\circ=\frac12
 
 d: 5 :: Si conocemos la distancia $r$ y el ángulo $\theta$, las coordenadas del punto son:
 =: x=-3; y=4; r=5; \theta=Math.atan2(4,-3)
@@ -99,7 +92,6 @@ d: 5 :: Si conocemos la distancia $r$ y el ángulo $\theta$, las coordenadas del
 1: Multiplicamos por $r$ en cada lado y se cancela. :: \cc r\,\sen\ct\theta=\cancel{\cc r}\cdot\frac{\ca y}{\cancel{\cc r}}=\ca y
 1: Primero va el avance y después la altura. :: P=(\cc r\,\cos\ct\theta,\ \cc r\,\sen\ct\theta)
 1: Sirve en los cuatro cuadrantes. No hay que agregar signos, porque el seno y el coseno [ya los traen](signoscuad).
-1: Comprobamos con $r=5$, $\cos\theta=-\frac35$ y $\sen\theta=\frac45$. Sale el punto $P(-3,\ 4)$. :: \cb x=\cc5\cdot\left(-\frac35\right)=-3\qquad\ca y=\cc5\cdot\frac45=4
 
 d: 6 :: Si $P(x,\ y)$ está en el lado final de $\theta$, el punto que queda al frente, al otro lado del origen, es:
 =: x=-3; y=4; r=5; \theta=Math.atan2(4,-3)
@@ -110,7 +102,6 @@ d: 6 :: Si $P(x,\ y)$ está en el lado final de $\theta$, el punto que queda al 
 1: Solo cambia el lado: izquierda por derecha y arriba por abajo. Las dos coordenadas cambian de signo. :: P'=(-x,\ -y)
 1: Hallamos [el seno y el coseno](senoplano) del nuevo ángulo. Los dos cambian de signo. :: \sen(\ct\theta+180^\circ)=\frac{-\ca y}{\cc r}=-\sen\ct\theta\qquad\cos(\ct\theta+180^\circ)=\frac{-\cb x}{\cc r}=-\cos\ct\theta
 1: En [la tangente](tanplano) cambian los dos signos a la vez, y [menos entre menos da más](signos). Queda igual. :: \tan(\ct\theta+180^\circ)=\frac{-\ca y}{-\cb x}=\frac{\ca y}{\cb x}=\tan\ct\theta
-1: Comprobamos con $P(-3,\ 4)$. El punto del frente es $P'(3,\ -4)$. :: \sen(\ct\theta+180^\circ)=-\frac45\qquad\cos(\ct\theta+180^\circ)=\frac35\qquad\tan(\ct\theta+180^\circ)=-\frac43
 `;
 const CAJA = [-1.45, -1.12, 1.45, 1.12], G = Math.atan2(4, -3) * 180 / Math.PI, Z = .01;
 // Punto P a t grados y distancia k. ver: qué lados se nombran
@@ -131,7 +122,7 @@ const razon = (pasos, ver, eje) => viva(pasos, (e, u) => {
 const zona = (l, s, c) => l.map(([a, b]) => `fill 0,0 ${a * 1.35},0 ${a * 1.35},${b * 1.05} 0,${b * 1.05} ${c}; txt ${a * .75},${b * .3} "${s}" ${c}`).join('; ');
 const CU = 'txt .75,.75 "I\u2060"; txt -.75,.75 "II"; txt -.75,-.75 "III"; txt .75,-.75 "IV"', Q = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
 export const figs = [
-  viva([1, 2, 3, 4, 4, 4, 4, 5, 6], (e, u) => {
+  viva([1, 2, 3, 4, 4, 4, 4, 5], (e, u) => {
     const v = tr(u);
     if (e === 1) { const {p, d} = plano(G * v + Z, ''); return {p, d: d.replace(/dot P.*/, 'dot O')}; }
     if (e === 2) return {p: {O: [0, 0], P: pol(1, G)}, d: `axes; seg O P; arc O .2 0 ${G} "θ" #t; dot P; txt ${pol(1.15, G)} "P"; ${v > .3 ? `seg P 0,${pol(1, G)[1]} ~ #b; txt -.3,.8 "x" n #b; ` : ''}${v > .6 ? `seg P ${pol(1, G)[0]},0 ~ #a; txt -.6,.4 "y" w #a` : 'dot O'}`};
@@ -140,17 +131,17 @@ export const figs = [
     if (e === 5) return plano(G + 200 * v, 'xyr');
     const {p, d} = plano(G, 'xyr'); return {p, d: d.replace('"x"', '"3"').replace('"y"', '"4"').replace('"r"', '"5"')};
   }, CAJA),
-  razon([1, 2, 3, 5, 4, 5, 5, 6, 5], 'yr', 180),
-  razon([1, 2, 3, 3, 5, 5, 6, 5], 'xr', 90),
-  viva([1, 2, 2, 2, 3, 4, 5, 6, 5], (e, u) => {
+  razon([1, 2, 3, 5, 4, 5, 5, 6], 'yr', 180),
+  razon([1, 2, 3, 3, 5, 5, 6], 'xr', 90),
+  viva([1, 2, 2, 2, 3, 4, 5, 6], (e, u) => {
     const v = tr(u); if (e === 1) return plano(52 * v + Z, v > .9 ? 'xy' : ''); if (e === 2) return plano(52, 'xyr'); if (e === 3) return plano(52 + (320 - 52) * v, 'xy'); if (e === 4) return plano(52 + 38 * v, 'xy'); if (e === 6) return plano(52 + 128 * v, 'xy'); return plano(G, 'xy');
   }, CAJA),
-  viva([1, 2, 3, 4, 5, 6, 7, 5], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6, 7], (e, u) => {
     const v = tr(u), P = pol(1, 30), fin = {1: 30 * v + Z, 2: 30 + 360 * v, 3: 390 + 360 * v, 4: 750, 5: 750, 6: 30 - 360 * v, 7: 750}[e], cab = e === 1 ? fin : e === 2 || e === 3 || e === 6 ? fin : 30;
     return {p: {O: [0, 0], P, F: pol(1, cab)}, d: `axes; ${e > 1 && e !== 6 ? 'arc O .16 0 30 #t; txt .8,.2 "θ" #t; ' : ''}line ${e === 6 ? vuelta(Math.min(-Z, fin)) : vuelta(e === 1 ? fin : Math.max(31, fin))} #${e === 1 ? 't' : 'a'}; seg O F; dot F${e === 1 ? '; ' + (v > .8 ? 'txt .8,.2 "θ" #t' : 'dot O') : '; dot P; txt 1.02,.6 "P"'}${e === 2 && v === 1 ? '; txt -.72,.5 "θ+360°" #a' : (e === 3 && v === 1) || (e > 3 && e !== 6) ? `; txt -.95,.5 "${e === 3 ? 'θ+720°' : 'α'}" #a` : e === 6 && v === 1 ? '; txt -.72,-.5 "θ−360°" #a' : ''}`};
   }, CAJA),
-  viva([1, 2, 2, 3, 3, 4, 5, 4], (e, u) => { const v = tr(u); return e === 5 ? plano(G + 200 * v, 'xy') : plano(G, e === 1 ? 'r' : v < .3 && e < 4 ? 'r' : e === 2 ? 'xr' : e === 3 ? 'yr' : 'xyr'); }, CAJA),
-  viva([1, 2, 3, 4, 5, 5, 5, 5], (e, u) => {
+  viva([1, 2, 2, 3, 3, 4, 5], (e, u) => { const v = tr(u); return e === 5 ? plano(G + 200 * v, 'xy') : plano(G, e === 1 ? 'r' : v < .3 && e < 4 ? 'r' : e === 2 ? 'xr' : e === 3 ? 'yr' : 'xyr'); }, CAJA),
+  viva([1, 2, 3, 4, 5, 5, 5], (e, u) => {
     const v = tr(u), a = pol(1, G), b = pol(1, G + 180), g = pol(1, G + 180 * (e === 2 ? v : 1));
     const p = {O: [0, 0], P: a, M: [a[0], 0], Q: b, N: [b[0], 0], X: g}, ini = `axes; seg O P #c; txt ${pol(.55, G - 16)} "r" #c; dot P; txt ${pol(1.15, G)} "P"; arc O .2 0 ${G} "θ" #t`;
     if (e === 1) return {p, d: ini};
@@ -159,7 +150,7 @@ export const figs = [
     if (e === 3) return {p, d: `${fin}; arc O .36 ${G} ${G + 180} #a`};
     return {p, d: `${v > .3 || e === 5 ? 'fill O M P; fill O N Q; ' : ''}${fin}; seg M P #a; seg N Q #a; seg O M #b; seg O N #b${e === 5 ? '; txt -.32,0 "x" s #b; txt -.6,.45 "y" w #a; txt .46,0 "−x" n #b; txt .6,-.45 "−y" e #a' : ''}`};
   }, CAJA),
-  viva([1, 2, 3, 4, 5, 6, 7, 7, 8], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6, 7, 7], (e, u) => {
     const v = tr(u);
     if (e === 1) return {d: `axes; ${CU.split('; ').slice(0, Math.max(1, Math.ceil(v * 4))).join('; ')}`};
     if (e === 2) return plano(40 + 300 * v, 'xyr');
@@ -167,7 +158,7 @@ export const figs = [
     const s = {3: '++  ', 4: '++--', 5: '+--+', 6: '+ + ', 7: '+-+-'}[e];
     return {d: `${Q.map((q, i) => s[i] === ' ' ? '' : zona([q], s[i] === '+' ? '+' : '−', s[i] === '+' ? '#c' : '#a')).filter(Boolean).join('; ')}; axes; ${CU}`};
   }, CAJA),
-  viva([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6, 7, 8, 9], (e, u) => {
     const v = tr(u), pto = (t, n) => { const P = pol(1, t), q = Math.round(t / 90) % 4; return {p: {O: [0, 0], P}, d: `axes; circ O 1 !; seg O P #c; ${t > 2 ? `arc O .22 0 ${Math.min(t, 359.9)} #t; ` : ''}dot P${n ? `; txt ${[[1.05, .16], [.36, 1.04], [-1.05, .16], [.4, -1.02]][q]} "${n}"` : ''}`}; }, N = ['(1, 0)', '(0, 1)', '(−1, 0)', '(0, −1)'];
     if (e === 1) return pto(270 * v);
     if (e === 2) return {p: {O: [0, 0], P: pol(1, 52), M: [pol(1, 52)[0], 0]}, d: `axes; circ O 1 !; seg O P "1" - #c; seg O M #b; txt .31,0 "x" s #b; seg M P #a; txt .62,.4 "y" e #a; dot P`};

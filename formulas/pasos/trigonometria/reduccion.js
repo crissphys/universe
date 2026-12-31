@@ -12,7 +12,6 @@ v: k :: cuántas vueltas, un número entero
 1: Las otras cuatro razones se forman con los mismos tres números. También quedan iguales. :: \tan(360^\circ k+\ct\alpha)=\frac{\ca y}{\cb x}=\tan\ct\alpha
 1: Por eso, si un ángulo pasa de $360^\circ$, le quitamos las vueltas. En $1110^\circ$ entran $3$ vueltas y sobran $30^\circ$. :: 1110^\circ=360^\circ\cdot3+30^\circ
 1: Si el ángulo es negativo, le sumamos vueltas hasta que sea positivo. :: -300^\circ+360^\circ=60^\circ
-1: Comprobamos con los [ángulos notables](n30). :: \sen1110^\circ=\sen30^\circ=\frac12\qquad\cos(-300^\circ)=\cos60^\circ=\frac12
 
 d: 3 :: Un ángulo negativo gira a favor de las agujas del reloj. Sus razones se relacionan con las del positivo:
 =: x=3; y=4; r=5; \alpha=Math.atan2(4,3)
@@ -23,7 +22,6 @@ d: 3 :: Un ángulo negativo gira a favor de las agujas del reloj. Sus razones se
 1: [El seno](senoplano) es la altura entre $r$. Cambia de signo. :: \sen(-\ct\alpha)=\frac{-\ca y}{\cc r}=-\sen\ct\alpha
 1: [El coseno](cosenoplano) es el avance entre $r$. Queda igual. :: \cos(-\ct\alpha)=\frac{\cb x}{\cc r}=\cos\ct\alpha
 1: [La tangente](tanplano) es la altura entre el avance. Cambia de signo, porque cambió la altura. :: \tan(-\ct\alpha)=\frac{-\ca y}{\cb x}=-\tan\ct\alpha
-1: Comprobamos con $-30^\circ$. :: \sen(-30^\circ)=-\sen30^\circ=-\frac12\qquad\cos(-30^\circ)=\cos30^\circ=\frac{\sqrt3}2
 
 d: 5 :: Si dos ángulos suman una vuelta completa, $\alpha+\beta=360^\circ$, entonces:
 =: x=-3; y=4; r=5; \alpha=Math.atan2(4,-3); \beta=2*pi-Math.atan2(4,-3)
@@ -35,7 +33,6 @@ d: 5 :: Si dos ángulos suman una vuelta completa, $\alpha+\beta=360^\circ$, ent
 1: Multiplicamos cada lado por $-1$ para dejar solo el seno de $\alpha$. :: \sen\ct\alpha=-\sen\beta
 1: El coseno de un ángulo negativo queda igual. :: \cos\beta=\cos(-\ct\alpha)=\cos\ct\alpha
 1: La tangente cambia de signo, como el seno. :: \tan\beta=\tan(-\ct\alpha)=-\tan\ct\alpha\qquad\tan\ct\alpha=-\tan\beta
-1: Comprobamos con $120^\circ$ y $240^\circ$, que suman $360^\circ$. :: \sen120^\circ=-\sen240^\circ=\frac{\sqrt3}2\qquad\cos120^\circ=\cos240^\circ=-\frac12
 
 d: 2 :: Dos ángulos son suplementarios si suman $180^\circ$. Sus senos son iguales y sus cosenos solo cambian de signo:
 =: x=3; y=4; r=5; \alpha=Math.atan2(4,3)
@@ -46,7 +43,6 @@ d: 2 :: Dos ángulos son suplementarios si suman $180^\circ$. Sus senos son igua
 1: $P'$ tiene la misma altura que $P$, pero está a la izquierda. Solo cambia el signo del avance. :: P'=(-\cb x,\ \ca y)
 1: [El seno](senoplano) es la altura entre $r$. Queda igual. :: \sen(180^\circ-\ct\alpha)=\frac{\ca y}{\cc r}=\sen\ct\alpha
 1: [El coseno](cosenoplano) es el avance entre $r$. Cambia de signo. :: \cos(180^\circ-\ct\alpha)=\frac{-\cb x}{\cc r}=-\cos\ct\alpha
-1: Comprobamos con $150^\circ$ y $30^\circ$, que suman $180^\circ$. :: \sen150^\circ=\sen30^\circ=\frac12\qquad\cos150^\circ=-\cos30^\circ=-\frac{\sqrt3}2
 
 d: 0 :: Con $180^\circ$ o $360^\circ$, cada razón conserva su nombre. Solo puede cambiar el signo:
 =: x=3; y=4; r=5; \alpha=Math.atan2(4,3)
@@ -58,7 +54,6 @@ d: 0 :: Con $180^\circ$ o $360^\circ$, cada razón conserva su nombre. Solo pued
 1: [La tangente](tanplano) es la altura entre el avance. Si cambia un solo signo, sale negativa. :: \tan(180^\circ-\ct\alpha)=\frac{\ca y}{-\cb x}=-\tan\ct\alpha\qquad\tan(360^\circ-\ct\alpha)=\frac{-\ca y}{\cb x}=-\tan\ct\alpha
 1: Si cambian los dos signos, [menos entre menos da más](signos). :: \tan(180^\circ+\ct\alpha)=\frac{-\ca y}{-\cb x}=\tan\ct\alpha
 1: El signo es el que tiene la razón en [el cuadrante](signoscuad) donde cae el ángulo. $180^\circ-\alpha$ cae en II, $180^\circ+\alpha$ en III y $360^\circ-\alpha$ en IV.
-1: Comprobamos con $\alpha=30^\circ$. :: \sen210^\circ=-\sen30^\circ=-\frac12\qquad\cos330^\circ=\cos30^\circ=\frac{\sqrt3}2
 
 d: 1 :: Con $90^\circ$ o $270^\circ$, la razón cambia a su cofunción: seno con coseno, tangente con cotangente y secante con cosecante.
 =: x=3; y=4; r=5; \alpha=Math.atan2(4,3)
@@ -72,7 +67,6 @@ d: 1 :: Con $90^\circ$ o $270^\circ$, la razón cambia a su cofunción: seno con
 1: $270^\circ-\alpha$ es $90^\circ-\alpha$ más [media vuelta](mediavuelta). Cambian los dos signos. :: \sen(270^\circ-\ct\alpha)=\frac{-\cb x}{\cc r}=-\cos\ct\alpha\qquad\cos(270^\circ-\ct\alpha)=\frac{-\ca y}{\cc r}=-\sen\ct\alpha
 1: $270^\circ+\alpha$ es $90^\circ+\alpha$ más media vuelta. También cambian los dos signos. :: \sen(270^\circ+\ct\alpha)=\frac{-\cb x}{\cc r}=-\cos\ct\alpha\qquad\cos(270^\circ+\ct\alpha)=\frac{\ca y}{\cc r}=\sen\ct\alpha
 1: En los cuatro casos la altura y el avance se intercambian. Por eso cambia el nombre. El signo es el de la razón original en [el cuadrante](signoscuad) donde cae el ángulo.
-1: Comprobamos con $\alpha=30^\circ$. :: \sen120^\circ=\cos30^\circ=\frac{\sqrt3}2\qquad\cos300^\circ=\sen30^\circ=\frac12
 
 d: 7 :: Reducir es cambiar un ángulo grande por uno agudo que ya conocemos. Lo hacemos con tres ejemplos:
 f: Reducir un ángulo :: \tan675^\circ=-1\qquad\cos240^\circ=-\frac12\qquad\sen150^\circ=\frac12
@@ -95,7 +89,6 @@ d: 6 :: Si $n$ es un número entero, $n\pi$ son $n$ medias vueltas. Entonces:
 1: Eso mismo hace $(-1)^n$. Si se multiplica $-1$ un número par de veces sale $1$, y un número impar de veces sale $-1$. :: \cos n\pi=(-1)^n
 1: Ahora empezamos un cuarto de vuelta más adelante, en $\frac\pi2$. El punto está arriba, en $(0,\ 1)$.
 1: Con cada media vuelta salta de arriba abajo. Su altura también es $1$ y $-1$, por turnos. :: \sen\left(n\pi+\frac\pi2\right)=(-1)^n
-1: Comprobamos con $n=3$, que es impar. :: \cos(3\pi)=\cos\pi=-1\qquad\sen\left(3\pi+\frac\pi2\right)=(-1)^3=-1
 `;
 const CAJA = [-1.45, -1.12, 1.45, 1.12], A = 35, Z = .01, D = Math.PI / 180;
 // Triángulo del punto q. k distingue sus puntos. alto: se apoya en el eje y. t: nombres de [cateto x, cateto y, radio, punto]
@@ -114,7 +107,7 @@ const baja = () => { const {p, d} = base(); return {p, d: d.replace(`txt ${P[0] 
 const pasa = {II: v => [P[0] * (1 - 2 * v), P[1]], III: v => pol(1, A + 180 * v), IV: v => [P[0], P[1] * (1 - 2 * v)]};
 const otro = (c, v, t = 1) => tri(2, pasa[c](v), t && v === 1 ? {II: ['−x', 'y', 'r', "P'"], III: ['−x', '−y', 'r', "P'"], IV: ['', '−y', 'r', "P'"]}[c] : []);
 export const figs = [
-  viva([1, 2, 3, 4, 5, 6, 7, 8, 9], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6, 7, 8], (e, u) => {
     const v = tr(u);
     if (e === 1) return v < .5 ? une(rayo(1, Math.max(Z, A * v * 2)), arco(0, A * v * 2)) : une(base(), alfa);
     if (e === 2) return une(base(), otro('II', v), alfa, v === 1 ? arco(180 - A, 180, 'α') : '');
@@ -124,7 +117,7 @@ export const figs = [
     const n = e === 8 ? ['I', 'II', 'III', 'IV'] : ['30°', '150°', '210°', '330°'], a = e === 8 ? A : 30;
     return une(...[a, 180 - a, 180 + a, 360 - a].map((t, i) => i && v < i / 4 ? '' : rayo(i, t, n[i] + (n[i] === 'I' ? '\u2060' : ''))));
   }, CAJA),
-  viva([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (e, u) => {
     const v = tr(u), B = 28, Q = pol(1, B), yo = tri(1, Q, YO), a = arco(0, B, 'α', .26);
     const fin = {4: 90 + B, 5: 90 + B, 6: 90 + B, 7: 90 - B, 8: 270 - B, 9: 270 + B}, nom = {4: ['x', '−y'], 5: ['x', '−y'], 6: ['x', '−y'], 7: ['x', 'y'], 8: ['−x', '−y'], 9: ['−x', 'y']};
     if (e === 1) return v < .5 ? une(rayo(1, Math.max(Z, B * v * 2)), arco(0, B * v * 2)) : une(yo, a);
@@ -137,7 +130,7 @@ export const figs = [
     const l = e === 10 ? [90 + B, 90 - B, 270 - B, 270 + B] : [30, 120, 300], i = Math.min(l.length - 1, Math.floor(v * l.length));
     return e === 10 ? une(tri(2, pol(1, l[i]), [i > 1 ? '−x' : 'x', i % 3 ? (i === 1 ? 'y' : '−y') : i ? 'y' : '−y'], 1)) : une(...l.map((t, j) => j > i ? '' : rayo(j, t, t + '°')));
   }, CAJA),
-  viva([1, 2, 3, 4, 5, 6, 6, 7], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6, 6], (e, u) => {
     const v = tr(u);
     if (e === 1) return v < .5 ? une(rayo(1, Math.max(Z, A * v * 2)), arco(0, A * v * 2)) : une(base(), alfa);
     if (e === 2) { const t = v < .6 ? 180 * v / .6 : 180 - A * (v - .6) / .4; return une(base(), alfa, {p: {P2: pol(1, t)}, d: 'seg O P2 #c; '}, v > .6 ? arco(t, 180, v === 1 ? 'α' : '') : arco(0, t, '', .34)); }
@@ -145,14 +138,14 @@ export const figs = [
     if (e === 7) return une(rayo(1, 30, '30°'), rayo(2, 150, '150°'), 'seg P1 P2 ~; ');
     return une(base(), alfa, e === 4 ? otro('II', v, 0) : otro('II', 1), e === 4 && v === 1 ? `txt ${pol(1.15, 180 - A)} "P'"; ` : '', e > 4 || v === 1 ? arco(180 - A, 180, 'α') : '');
   }, CAJA),
-  viva([1, 2, 3, 4, 5, 5, 5, 6], (e, u) => {
+  viva([1, 2, 3, 4, 5, 5, 5], (e, u) => {
     const v = tr(u), neg = arco(-A, 0, '−α');
     if (e === 1) return v < .5 ? une(rayo(1, Math.max(Z, A * v * 2)), arco(0, A * v * 2)) : une(rayo(1, A, 'P'), alfa);
     if (e === 2) return une(rayo(1, A, 'P'), alfa, rayo(2, -Math.max(Z, A * v), v === 1 && "P'"), arco(-A * v, 0, v === 1 && '−α'));
     if (e === 6) return une(rayo(1, 30, '30°'), rayo(2, -30, '−30°'), 'seg P1 P2 ~; ');
     return une(baja(), alfa, neg, e === 3 ? (v < .3 ? rayo(2, -A, "P'") : tri(2, pol(1, -A), ['', '', 'r', "P'"])) : otro('IV', 1));
   }, CAJA),
-  viva([1, 2, 3, 4, 4, 5, 6, 7], (e, u) => {
+  viva([1, 2, 3, 4, 4, 5, 6], (e, u) => {
     const v = tr(u), esp = (t, n, c = 'a') => `line ${vuelta(Math.max(A, t))} #${c}; ${n ? `txt -.95,.5 "${n}" #a; ` : ''}`, uno = arco(0, A, '', .16) + 'txt .72,.2 "α" #t; ';
     if (e === 1) return v < .5 ? une(rayo(1, Math.max(Z, A * v * 2)), arco(0, A * v * 2)) : une(base(), alfa);
     if (e === 2) return une(rayo(2, A + 360 * v), rayo(1, A, 'P'), uno, esp(A + 360 * v, v === 1 && 'α+360°'));
@@ -162,7 +155,7 @@ export const figs = [
     if (e === 6) return une(rayo(1, -Math.max(Z, 300 * v), v === 1 && '60°'), `line ${vuelta(-Math.max(9, 300 * v))} #a; ${v === 1 ? 'txt -.72,-.5 "−300°" #a; ' : ''}`);
     return v < .5 ? une(rayo(1, 30, '30°')) : une(rayo(1, 30, '30°'), rayo(2, 60, '60°'));
   }, CAJA),
-  viva([1, 2, 2, 3, 4, 4, 4, 4, 5], (e, u) => {
+  viva([1, 2, 2, 3, 4, 4, 4, 4], (e, u) => {
     const v = tr(u), G = 125, uno = rayo(1, G, 'P'), a = arco(0, G, 'α', .24);
     if (e === 1) return une(rayo(1, Math.max(Z, G * v), v === 1 && 'P'), arco(0, G * v, v > .5 && 'α', .24));
     if (e === 2) return une(uno, a, arco(G, G + (360 - G) * v, v > .5 && 'β', .36, '#a'));
@@ -170,7 +163,7 @@ export const figs = [
     if (e === 4) return une(uno, a, rayo(2, -G, "P'"), arco(-G, 0, '−α', .24, '#a'), 'seg P1 P2 ~; ');
     return une(rayo(1, 120, '120°'), rayo(2, 240, '240°'), 'seg P1 P2 ~; ');
   }, CAJA),
-  viva([1, 2, 3, 4, 5, 6, 6, 7, 8, 9], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6, 6, 7, 8], (e, u) => {
     const v = tr(u), N = {0: 'txt 1.18,.16 "(1, 0)"; ', 90: 'txt .34,1.03 "(0, 1)"; ', 180: 'txt -1.2,.16 "(−1, 0)"; ', 270: 'txt .36,-1.02 "(0, −1)"; '};
     const en = (t, a0 = 0) => une('circ O 1 !; ', rayo(1, t), arco(a0, t, '', .22), N[((t % 360) + 360) % 360] || '');
     if (e === 1) return une('circ O 1 !; ', rayo(1, Math.max(Z, 180 * v)), arco(0, 180 * v, v === 1 && 'π', .22), v === 1 ? arco(0, 90, 'π/2', .5, '#a') : '');

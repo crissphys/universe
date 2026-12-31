@@ -14,7 +14,6 @@ d: 0 :: El seno del doble sale de medir el área de un mismo triángulo de dos m
 1: Las dos áreas [son la misma](iguales). :: \frac{\sen2x}2=\ca{\sen x}\,\cb{\cos x}
 1: Multiplicamos cada lado por $2$. :: \sen2x=2\ca{\sen x}\,\cb{\cos x}
 1: Para cualquier ángulo se usa el [seno de una suma](sensuma), con dos ángulos iguales. :: \sen(x+x)=\ca{\sen x}\,\cb{\cos x}+\cb{\cos x}\,\ca{\sen x}=2\ca{\sen x}\,\cb{\cos x}
-1: Comprobamos con $x=30^\circ$. Cuidado: no es el doble del seno, porque eso daría $1$. :: 2\sen30^\circ\cos30^\circ=2\cdot\frac12\cdot\frac{\sqrt3}2=\frac{\sqrt3}2=\sen60^\circ
 
 d: 1 :: El coseno del doble se escribe de tres formas que valen lo mismo:
 =: x=0.5
@@ -24,7 +23,6 @@ d: 1 :: El coseno del doble se escribe de tres formas que valen lo mismo:
 1: Cambiamos el coseno [por el seno](pitag). Es la segunda forma. :: \cos2x=(1-\ca{\sen^2x})-\ca{\sen^2x}=1-2\ca{\sen^2x}
 1: O cambiamos el seno por el coseno. Es la tercera forma. :: \cos2x=\cb{\cos^2x}-(1-\cb{\cos^2x})=2\cb{\cos^2x}-1
 1: Se elige según el dato. Si solo conoces el seno, usa la segunda. Si solo conoces el coseno, usa la tercera.
-1: Comprobamos con $x=30^\circ$. Las tres dan $\frac12$. :: \frac34-\frac14=\frac12\qquad1-2\cdot\frac14=\frac12\qquad2\cdot\frac34-1=\frac12
 
 d: 2 :: La tangente del doble sale de la tangente de una suma:
 =: x=0.5
@@ -32,14 +30,12 @@ d: 2 :: La tangente del doble sale de la tangente de una suma:
 1: Arriba hay dos tangentes iguales. Abajo queda un cuadrado. :: \tan2x=\frac{2\ca{\tan x}}{1-\ca{\tan^2x}}
 1: En el dibujo, la base del rectángulo mide $1$. La altura de $P$ es $2\tan x$ y su avance es $1-\tan^2x$. La [tangente](tanplano) es la altura entre el avance.
 1: No se puede usar con $x=45^\circ$. Abajo saldría $0$, y es que $\tan90^\circ$ no existe.
-1: Comprobamos con $x=30^\circ$. :: \frac{2\cdot\frac{\sqrt3}3}{1-\frac13}=\sqrt3=\tan60^\circ
 
 d: 10 :: La cotangente del doble sale de la cotangente de una suma:
 =: x=0.5
 1: Escribimos $2x$ como $x+x$ y usamos la [cotangente de una suma](cotsuma). :: \cot(x+x)=\frac{\cb{\cot x}\cdot\cb{\cot x}-1}{\cb{\cot x}+\cb{\cot x}}
 1: Arriba queda un cuadrado menos $1$. Abajo hay dos cotangentes iguales. :: \cot2x=\frac{\cb{\cot^2x}-1}{2\cb{\cot x}}
 1: En el dibujo, el pedazo de arriba a la derecha mide $1$. El avance de $P$ es $\cot^2x-1$ y su altura es $2\cot x$. La cotangente es el avance entre la altura.
-1: Comprobamos con $x=30^\circ$. :: \frac{(\sqrt3)^2-1}{2\sqrt3}=\frac{\sqrt3}3=\cot60^\circ
 
 d: 3 :: Sirven para cambiar un cuadrado por una razón sin cuadrado:
 =: x=0.5; AN=2*Math.cos(0.5)**2; NB=2*Math.sin(0.5)**2; AP=2*Math.cos(0.5)
@@ -50,7 +46,6 @@ d: 3 :: Sirven para cambiar un cuadrado por una razón sin cuadrado:
 1: También se ve en la circunferencia de radio $1$. $P$ está en el ángulo $2x$. Desde $A$, al otro extremo, el ángulo mide $x$, porque [el de afuera es la suma](exterior) de dos [ángulos iguales](isosceles).
 1: Hasta $N$ hay un radio más $\cos2x$. Visto desde $A$, es $AP$ por el coseno de $x$, y $AP$ [mide](alturaiso) $2\cos x$. :: AN=1+\cos2x=2\cb{\cos^2x}
 1: Lo que falta para completar el diámetro es la otra fórmula. :: NB=1-\cos2x=2\ca{\sen^2x}
-1: Comprobamos con $x=30^\circ$. :: 2\cdot\frac14=1-\frac12\qquad2\cdot\frac34=1+\frac12
 
 d: 7 :: El cuadrado de la suma o de la resta se escribe con el seno del doble:
 =: x=0.6; a_=0
@@ -58,7 +53,6 @@ d: 7 :: El cuadrado de la suma o de la resta se escribe con el seno del doble:
 1: Los dos cuadrados [suman uno](pitag). :: (\ca{\sen x}+\cb{\cos x})^2=1+2\ca{\sen x}\,\cb{\cos x}
 1: Los dos rectángulos juntos son el [seno del doble](sendoble). :: (\ca{\sen x}+\cb{\cos x})^2=1+\sen2x
 1: Con la [resta](resta2) cambia el signo del doble producto. :: (\ca{\sen x}-\cb{\cos x})^2=1-\sen2x
-1: Comprobamos con $x=45^\circ$. La suma es $\sqrt2$ y la resta es $0$. :: (\sqrt2)^2=1+\sen90^\circ=2\qquad0^2=1-\sen90^\circ=0
 
 d: 5 :: La suma y la resta de la cotangente y la tangente se escriben con el doble:
 =: x=0.5
@@ -68,7 +62,6 @@ d: 5 :: La suma y la resta de la cotangente y la tangente se escriben con el dob
 1: Con la resta, arriba queda el [coseno del doble](cosdoble). :: \cot x-\tan x=\frac{\cb{\cos^2x}-\ca{\sen^2x}}{\ca{\sen x}\,\cb{\cos x}}=\frac{\cos2x}{\,\frac{\sen2x}2\,}
 1: El coseno entre el seno es la cotangente. :: \cot x-\tan x=2\cot2x
 1: En el dibujo, $M$ es el [punto medio](mediana) de la hipotenusa, que mide $\cot x+\tan x$. La mitad es $OM$, y el ángulo en $M$ mide $2x$. Como la altura es $1$, $OM$ es la cosecante de $2x$.
-1: Comprobamos con $x=45^\circ$. :: 1+1=2\csc90^\circ=2\qquad1-1=2\cot90^\circ=0
 
 d: 4 :: El seno y el coseno del doble se pueden escribir solo con la tangente:
 =: x=0.5; t=Math.tan(0.5)
@@ -78,7 +71,6 @@ d: 4 :: El seno y el coseno del doble se pueden escribir solo con la tangente:
 1: Con el [coseno del doble](cosdoble) sacamos $\cos^2x$ como [factor](factor). :: \cos2x=\cb{\cos^2x}-\ca{\sen^2x}=\cb{\cos^2x}\,(1-\ca{\tan^2x})
 1: Hacemos el mismo cambio. :: \cos2x=\frac{1-\ca{\tan^2x}}{1+\ca{\tan^2x}}
 1: Si $t=\tan x$, las dos caben en un triángulo rectángulo con un ángulo $2x$. Sus lados cumplen [Pitágoras](pitagoras). :: (2t)^2+(1-t^2)^2=(1+t^2)^2
-1: Comprobamos con $t=\frac12$. Sale el triángulo [de lados 3, 4 y 5](n37). :: \frac{2\cdot\frac12}{1+\frac14}=\frac45\qquad\frac{1-\frac14}{1+\frac14}=\frac35
 
 d: 8 :: La secante del doble, más uno o menos uno, se convierte en un producto:
 =: x=0.42
@@ -89,7 +81,6 @@ d: 8 :: La secante del doble, más uno o menos uno, se convierte en un producto:
 1: Los dos lados [dan lo mismo](iguales). :: \sec2x+1=\tan2x\cot x
 1: Con menos $1$ se hace igual, pero queda el seno. :: \sec2x-1=\frac{1-\cos2x}{\cos2x}=\frac{2\ca{\sen^2x}}{\cos2x}=\tan2x\tan x
 1: En el dibujo, $OT$ es la secante de $2x$ y el radio mide $1$. Entonces $ET$ es la secante más $1$ y $FT$ es la secante menos $1$.
-1: Comprobamos con $x=30^\circ$. :: \sec60^\circ+1=3\qquad\tan60^\circ\cot30^\circ=\sqrt3\cdot\sqrt3=3
 
 d: 9 :: Esta tangente se escribe con las razones de $x$ o con las de $2x$:
 =: x=0.3; a_=0
@@ -100,7 +91,6 @@ d: 9 :: Esta tangente se escribe con las razones de $x$ o con las de $2x$:
 1: Juntamos las dos partes. :: \tan(45^\circ+x)=\frac{1+\sen2x}{\cos2x}
 1: Para la resta ponemos $-x$. [Los senos cambian de signo](negativos). :: \tan(45^\circ-x)=\frac{1-\sen2x}{\cos2x}=\frac{\cb{\cos x}-\ca{\sen x}}{\cb{\cos x}+\ca{\sen x}}
 1: En el dibujo avanzamos $\cos x$ y subimos $\cos x$: eso da $45^\circ$. Luego retrocedemos $\sen x$ y subimos $\sen x$. El ángulo crece justo $x$.
-1: Comprobamos con $x=15^\circ$. :: \tan60^\circ=\frac{1+\sen30^\circ}{\cos30^\circ}=\frac{\frac32}{\,\frac{\sqrt3}2\,}=\sqrt3
 
 d: 6 :: Las cuartas y las sextas potencias se escriben con el coseno de $4x$:
 =: x=0.3
@@ -112,7 +102,6 @@ d: 6 :: Las cuartas y las sextas potencias se escriben con el coseno de $4x$:
 1: Con la suma de [sextas potencias](sextapot) hacemos lo mismo. :: \ca{\sen^6x}+\cb{\cos^6x}=1-3\ca{\sen^2x}\,\cb{\cos^2x}=1-\frac{3\sen^22x}4
 1: Degradamos y juntamos. :: \ca{\sen^6x}+\cb{\cos^6x}=1-\frac{3\,(1-\cos4x)}8=\frac{5+3\cos4x}8
 1: En la gráfica se ve cómo cambian. Por el $4x$, las dos se repiten cada $90^\circ$ y nunca pasan de $1$.
-1: Comprobamos con $x=45^\circ$, donde $\cos180^\circ=-1$. :: \frac14+\frac14=\frac{3-1}4\qquad\frac18+\frac18=\frac{5-3}8
 
 d: 11 :: Si cada ángulo es el doble del anterior, el producto de los cosenos se reduce a una fracción:
 =: x=0.3
@@ -122,14 +111,12 @@ d: 11 :: Si cada ángulo es el doble del anterior, el producto de los cosenos se
 1: Y otra vez con $4x$. :: \frac{\sen4x}4\cos4x=\frac{\sen8x}8
 1: Dividimos entre $\sen x$, que habíamos puesto al empezar. :: \cb{\cos x}\cos2x\cos4x=\frac{\sen8x}{8\ca{\sen x}}
 1: Cada coseno duplicó el ángulo y agregó un $2$ abajo. Con tres cosenos quedó $2^3=8$. Con $n$ cosenos queda $2^n$. :: \cb{\cos x}\cos2x\cos4x\cdots\cos2^{n-1}x=\frac{\sen2^nx}{2^n\ca{\sen x}}
-1: Comprobamos con un solo coseno. Es el seno del doble despejado. :: \cb{\cos x}=\frac{\sen2x}{2\ca{\sen x}}
 
 d: 12 :: Es el producto anterior con tres ángulos especiales:
 1: Los ángulos son $20^\circ$, $40^\circ$ y $80^\circ$. Cada uno es el doble del anterior.
 1: Usamos el [producto de cosenos que se duplican](prodcos), con $x=20^\circ$ y tres cosenos. :: \cos20^\circ\cos40^\circ\cos80^\circ=\frac{\sen160^\circ}{8\sen20^\circ}
 1: Los ángulos $160^\circ$ y $20^\circ$ suman $180^\circ$. [Tienen el mismo seno](suplem), porque sus puntos están a la misma altura. :: \sen160^\circ=\sen20^\circ
 1: Los dos senos [se cancelan](cancela). :: \cos20^\circ\cos40^\circ\cos80^\circ=\frac{\cancel{\sen20^\circ}}{8\cancel{\sen20^\circ}}=\frac18
-1: Comprobamos con los valores aproximados $0{,}9397$, $0{,}7660$ y $0{,}1736$. Su producto es casi $0{,}125$, que es $\frac18$.
 
 d: 13 :: Una cuarta potencia se cambia por cosenos sin potencias. Hay que degradar dos veces:
 =: x=0.7
@@ -139,7 +126,6 @@ d: 13 :: Una cuarta potencia se cambia por cosenos sin potencias. Hay que degrad
 1: Usamos la [degradación](degrada) con el ángulo $2x$. :: 2\cos^22x=1+\cos4x
 1: Reemplazamos y sumamos los números. :: 8\ca{\sen^4x}=3-4\cos2x+\cos4x
 1: Con el coseno se empieza en $1+\cos2x$. Solo cambia el signo del medio. :: 8\cb{\cos^4x}=3+4\cos2x+\cos4x
-1: Comprobamos el seno con $60^\circ$. :: 8\cdot\frac9{16}=\frac92\qquad3-4\cdot\left(-\frac12\right)-\frac12=\frac92
 
 d: 14 :: Estos dos cuadrados se juntan en uno solo, con el ángulo doble:
 =: x=0.7
@@ -149,7 +135,6 @@ d: 14 :: Estos dos cuadrados se juntan en uno solo, con el ángulo doble:
 1: Abajo aparece el [seno del doble](sendoble), elevado al cuadrado. :: 4\sen^2x\cos^2x=\sen^22x
 1: Lo reemplazamos. El $4$ pasa arriba. :: \ca{\sec^2x}+\cb{\csc^2x}=\frac4{\sen^22x}=4\csc^22x
 1: En el dibujo son los catetos de un triángulo rectángulo de altura $1$. Por [Pitágoras](pitagoras), la hipotenusa mide $2\csc2x$ si $x$ es agudo.
-1: Comprobamos con $45^\circ$. :: (\sqrt2)^2+(\sqrt2)^2=4=4\csc^290^\circ
 `;
 const XX = {ang: ['x', 'x']}, C2 = {...XX, ab: 'cos^2x', d1: 'sen x cos x', d2: 'sen x cos x', ar: 'sen^2x', ai: 'cos 2x', iz: 'sen 2x'}, T2 = {...XX, ab: '1', d1: 'tan x', d2: 'tan x', ar: 'tan^2x', ai: '1 − tan^2x', iz: '2 tan x'}, K2 = {...XX, ab: 'cot^2x', d1: 'cot x', d2: 'cot x', ar: '1', ai: 'cot^2x − 1', iz: '2 cot x'}, G30 = ['30°', '30°'];
 const CIR = [-1.3, -1.12, 1.5, 1.15], onda = u => Math.sin(2 * Math.PI * tr(u)), fin = (d, p = {}) => ({p, d: d.replace(/; $/, '')}), mov = (L, u) => { const t = 30 + 5 * onda(u); return esquina(5, L, t, t); };
@@ -171,19 +156,19 @@ const curvas = (x, n) => { const y = i => sen(x) ** i + cos(x) ** i, X = x / 60;
 const rayos = (l, N, m = 0) => fin(`seg -1.25,0 1.25,0 !; circ O 1 !; ` + l.map((t, i) => { const c = ['#a', '#b', '#c', '#t'][i], P = pol(1, t); return `seg O ${P.join(',')} ${c}; dot ${P.join(',')}; ${txt(pol(1.17, t), N[i], c)}${m && (i === 0 || i === 3) ? `seg ${P.join(',')} ${P[0]},0 ${c} ~; ` : ''}`; }).join(''), {O: [0, 0]});
 const TRI = [-.12, -.12, 1.12, 1.02];
 const F = {
-  0: viva([1, 2, 3, 4, 5, 5, 5, 6, 7], (e, u) => { const v = tr(u); return e < 3 ? {...iso(24, e, v), box: TRI} : e < 5 ? {...iso(24, e, e === 3 ? v : 1), box: TRI} : e === 5 ? {...iso(24, 4), box: TRI} : e === 6 ? {...mov({...XX, d1: 'sen x cos x', d2: 'sen x cos x', iz: 'sen 2x'}, u), box: ESQ} : {...iso(30, 4, 1, '30°'), box: TRI}; }, ESQ),
-  1: viva([1, 1, 2, 2, 2, 2, 3], (e, u) => e === 3 ? esquina(5, {ang: G30, ab: '3/4', ar: '1/4', ai: '1/2'}, 30, 30) : e === 2 ? mov({...XX, ab: C2.ab, ar: C2.ar, ai: C2.ai}, u) : esquina(4, {...XX, r: '1'}, 30, 30), ESQ),
-  2: viva([1, 1, 2, 3, 4], (e, u) => e === 3 ? esquina(5, {...T2, ai: '', d1: 'tan x', d2: 'tan x'}, 30 + 14.9 * tr(u), 30 + 14.9 * tr(u)) : e === 4 ? esquina(5, {ang: G30, ab: '1', d1: '√3/3', d2: '√3/3', ar: '1/3', ai: '2/3', iz: '2√3/3'}, 30, 30) : e === 2 ? mov(T2, u) : esquina(4, {...XX, ab: '1', d1: 'tan x', d2: 'tan x'}, 30, 30), ESQ),
-  3: viva([1, 1, 1, 1, 1, 2, 3, 4], (e, u) => e === 4 ? lejos(30, 3, ['60°', '30°']) : lejos(28, e), CIR),
-  4: viva([1, 1, 1, 1, 1, 2, 3], (e, u) => e === 1 ? {...esquina(5, {...T2, r: ''}, 30, 30), box: ESQ} : {...razon(e === 2 ? ['1 − t²', '2t', '1 + t²'] : ['3', '4', '5']), box: [-.55, -.13, 1.45, 1.22]}, ESQ),
-  5: viva([1, 1, 1, 1, 1, 2, 3], (e, u) => toca(e === 3 ? 45 : 32, e === 2 ? 2 : 1, e === 3 ? '45°' : 'x'), [-.35, -.15, 1.8, 1.95]),
-  6: viva([1, 1, 1, 1, 1, 2, 2, 3, 4], (e, u) => curvas(e === 4 ? 45 : e === 3 ? 180 * tr(u) : 20, e === 1 ? 1 : 2), [-.15, -.1, 3.15, 1.15]),
-  7: viva([1, 2, 2, 1, 3], (e, u) => e === 3 ? partes(45, 1, ['1/2', '1/2', ['1/2'], 'sen 45°', 'cos 45°']) : partes(37, e, ['sen^2x', 'cos^2x', ['sen x', 'cos x'], 'sen x', 'cos x']), [-.5, -.15, 1.5, 1.06]),
-  8: viva([1, 1, 1, 1, 1, 1, 2, 3], (e, u) => e === 3 ? secante(24, 2) : secante(24, e), [-1.2, -1.05, 1.65, 1.2]),
-  9: viva([1, 1, 1, 1, 1, 1, 2, 3], (e, u) => { const v = tr(u); return e === 3 ? escalera(15, 1) : escalera(20, e === 1 ? 1 : v); }, [-.25, -.12, 1.4, 1.32]),
-  10: viva([1, 1, 2, 3], (e, u) => e === 3 ? esquina(5, {ang: G30, ab: '3', d1: '√3', d2: '√3', ar: '1', ai: '2', iz: '2√3'}, 30, 30) : e === 2 ? mov(K2, u) : esquina(4, {...XX, d1: 'cot x', d2: 'cot x', ar: '1'}, 30, 30), ESQ),
-  11: viva([1, 2, 3, 4, 4, 4, 4], (e, u) => { const v = tr(u), l = [18, 36, 72, 144].slice(0, e); if (e > 1) l[e - 1] = l[e - 2] * (1 + v); return rayos(l, ['x', '2x', '4x', '8x']); }, CIR),
-  12: viva([1, 2, 3, 3, 3], (e, u) => rayos([20, 40, 80, 80 + (e === 1 ? 0 : e === 2 ? 80 * tr(u) : 80)].slice(0, e === 1 ? 3 : 4), ['20°', '40°', '80°', e === 2 && tr(u) < 1 ? '' : '160°'], e === 3), CIR),
+  0: viva([1, 2, 3, 4, 5, 5, 5, 6], (e, u) => { const v = tr(u); return e < 3 ? {...iso(24, e, v), box: TRI} : e < 5 ? {...iso(24, e, e === 3 ? v : 1), box: TRI} : e === 5 ? {...iso(24, 4), box: TRI} : e === 6 ? {...mov({...XX, d1: 'sen x cos x', d2: 'sen x cos x', iz: 'sen 2x'}, u), box: ESQ} : {...iso(30, 4, 1, '30°'), box: TRI}; }, ESQ),
+  1: viva([1, 1, 2, 2, 2, 2], (e, u) => e === 3 ? esquina(5, {ang: G30, ab: '3/4', ar: '1/4', ai: '1/2'}, 30, 30) : e === 2 ? mov({...XX, ab: C2.ab, ar: C2.ar, ai: C2.ai}, u) : esquina(4, {...XX, r: '1'}, 30, 30), ESQ),
+  2: viva([1, 1, 2, 3], (e, u) => e === 3 ? esquina(5, {...T2, ai: '', d1: 'tan x', d2: 'tan x'}, 30 + 14.9 * tr(u), 30 + 14.9 * tr(u)) : e === 4 ? esquina(5, {ang: G30, ab: '1', d1: '√3/3', d2: '√3/3', ar: '1/3', ai: '2/3', iz: '2√3/3'}, 30, 30) : e === 2 ? mov(T2, u) : esquina(4, {...XX, ab: '1', d1: 'tan x', d2: 'tan x'}, 30, 30), ESQ),
+  3: viva([1, 1, 1, 1, 1, 2, 3], (e, u) => e === 4 ? lejos(30, 3, ['60°', '30°']) : lejos(28, e), CIR),
+  4: viva([1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? {...esquina(5, {...T2, r: ''}, 30, 30), box: ESQ} : {...razon(e === 2 ? ['1 − t²', '2t', '1 + t²'] : ['3', '4', '5']), box: [-.55, -.13, 1.45, 1.22]}, ESQ),
+  5: viva([1, 1, 1, 1, 1, 2], (e, u) => toca(e === 3 ? 45 : 32, e === 2 ? 2 : 1, e === 3 ? '45°' : 'x'), [-.35, -.15, 1.8, 1.95]),
+  6: viva([1, 1, 1, 1, 1, 2, 2, 3], (e, u) => curvas(e === 4 ? 45 : e === 3 ? 180 * tr(u) : 20, e === 1 ? 1 : 2), [-.15, -.1, 3.15, 1.15]),
+  7: viva([1, 2, 2, 1], (e, u) => e === 3 ? partes(45, 1, ['1/2', '1/2', ['1/2'], 'sen 45°', 'cos 45°']) : partes(37, e, ['sen^2x', 'cos^2x', ['sen x', 'cos x'], 'sen x', 'cos x']), [-.5, -.15, 1.5, 1.06]),
+  8: viva([1, 1, 1, 1, 1, 1, 2], (e, u) => e === 3 ? secante(24, 2) : secante(24, e), [-1.2, -1.05, 1.65, 1.2]),
+  9: viva([1, 1, 1, 1, 1, 1, 2], (e, u) => { const v = tr(u); return e === 3 ? escalera(15, 1) : escalera(20, e === 1 ? 1 : v); }, [-.25, -.12, 1.4, 1.32]),
+  10: viva([1, 1, 2], (e, u) => e === 3 ? esquina(5, {ang: G30, ab: '3', d1: '√3', d2: '√3', ar: '1', ai: '2', iz: '2√3'}, 30, 30) : e === 2 ? mov(K2, u) : esquina(4, {...XX, d1: 'cot x', d2: 'cot x', ar: '1'}, 30, 30), ESQ),
+  11: viva([1, 2, 3, 4, 4, 4], (e, u) => { const v = tr(u), l = [18, 36, 72, 144].slice(0, e); if (e > 1) l[e - 1] = l[e - 2] * (1 + v); return rayos(l, ['x', '2x', '4x', '8x']); }, CIR),
+  12: viva([1, 2, 3, 3], (e, u) => rayos([20, 40, 80, 80 + (e === 1 ? 0 : e === 2 ? 80 * tr(u) : 80)].slice(0, e === 1 ? 3 : 4), ['20°', '40°', '80°', e === 2 && tr(u) < 1 ? '' : '160°'], e === 3), CIR),
   13: G.cuarta,
   14: G.seccsc,
 };

@@ -17,7 +17,6 @@ f: 30° y 60° :: \sen30^\circ=\frac12\qquad\sen60^\circ=\frac{\sqrt3}2\qquad\ta
 1: Para quitar la raíz de abajo, [multiplicamos arriba y abajo](raizabajo) por $\sqrt3$. :: \tan\ct{30^\circ}=\frac{1\cdot\sqrt3}{\sqrt3\cdot\sqrt3}=\frac{\sqrt3}3
 1: Ahora miramos desde $60^\circ$. Los catetos cambian de papel: el opuesto es $\sqrt3$ y el adyacente es $1$. :: \sen\ct{60^\circ}=\frac{\cb{\sqrt3}}{\cc2}\qquad\cos\ct{60^\circ}=\frac{\ca1}{\cc2}\qquad\tan\ct{60^\circ}=\frac{\cb{\sqrt3}}{\ca1}=\sqrt3
 1: Si el triángulo es más grande, sus lados son $k$, $k\sqrt3$ y $2k$. Al dividir, $k$ [se cancela](cancela) y sale lo mismo. :: \sen\ct{30^\circ}=\frac{\cancel k}{2\,\cancel k}=\frac12
-1: Comprobamos los tres lados con el teorema de Pitágoras. :: 1^2+(\sqrt3)^2=1+3=4=2^2
 
 d: 6 :: En un triángulo rectángulo de $45^\circ$, los lados son proporcionales a $1$, $1$ y $\sqrt2$. Por eso:
 f: 45° :: \sen45^\circ=\cos45^\circ=\frac{\sqrt2}2\qquad\tan45^\circ=1
@@ -32,7 +31,6 @@ f: 45° :: \sen45^\circ=\cos45^\circ=\frac{\sqrt2}2\qquad\tan45^\circ=1
 1: Para quitar la raíz de abajo, [multiplicamos arriba y abajo](raizabajo) por $\sqrt2$. :: \sen\ct{45^\circ}=\frac{1\cdot\sqrt2}{\sqrt2\cdot\sqrt2}=\frac{\sqrt2}2
 1: El adyacente también mide $1$. Por eso el coseno sale igual que el seno. :: \cos\ct{45^\circ}=\frac{\cb1}{\cc{\sqrt2}}=\frac{\sqrt2}2
 1: La tangente es un cateto entre el otro, y los dos son iguales. :: \tan\ct{45^\circ}=\frac{\ca1}{\cb1}=1
-1: Comprobamos los tres lados con el teorema de Pitágoras. :: 1^2+1^2=1+1=2=(\sqrt2)^2
 
 d: 7 :: El triángulo rectángulo de lados $3$, $4$ y $5$ tiene ángulos de casi $37^\circ$ y $53^\circ$. Por eso se usa:
 f: 37° y 53° :: \sen37^\circ=\frac35\qquad\cos37^\circ=\frac45\qquad\tan37^\circ=\frac34
@@ -45,7 +43,6 @@ f: 37° y 53° :: \sen37^\circ=\frac35\qquad\cos37^\circ=\frac45\qquad\tan37^\ci
 1: Miramos desde $37^\circ$. El [opuesto](catetos) es $3$, el adyacente es $4$ y la hipotenusa es $5$. :: \sen\ct{37^\circ}=\frac{\ca3}{\cc5}\qquad\cos\ct{37^\circ}=\frac{\cb4}{\cc5}\qquad\tan\ct{37^\circ}=\frac{\ca3}{\cb4}
 1: Miramos desde $53^\circ$. Los catetos cambian de papel. :: \sen53^\circ=\frac{\cb4}{\cc5}\qquad\cos53^\circ=\frac{\ca3}{\cc5}\qquad\tan53^\circ=\frac{\cb4}{\ca3}
 1: Los lados son exactos. Lo aproximado es el ángulo. En la calculadora, el seno de $37^\circ$ da $0{,}6018$, muy cerca de $\frac35$, que es $0{,}6$.
-1: Comprobamos con un triángulo del doble de tamaño: $6$, $8$ y $10$. Las divisiones no cambian. :: \frac{\ca6}{\cc{10}}=\frac35\qquad\frac{\cb8}{\cc{10}}=\frac45
 
 d: 8 :: El triángulo rectángulo de lados $7$, $24$ y $25$ tiene ángulos de casi $16^\circ$ y $74^\circ$. Por eso se usa:
 f: 16° y 74° :: \sen16^\circ=\frac7{25}\qquad\cos16^\circ=\frac{24}{25}\qquad\tan16^\circ=\frac7{24}
@@ -65,7 +62,6 @@ f: 16° y 74° :: \sen16^\circ=\frac7{25}\qquad\cos16^\circ=\frac{24}{25}\qquad\
 1: Miramos desde $16^\circ$. El [opuesto](catetos) es $7$, el adyacente es $24$ y la hipotenusa es $25$. :: \sen\ct{16^\circ}=\frac{\ca7}{\cc{25}}\qquad\cos\ct{16^\circ}=\frac{\cb{24}}{\cc{25}}\qquad\tan\ct{16^\circ}=\frac{\ca7}{\cb{24}}
 1: Miramos desde $74^\circ$. Los catetos cambian de papel. :: \sen74^\circ=\frac{\cb{24}}{\cc{25}}\qquad\cos74^\circ=\frac{\ca7}{\cc{25}}\qquad\tan74^\circ=\frac{\cb{24}}{\ca7}
 1: Los ángulos son aproximados, porque salieron del de $37^\circ$. Sin redondear miden $16{,}26^\circ$ y $73{,}74^\circ$.
-1: Comprobamos los tres lados con el teorema de Pitágoras. :: 7^2+24^2=49+576=625=25^2
 
 d: 0 :: Las tangentes de $15^\circ$ y $75^\circ$ son exactas:
 =: x=pi/12; h=Math.sqrt(6)+Math.sqrt(2)
@@ -83,7 +79,6 @@ d: 0 :: Las tangentes de $15^\circ$ y $75^\circ$ son exactas:
 1: Para el seno y el coseno falta la hipotenusa $h$ del triángulo grande. Usamos el [teorema de Pitágoras](pitagoras). :: h^2=1^2+(2+\sqrt3)^2=1+4+4\sqrt3+3=8+4\sqrt3
 1: Ese número es el [cuadrado de una suma](suma2). Entonces $h=\sqrt6+\sqrt2$. :: (\sqrt6+\sqrt2)^2=6+2\sqrt{12}+2=8+4\sqrt3
 1: Multiplicamos los tres lados por $\sqrt6-\sqrt2$ para que la hipotenusa quede sin raíces. Es el triángulo que se suele memorizar. :: 1\cdot(\sqrt6-\sqrt2)=\sqrt6-\sqrt2\qquad(2+\sqrt3)(\sqrt6-\sqrt2)=\sqrt6+\sqrt2\qquad(\sqrt6+\sqrt2)(\sqrt6-\sqrt2)=4
-1: Comprobamos. Las tangentes de dos ángulos complementarios, multiplicadas, dan $1$. :: (2-\sqrt3)(2+\sqrt3)=4-3=1
 
 d: 2 :: La tangente de $22^\circ30'$, que es la mitad de $45^\circ$, es:
 =: x=pi/8
@@ -97,7 +92,6 @@ d: 2 :: La tangente de $22^\circ30'$, que es la mitad de $45^\circ$, es:
 1: Abajo queda una [diferencia de cuadrados](difcuad). :: (\sqrt2+1)(\sqrt2-1)=(\sqrt2)^2-1^2=2-1=1
 1: Dividir entre $1$ no cambia nada. :: \tan\ct{22^\circ30'}=\frac{\sqrt2-1}1=\sqrt2-1
 1: El otro ángulo agudo del triángulo grande mide $67^\circ30'$. Desde ahí los catetos cambian de papel. :: \tan67^\circ30'=\frac{\cb{\sqrt2+1}}{\ca1}=\sqrt2+1
-1: Comprobamos. Las tangentes de dos ángulos complementarios, multiplicadas, dan $1$. :: (\sqrt2-1)(\sqrt2+1)=2-1=1
 
 d: 1 :: Las tangentes de la mitad de $53^\circ$ y de la mitad de $37^\circ$ son:
 =: 37^\circ=Math.atan(3/4); 53^\circ=Math.atan(4/3); x=Math.atan(1/2); y=Math.atan(1/3)
@@ -112,7 +106,6 @@ d: 1 :: Las tangentes de la mitad de $53^\circ$ y de la mitad de $37^\circ$ son:
 1: En el triángulo grande, el opuesto de $y$ es $3$ y el adyacente es $5+4$. :: \tan\ct{\frac{37^\circ}2}=\frac{\ca3}{\cb{5+4}}=\frac39
 1: Simplificamos: dividimos arriba y abajo entre $3$. :: \tan\ct{\frac{37^\circ}2}=\frac{3\div3}{9\div3}=\frac13
 1: Los lados son exactos. Los ángulos son aproximados, igual que $53^\circ$ y $37^\circ$.
-1: Comprobamos los ángulos. Las dos mitades juntas dan la mitad de $90^\circ$. :: \frac{53^\circ}2+\frac{37^\circ}2=\frac{90^\circ}2=45^\circ
 
 d: 3 :: La mitad de $16^\circ$ es $8^\circ$. Su tangente y la de su complementario son:
 =: 16^\circ=Math.atan(7/24); 8^\circ=Math.atan(1/7); 82^\circ=Math.atan(7); x=Math.atan(1/7)
@@ -126,7 +119,6 @@ d: 3 :: La mitad de $16^\circ$ es $8^\circ$. Su tangente y la de su complementar
 1: El otro ángulo agudo es el [complementario](complem) de $8^\circ$. :: 90^\circ-8^\circ=82^\circ
 1: Desde $82^\circ$ los catetos cambian de papel. :: \tan82^\circ=\frac{\cb{49}}{\ca7}=7
 1: Los lados son exactos. Los ángulos son aproximados, porque salieron del de $16^\circ$.
-1: Comprobamos. Las tangentes de dos ángulos complementarios, multiplicadas, dan $1$. :: \frac17\cdot7=1
 
 d: 4 :: El seno de $18^\circ$ y el coseno de $36^\circ$ son exactos:
 =: x=(Math.sqrt(5)-1)/2
@@ -149,7 +141,6 @@ d: 4 :: El seno de $18^\circ$ y el coseno de $36^\circ$ son exactos:
 1: Reemplazamos $x$. El doble de $x$ es $\sqrt5-1$. :: \cos\ct{36^\circ}=\frac1{\sqrt5-1}
 1: Para quitar la raíz de abajo, multiplicamos arriba y abajo por [la misma resta cambiada a suma](conjugado). :: \cos\ct{36^\circ}=\frac{1\cdot(\sqrt5+1)}{(\sqrt5-1)(\sqrt5+1)}
 1: Abajo queda una [diferencia de cuadrados](difcuad): $5-1=4$. :: \cos\ct{36^\circ}=\frac{\sqrt5+1}{5-1}=\frac{\sqrt5+1}4
-1: Comprobamos. En la calculadora salen $0{,}809$ y $0{,}309$. Su diferencia es la mitad de $1$, y con las fórmulas también. :: \frac{\sqrt5+1}4-\frac{\sqrt5-1}4=\frac24=\frac12
 `;
 // Mitad de un ángulo: al cateto ady se le agrega la hipotenusa y el ángulo de la punta queda en la mitad
 const en = (P, Q, k) => [P[0] + (Q[0] - P[0]) * k, P[1] + (Q[1] - P[1]) * k], media = ([ady, op], [la, lo, lh, lt, lx = 'x', lm = lx], r = 26) => {
@@ -173,11 +164,11 @@ const x = (Math.sqrt(5) - 1) / 2, al = Math.cos(18 * Math.PI / 180), T = {A: [0,
 Object.assign(T, {D: en(T.A, T.C, x), H: [al, x / 2], M: en(T.A, T.B, .5)});
 const V = {V: [0, 4], P: [-3, 0], Q: [3, 0], O: [0, 0], F: [.84, 2.88]};
 export const figs = [
-  viva([1, 2, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 5], (e, u) => e < 7 ? q15(e, u) : {p: {D: [-2, 0], C: [R3, 0], B: [R3, 1]}, d: `fill D C B; seg D C "√6+√2" #b; seg C B #a; txt ${R3},.5 "√6−√2" #a e; seg D B "4" #c; right D C B; ang C D B "" 40 #t; txt ${en([-2, 0], [R3, 1], .2)} "15°" n #t`}, [-2, -.1, 2.25, 1.05]),
-  viva([1, 2, 3, 4, 5, 5, 7, 9, 11, 11, 11, 12], (e, u) => e < 7 ? m53(e, u) : e === 7 ? m37(1, u) : e === 9 ? m37(3, u) : e === 11 ? m37(5, u) : {p: {A: [0, 0], C: [4, 0], B: [4, 4]}, d: `fill A C B; seg A C "4"; seg C B "4"; seg A B; right A C B; ang C A B "45°" 26 #t`}, [-5, -.2, 4, 4]),
-  viva([1, 2, 3, 4, 4, 5, 5, 5, 5, 6, 5], q22, [-R2, -.05, 1.05, 1]),
-  viva([1, 2, 3, 4, 4, 5, 5, 6, 6, 6, 5], q8, [-25, -2, 25, 8]),
-  viva([1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 10, 11], (e, u) => {
+  viva([1, 2, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7], (e, u) => e < 7 ? q15(e, u) : {p: {D: [-2, 0], C: [R3, 0], B: [R3, 1]}, d: `fill D C B; seg D C "√6+√2" #b; seg C B #a; txt ${R3},.5 "√6−√2" #a e; seg D B "4" #c; right D C B; ang C D B "" 40 #t; txt ${en([-2, 0], [R3, 1], .2)} "15°" n #t`}, [-2, -.1, 2.25, 1.05]),
+  viva([1, 2, 3, 4, 5, 5, 7, 9, 11, 11, 11], (e, u) => e < 7 ? m53(e, u) : e === 7 ? m37(1, u) : e === 9 ? m37(3, u) : e === 11 ? m37(5, u) : {p: {A: [0, 0], C: [4, 0], B: [4, 4]}, d: `fill A C B; seg A C "4"; seg C B "4"; seg A B; right A C B; ang C A B "45°" 26 #t`}, [-5, -.2, 4, 4]),
+  viva([1, 2, 3, 4, 4, 5, 5, 5, 5, 6], q22, [-R2, -.05, 1.05, 1]),
+  viva([1, 2, 3, 4, 4, 5, 5, 6, 6, 6], q8, [-25, -2, 25, 8]),
+  viva([1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 10], (e, u) => {
     const v = tr(u), p = {...T, Y: en(T.B, T.D, Math.max(.01, v)), Z: en(T.A, T.H, Math.max(.01, v)), W: en(T.D, T.M, Math.max(.01, v))}, tri = 'seg A B; seg A C; seg B C', a36 = 'ang C A B "36°" 34 #t', let3 = 'pts A:A:w B:B:ne C:C:se', D = 'pts D:D:s';
     if (e === 1) return {p, d: `${tri}; txt ${en(T.A, T.B, .5)} "1" n; txt ${en(T.A, T.C, .5)} "1" s; ${v > .4 ? 'seg C B "x" #a; ' : ''}${a36}`};
     if (e === 2) return {p, d: `${tri}; ${a36}${v > .4 ? '; ang A B C "72°" 20 #c; ang B C A "72°" 20 #c' : ''}`};
@@ -191,7 +182,7 @@ export const figs = [
     if (e === 10) return {p, d: `seg A C !; seg B C !; fill A D B #b; seg A B; seg D B #a; seg A D "x" #a; ${v < 1 ? 'seg D W ~' : `seg D M; right A M D; txt ${en(T.A, T.B, .25)} "1/2" n; txt ${en(T.A, T.B, .75)} "1/2" n`}; ${a36}`};
     return {p, d: `${tri}; ${a36}; ang A B C "72°" 20 #c; ang B C A "72°" 20 #c; seg C B "x" #a`};
   }, [-.03, -.05, 1.03, x + .05]),
-  viva([1, 2, 3, 4, 5, 6, 6, 6, 7, 7, 7, 8, 9, 7], (e, u) => {
+  viva([1, 2, 3, 4, 5, 6, 6, 6, 7, 7, 7, 8, 9], (e, u) => {
     const v = tr(u), p = {A: [0, 0], E: [2, 0], B: [1, R3], H: [1, 0], X: [1, R3 * (1 - Math.max(.01, v))]}, l = 'seg A B "2"; seg B E "2"; seg A E', a = 'ang E A B "60°" 22 #t; ang B E A "60°" 22 #t';
     if (e === 1) return {p, d: `${l}; txt 1,0 "2" s; tick A B; tick B E; tick A E`};
     if (e === 2) return {p, d: `${l}; txt 1,0 "2" s; ${v > .2 ? a : 'dot A'}${v > .6 ? '; ang A B E "60°" 22 #t' : ''}`};
@@ -201,7 +192,7 @@ export const figs = [
     if (e === 9) { const k = .45 + .55 * v; return {p: {A: [0, 0], H: [k, 0], B: [k, k * R3]}, d: 'fill A H B; seg A B "2k" #c; seg A H "k" #a; seg H B "k√3" #b; right B H A'}; }
     return {p, d: `fill A H B; seg A B "2" #c; seg A H "1" #a; seg H B "√3" #b; right B H A; ${e === 7 ? 'ang A B H "30°" 34 #t' : 'ang H A B "60°" 22 #t'}`};
   }, [-.2, -.1, 2.2, 1.8]),
-  viva([1, 2, 3, 4, 5, 5, 6, 6, 6, 6, 6], (e, u) => {
+  viva([1, 2, 3, 4, 5, 5, 6, 6, 6, 6], (e, u) => {
     const v = tr(u), p = {A: [0, 0], C: [1, 0], B: [1, 1], D: [0, 1], X: [Math.max(.01, v), Math.max(.01, v)]}, q = 'poly A C B D; right A C B; right C B D; right B D A; right D A C; txt .5,0 "1" s; txt 1,.5 "1" e';
     if (e === 1) return {p, d: q};
     if (e === 2) return {p, d: `poly A C B D; txt .5,0 "1" s; txt 1,.5 "1" e; ${v < 1 ? 'seg A X #c' : 'seg A B "d" #c'}`};
@@ -209,11 +200,11 @@ export const figs = [
     if (e === 4) return {p, d: `${v < .5 ? 'seg A D !; seg D B !; ' : ''}fill A C B; seg A C "1" #b; seg C B "1" #a; seg A B "d" #c; right A C B; ang C A B "45°" 28 #t; ang A B C "45°" 24`};
     return {...recto(1, 1, '1', '1', e === 5 && v < .6 ? 'd' : '√2', '45°')};
   }, [-.25, -.05, 1.25, 1.05]),
-  viva([1, 1, 2, 3, 4, 3, 5, 3, 6], (e, u) => {
+  viva([1, 1, 2, 3, 4, 3, 5, 3], (e, u) => {
     const v = tr(u); if (e === 6) { const k = .5 + .5 * v; return recto(3 * k, 4 * k, v < .5 ? '3' : '6', v < .5 ? '4' : '8', v < .5 ? '5' : '10', '37°'); }
     return recto(3, 4, '3', '4', e === 1 || e === 2 && v < .5 ? 'c' : '5', e === 3 ? (v < .5 && e === 3 ? '36,87°' : '37°') : e === 4 ? '37°' : '', e === 4 || e === 5 ? '53°' : '');
   }, [-.1, -.35, 4.3, 3.05]),
-  viva([1, 2, 3, 4, 4, 4, 5, 5, 5, 6, 7, 8, 8, 9, 8, 8], (e, u) => {
+  viva([1, 2, 3, 4, 4, 4, 5, 5, 5, 6, 7, 8, 8, 9, 8], (e, u) => {
     const v = tr(u), g = e === 1 ? .8 * (1 - v) : 0, p = {...V, Oa: [-g, 0], Va: [-g, 4], Pa: [-3 - g, 0], Ob: [g, 0], Vb: [g, 4], Qb: [3 + g, 0], X: en(V.P, V.F, Math.max(.01, v))}, l = 'seg P V "5" #c; seg V Q "5" #c; seg P Q', a = 'ang P V Q "74°" 26 #t';
     if (e === 1) return {p, d: 'fill Pa Oa Va; fill Ob Qb Vb; seg Pa Va "5" #c; seg Vb Qb "5" #c; seg Pa Oa "3" #a; seg Ob Qb "3" #a; seg Oa Va #b; seg Ob Vb #b; txt .4,1.6 "4" #b; right Va Oa Pa; right Vb Ob Qb'};
     if (e === 2) return {p, d: `${l}; seg V O ~; ${v < .6 ? 'ang P V O "37°" 34 #t; ang O V Q "37°" 34 #t' : a}`};

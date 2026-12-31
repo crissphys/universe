@@ -12,7 +12,6 @@ d: 4 :: El producto de un seno por un coseno se cambia por una suma de dos senos
 1: El radio que va en $x$ parte esa línea [por la mitad](alturaiso). Llega a ella después de avanzar $\cos y$.
 1: La altura de ese punto medio es [su distancia por el seno](catetosc) de $x$. También es el promedio de las otras dos alturas. :: \sen\ca x\cos\cb y=\frac{\sen(\ca x+\cb y)+\sen(\ca x-\cb y)}2
 1: Multiplicamos los dos lados por $2$ y sale la misma fórmula. :: 2\sen\ca x\cos\cb y=\sen(\ca x+\cb y)+\sen(\ca x-\cb y)
-1: Comprobamos con $x=60^\circ$ y $y=30^\circ$. :: 2\cdot\frac{\sqrt3}2\cdot\frac{\sqrt3}2=\frac32=\sen90^\circ+\sen30^\circ
 
 d: 5 :: El producto de dos cosenos se cambia por una suma de dos cosenos:
 =: x=0.9; y=0.4
@@ -21,7 +20,6 @@ d: 5 :: El producto de dos cosenos se cambia por una suma de dos cosenos:
 1: En el dibujo marcamos otra vez los puntos de $x+y$ y de $x-y$. El punto medio está en la dirección de $x$, a distancia $\cos y$.
 1: Ahora miramos el avance. El del punto medio es [su distancia por el coseno](catetosc) de $x$, y es el promedio de los otros dos avances. :: \cos\ca x\cos\cb y=\frac{\cos(\ca x+\cb y)+\cos(\ca x-\cb y)}2
 1: Multiplicamos los dos lados por $2$. :: 2\cos\ca x\cos\cb y=\cos(\ca x+\cb y)+\cos(\ca x-\cb y)
-1: Comprobamos con $x=60^\circ$ y $y=30^\circ$. :: 2\cdot\frac12\cdot\frac{\sqrt3}2=\frac{\sqrt3}2=\cos90^\circ+\cos30^\circ
 
 d: 6 :: El producto de dos senos se cambia por una resta de cosenos. Primero va el de la resta:
 =: x=0.9; y=0.4
@@ -30,7 +28,6 @@ d: 6 :: El producto de dos senos se cambia por una resta de cosenos. Primero va 
 1: En el dibujo, la línea que une los dos puntos tiene dos mitades. [Cada mitad](catetosc) mide $\sen y$.
 1: Esa línea forma con la vertical el ángulo $x$, porque sus [lados son perpendiculares](perpend) a los de $x$. Su ancho es su largo, $2\sen y$, por $\sen x$.
 1: Ese ancho también es lo que hay entre los dos avances. :: 2\sen\ca x\sen\cb y=\cos(\ca x-\cb y)-\cos(\ca x+\cb y)
-1: Comprobamos con $x=60^\circ$ y $y=30^\circ$. :: 2\cdot\frac{\sqrt3}2\cdot\frac12=\frac{\sqrt3}2=\cos30^\circ-\cos90^\circ
 
 d: 0 :: Una suma de dos senos se convierte en un producto. Se usa la mitad de la suma y la mitad de la resta:
 =: A=1.3; B=0.5; x=0.9; y=0.4
@@ -41,7 +38,6 @@ d: 0 :: Una suma de dos senos se convierte en un producto. Se usa la mitad de la
 1: [Ponemos](reemplaza) todo en su lugar. :: \sen\ca A+\sen\cb B=2\sen\frac{\ca A+\cb B}2\cos\frac{\ca A-\cb B}2
 1: En el dibujo hay dos flechas que miden $1$, una en $A$ y otra en $B$. Con ellas se arma un rombo.
 1: La diagonal va justo por el medio, en $\frac{A+B}2$. Mide dos veces $\cos\frac{A-B}2$. Su altura es la suma de los dos senos.
-1: Comprobamos con $90^\circ$ y $30^\circ$. :: \sen90^\circ+\sen30^\circ=\frac32=2\sen60^\circ\cos30^\circ
 
 d: 1 :: En la resta de senos, el coseno lleva la mitad de la suma y el seno la mitad de la resta:
 =: A=1.3; B=0.5
@@ -50,7 +46,6 @@ d: 1 :: En la resta de senos, el coseno lleva la mitad de la suma y el seno la m
 1: Arreglamos los signos. :: \sen\ca A-\sen\cb B=2\cos\frac{\ca A+\cb B}2\sen\frac{\ca A-\cb B}2
 1: En el dibujo unimos los puntos de $A$ y de $B$. El arco entre ellos mide $A-B$, así que [la cuerda](cuerda) mide dos veces $\sen\frac{A-B}2$.
 1: La cuerda forma con la vertical el ángulo $\frac{A+B}2$. Su lado vertical es [la cuerda por el coseno](catetosc) de ese ángulo. Es justo la resta de las dos alturas.
-1: Comprobamos con $90^\circ$ y $30^\circ$. :: \sen90^\circ-\sen30^\circ=\frac12=2\cos60^\circ\sen30^\circ
 
 d: 2 :: La suma de dos cosenos queda como un producto de dos cosenos:
 =: A=1.3; B=0.5; x=0.9; y=0.4
@@ -59,7 +54,6 @@ d: 2 :: La suma de dos cosenos queda como un producto de dos cosenos:
 1: [Ponemos](reemplaza) todo en su lugar. :: \cos\ca A+\cos\cb B=2\cos\frac{\ca A+\cb B}2\cos\frac{\ca A-\cb B}2
 1: En el dibujo es el mismo rombo de la suma de senos. Ahora miramos el ancho de la diagonal, que es la suma de los dos avances.
 1: Ese ancho es [el largo de la diagonal por el coseno](catetosc) de su ángulo, $\frac{A+B}2$.
-1: Comprobamos con $90^\circ$ y $30^\circ$. :: \cos90^\circ+\cos30^\circ=\frac{\sqrt3}2=2\cos60^\circ\cos30^\circ
 
 d: 3 :: La resta de cosenos lleva un signo menos adelante:
 =: A=1.3; B=0.5; x=0.9; y=0.4
@@ -69,7 +63,6 @@ d: 3 :: La resta de cosenos lleva un signo menos adelante:
 1: [Ponemos](reemplaza) todo en su lugar. El menos se queda. :: \cos\ca A-\cos\cb B=-2\sen\frac{\ca A+\cb B}2\sen\frac{\ca A-\cb B}2
 1: En el dibujo está la misma cuerda. Su lado horizontal es [la cuerda por el seno](catetosc) de $\frac{A+B}2$.
 1: El menos tiene sentido. Al subir de $B$ a $A$, el punto retrocede y su avance se hace más pequeño.
-1: Comprobamos con $90^\circ$ y $30^\circ$. :: \cos90^\circ-\cos30^\circ=-\frac{\sqrt3}2=-2\sen60^\circ\sen30^\circ
 
 d: 7 :: Muchos senos con ángulos que crecen siempre lo mismo se juntan en una sola fracción:
 =: \alpha=0.3; r=0.4; n=4; k=2; P=0.3; U=1.5; S=Math.sin(.3)+Math.sin(.7)+Math.sin(1.1)+Math.sin(1.5)
@@ -81,7 +74,6 @@ d: 7 :: Muchos senos con ángulos que crecen siempre lo mismo se juntan en una s
 1: Pasamos esa [resta a producto](sumprod). Necesitamos la mitad de la suma y la mitad de la resta de los dos ángulos. :: \frac{\left(U+\frac r2\right)+\left(P-\frac r2\right)}2=\frac{P+U}2\qquad\frac{\left(U+\frac r2\right)-\left(P-\frac r2\right)}2=\frac{nr}2
 1: Los ponemos en su lugar. :: 2S\sen\frac r2=2\sen\frac{P+U}2\sen\frac{nr}2
 1: Dividimos entre $2\sen\frac r2$, que no puede ser $0$. :: S=\frac{\sen\frac{nr}2}{\sen\frac r2}\,\sen\frac{P+U}2
-1: Comprobamos con $30^\circ$, $90^\circ$ y $150^\circ$. Son $3$ ángulos y la razón es $60^\circ$. :: \sen30^\circ+\sen90^\circ+\sen150^\circ=2=\frac{\sen90^\circ}{\sen30^\circ}\cdot\sen90^\circ
 
 d: 8 :: Con cosenos sale la misma fracción, multiplicada por el coseno del ángulo del medio:
 =: \alpha=0.3; r=0.4; n=4; k=2; P=0.3; U=1.5; S=Math.cos(.3)+Math.cos(.7)+Math.cos(1.1)+Math.cos(1.5)
@@ -92,7 +84,6 @@ d: 8 :: Con cosenos sale la misma fracción, multiplicada por el coseno del áng
 1: Pasamos la [resta a producto](sumprod). La mitad de la suma es $\frac{P+U}2$ y la mitad de la resta es $\frac{nr}2$. :: 2S\sen\frac r2=2\cos\frac{P+U}2\sen\frac{nr}2
 1: Dividimos entre $2\sen\frac r2$, que no puede ser $0$. :: S=\frac{\sen\frac{nr}2}{\sen\frac r2}\,\cos\frac{P+U}2
 1: En el dibujo, la flecha que une el inicio con el final va en $\frac{P+U}2$, el ángulo del medio. Su largo es la fracción. Por eso sirve para los senos y para los cosenos.
-1: Comprobamos con $0^\circ$, $60^\circ$ y $120^\circ$. :: \cos0^\circ+\cos60^\circ+\cos120^\circ=1=\frac{\sen90^\circ}{\sen30^\circ}\cdot\cos60^\circ
 
 d: 9 :: Tres senos separados por $120^\circ$ siempre suman cero:
 =: x=0.4
@@ -102,7 +93,6 @@ d: 9 :: Tres senos separados por $120^\circ$ siempre suman cero:
 1: Al agregar el primer seno, todo se va. :: \ca{\sen x}+\sen(x+120^\circ)+\sen(x+240^\circ)=\ca{\sen x}-\ca{\sen x}=0
 1: En el dibujo son tres flechas iguales y bien repartidas. Ponemos una después de otra: forman un triángulo y regresan al inicio.
 1: Como regresan al inicio, tampoco avanzan. Por eso los cosenos también suman cero. :: \cos x+\cos(x+120^\circ)+\cos(x+240^\circ)=0
-1: Comprobamos con $x=30^\circ$. :: \sen30^\circ+\sen150^\circ+\sen270^\circ=\frac12+\frac12-1=0
 
 d: 10 :: Si los arcos son partes iguales de media vuelta, los cosenos de los pares suman menos un medio:
 =: n=3; \theta=pi/7; S=-0.5
@@ -112,7 +102,6 @@ d: 10 :: Si los arcos son partes iguales de media vuelta, los cosenos de los par
 1: El primer ángulo es media vuelta, y su seno es $0$. :: 2\sen(n\theta)\cos((n+1)\theta)=\sen\pi-\sen\theta=-\sen\theta
 1: Lo ponemos en la suma. El seno [se cancela](cancela). :: S=\frac{-\sen\theta}{2\sen\theta}=-\frac12
 1: En el dibujo hay $2n+1$ puntos bien repartidos. Sus avances suman $0$. Uno vale $1$, y los demás vienen de dos en dos: uno arriba y otro igual abajo. :: 1+2S=0
-1: Comprobamos con $n=1$ y con $n=2$. :: \cos120^\circ=-\frac12\qquad\cos72^\circ+\cos144^\circ=-\frac12
 
 d: 11 :: Con los múltiplos impares la suma es un medio, pero positiva:
 =: n=3; \theta=pi/7; S=0.5
@@ -122,7 +111,6 @@ d: 11 :: Con los múltiplos impares la suma es un medio, pero positiva:
 1: A $2n\theta$ le falta una parte para llegar a media vuelta. Por eso tiene [el mismo seno](suplem) que $\theta$. :: \sen(2n\theta)=\sen(\pi-\theta)=\sen\theta
 1: El seno [se cancela](cancela). :: S=\frac{\sen\theta}{2\sen\theta}=\frac12
 1: En el dibujo, ahora el punto que está solo queda a la izquierda y su avance es $-1$. Los demás vienen de dos en dos. Todo suma $0$. :: -1+2S=0
-1: Comprobamos con $n=1$ y con $n=2$. :: \cos60^\circ=\frac12\qquad\cos36^\circ+\cos108^\circ=\frac12
 
 d: 12 :: Al multiplicar los cosenos sale una potencia de un medio. Lo hacemos con $n=3$:
 =: n=3; \theta=pi/7; C=1/8; E=Math.sqrt(7)/8
@@ -133,7 +121,6 @@ d: 12 :: Al multiplicar los cosenos sale una potencia de un medio. Lo hacemos co
 1: Son los mismos tres senos de $E$, en otro orden. :: 8\,\cb C\,\ca E=\ca E
 1: $E$ no es $0$, así que [se cancela](cancela). :: \cb C=\frac18
 1: Con cualquier $n$ pasa igual: hay $n$ veces $2$, y los senos de los dobles son los mismos en otro orden. :: \cos\theta\cos2\theta\cdots\cos n\theta=\frac1{2^n}
-1: Comprobamos con $n=1$ y con $n=2$. :: \cos60^\circ=\frac12\qquad\cos36^\circ\cos72^\circ=\frac14
 
 d: 13 :: El producto de los senos sale de medir cuerdas en un polígono regular. Lo hacemos con $n=3$:
 =: n=3; \theta=pi/7; E=Math.sqrt(7)/8; z=1; d_1=2*Math.sin(pi/7); d_2=2*Math.sin(2*pi/7); d_3=2*Math.sin(3*pi/7)
@@ -147,7 +134,6 @@ d: 13 :: El producto de los senos sale de medir cuerdas en un polígono regular.
 1: Los dos caminos [valen lo mismo](iguales). :: (8E)^2=7
 1: [Quitamos el cuadrado](raizpm). Los senos son positivos, así que tomamos el más. :: E=\sen\theta\sen2\theta\sen3\theta=\frac{\sqrt7}8
 1: Con cualquier $n$ hay $2n+1$ puntos y $n$ senos. :: \sen\theta\sen2\theta\cdots\sen n\theta=\frac{\sqrt{2n+1}}{2^n}
-1: Comprobamos con $n=1$ y con $n=2$. :: \sen60^\circ=\frac{\sqrt3}2\qquad\sen36^\circ\sen72^\circ=\frac{\sqrt5}4
 
 d: 14 :: El producto de las tangentes es una raíz sin fracción:
 =: n=2; \theta=pi/5
@@ -156,7 +142,6 @@ d: 14 :: El producto de las tangentes es una raíz sin fracción:
 1: Dividimos. El $4$ [se cancela](cancela). :: \tan\theta\tan2\theta=\frac{\frac{\sqrt5}4}{\frac14}=\sqrt5
 1: Con cualquier $n$ se cancela $2^n$, que está en los dos productos. :: \tan\theta\tan2\theta\cdots\tan n\theta=\sqrt{2n+1}
 1: En el dibujo, cada rayo corta a la recta vertical a la altura de su tangente. La primera es menor que $1$ y la segunda es mayor.
-1: Comprobamos con $n=1$ y con $n=4$. :: \tan60^\circ=\sqrt3\qquad\tan20^\circ\tan40^\circ\tan60^\circ\tan80^\circ=\sqrt9=3
 
 d: 15 :: Los cuadrados de los senos bien repartidos en media vuelta suman la mitad de cuántos son:
 =: x=0.3; n=3; k=1
@@ -166,7 +151,6 @@ d: 15 :: Los cuadrados de los senos bien repartidos en media vuelta suman la mit
 1: Entonces los cosenos suman $0$. En el dibujo se ve: las flechas están bien repartidas en toda la vuelta y regresan al inicio. Tiene que haber por lo menos $2$. :: \sum_{k=0}^{n-1}\cos\left(2x+\frac{2k\pi}n\right)=0
 1: Solo quedan los medios. :: \sum_{k=0}^{n-1}\sen^2\left(x+\frac{k\pi}n\right)=\frac n2
 1: Cada coseno al cuadrado es [uno menos el seno al cuadrado](pitag). Por eso los cosenos dan lo mismo. :: n-\frac n2=\frac n2
-1: Comprobamos con $n=3$ y $x=0^\circ$. :: \sen^20^\circ+\sen^260^\circ+\sen^2120^\circ=0+\frac34+\frac34=\frac32
 
 d: 16 :: Tres senos menos el seno de su suma forman un solo producto. Vale para cualquier trío de ángulos:
 =: x=0.5; y=0.8; z=1.1; D=Math.cos(-.15)-Math.cos(1.75)
@@ -176,7 +160,6 @@ d: 16 :: Tres senos menos el seno de su suma forman un solo producto. Vale para 
 1: La resta de cosenos [pasa a producto](sumprod). La mitad de la suma de esos ángulos es $\frac{z+x}2$ y la mitad de su resta, $\frac{y+z}2$. :: D=2\sen\frac{y+z}2\sen\frac{z+x}2
 1: Multiplicamos $D$ por lo que sacamos. :: \sen x+\sen y+\sen z-\sen(x+y+z)=4\sen\frac{x+y}2\sen\frac{y+z}2\sen\frac{z+x}2
 1: Si los ángulos suman $180^\circ$, el último seno es $0$. Entonces sale la [suma de los tres senos](sumasen3) de un triángulo.
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac{\sqrt3}2-0=\frac{3\sqrt3}2\qquad4\cdot\left(\frac{\sqrt3}2\right)^3=\frac{3\sqrt3}2
 
 d: 17 :: Con cosenos, el de la suma va con signo más:
 =: x=0.5; y=0.8; z=1.1; D=Math.cos(-.15)+Math.cos(1.75)
@@ -186,7 +169,6 @@ d: 17 :: Con cosenos, el de la suma va con signo más:
 1: La suma de cosenos [pasa a producto](sumprod). :: D=2\cos\frac{y+z}2\cos\frac{z+x}2
 1: Multiplicamos $D$ por lo que sacamos. :: \cos x+\cos y+\cos z+\cos(x+y+z)=4\cos\frac{x+y}2\cos\frac{y+z}2\cos\frac{z+x}2
 1: Si los ángulos suman $180^\circ$, el último coseno es $-1$ y sale la [suma de los tres cosenos](sumacos3) de un triángulo.
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac12-1=\frac12\qquad4\cdot\left(\frac12\right)^3=\frac12
 `;
 // El letrero de un punto de la circunferencia, siempre por fuera
 const fuera = (P, s, c) => txt([P[0] * 1.04, P[1] * 1.04], s, c, P[0] < -.3 ? 'w' : P[0] > .3 ? 'e' : P[1] < 0 ? 's' : 'n');
@@ -241,22 +223,22 @@ const alturas = (l, N, van, v = 0) => fin(`seg -1.1,0 1.1,0 !; arc 0,0 1 0 180 !
 const rayos = (l, N) => fin(`seg 0,0 1.25,0 !; seg 1,-.1 1,3.2 !; ${l.map((t, i) => { const c = ['#a', '#b', '#c'][i]; return `seg 0,0 1,${tan(t)} ${c}; dot 1,${tan(t)}; ${txt([1.05, tan(t)], N[i], c, 'e')}`; }).join('')}${txt([.5, 0], '1', '', 's')}`);
 const CU = [-.2, -.16, 1.45, 1.2], RO = [-.5, -.25, 1.75, 1.6], CA = [-.2, -.2, 3, 2.8], VU = [-1.3, -1.2, 1.3, 1.2], h = 180 / 7, X = u => 50 + 7 * onda(u), nom = (...l) => l;
 const F = {
-  4: viva([1, 1, 1, 2, 3, 3, 3], (e, u) => medio(X(u), 26, 'sen', e), CU),
-  5: viva([1, 1, 2, 3, 3, 3], (e, u) => medio(X(u), 26, 'cos', e), CU),
-  6: viva([1, 1, 2, 3, 3, 3], (e, u) => medio(X(u), 26, 'dif', e), CU),
-  0: viva([1, 1, 1, 1, 1, 2, 3, 3], (e, u) => rombo(76 + 6 * onda(u), 26, 'sen', e), RO),
-  1: viva([1, 1, 1, 2, 3, 3], (e, u) => cuerda(76 + 6 * onda(u), 20, 'sen', e), CU),
-  2: viva([1, 1, 1, 3, 3, 3], (e, u) => rombo(76 + 6 * onda(u), 26, 'cos', e), RO),
-  3: viva([1, 1, 1, 1, 3, 3, 3], (e, u) => cuerda(76 + 6 * onda(u), 20, 'cos', e), CU),
-  7: viva([1, 2, 3, 3, 4, 4, 4, 2, 2], (e, u) => ({...(e > 2 ? saltos(20, 18, 4, e < 4 ? 1 + Math.floor(1.99 * tr(u)) : 4, 'cos') : cadena(12, 22, 4, e < 2 ? Math.ceil(4 * tr(u)) : 4, 'sen', e)), box: e > 2 ? [-.2, -.2, 1.48, 1.375] : CA})),
-  8: viva([1, 3, 3, 4, 4, 2, 2, 2], (e, u) => ({...(e > 2 ? saltos(20, 18, 4, e < 4 ? 1 + Math.floor(1.99 * tr(u)) : 4, 'sen') : cadena(12, 22, 4, e < 2 ? Math.ceil(4 * tr(u)) : 4, 'cos', e)), box: e > 2 ? [-.2, -.2, 1.48, 1.375] : CA})),
-  9: viva([1, 1, 1, 1, 2, 2, 3], (e, u) => reparto(e === 3 ? 30 : 25 + (e < 2 ? 15 * onda(u) : 0), 3, e === 2 ? tr(u, .1, .7) : 0, e === 3 ? nom('30°', '150°', '270°') : nom('x', 'x+120°', 'x+240°')), VU),
-  10: viva([1, 2, 2, 2, 2, 2, 3], (e, u) => e === 1 ? alturasVuelta(u) : e === 3 ? poli(5, 0, 2, 1, nom('72°', '144°')) : poli(7, 0, 2, 1, nom('2θ', '4θ', '6θ')), VU),
-  11: viva([1, 2, 2, 2, 2, 2, 3], (e, u) => e === 1 ? alturasVuelta(u) : e === 3 ? poli(5, 36, 2, 1, nom('36°', '108°')) : poli(7, h, 2, 1, nom('θ', '3θ', '5θ')), VU),
-  12: viva([1, 1, 2, 3, 3, 3, 3, 4], (e, u) => e === 1 ? alturas([h, 2 * h, 3 * h], nom('θ', '2θ', '3θ')) : e === 4 ? alturas([36, 72], nom('36°', '72°')) : alturas([2 * h, 4 * h, 6 * h], nom('2θ', '4θ', '6θ', '', '3θ', 'θ'), e === 3 && [2 * h, 3 * h, h], e === 3 ? tr(u, .2, .75) : 0), [-1.25, -.1, 1.25, 1.15]),
-  13: viva([1, 2, 3, 1, 1, 3, 3, 3, 3, 3, 4], (e, u) => e === 1 ? poli(7, 0, 1) : e === 4 ? poli(5, 0, 3, 1, nom('d_1', 'd_2')) : poli(7, 0, 3, e === 2 ? Math.max(.01, tr(u)) : 1, nom('d_1', 'd_2', 'd_3')), VU),
-  14: viva([1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? rayos([36, 72], nom('tan θ', 'tan 2θ')) : rayos([60], nom('√3')), [-.4, -.1, 2.2, 3.2]),
-  15: viva([1, 1, 1, 2, 2, 2, 3], (e, u) => e === 1 ? alturas([15 + 6 * onda(u), 75 + 6 * onda(u), 135 + 6 * onda(u)], nom('x', 'x+60°', 'x+120°')) : e === 2 ? reparto(30, 3, tr(u, .1, .7), nom('2x', '2x+120°', '2x+240°')) : alturas([0.001, 60, 120], nom('0°', '60°', '120°')), VU),
+  4: viva([1, 1, 1, 2, 3, 3], (e, u) => medio(X(u), 26, 'sen', e), CU),
+  5: viva([1, 1, 2, 3, 3], (e, u) => medio(X(u), 26, 'cos', e), CU),
+  6: viva([1, 1, 2, 3, 3], (e, u) => medio(X(u), 26, 'dif', e), CU),
+  0: viva([1, 1, 1, 1, 1, 2, 3], (e, u) => rombo(76 + 6 * onda(u), 26, 'sen', e), RO),
+  1: viva([1, 1, 1, 2, 3], (e, u) => cuerda(76 + 6 * onda(u), 20, 'sen', e), CU),
+  2: viva([1, 1, 1, 3, 3], (e, u) => rombo(76 + 6 * onda(u), 26, 'cos', e), RO),
+  3: viva([1, 1, 1, 1, 3, 3], (e, u) => cuerda(76 + 6 * onda(u), 20, 'cos', e), CU),
+  7: viva([1, 2, 3, 3, 4, 4, 4, 2], (e, u) => ({...(e > 2 ? saltos(20, 18, 4, e < 4 ? 1 + Math.floor(1.99 * tr(u)) : 4, 'cos') : cadena(12, 22, 4, e < 2 ? Math.ceil(4 * tr(u)) : 4, 'sen', e)), box: e > 2 ? [-.2, -.2, 1.48, 1.375] : CA})),
+  8: viva([1, 3, 3, 4, 4, 2, 2], (e, u) => ({...(e > 2 ? saltos(20, 18, 4, e < 4 ? 1 + Math.floor(1.99 * tr(u)) : 4, 'sen') : cadena(12, 22, 4, e < 2 ? Math.ceil(4 * tr(u)) : 4, 'cos', e)), box: e > 2 ? [-.2, -.2, 1.48, 1.375] : CA})),
+  9: viva([1, 1, 1, 1, 2, 2], (e, u) => reparto(e === 3 ? 30 : 25 + (e < 2 ? 15 * onda(u) : 0), 3, e === 2 ? tr(u, .1, .7) : 0, e === 3 ? nom('30°', '150°', '270°') : nom('x', 'x+120°', 'x+240°')), VU),
+  10: viva([1, 2, 2, 2, 2, 2], (e, u) => e === 1 ? alturasVuelta(u) : e === 3 ? poli(5, 0, 2, 1, nom('72°', '144°')) : poli(7, 0, 2, 1, nom('2θ', '4θ', '6θ')), VU),
+  11: viva([1, 2, 2, 2, 2, 2], (e, u) => e === 1 ? alturasVuelta(u) : e === 3 ? poli(5, 36, 2, 1, nom('36°', '108°')) : poli(7, h, 2, 1, nom('θ', '3θ', '5θ')), VU),
+  12: viva([1, 1, 2, 3, 3, 3, 3], (e, u) => e === 1 ? alturas([h, 2 * h, 3 * h], nom('θ', '2θ', '3θ')) : e === 4 ? alturas([36, 72], nom('36°', '72°')) : alturas([2 * h, 4 * h, 6 * h], nom('2θ', '4θ', '6θ', '', '3θ', 'θ'), e === 3 && [2 * h, 3 * h, h], e === 3 ? tr(u, .2, .75) : 0), [-1.25, -.1, 1.25, 1.15]),
+  13: viva([1, 2, 3, 1, 1, 3, 3, 3, 3, 3], (e, u) => e === 1 ? poli(7, 0, 1) : e === 4 ? poli(5, 0, 3, 1, nom('d_1', 'd_2')) : poli(7, 0, 3, e === 2 ? Math.max(.01, tr(u)) : 1, nom('d_1', 'd_2', 'd_3')), VU),
+  14: viva([1, 1, 1, 1, 1], (e, u) => e === 1 ? rayos([36, 72], nom('tan θ', 'tan 2θ')) : rayos([60], nom('√3')), [-.4, -.1, 2.2, 3.2]),
+  15: viva([1, 1, 1, 2, 2, 2], (e, u) => e === 1 ? alturas([15 + 6 * onda(u), 75 + 6 * onda(u), 135 + 6 * onda(u)], nom('x', 'x+60°', 'x+120°')) : e === 2 ? reparto(30, 3, tr(u, .1, .7), nom('2x', '2x+120°', '2x+240°')) : alturas([0.001, 60, 120], nom('0°', '60°', '120°')), VU),
   16: G.sen4,
   17: G.cos4,
 };

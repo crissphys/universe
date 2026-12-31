@@ -14,7 +14,6 @@ d: 2 :: En todo triángulo, los senos de los ángulos dobles suman cuatro veces 
 1: Multiplicamos. :: \sen2\ca A+\sen2\cb B+\sen2\cc C=4\sen\ca A\sen\cb B\sen\cc C
 1: También se ve con áreas. El triángulo está en una circunferencia de radio $1$. Desde el centro, [cada ángulo se ve al doble](central) y se forman tres triángulos.
 1: El área de cada uno es la mitad del seno de su ángulo. Juntos cubren todo el triángulo. Si un ángulo pasa de $90^\circ$, su pedazo se resta. :: \frac{\sen2\ca A}2+\frac{\sen2\cb B}2+\frac{\sen2\cc C}2=2\sen\ca A\sen\cb B\sen\cc C
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac{\sqrt3}2=4\cdot\frac{3\sqrt3}8=\frac{3\sqrt3}2
 
 d: 0 :: La suma de los tres senos se convierte en un producto de cosenos de las mitades:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -26,7 +25,6 @@ d: 0 :: La suma de los tres senos se convierte en un producto de cosenos de las 
 1: Sumamos los tres. $2\cos\frac C2$ sale como [factor común](factor). :: \sen\ca A+\sen\cb B+\sen\cc C=2\cos\frac{\cc C}2\left(\cos\frac{\ca A-\cb B}2+\cos\frac{\ca A+\cb B}2\right)
 1: El paréntesis es un [producto de cosenos](prodsum). :: \cos\frac{\ca A-\cb B}2+\cos\frac{\ca A+\cb B}2=2\cos\frac{\ca A}2\cos\frac{\cb B}2
 1: Multiplicamos. :: \sen\ca A+\sen\cb B+\sen\cc C=4\cos\frac{\ca A}2\cos\frac{\cb B}2\cos\frac{\cc C}2
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac{\sqrt3}2=4\cdot\frac{3\sqrt3}8=\frac{3\sqrt3}2
 
 d: 9 :: Si uno de los senos resta, el producto cambia a un coseno y dos senos:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -37,7 +35,6 @@ d: 9 :: Si uno de los senos resta, el producto cambia a un coseno y dos senos:
 1: El paréntesis es un [producto de senos](prodsum). :: \cos\frac{\cb B-\cc C}2-\cos\frac{\cb B+\cc C}2=2\sen\frac{\cb B}2\sen\frac{\cc C}2
 1: Multiplicamos. :: \sen\cb B+\sen\cc C-\sen\ca A=4\cos\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 1: En el dibujo, los lados miden los senos y hay una circunferencia que los toca. Desde cada vértice salen [dos pedazos iguales](dostan). Sumamos los lados que forman $A$ y quitamos el del frente. Quedan los dos pedazos que salen de $A$.
-1: Comprobamos con tres ángulos de $60^\circ$. :: \frac{\sqrt3}2+\frac{\sqrt3}2-\frac{\sqrt3}2=4\cdot\frac{\sqrt3}2\cdot\frac12\cdot\frac12
 
 d: 1 :: La suma de los tres cosenos es uno más un producto de senos de las mitades:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -49,7 +46,6 @@ d: 1 :: La suma de los tres cosenos es uno más un producto de senos de las mita
 1: El paréntesis es un [producto de senos](prodsum). :: \cos\frac{\ca A-\cb B}2-\cos\frac{\ca A+\cb B}2=2\sen\frac{\ca A}2\sen\frac{\cb B}2
 1: Multiplicamos. :: \cos\ca A+\cos\cb B+\cos\cc C=1+4\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 1: En el dibujo, el radio mide $1$. La distancia del centro a cada lado es [el coseno](catetosc) del ángulo que está al frente. La fórmula dice cuánto suman las tres.
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac12=1+4\cdot\frac18=\frac32
 
 d: 12 :: Con los radios, la suma de cosenos dice cuánto se parece el triángulo a uno equilátero:
 =: A=0.9; B=1.2; C=pi-2.1; a=2*Math.sin(0.9); R=1; r=4*Math.sin(.45)*Math.sin(.6)*Math.sin((pi-2.1)/2); s=Math.sin(.45)
@@ -63,7 +59,6 @@ d: 12 :: Con los radios, la suma de cosenos dice cuánto se parece el triángulo
 1: Multiplicamos por $4s$ para tener $\frac rR$. :: \frac rR\le2s\,(1-s)
 1: Eso nunca pasa de $\frac12$, porque lo que le falta es [un cuadrado](resta2) y ningún cuadrado es negativo. :: \frac12-2s\,(1-s)=2\left(s-\frac12\right)^2\ge0
 1: Juntamos todo. Solo se llega a $\frac32$ con el triángulo equilátero. :: 1+\frac rR\le1+\frac12=\frac32
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac12=\frac32
 
 d: 10 :: Con los cuadrados de los senos de las mitades aparece el mismo producto, pero restando:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -72,7 +67,6 @@ d: 10 :: Con los cuadrados de los senos de las mitades aparece el mismo producto
 1: Ya conocemos la [suma de los tres cosenos](sumacos3). La ponemos en su lugar. :: \frac{3-\left(1+4\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2\right)}2
 1: Restamos y dividimos entre $2$. :: \sen^2\frac{\ca A}2+\sen^2\frac{\cb B}2+\sen^2\frac{\cc C}2=1-2\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
 1: En el dibujo, las líneas que van de los vértices al centro parten cada ángulo por la mitad. Ahí aparecen $\frac A2$, $\frac B2$ y $\frac C2$.
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac14=1-2\cdot\frac18=\frac34
 
 d: 11 :: Con los cuadrados de los cosenos, el producto suma:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -80,7 +74,6 @@ d: 11 :: Con los cuadrados de los cosenos, el producto suma:
 1: Sumamos los tres. Salen tres unos menos los [cuadrados de los senos](cuadmit3). :: \cos^2\frac{\ca A}2+\cos^2\frac{\cb B}2+\cos^2\frac{\cc C}2=3-\left(\sen^2\frac{\ca A}2+\sen^2\frac{\cb B}2+\sen^2\frac{\cc C}2\right)
 1: Ponemos lo que ya conocemos. :: 3-\left(1-2\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2\right)
 1: El menos cambia los dos signos del paréntesis. :: \cos^2\frac{\ca A}2+\cos^2\frac{\cb B}2+\cos^2\frac{\cc C}2=2+2\sen\frac{\ca A}2\sen\frac{\cb B}2\sen\frac{\cc C}2
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac34=2+2\cdot\frac18=\frac94
 
 d: 3 :: Los cosenos de los ángulos dobles suman menos uno, menos cuatro veces el producto de los cosenos:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -92,7 +85,6 @@ d: 3 :: Los cosenos de los ángulos dobles suman menos uno, menos cuatro veces e
 1: El paréntesis es un [producto de cosenos](prodsum). :: \cos(\ca A-\cb B)+\cos(\ca A+\cb B)=2\cos\ca A\cos\cb B
 1: Multiplicamos. :: \cos2\ca A+\cos2\cb B+\cos2\cc C=-1-4\cos\ca A\cos\cb B\cos\cc C
 1: En el dibujo, los ángulos dobles son los que se ven [desde el centro](central). Los tres completan la vuelta.
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cos120^\circ=-\frac32=-1-4\cdot\frac18
 
 d: 4 :: Los cuadrados de los senos suman dos, más el doble del producto de los cosenos:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -102,7 +94,6 @@ d: 4 :: Los cuadrados de los senos suman dos, más el doble del producto de los 
 1: Dividimos entre $2$. :: \sen^2\ca A+\sen^2\cb B+\sen^2\cc C=2+2\cos\ca A\cos\cb B\cos\cc C
 1: En el dibujo, el diámetro mide $1$ y [cada lado](ladoseno) es un seno. La fórmula suma los cuadrados de los tres lados.
 1: Si $C$ es $90^\circ$, su coseno es $0$ y la suma da $2$. Es [Pitágoras](pitagoras) con la hipotenusa igual a $1$. :: \sen^290^\circ=1=\sen^2\ca A+\cos^2\ca A
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac34=2+2\cdot\frac18=\frac94
 
 d: 5 :: Los cuadrados de los cosenos suman uno, menos el doble del producto:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -110,7 +101,6 @@ d: 5 :: Los cuadrados de los cosenos suman uno, menos el doble del producto:
 1: Ponemos la [suma de los cuadrados de los senos](cuadsen3). :: 3-(2+2\cos\ca A\cos\cb B\cos\cc C)
 1: El menos cambia los dos signos del paréntesis. :: \cos^2\ca A+\cos^2\cb B+\cos^2\cc C=1-2\cos\ca A\cos\cb B\cos\cc C
 1: En el dibujo, el radio mide $1$ y los cosenos son las distancias del centro a los lados.
-1: Comprobamos con tres ángulos de $60^\circ$. :: 3\cdot\frac14=1-2\cdot\frac18=\frac34
 
 d: 6 :: Si multiplicamos las cotangentes de dos en dos y sumamos, siempre sale uno:
 =: A=0.9; B=1.2; C=pi-2.1
@@ -120,7 +110,6 @@ d: 6 :: Si multiplicamos las cotangentes de dos en dos y sumamos, siempre sale u
 1: [Repartimos](reparte). :: \cot\ca A\cot\cb B-1=-\cot\cc C\cot\ca A-\cot\cb B\cot\cc C
 1: Dejamos solo el $1$ a la derecha. Lo que resta pasa sumando. :: \cot\ca A\cot\cb B+\cot\cb B\cot\cc C+\cot\cc C\cot\ca A=1
 1: En el dibujo, la altura desde $C$ parte la base. Si la altura mide $1$, cada pedazo es la [cotangente](cociente) del ángulo de ese lado.
-1: Comprobamos con tres ángulos de $60^\circ$. Cada producto es un tercio. :: 3\cdot\frac{\sqrt3}3\cdot\frac{\sqrt3}3=1
 
 d: 7 :: Con las tangentes de las mitades pasa lo mismo:
 =: A=0.9; B=1.2; C=pi-2.1; x=Math.tan(.45); y=Math.tan(.6); z=Math.tan((pi-2.1)/2)
@@ -131,7 +120,6 @@ d: 7 :: Con las tangentes de las mitades pasa lo mismo:
 1: [Repartimos](reparte) y pasamos $xy$ sumando. :: xy+yz+zx=1
 1: Regresamos a las tangentes. :: \tan\frac{\ca A}2\tan\frac{\cb B}2+\tan\frac{\cb B}2\tan\frac{\cc C}2+\tan\frac{\cc C}2\tan\frac{\ca A}2=1
 1: En el dibujo, cada tangente se lee en un triángulo rectángulo: el radio de la circunferencia de adentro entre el pedazo de lado que sale del vértice.
-1: Comprobamos con tres ángulos de $60^\circ$. La tangente de $30^\circ$ es $\frac{\sqrt3}3$. :: 3\cdot\frac{\sqrt3}3\cdot\frac{\sqrt3}3=1
 
 d: 8 :: Las cotangentes de las mitades suman lo mismo que multiplicadas:
 =: A=0.9; B=1.2; C=pi-2.1; x=Math.tan(.45); y=Math.tan(.6); z=Math.tan((pi-2.1)/2)
@@ -140,7 +128,6 @@ d: 8 :: Las cotangentes de las mitades suman lo mismo que multiplicadas:
 1: En cada fracción [se cancelan](cancela) dos letras. :: \frac1z+\frac1x+\frac1y=\frac1x\cdot\frac1y\cdot\frac1z
 1: Uno entre la tangente es [la cotangente](reciproca). :: \cot\frac{\ca A}2+\cot\frac{\cb B}2+\cot\frac{\cc C}2=\cot\frac{\ca A}2\cot\frac{\cb B}2\cot\frac{\cc C}2
 1: En el dibujo, si el radio de adentro mide $1$, cada pedazo de lado es una de estas cotangentes. Las tres juntas son la mitad del perímetro.
-1: Comprobamos con tres ángulos de $60^\circ$. La cotangente de $30^\circ$ es $\sqrt3$. :: 3\cdot\sqrt3=\sqrt3\cdot\sqrt3\cdot\sqrt3
 `;
 const fin = (d, p = {}) => ({p, d: d.replace(/; $/, '')}), onda = u => Math.sin(2 * Math.PI * tr(u)), CAJA = [-1.2, -1.14, 1.2, 1.18], O = [0, 0], N = ['A', 'B', 'C'], K = ['#a', '#b', '#c'];
 // Un triángulo dentro de una circunferencia de radio 1. Al mover C por el borde, el ángulo C no cambia y los otros dos sí
@@ -161,18 +148,18 @@ const tri = (a, m, u = 0, {a: x = 62, c = 66} = {}) => {
   return fin(base + d + nom, {O, I});
 };
 const eq = m => tri(0, m, 0, {a: 60, c: 60}), F = {
-  2: viva([1, 1, 1, 1, 1, 1, 1, 2, 2, 3], (e, u) => e === 1 ? tri(12, 'ang', u) : e === 2 ? tri(10, 'cen', u) : eq('cen'), CAJA),
-  0: viva([1, 2, 2, 2, 2, 2, 2, 1, 3], (e, u) => e === 1 ? tri(10, 'lad', u) : e === 2 ? tri(12, 'bis', u) : eq('lad'), CAJA),
-  9: viva([1, 2, 2, 2, 2, 2, 3, 4], (e, u) => e === 1 ? tri(10, 'lad', u) : e === 2 ? tri(12, 'bis', u) : e === 3 ? tri(10, 'res', u) : eq('res'), CAJA),
-  1: viva([1, 1, 1, 1, 1, 1, 1, 2, 3], (e, u) => e === 1 ? tri(12, 'bis', u) : e === 2 ? tri(8, 'dis', u) : eq('dis'), CAJA),
-  12: viva([1, 1, 2, 2, 2, 3, 4, 4, 4, 5, 5], (e, u) => e === 1 ? tri(8, 'rad', u) : e === 2 ? tri(8, 'inc', u) : e === 3 ? tri(8, 'dis', u) : e === 4 ? tri(22, 'rad', u) : eq('rad'), CAJA),
-  10: viva([1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(12, 'bis', u) : eq('bis'), CAJA),
-  11: viva([1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(12, 'bis', u) : eq('bis'), CAJA),
-  3: viva([1, 1, 1, 1, 1, 1, 1, 2, 3], (e, u) => e === 1 ? tri(12, 'ang', u) : e === 2 ? tri(10, 'cen', u) : eq('cen'), CAJA),
-  4: viva([1, 1, 1, 1, 1, 2, 3], (e, u) => e === 1 ? tri(10, 'lad', u) : e === 2 ? tri(12, 'lad', u, {a: 48, c: 90}) : eq('lad'), CAJA),
-  5: viva([1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(8, 'dis', u) : eq('dis'), CAJA),
-  6: viva([1, 1, 1, 1, 1, 2, 3], (e, u) => e === 1 ? tri(12, 'ang', u) : e === 2 ? tri(8, 'alt', u) : eq('alt'), CAJA),
-  7: viva([1, 1, 1, 1, 1, 1, 2, 3], (e, u) => e === 1 ? tri(12, 'bis', u) : e === 2 ? tri(8, 'inc', u) : eq('inc'), CAJA),
-  8: viva([1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(8, 'inc', u) : eq('inc'), CAJA),
+  2: viva([1, 1, 1, 1, 1, 1, 1, 2, 2], (e, u) => e === 1 ? tri(12, 'ang', u) : e === 2 ? tri(10, 'cen', u) : eq('cen'), CAJA),
+  0: viva([1, 2, 2, 2, 2, 2, 2, 1], (e, u) => e === 1 ? tri(10, 'lad', u) : e === 2 ? tri(12, 'bis', u) : eq('lad'), CAJA),
+  9: viva([1, 2, 2, 2, 2, 2, 3], (e, u) => e === 1 ? tri(10, 'lad', u) : e === 2 ? tri(12, 'bis', u) : e === 3 ? tri(10, 'res', u) : eq('res'), CAJA),
+  1: viva([1, 1, 1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(12, 'bis', u) : e === 2 ? tri(8, 'dis', u) : eq('dis'), CAJA),
+  12: viva([1, 1, 2, 2, 2, 3, 4, 4, 4, 5], (e, u) => e === 1 ? tri(8, 'rad', u) : e === 2 ? tri(8, 'inc', u) : e === 3 ? tri(8, 'dis', u) : e === 4 ? tri(22, 'rad', u) : eq('rad'), CAJA),
+  10: viva([1, 1, 1, 1, 1], (e, u) => e === 1 ? tri(12, 'bis', u) : eq('bis'), CAJA),
+  11: viva([1, 1, 1, 1], (e, u) => e === 1 ? tri(12, 'bis', u) : eq('bis'), CAJA),
+  3: viva([1, 1, 1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(12, 'ang', u) : e === 2 ? tri(10, 'cen', u) : eq('cen'), CAJA),
+  4: viva([1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(10, 'lad', u) : e === 2 ? tri(12, 'lad', u, {a: 48, c: 90}) : eq('lad'), CAJA),
+  5: viva([1, 1, 1, 1], (e, u) => e === 1 ? tri(8, 'dis', u) : eq('dis'), CAJA),
+  6: viva([1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(12, 'ang', u) : e === 2 ? tri(8, 'alt', u) : eq('alt'), CAJA),
+  7: viva([1, 1, 1, 1, 1, 1, 2], (e, u) => e === 1 ? tri(12, 'bis', u) : e === 2 ? tri(8, 'inc', u) : eq('inc'), CAJA),
+  8: viva([1, 1, 1, 1, 1], (e, u) => e === 1 ? tri(8, 'inc', u) : eq('inc'), CAJA),
 };
 export const figs = Object.values(F);

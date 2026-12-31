@@ -10,7 +10,6 @@ d: 0 :: El seno de la mitad se halla con el coseno del ángulo entero:
 1: En la circunferencia de radio $1$, $P$ está en el ángulo $x$. Desde $A$, al otro extremo, [el ángulo mide la mitad](exterior). El pedazo $NB$ mide dos veces ese cuadrado. :: NB=1-\cb{\cos x}=2\ca{\sen^2\frac x2}
 1: Quitamos el cuadrado. [Puede salir positivo o negativo](raizpm). :: \ca{\sen\frac x2}=\pm\sqrt{\frac{1-\cb{\cos x}}2}
 1: Se escoge un solo signo. Miramos el cuadrante [donde cae](signoscuad) $\frac x2$, no el de $x$. Si $\frac x2$ está arriba del eje, va más. Si está abajo, va menos.
-1: Comprobamos con $x=60^\circ$. Su mitad es $30^\circ$ y va más. :: \sqrt{\frac{1-\frac12}2}=\sqrt{\frac14}=\frac12=\sen30^\circ
 1: Ahora con $x=480^\circ$. Su mitad es $240^\circ$, está abajo y va menos. :: \sen240^\circ=-\sqrt{\frac{1-\cos480^\circ}2}=-\sqrt{\frac34}=-\frac{\sqrt3}2
 
 d: 1 :: El coseno de la mitad también se halla con el coseno del ángulo entero:
@@ -21,7 +20,6 @@ d: 1 :: El coseno de la mitad también se halla con el coseno del ángulo entero
 1: En el dibujo, el pedazo $AN$ es un radio más el coseno de $x$. Mide dos veces ese cuadrado. :: AN=1+\cb{\cos x}=2\cb{\cos^2\frac x2}
 1: Quitamos el cuadrado. [Puede salir positivo o negativo](raizpm). :: \cb{\cos\frac x2}=\pm\sqrt{\frac{1+\cb{\cos x}}2}
 1: El signo depende de [dónde cae](signoscuad) $\frac x2$. Si está a la derecha, va más. Si está a la izquierda, va menos.
-1: Comprobamos con $x=60^\circ$. Su mitad es $30^\circ$ y va más. :: \sqrt{\frac{1+\frac12}2}=\sqrt{\frac34}=\frac{\sqrt3}2=\cos30^\circ
 1: Ahora con $x=240^\circ$. Su mitad es $120^\circ$, está a la izquierda y va menos. :: \cos120^\circ=-\sqrt{\frac{1+\cos240^\circ}2}=-\sqrt{\frac14}=-\frac12
 
 d: 2 :: La tangente de la mitad sale de dividir las dos fórmulas anteriores:
@@ -32,7 +30,6 @@ d: 2 :: La tangente de la mitad sale de dividir las dos fórmulas anteriores:
 1: En el dibujo, son los dos pedazos del diámetro: $NB$ entre $AN$.
 1: Quitamos el cuadrado. [Puede salir positivo o negativo](raizpm). :: \cc{\tan\frac x2}=\pm\sqrt{\frac{1-\cb{\cos x}}{1+\cb{\cos x}}}
 1: El signo es el de la tangente en [el cuadrante](signoscuad) de $\frac x2$. No vale con $x=180^\circ$, porque abajo saldría $0$.
-1: Comprobamos con $x=60^\circ$. :: \sqrt{\frac{1-\frac12}{1+\frac12}}=\sqrt{\frac13}=\frac{\sqrt3}3=\tan30^\circ
 
 d: 3 :: Esta forma no tiene raíz y no hay que elegir el signo:
 =: x=0.9
@@ -43,7 +40,6 @@ d: 3 :: Esta forma no tiene raíz y no hay que elegir el signo:
 1: En el dibujo se lee directo. Desde $A$, el ángulo mide $\frac x2$. El [cateto opuesto](catetos) es $\sen x$ y el adyacente es $1+\cos x$.
 1: Para la otra forma multiplicamos arriba y abajo por $2\sen\frac x2$. :: \cc{\tan\frac x2}=\frac{2\ca{\sen^2\frac x2}}{2\ca{\sen\frac x2}\,\cb{\cos\frac x2}}=\frac{1-\cb{\cos x}}{\ca{\sen x}}
 1: Separamos en dos fracciones. Son la [cosecante](reciproca) y la [cotangente](cociente). :: \cc{\tan\frac x2}=\frac1{\ca{\sen x}}-\frac{\cb{\cos x}}{\ca{\sen x}}=\csc x-\cot x
-1: Comprobamos con $x=60^\circ$. Las dos formas dan lo mismo. :: \frac{\ \frac{\sqrt3}2\ }{1+\frac12}=\frac{\sqrt3}3\qquad\csc60^\circ-\cot60^\circ=\frac{2\sqrt3}3-\frac{\sqrt3}3=\frac{\sqrt3}3
 
 d: 4 :: La cotangente de la mitad es una suma y tampoco tiene raíz:
 =: x=0.9
@@ -53,7 +49,6 @@ d: 4 :: La cotangente de la mitad es una suma y tampoco tiene raíz:
 1: En el triángulo grande, la cotangente de $\frac x2$ es toda la base entre el cateto que mide $1$. :: \cc{\cot\frac x2}=\csc x+\cot x
 1: El dibujo sirve si $x$ es agudo. Para cualquier ángulo volteamos la [tangente de la mitad](tanmitad) y separamos. Sale lo mismo. :: \cc{\cot\frac x2}=\frac{1+\cb{\cos x}}{\ca{\sen x}}=\frac1{\ca{\sen x}}+\frac{\cb{\cos x}}{\ca{\sen x}}=\csc x+\cot x
 1: Si volteamos la otra forma de la tangente, queda una sola fracción. :: \cc{\tan\frac x2}=\frac{1-\cb{\cos x}}{\ca{\sen x}}\qquad\cc{\cot\frac x2}=\frac{\ca{\sen x}}{1-\cb{\cos x}}
-1: Comprobamos con $x=60^\circ$. :: \csc60^\circ+\cot60^\circ=\frac{2\sqrt3}3+\frac{\sqrt3}3=\sqrt3=\cot30^\circ
 
 d: 5 :: El seno completo se arma con dos pedazos que usan la mitad:
 =: x=0.9; TB=Math.tan(0.45)
@@ -64,7 +59,6 @@ d: 5 :: El seno completo se arma con dos pedazos que usan la mitad:
 1: Queda una [diferencia de cuadrados](difcuad), que es [el cuadrado del seno](pitag). :: (1-\cb{\cos x})(1+\cb{\cos x})=1-\cb{\cos^2x}=\ca{\sen^2x}
 1: Se cancela un seno. :: \cc{\tan\frac x2}+2\ca{\sen^2\frac x2}\cot x=\frac{\ca{\sen^2x}}{\ca{\sen x}}=\ca{\sen x}
 1: En el dibujo, $T$ sube la tangente de la mitad. Lo que falta para llegar a la altura de $P$ es el otro pedazo.
-1: Comprobamos con $x=60^\circ$. :: \frac{\sqrt3}3+2\cdot\frac14\cdot\frac{\sqrt3}3=\frac{\sqrt3}2=\sen60^\circ
 
 d: 6 :: El seno completo también sale de la cotangente de la mitad, quitando un pedazo:
 =: x=1.1
@@ -73,7 +67,6 @@ d: 6 :: El seno completo también sale de la cotangente de la mitad, quitando un
 1: Arriba se repite $1+\cos x$. Lo sacamos como [factor común](factor). :: \cc{\cot\frac x2}-2\cb{\cos^2\frac x2}\cot x=\frac{(1+\cb{\cos x})(1-\cb{\cos x})}{\ca{\sen x}}
 1: Otra vez es una [diferencia de cuadrados](difcuad) y [queda el seno](pitag). :: \cc{\cot\frac x2}-2\cb{\cos^2\frac x2}\cot x=\frac{\ca{\sen^2x}}{\ca{\sen x}}=\ca{\sen x}
 1: En el dibujo, la recta que toca en $P$ corta a la vertical de $A$ en $U$, que sube $\cot\frac x2$. Al bajar hasta la altura de $P$ se quita el otro pedazo y queda $\sen x$.
-1: Comprobamos con $x=60^\circ$. :: \sqrt3-2\cdot\frac34\cdot\frac{\sqrt3}3=\frac{\sqrt3}2=\sen60^\circ
 
 d: 7 :: Las cosecantes de ángulos que se duplican se suman en cadena:
 =: x=0.6
@@ -84,7 +77,6 @@ d: 7 :: Las cosecantes de ángulos que se duplican se suman en cadena:
 1: Solo quedan la primera y la última. :: \ca{\csc x}+\cb{\csc2x}+\cc{\csc4x}=\cot\frac x2-\cot4x
 1: En el dibujo, la línea de arriba está a altura $1$. Cada rayo la corta a una distancia igual a su cotangente. Las cosecantes son los pedazos entre un rayo y el siguiente.
 1: Con más términos pasa lo mismo: quedan la cotangente de la mitad del primero y la cotangente del último.
-1: Comprobamos con $x=30^\circ$. :: 2+\frac{2\sqrt3}3+\frac{2\sqrt3}3=\cot15^\circ-\cot120^\circ=2+\sqrt3+\frac{\sqrt3}3
 
 d: 8 :: Muchas raíces, una dentro de otra, se resumen en un solo coseno:
 =: x=0.9
@@ -95,7 +87,6 @@ d: 8 :: Muchas raíces, una dentro de otra, se resumen en un solo coseno:
 1: Lo metemos en una raíz más. El ángulo se parte otra vez. :: \sqrt{2+\sqrt{2+\ca{\sqrt2}}}=\sqrt{2+2\cos\frac\pi8}=2\cos\frac\pi{16}
 1: Cada raíz agrega un $2$ abajo. Con una raíz es $2^2$, con dos es $2^3$ y con tres es $2^4$. Con $n$ raíces es $2^{n+1}$. :: \sqrt{2+\sqrt{2+\cdots+\sqrt2}}=2\cos\frac\pi{2^{n+1}}
 1: Mientras más raíces, más pequeño es el ángulo. El resultado se acerca a $2$, pero no llega.
-1: Comprobamos con dos raíces. $\sqrt2$ es casi $1{,}4142$ y $\sqrt{3{,}4142}$ es casi $1{,}8478$. También $2\cos22{,}5^\circ$ es casi $1{,}8478$.
 `;
 // Media circunferencia, y la entera con la misma proporción para que el dibujo no cambie de alto
 const CIR = [-1.3, -.35, 1.3, 1.15], ENT = [-1.9, -1.12, 2.0347, 1.15], R = Math.PI / 180, sen = t => Math.sin(t * R), cos = t => Math.cos(t * R), tan = t => Math.tan(t * R);
@@ -127,14 +118,14 @@ const cadena = (x, n) => {
 };
 const raices = (n, v = 1) => { const l = [45, 22.5, 11.25].slice(0, n), N = ['π/4', 'π/8', 'π/16']; if (n > 1) l[n - 1] = l[n - 2] * (1 - v / 2); return fin(`seg O 1.12,0 !; arc O 1 0 90 !; ` + l.map((t, i) => { const c = ['#a', '#b', '#c'][i], P = pol(1, t); return `seg O ${P.join(',')} ${c}; seg ${P.join(',')} ${P[0]},0 ${c} ~; dot ${P.join(',')}; ${txt(pol(1.13, t), N[i], c)}`; }).join('') + txt([.4, 0], '2', '', 's') + txt([1, 0], '2', '', 's'), {O: [0, 0]}); };
 const F = {
-  0: viva([1, 1, 1, 2, 2, 3, 4, 5], (e, u) => e === 3 ? cae(40 + 560 * tr(u), 'sen') : e === 4 ? vista(60, {}, ['60°', '30°']) : e === 5 ? cae(480, 'sen', ['480°', '240°']) : vista(56, e === 1 ? {} : {nb: '1 − cos x'}), CIR),
-  1: viva([1, 1, 1, 2, 2, 3, 4, 5], (e, u) => e === 3 ? cae(40 + 560 * tr(u), 'cos') : e === 4 ? vista(60, {}, ['60°', '30°']) : e === 5 ? cae(240, 'cos', ['240°', '120°']) : vista(56, e === 1 ? {} : {an: '1 + cos x'}), CIR),
-  2: viva([1, 1, 1, 2, 2, 3, 4], (e, u) => e === 4 ? vista(60, {an: '3/2', nb: '1/2'}, ['60°', '30°']) : vista(e === 3 ? 56 + 30 * onda(u) : 56, e === 1 ? {} : {an: '1 + cos x', nb: '1 − cos x'}), CIR),
-  3: viva([1, 1, 1, 1, 2, 2, 2, 3], (e, u) => e === 3 ? vista(60, {an: '3/2', pn: '√3/2'}, ['60°', '30°']) : vista(e === 2 ? 56 + 7 * onda(u) : 56, e === 1 ? {} : {an: '1 + cos x', pn: 'sen x'}), CIR),
-  4: viva([1, 2, 3, 4, 4, 4, 5], (e, u) => e === 5 ? larga(60, 4, 1, ['60°', '30°', '√3/3', '2√3/3']) : larga(52, e, e === 2 ? Math.max(.01, tr(u)) : 1), [-1.35, -.1, .95, 1.12]),
-  5: viva([1, 1, 1, 1, 1, 1, 2, 2], (e, u) => cortes(62 + (e === 2 ? 5 * onda(u) : 0), 'T', e, ['tan x/2', '2 sen^2x/2 cot x']), [-1.05, -.1, 1.9, 1.1]),
-  6: viva([1, 1, 1, 1, 2, 2], (e, u) => cortes(66 + (e === 2 ? 4 * onda(u) : 0), 'U', e, ['cot x/2', '2 cos^2x/2 cot x']), [-1.2, -.1, 1.1, 1.75]),
-  7: viva([1, 2, 3, 3, 3, 4, 4, 3], (e, u) => cadena(34 + (e === 4 ? 2 * onda(u) : 0), Math.min(3, e)), [-1.5, -.1, 3.5, 1.9]),
-  8: viva([1, 1, 1, 2, 3, 3, 3, 2], (e, u) => raices(e, e > 1 ? tr(u) : 1), [-.1, -.1, 1.25, 1.02]),
+  0: viva([1, 1, 1, 2, 2, 3, 5], (e, u) => e === 3 ? cae(40 + 560 * tr(u), 'sen') : e === 4 ? vista(60, {}, ['60°', '30°']) : e === 5 ? cae(480, 'sen', ['480°', '240°']) : vista(56, e === 1 ? {} : {nb: '1 − cos x'}), CIR),
+  1: viva([1, 1, 1, 2, 2, 3, 5], (e, u) => e === 3 ? cae(40 + 560 * tr(u), 'cos') : e === 4 ? vista(60, {}, ['60°', '30°']) : e === 5 ? cae(240, 'cos', ['240°', '120°']) : vista(56, e === 1 ? {} : {an: '1 + cos x'}), CIR),
+  2: viva([1, 1, 1, 2, 2, 3], (e, u) => e === 4 ? vista(60, {an: '3/2', nb: '1/2'}, ['60°', '30°']) : vista(e === 3 ? 56 + 30 * onda(u) : 56, e === 1 ? {} : {an: '1 + cos x', nb: '1 − cos x'}), CIR),
+  3: viva([1, 1, 1, 1, 2, 2, 2], (e, u) => e === 3 ? vista(60, {an: '3/2', pn: '√3/2'}, ['60°', '30°']) : vista(e === 2 ? 56 + 7 * onda(u) : 56, e === 1 ? {} : {an: '1 + cos x', pn: 'sen x'}), CIR),
+  4: viva([1, 2, 3, 4, 4, 4], (e, u) => e === 5 ? larga(60, 4, 1, ['60°', '30°', '√3/3', '2√3/3']) : larga(52, e, e === 2 ? Math.max(.01, tr(u)) : 1), [-1.35, -.1, .95, 1.12]),
+  5: viva([1, 1, 1, 1, 1, 1, 2], (e, u) => cortes(62 + (e === 2 ? 5 * onda(u) : 0), 'T', e, ['tan x/2', '2 sen^2x/2 cot x']), [-1.05, -.1, 1.9, 1.1]),
+  6: viva([1, 1, 1, 1, 2], (e, u) => cortes(66 + (e === 2 ? 4 * onda(u) : 0), 'U', e, ['cot x/2', '2 cos^2x/2 cot x']), [-1.2, -.1, 1.1, 1.75]),
+  7: viva([1, 2, 3, 3, 3, 4, 4], (e, u) => cadena(34 + (e === 4 ? 2 * onda(u) : 0), Math.min(3, e)), [-1.5, -.1, 3.5, 1.9]),
+  8: viva([1, 1, 1, 2, 3, 3, 3], (e, u) => raices(e, e > 1 ? tr(u) : 1), [-.1, -.1, 1.25, 1.02]),
 };
 export const figs = Object.values(F);
