@@ -192,6 +192,8 @@ coscrece :: Dónde decrece el coseno :: trigonometria/funciones/f10 :: De $0$ a 
 arcosec :: Arcosecante y arcocosecante :: trigonometria/inversas/f14 :: Son las inversas de siempre, con el número volteado. // Entonces: $\text{arcsec }x=\arccos\frac1x$ y $\text{arccsc }x=\arcsen\frac1x$.
 arcsuma :: Arcoseno más arcocoseno :: trigonometria/inversas/f1 :: Son los dos ángulos agudos de un mismo triángulo rectángulo. // Entonces: $\arcsen x+\arccos x=\frac\pi2$.
 arcneg :: Inversas de un número negativo :: trigonometria/inversas/f3 :: El arcoseno cambia de signo. El arcocoseno se va al otro lado del eje $y$. // Entonces: $\arcsen(-x)=-\arcsen x$ y $\arccos(-x)=\pi-\arccos x$.
+rectadir :: Recta con una dirección :: trigonometria/recta/f16 :: Partimos de un punto y repetimos $t$ veces la flecha $(a,\ b)$. // Entonces: $x=x_1+a\,t$ y $y=y_1+b\,t$.
+circpolar :: Circunferencia en polares :: trigonometria/transformacion/f14 :: Es el teorema de cosenos en el triángulo del origen, el centro y el punto. // Entonces: $a^2=r^2+r_1^2-2r\,r_1\cos(\theta-\theta_1)$.
 rumbo :: Rumbo :: trigonometria/horizontales/f0 :: Un rumbo dice hacia dónde ir. La primera letra es norte o sur: hacia ahí se mira. // Luego se gira el ángulo hacia la segunda letra, que es este u oeste. // El ángulo va de $0^\circ$ a $90^\circ$.
 norteeste :: Cuánto al norte y cuánto al este :: trigonometria/horizontales/f0 :: El recorrido es la hipotenusa de un triángulo rectángulo. // Lo del norte está al lado del ángulo del rumbo: $d\cos\theta$. // Lo del este está al frente: $d\sen\theta$.
 entrerumbos :: Ángulo entre dos rumbos :: trigonometria/horizontales/f3 :: Los dos se miden desde la línea que va de norte a sur. // Si caen del mismo lado se restan. Si el norte queda en medio, se suman.

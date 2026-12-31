@@ -127,6 +127,19 @@ t: Rumbos del norte al este :: Rumbo :: Se lee :: Desde el norte
 -: E ¼ NE :: este cuarta al noreste :: $78^\circ45'$
 -: E :: este :: $90^\circ$
 o: $\text{N}\,30^\circ\,\text{E}$ no es lo mismo que $\text{E}\,30^\circ\,\text{N}$. El ángulo se mide desde la primera letra.
+
+## Geometría analítica
+# recta
+f: Recta por dos puntos :: \frac{y-y_1}{x-x_1}=\frac{y_2-y_1}{x_2-x_1} :: $x_1\ne x_2$. La recta también pasa por $(x_1,y_1)$
+f: Horizontal y vertical :: y=y_1\qquad x=x_1 :: Pasan por $(x_1,y_1)$. La vertical no tiene pendiente
+f: Con una dirección :: x=x_1+a\,t\qquad y=y_1+b\,t :: $(a,b)$ es la dirección y $t$, cualquier número real
+f: Ecuación simétrica :: \frac{x-x_1}a=\frac{y-y_1}b :: $a\ne0$ y $b\ne0$
+# transformacion
+f: Un punto con otro nombre en polares :: r\cos\theta=-r\cos(\theta+\pi)\qquad r\sen\theta=-r\sen(\theta+\pi) :: $(r,\theta)$, $(-r,\theta+\pi)$ y $(r,\theta+2\pi)$ son el mismo punto
+f: Cualquier circunferencia en polares :: a^2=r^2+r_1^2-2r\,r_1\cos(\theta-\theta_1) :: Centro $(r_1,\theta_1)$ y radio $a$
+f: Circunferencia sobre el eje y :: r=2a\sen\theta :: Centro en la dirección $\frac\pi2$, a la distancia $a$, y radio $a$
+f: Cónicas con la directriz a la izquierda :: r=\frac{e\,d}{1-e\cos\theta} :: Foco en el origen y directriz $x=-d$, con $d>0$
+f: Cónicas con la directriz horizontal :: r=\frac{e\,d}{1+e\sen\theta}\qquad r=\frac{e\,d}{1-e\sen\theta} :: Directriz $y=d$ en la primera y $y=-d$ en la segunda
 `;
 export const figs = {
   verticales: {s: ['Elevación α', 10, 55, 37, '°'], f: t => ({p: {O: [0, 0], A: [6, 0], B: [6, 6 * T(t)]}, box: [-.3, -.3, 6.5, 8.6], h: 270, d: 'ground -.3,0 6.5,0; seg O B "" #b; seg A B "h" #a; lab O A "d"; right O A B; ang A O B "α"; dot O B'}), out: t => [['tan α', T(t)], ['h con d = 6', 6 * T(t)]]},

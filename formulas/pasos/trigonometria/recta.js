@@ -146,6 +146,43 @@ d: 13 :: Todas las rectas que pasan por el punto donde se cortan otras dos:
 1: La única que no sale es $L_2=0$, porque $L_1$ siempre está en la suma.
 1: Sirve para no buscar $P$. Si la recta debe pasar por otro punto, se ponen sus coordenadas y se despeja $k$.
 1: Comprobamos con $x+y-4=0$ y $x-y=0$, que se cortan en $(2,\ 2)$, y $k=3$. :: (2+2-4)+3\cdot(2-2)=0
+
+d: 14 :: Con dos puntos basta para escribir la ecuación de una recta:
+=: x_1=1; y_1=2; x_2=7; y_2=5; x=4; y=3.5; m=0.5
+1: Conocemos los puntos $(x_1,\ y_1)$ y $(x_2,\ y_2)$. Con ellos sale [la pendiente](pendiente). :: m=\frac{y_2-y_1}{x_2-x_1}
+1: Tomamos otro punto cualquiera de la recta, $(x,\ y)$. Con el primero también da la pendiente. :: m=\frac{y-y_1}{x-x_1}
+1: Los dos triángulos del dibujo son [semejantes](semejanza). La recta sube igual en todas partes, así que las dos pendientes [son iguales](iguales). :: \frac{y-y_1}{x-x_1}=\frac{y_2-y_1}{x_2-x_1}
+1: Si $x$ es $x_1$, a la izquierda no se puede dividir. Para incluir ese punto, pasamos $x-x_1$ al otro lado. :: y-y_1=\frac{y_2-y_1}{x_2-x_1}(x-x_1)
+1: Si $x_1$ y $x_2$ son iguales, la recta es vertical y esta fórmula no sirve.
+1: Comprobamos con $(1,\ 2)$ y $(7,\ 5)$. La pendiente es $\frac12$. El punto con $x=4$ debe tener $y=\frac72$. :: \frac{\frac72-2}{4-1}=\frac{\frac32}3=\frac12
+
+d: 15 :: Las rectas paralelas a los ejes tienen las ecuaciones más cortas:
+=: x_1=4; y_1=3; x=[2,4]; y=[3,5]
+1: En una recta horizontal, todos los puntos están a la misma altura.
+1: Si pasa por $(x_1,\ y_1)$, esa altura es $y_1$. No importa cuánto valga $x$. :: y=y_1
+1: Su inclinación es $0^\circ$. Por eso su [pendiente](pendiente) es $0$. :: \tan0^\circ=0
+1: En una recta vertical, todos los puntos avanzan lo mismo.
+1: Si pasa por $(x_1,\ y_1)$, ese avance es $x_1$. No importa cuánto valga $y$. :: \qquad x=x_1
+1: La vertical no tiene pendiente. Entre dos de sus puntos se tendría que dividir entre $x_1-x_1$, que es $0$.
+1: Comprobamos con el punto $(4,\ 3)$. La horizontal es $y=3$ y la vertical es $x=4$. Se cortan justo en él.
+
+d: 16 :: Otra manera de dar una recta es decir de dónde parte y hacia dónde va:
+=: x_1=2; y_1=1; a=2; b=1; t=2; x=6; y=3
+1: Partimos del punto $(x_1,\ y_1)$. La flecha $(a,\ b)$ dice que por cada paso avanzamos $a$ y subimos $b$.
+1: Después de $t$ pasos avanzamos $t$ veces $a$. Lo sumamos al avance del inicio. :: x=x_1+a\,t
+1: También subimos $t$ veces $b$. :: y=y_1+b\,t
+1: Si $t$ es negativo, vamos hacia atrás. Así se llega a todos los puntos de la recta.
+1: La [pendiente](pendiente) es lo que sube la flecha entre lo que avanza. :: \frac{y-y_1}{x-x_1}=\frac{b\,t}{a\,t}=\frac ba
+1: Comprobamos con el punto $(2,\ 1)$, la dirección $(2,\ 1)$ y $t=2$. :: 2+2\cdot2=6\qquad1+1\cdot2=3
+
+d: 17 :: Si quitamos el número de pasos, queda una sola ecuación:
+=: x_1=2; y_1=1; a=2; b=1; t=2; x=6; y=3
+1: Partimos de la recta [con una dirección](rectadir). Despejamos $t$ en la primera ecuación. :: t=\frac{x-x_1}a
+1: Lo despejamos también en la segunda. :: t=\frac{y-y_1}b
+1: El número de pasos es el mismo en las dos. Entonces las dos fracciones [son iguales](iguales). :: \frac{x-x_1}a=\frac{y-y_1}b
+1: Si $a$ es $0$, la recta es vertical y se escribe $x=x_1$. Si $b$ es $0$, es horizontal y se escribe $y=y_1$.
+1: La ecuación con los cortes también se llama simétrica en algunos libros. Es la de $\frac xa+\frac yb=1$, donde $a$ y $b$ son cortes y no una dirección.
+1: Comprobamos con el punto $(6,\ 3)$. :: \frac{6-2}2=2\qquad\frac{3-1}1=2
 `;
 const BX = [-.7, -.9, 9.6, 7.6], pl = (p, d, o) => fin(p, 'axes; ' + d, o), CJ = [-.6, -.8, 9.5, 7.5], rc = (a, b, c, t = '') => `seg ${linea(a, b, c, CJ)} ${t}; `;
 // Caja con el origen al centro, del mismo tamaño que BX
@@ -223,6 +260,26 @@ const F = {
   13: viva([1, 2, 3, 3, 4, 5, 5, 6], (e, u) => {
     const v = tr(u), P = [4, 3], q = (a, b, t = '') => rc(a, b, -(4 * a + 3 * b), t), r = q(1, 1.2, '#a') + q(1, -1.4, '#b'), n = 'dot P; pts P:P:n; '; if (e === 1) return pl({P}, r + n + txt([1, 5.5], 'L_1', '#a', 'ne') + txt([7.5, 5.5], 'L_2', '#b', 'se')); if (e === 2) return pl({P}, r + n); if (e === 3) return pl({P}, r + q(1 + .5, 1.2 - .7, '#t') + n);
     const k = Math.tan((u - .5) * 2.9); if (e === 4) return pl({P}, r + q(1 + k, 1.2 - 1.4 * k, '#t') + n); if (e === 5) { const k = 1 / (1.02 - v) - .98; return pl({P}, r + q(1 + k, 1.2 - 1.4 * k, '#t') + n); } return pl({P: [2, 2]}, 'seg 0,4 4.6,-0.6 #a; seg 0,0 7.2,7.2 #b; ' + rc(4, -2, -4, '#t') + 'dot P; ' + txt([2, 2], '(2, 2)', '', 'e'));
+  }, BX),
+  14: viva([1, 2, 3, 4, 5, 6], (e, u) => {
+    const v = tr(u), A = [1, 2], B = [7, 5], x = e === 6 ? 4 : e === 2 ? 1.8 + 3 * v : 4.8, P = [x, 2 + (x - 1) / 2], z = {A, B, P, H: [7, 2], K: [x, 2]}, r = rc(1, -2, 3), n = 'dot A B; ', t = txt(A, '(x_1, y_1)', '', 'nw') + txt(B, '(x_2, y_2)', '', 'nw');
+    if (e === 5) return pl({A: [4, 1.5], B: [4, 5.5]}, `seg 4,-.7 4,7.4; dot A B; ${txt([4, 1.5], '(x_1, y_1)', '', 'e')}${txt([4, 5.5], '(x_1, y_2)', '', 'e')}`);
+    const gr = 'seg A H #b; seg H B #a; ', ch = 'fill A K P #t; seg A K #t; seg K P #t; dot P; '; if (e === 1) return pl(z, r + gr + n + t + txt([5, 2], 'x_2 − x_1', '#b', 's') + txt([7, 3.6], 'y_2 − y_1', '#a', 'e'));
+    if (e === 2) return pl(z, r + ch + n + txt(A, '(x_1, y_1)', '', 'nw') + txt(P, '(x, y)', '', 'nw')); if (e === 6) return pl(z, r + ch + n + txt([2.5, 2], '3', '#t', 's') + txt([4, 2.7], '3/2', '#t', 'e') + txt(A, '(1, 2)', '', 'nw') + txt(B, '(7, 5)', '', 'nw')); return pl(z, r + gr + ch + n + (e === 4 ? txt(A, '(x_1, y_1)', '', 'nw') : ''));
+  }, BX),
+  15: viva([1, 2, 3, 4, 5, 6, 7], (e, u) => {
+    const v = tr(u), P = [4, 3], w = 3.2 * Math.sin(6.283 * u), h = 'seg -.5,3 9.2,3 #a; ', t = 'seg 4,-.7 4,7.2 #b; ', o = `dot P; ${txt(P, '(x_1, y_1)', '', 'ne')}`; if (e < 3) return pl({P, Q: [4.6 + w, 3]}, h + `seg ${4.6 + w},0 Q ~; dot Q; ` + (e === 2 ? o + txt([0, 3], 'y_1', '#a', 'nw') : '')); if (e === 3) return pl({P, Q: [4 + 3 * Math.max(.02, v), 3]}, h + 'seg P Q #t; dot P Q; ');
+    if (e < 6) return pl({P, Q: [4, 3.2 + w]}, t + `seg 0,${3.2 + w} Q ~; dot Q; ` + (e === 5 ? o + txt([4, 0], 'x_1', '#b', 'se') : '')); if (e === 6) return pl({A: [4, 1.5], B: [4, 1.5 + 4 * Math.max(.02, v)]}, t + 'seg A B #t; dot A B; '); return pl({P}, h + t + `dot P; ${txt(P, '(4, 3)', '', 'ne')}`);
+  }, BX),
+  16: viva([1, 2, 3, 4, 5, 6], (e, u) => {
+    const v = tr(u), A = [2, 1], q = t => [2 + 2 * t, 1 + t], t = e === 4 ? 1 + 1.9 * Math.sin(6.283 * u) : 2, P = q(t), z = {A, P, K: [P[0], 1], B: q(1), H: [4, 1]}, r = rc(1, -2, 0), a = `dot A; ${txt(A, e === 6 ? '(2, 1)' : '(x_1, y_1)', '', 'nw')}`, fl = `vec A ${hasta(A, q(1), e === 1 ? v : 1)} #t; `;
+    if (e === 1) return pl(z, r + (v === 1 ? 'seg A H "a" #b; seg H B "b" #a; ' : '') + fl + a); if (e === 2) return pl(z, r + `seg A ${2 + 4 * Math.max(.02, v)},1 #b; ${v > .6 ? txt([4, 1], 'a·t', '#b', 's') : ''}` + fl + 'dot P; ' + a); if (e === 3) return pl(z, r + `seg A K "a·t" - #b; seg K ${s([6, 1 + 2 * Math.max(.02, v)])} #a; ${v > .6 ? txt([6, 2], 'b·t', '#a', 'e') : ''}` + fl + 'dot P; ' + a);
+    if (e === 4) return pl(z, r + (Math.abs(t) > .1 ? 'vec A P #t; ' : '') + `dot P A; ${txt([6.2, 6.6], 't = ' + t.toFixed(1).replace('.', ',').replace('-', '−'), '#t')}`); return pl(z, r + `fill A K P #t; seg A K #b; seg K P #a; dot P; ${txt([4, 1], e === 5 ? 'a·t' : '4', '#b', 's')}${txt([6, 2], e === 5 ? 'b·t' : '2', '#a', 'e')}${e === 6 ? txt(P, '(6, 3)', '', 'nw') : ''}` + a);
+  }, BX),
+  17: viva([1, 1, 2, 3, 4, 5], (e, u) => {
+    const v = tr(u), A = [2, 1], P = [6, 3], z = {A, P, K: [6, 1], B: [4, 2]}, r = rc(1, -2, 0); if (e === 3) return v < .5 ? pl({A: [4, 3]}, 'seg 4,-.7 4,7.2 #b; dot A; ' + txt([4, 6.6], 'x = x_1', '#b', 'e')) : pl({A: [4, 3]}, 'seg -.5,3 9.2,3 #a; dot A; ' + txt([6.4, 3.1], 'y = y_1', '#a', 'n'));
+    if (e === 4) return pl({X: [6, 0], Y: [0, 4]}, rc(2, 3, -12) + `seg 0,0 X #b; seg 0,0 Y #a; dot X Y; ${txt([3, 0], 'a', '#b', 's')}${txt([0, 2], 'b', '#a', 'w')}`);
+    return pl(z, r + `seg A K #b; seg K P #a; vec A B #t; ${e === 2 || v > .5 ? 'vec B P #t; ' : ''}dot A P; ${txt([4, 1], e === 5 ? '4 = 2·2' : 'x − x_1', '#b', 's')}${txt([6, 2], e === 5 ? '2 = 1·2' : 'y − y_1', '#a', 'e')}`);
   }, BX),
 };
 export const figs = Object.values(F);

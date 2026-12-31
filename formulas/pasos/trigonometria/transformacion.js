@@ -133,6 +133,56 @@ d: 12 :: Las tres cónicas se escriben con una misma fórmula cuando el foco est
 1: Sacamos $r$ [como factor](factor) y dividimos. :: r=\frac{e\,d}{1+e\cos\theta}
 1: Si $e$ es menor que $1$, abajo nunca sale $0$ y la curva se cierra: es una elipse. Si $e$ es $1$, abajo sale $0$ en $180^\circ$ y se abre: es una parábola. Si es mayor que $1$, es una hipérbola.
 1: Comprobamos con $e=1$ y $d=2$. En $90^\circ$ sale $r=2$. El punto $(0,\ 2)$ está a $2$ del origen y a $2$ de la recta $x=2$. :: \frac{1\cdot2}{1+\cos90^\circ}=2
+
+d: 13 :: En rectangulares cada punto tiene un solo nombre. En polares tiene muchos:
+=: r=4; \theta=pi/5
+1: Para llegar al punto $(r,\ \theta)$ miramos en la dirección $\theta$ y avanzamos $r$.
+1: Si antes damos [una vuelta completa](vueltas), miramos hacia el mismo sitio. Llegamos al mismo punto. :: r\cos(\theta+2\pi)=r\cos\theta
+1: Ahora damos [media vuelta](mediavuelta) de más. Miramos justo al lado contrario. :: \cos(\theta+\pi)=-\cos\theta\qquad\sen(\theta+\pi)=-\sen\theta
+1: Un $r$ negativo quiere decir caminar hacia atrás. Los dos cambios se anulan y volvemos al punto. :: -r\cos(\theta+\pi)=r\cos\theta\qquad-r\sen(\theta+\pi)=r\sen\theta
+1: Entonces el mismo punto es $(r,\ \theta+2n\pi)$ y también $(-r,\ \theta+\pi+2n\pi)$, con $n$ entero.
+1: El origen es especial. Ahí $r$ es $0$ y sirve cualquier dirección.
+1: Comprobamos el avance de $(4,\ 60^\circ)$ y el de $(-4,\ 240^\circ)$. :: 4\cos60^\circ=2\qquad-4\cos240^\circ=-4\cdot\left(-\frac12\right)=2
+
+d: 14 :: Una circunferencia en cualquier lugar sale del teorema de cosenos:
+=: r_1=5; \theta_1=pi/6; r=4; \theta=1.1; a=Math.sqrt(25+16-40*Math.cos(1.1-pi/6))
+1: El centro está a la distancia $r_1$ del origen, en la dirección $\theta_1$. El radio es $a$.
+1: Tomamos un punto cualquiera de la circunferencia, $(r,\ \theta)$. Lo unimos con el origen y con el centro.
+1: Se forma un triángulo. Dos lados miden $r$ y $r_1$. El tercero va del centro al punto, así que mide $a$.
+1: El ángulo que está en el origen es la resta de las dos direcciones. :: \theta-\theta_1
+1: Usamos el [teorema de cosenos](teocos). :: a^2=r^2+r_1^2-2r\,r_1\cos(\theta-\theta_1)
+1: Si el centro está en el origen, $r_1$ es $0$ y queda $r=a$.
+1: Comprobamos con el centro a $5$ del origen y el punto a $3$, en una dirección perpendicular. El radio al cuadrado debe ser $34$, como en Pitágoras. :: 3^2+5^2-2\cdot3\cdot5\cos90^\circ=34
+
+d: 15 :: Si el centro está en el eje $y$, el coseno se cambia por el seno:
+=: a=3; \theta=pi/5; r=6*Math.sin(pi/5)
+1: El centro está arriba del origen, a la distancia $a$. El radio también es $a$, por eso la curva pasa por el origen.
+1: Usamos la fórmula de [cualquier circunferencia](circpolar). El centro tiene $r_1=a$ y $\theta_1=\frac\pi2$. :: a^2=r^2+a^2-2r\,a\cos\left(\theta-\frac\pi2\right)
+1: Los dos $a^2$ se van. :: r^2=2r\,a\cos\left(\theta-\frac\pi2\right)
+1: Si $r$ no es $0$, dividimos entre él. El origen no se pierde, porque sale cuando $\theta=0$. :: r=2a\cos\left(\theta-\frac\pi2\right)
+1: Ese coseno es [un seno](cofuncion). :: \cos\left(\theta-\frac\pi2\right)=\sen\theta
+1: Queda la fórmula. :: r=2a\sen\theta
+1: Comprobamos en $90^\circ$. El punto está en lo más alto, a un diámetro del origen. :: 2a\sen90^\circ=2a
+
+d: 16 :: Si la directriz está al otro lado del foco, cambia un signo:
+=: e=1/2; d=6; \theta=pi/3; r=4; PD=8
+1: El foco está en el origen y la directriz es la recta $x=-d$, a la izquierda. En toda cónica, la distancia al foco es $e$ [veces](exc) la distancia a la directriz.
+1: Desde el origen hasta la directriz hay $d$. El punto avanza $r\cos\theta$ más hacia la derecha, así que las distancias se suman. :: PD=d+r\cos\theta
+1: Escribimos la condición. :: r=e\,(d+r\cos\theta)
+1: [Repartimos](reparte) y pasamos lo que tiene $r$ a la izquierda. :: r-e\,r\cos\theta=e\,d
+1: Sacamos $r$ [como factor](factor) y dividimos. :: r=\frac{e\,d}{1-e\cos\theta}
+1: Es la curva de antes, reflejada en el eje $y$. La elipse ahora se alarga hacia la derecha.
+1: Comprobamos con $e=1$ y $d=2$. En $90^\circ$ sale $r=2$. El punto $(0,\ 2)$ está a $2$ del origen y a $2$ de la recta $x=-2$. :: \frac{1\cdot2}{1-\cos90^\circ}=2
+
+d: 17 :: Con la directriz horizontal se usa la altura en vez del avance:
+=: e=1/2; d=6; \theta=pi/6; r=[2.4,4]; PD=[4.8,8]
+1: Primer caso: la directriz es $y=d$, encima del foco. El punto está a la altura $r\sen\theta$. Falta el resto para llegar a ella. :: PD=d-r\sen\theta
+1: La distancia al foco es $e$ veces [esa distancia](exc). :: r=e\,(d-r\sen\theta)
+1: Juntamos lo que tiene $r$ y despejamos. :: r=\frac{e\,d}{1+e\sen\theta}
+1: Segundo caso: la directriz es $y=-d$, debajo del foco. Ahora las distancias se suman. :: PD=d+r\sen\theta
+1: Despejamos de la misma manera. :: r=\frac{e\,d}{1-e\sen\theta}
+1: Para reconocerlas: con coseno la directriz es vertical y con seno es horizontal. Si abajo hay un más, está a la derecha o arriba. Si hay un menos, está a la izquierda o abajo.
+1: Comprobamos la primera con $e=1$ y $d=2$. En $0^\circ$ sale $r=2$. El punto $(2,\ 0)$ está a $2$ del origen y a $2$ de la recta $y=2$. :: \frac{1\cdot2}{1+\sen0^\circ}=2
 `;
 const CB = [-5.15, -4.25, 5.15, 4.25], BX = [-.7, -.9, 9.6, 7.6], CK = [-5, -4.1, 5, 4.1], pl = (p, d) => fin(p, 'axes; ' + d), O = [0, 0], X = [9, 0], R = (g, [x, y]) => [x * Math.cos(g * Math.PI / 180) - y * Math.sin(g * Math.PI / 180), x * Math.sin(g * Math.PI / 180) + y * Math.cos(g * Math.PI / 180)];
 const nuevos = (o, x0, y0, x1, y1) => `vec ${x0},${o[1]} ${x1},${o[1]} #c; vec ${o[0]},${y0} ${o[0]},${y1} #c; ${txt([x1, o[1]], "x'", '#c', 's')}${txt([o[0], y1], "y'", '#c', 'e')}`;
@@ -141,6 +191,8 @@ const GR = 36.87, giro = e => (u => { const g = e === 1 ? GR * tr(u) : GR, P = R
 const elp = g => trazo(t => R(g, [1.45 * Math.cos(t), 1.45 * Math.sqrt(6) * Math.sin(t)]), 0, 2 * Math.PI, '#a');
 const CG = [-3.3, -1.1, 7, 7.4], pG = (p, d) => fin(p, 'axes; ' + d, {box: CG});
 const conica = (e, d, c, M = 4) => { const T = Math.acos(Math.max(-1, Math.min(1, (e * d / M - 1) / e))); return trazo(t => { const r = e * d / (1 + e * Math.cos(t)); return [r * Math.cos(t), r * Math.sin(t)]; }, -T, T, c, 80); };
+const CP = [-1.5, -.9, 8, 5.4], muda = (E, d, f, c, M = 5) => { const T = Math.acos(Math.max(-1, Math.min(1, (E * d / M - 1) / E))); return trazo(t => { const r = E * d / (1 + E * Math.cos(t)); return f(r * Math.cos(t), r * Math.sin(t)); }, -T, T, c, 80); };
+const espejo = (E, d, c = '') => muda(E, d, (x, y) => [-x, y], c), sube = (E, d, S, c = '') => muda(E, d, (x, y) => [y, S * x], c);
 const F = {
   0: viva([1, 2, 3, 3, 4, 5, 6], (e, u) => {
     const v = tr(u), o = e === 1 ? [3 * v, 2 * v] : e === 6 ? [2.4, 1.6] : [3, 2], P = [7, 5.6], z = {O, o, P}, n = nuevos(o, -.5, -.7, 9.2, 7.2); if (e === 1) return pl(z, (u > .02 ? n : '') + 'dot P o; pts P:P:ne; ' + (v === 1 ? txt(o, '(h, k)', '', 'sw') : '')); if (e === 2) return pl(z, n + `seg 0,5.6 3,5.6 "h" #t; seg 3,5.6 P "x'" #a; dot P; ${txt([5, 0], 'x', '', 's')}seg P 7,0 ~ !; `); if (e === 3) return pl(z, n + `seg 7,0 7,2 "k" #t; seg 7,2 P "y'" #b; dot P; `); if (e === 4) return pl(z, n + `seg 3,2 7,2 "x'" #a; seg 7,2 P "y'" #b; dot P; `);
@@ -193,6 +245,32 @@ const F = {
   12: viva([1, 1, 2, 3, 3, 3, 4, 5], (e, u) => {
     const v = tr(u), d = 3, E = .6, g = 62, r = E * d / (1 + E * Math.cos(g * Math.PI / 180)), P = pol(r, g), z = {O, P, D: [d, P[1]], H: [P[0], 0], K: [d, 0]}, c = conica(E, d, '', 5), L = (x = d) => `seg ${x},-4.1 ${x},4.1 #b; `; if (e === 1) return pl(z, c + L() + `seg O P "r" #a; seg P D #b; right P D ${d},4; dot O P; ${txt([d, -3.4], 'x = d', '#b', 'w')}`); if (e === 2) return pl(z, c + L() + `seg O H #a; seg H K #b; seg P H ~ !; seg O P !; seg P D "PD" #b; dot O P; ${txt([P[0] / 2 + .2, 0], 'r cos θ', '#a', 's')}`); if (e === 3) return pl(z, c + L() + 'seg O P "r" #a; seg P D "PD" #b; ang K O P "θ" #t; dot O P; ');
     if (e === 4) { const x = 2.4, W = [.5, 1, 1.6][Math.min(2, Math.floor(u * 3))]; return pl(z, conica(W, x, '#a') + L(x) + 'dot O; ' + txt([-3.4, 3.6], W < 1 ? 'elipse' : W === 1 ? 'parábola' : 'hipérbola', '#a', 'e')); } return pl({O, P: [0, 2.6]}, conica(1, 2.6, '') + L(2.6) + 'seg O P "2" #a; seg P 2.6,2.6 "2" #b; dot O P; ' + txt([2.6, -3.4], 'x = 2', '#b', 'e'));
+  }, CB),
+  13: viva([1, 2, 3, 4, 5, 6, 7], (e, u) => {
+    const v = tr(u), g = e === 7 ? 60 : 36, k = e === 7 ? 4 : 3.8, P = pol(k, g), Q = pol(-k, g), z = {O, P, Q, X: [4.6, 0]}, rayo = `seg ${s(pol(4.2, g + 180))} ${s(pol(5, g))} !; `, n = (t = '(r, θ)') => `dot P O; ${txt(P, t, '', 'se')}`, gira = (a, c = '#t') => `arc O 1 0 ${Math.max(1, a)} ${c}; `;
+    if (e === 1) return pl(z, `vec O ${hasta(O, P, v)} #a; ` + gira(g) + txt(pol(1.5, g / 2), 'θ', '#t') + (v === 1 ? n() : 'dot O; ')); if (e === 2) return pl(z, rayo + 'seg O P #a; ' + n() + gira(g) + `arc O 1.4 ${g} ${g + 359 * Math.max(.01, v)} #c; `); if (e === 3) return pl(z, rayo + gira(g) + `arc O 1.4 ${g} ${g + 180 * Math.max(.01, v)} #c; vec O ${s(pol(2.6, g + 180 * v))} #b; ` + n());
+    if (e === 4) return pl(z, rayo + `vec O ${s(pol(2.6, g + 180))} #b; vec O ${hasta(O, P, v)} #a; ` + n('(−r, θ+π)')); if (e === 5) return pl(z, rayo + 'seg O P #a; ' + n(v < .5 ? '(r, θ+2nπ)' : '(−r, θ+π+2nπ)')); if (e === 6) return pl(z, `vec O ${s(pol(2.4, 360 * v))} !; dot O; ${txt([.2, -.1], 'r = 0', '', 'se')}`);
+    return pl({...z, H: [P[0], 0]}, rayo + `seg O H "2" #b; seg P H ~; seg O P "4" - #a; dot P O; ${txt(P, v < .5 ? '(4, 60°)' : '(−4, 240°)', '', 'e')}`);
+  }, CB),
+  14: viva([1, 2, 3, 4, 4, 5, 6], (e, u) => {
+    const v = tr(u), C = e === 6 ? [4.2, 0] : pol(5, 30), a = e === 6 ? Math.hypot(4.2, 2.52) : 2.5, w = e === 2 ? 170 + 70 * Math.sin(6.283 * u) : 150, k = e === 5 ? 1 - v : 1, c = [C[0] * k, C[1] * k], P = e === 6 ? [0, 2.52] : pol(a, w, c), z = {O, C: c, P, X: [8, 0]}, b = `circ C ${a} !; `;
+    if (e === 1) return fin(z, 'axes; ' + b + `seg O C "r_1" - #b; ang X O C "θ_1" #b; seg C ${s(pol(a, -20, c))} "a" #c; dot O C; `, {box: CP}); if (e === 2) return fin(z, 'axes; ' + b + `seg O C #b; seg O P "r" #a; seg C P "a" #c; dot O C P; `, {box: CP});
+    if (e === 5) return fin(z, 'axes; ' + b + `${v < .95 ? 'seg O C #b; ' : ''}seg C P "a" #c; dot O C P; `, {box: CP}); if (e === 6) return fin(z, 'axes; ' + b + 'fill O C P #t; seg O C "5" #b; seg O P "3" #a; seg C P "√34" - #c; right C O P; dot O C P; ', {box: CP}); return fin(z, 'axes; ' + b + 'fill O C P #t; seg O C "r_1" - #b; seg O P "r" #a; seg C P "a" - #c; dot O C P; ' + (e === 4 ? 'ang C O P "" #t; ' + txt([2.25, 2.15], 'θ−θ_1', '#t') : ''), {box: CP});
+  }, CP),
+  15: viva([1, 2, 2, 2, 3, 4, 5], (e, u) => {
+    const v = tr(u), a = 2.2, g = e === 4 ? 180 * v : e === 5 ? 90 : 38, P = pol(2 * a * Math.sin(g * Math.PI / 180), g), z = {O, P, C: [0, a], D: [0, 2 * a], X: [4, 0]}, b = {box: [-3.5, -.6, 3.5, 5.1]}; if (e === 1) return fin(z, `axes; circ C ${a}; seg O C "a" #a; seg C D "a" #a; dot O C D; `, b);
+    if (e === 4) return fin(z, `axes; circ C ${a} !; ${g > 2 ? trazo(t => pol(2 * a * Math.sin(t), t * 180 / Math.PI), 0, g * Math.PI / 180, '#t', 40) : ''}${P[0] ** 2 + P[1] ** 2 > .1 ? 'seg O P #t; ' : ''}dot O P; `, b); if (e === 5) return fin(z, `axes; circ C ${a}; seg O D "2a" #a; dot O D; `, b);
+    return fin(z, `axes; circ C ${a} !; fill O C P #t; seg O C "a" #a; seg C P "a" #c; seg O P "r" #b; ${e === 3 ? 'ang P O C "" #t; ' + txt([.85, 1.45], '', '#t') : ''}ang X O P "θ" #b; dot O C P; `, b);
+  }, [-3.5, -.6, 3.5, 5.1]),
+  16: viva([1, 2, 3, 3, 3, 4, 5], (e, u) => {
+    const v = tr(u), d = 3, E = .6, g = 62, r = E * d / (1 - E * Math.cos(g * Math.PI / 180)), P = pol(r, g), z = {O, P, D: [-d, P[1]], H: [P[0], 0], K: [-d, 0], X: [4, 0]}, c = espejo(E, d), L = x => `seg ${x},-4.1 ${x},4.1 #b; `; if (e === 4) return pl({O}, conica(E, d, '~', 5) + espejo(E, d, '#a') + 'dot O; '); if (e === 5) return pl({O, P: [0, 2.6]}, espejo(1, 2.6) + L(-2.6) + 'seg O P "2" - #a; seg P -2.6,2.6 "2" - #b; dot O P; ' + txt([-2.6, -3.4], 'x = −2', '#b', 'w'));
+    if (e === 1) return pl(z, c + L(-d) + `seg O P "r" #a; seg P D #b; dot O P; ${txt([-d, -3.4], 'x = −d', '#b', 'w')}`); if (e === 2) return pl(z, c + L(-d) + `seg K ${-d + d * Math.min(1, 2 * v) || -d + .02},0 #c; ${v > .5 ? `seg O ${P[0] * Math.max(.02, 2 * v - 1)},0 #a; ` : ''}seg P H ~; seg O P !; seg P D #b; dot O P; ${txt([-d / 2, 0], 'd', '#c', 's')}${v > .9 ? txt([P[0] / 2 + .2, 0], 'r cos θ', '#a', 's') : ''}`);
+    return pl(z, c + L(-d) + 'seg O P "r" #a; seg P D "PD" - #b; ang X O P "θ" #t; dot O P; ');
+  }, CB),
+  17: viva([1, 1, 1, 2, 2, 3, 4], (e, u) => {
+    const v = tr(u), d = 3, E = .6, g = 30, S = e === 2 ? -1 : 1, r = E * d / (1 + S * E * Math.sin(g * Math.PI / 180)), P = pol(r, g), z = {O, P, D: [P[0], S * d], H: [P[0], 0], X: [4, 0]}, L = y => `seg -4.8,${y} 4.8,${y} #b; `; if (e === 4) return pl({O, P: [2.4, 0]}, sube(1, 2.4, 1) + L(2.4) + `seg O P "2" - #a; seg P 2.4,2.4 "2" - #b; dot O P; ${txt([-4.7, 2.45], 'y = 2', '#b', 'ne')}`);
+    if (e === 3) { const k = Math.min(3, Math.floor(u * 4)), n = ['1 + e cos θ', '1 − e cos θ', '1 + e sen θ', '1 − e sen θ'][k]; return pl({O}, [conica(.6, 2.4, '#a', 5), espejo(.6, 2.4, '#a'), sube(.6, 2.4, 1, '#a'), sube(.6, 2.4, -1, '#a')][k] + (k < 2 ? `seg ${k ? -2.4 : 2.4},-4.1 ${k ? -2.4 : 2.4},4.1 #b; ` : L(k === 2 ? 2.4 : -2.4)) + `dot O; ${txt([k === 1 ? 2.6 : -4.8, k === 2 ? 3.6 : k === 3 ? -3.4 : 3.7], n, '#a', 'e')}`); }
+    return pl(z, sube(E, d, S) + L(S * d) + `seg O P "r" #a; seg P D "PD" #b; seg O H !; seg H P !; ang X O P "θ" #t; dot O P; ${txt([-4.8, S * d], S > 0 ? 'y = d' : 'y = −d', '#b', 'ne')}`);
   }, CB),
 };
 export const figs = Object.values(F);
