@@ -1,6 +1,6 @@
 // Fórmulas: la página ya viene escrita (tools/build-formulas.mjs); aquí se mueven los dibujos, se abren las demostraciones, se busca y se guarda.
 import {CURSOS} from '../assets/app/datos/formu/indice.js';
-import {curso} from './mas.js?v=2';
+import {curso} from './mas.js?v=3';
 import {CONCEPTOS} from '../assets/app/datos/formu/conceptos.js';
 import {draw} from '../assets/app/figura.js';
 import {anima} from '../assets/app/anima.js';
@@ -8,7 +8,7 @@ import {index} from '../assets/app/buscar.js';
 import {CLASES, buscar} from '../assets/app/formu-buscar.js';
 import {$, esc, plural, calm, read, write, script, json, icon, FAIL} from '../assets/app/util.js';
 import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js?v=4';
-import {HAY, TEMAS, indice, leer as largas, paso} from './pasos.js?v=16';
+import {HAY, TEMAS, indice, leer as largas, paso} from './pasos.js?v=17';
 
 const main = $('#main'), {c: k, t: id} = main.dataset, SABE = 'universe_formulas', SAVED = 'formu_saved', LAST = 'formu_last', K = '/assets/katex/';
 const math = () => script(K + 'katex.min.js', 'katex').then(() => script(K + 'mhchem.min.js'));
@@ -43,7 +43,7 @@ async function tema() {
   const me = `${k}/${id}`, save = $('[data-a="save"]'), saved = () => read(SAVED, []); write(LAST, me); save.setAttribute('aria-pressed', saved().includes(me));
   save.onclick = () => { const l = saved(), on = !l.includes(me); write(SAVED, on ? [me, ...l] : l.filter(y => y !== me)); save.setAttribute('aria-pressed', on); };
   settle(main);
-  const largo = HAY.includes(me) && import(`./pasos/${me}.js?v=16`), c = await curso(k), x = c.l.find(x => x.id === id); if (largo) x.d = [];
+  const largo = HAY.includes(me) && import(`./pasos/${me}.js?v=17`), c = await curso(k), x = c.l.find(x => x.id === id); if (largo) x.d = [];
   const F = c.figs[id], s = F?.s, at = x.d.map(() => 0), ek = x.e.map(() => 0); let v = s?.[3], A;
   const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
   // el valor se lee con una cifra decimal; solo se reescribe lo que cambia

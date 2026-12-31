@@ -31,7 +31,7 @@ const iguales = (t, todo, at) => t.replace(/\\ \\ (\\left)?\(\|.*?(?=\\qquad|$)/
   let v = Object.fromEntries(Object.entries(todo).map(([k, a]) => [k, Array.isArray(a) ? a[i % a.length] : a]));
   q = q.replace(/(\\sum_\{\w)=/g, '$1:');
   if (/\\c?dots/.test(q)) return; // «y así»: se comprueba con los casos escritos
-  if (/\\(Rightarrow|iff)/.test(q)) return q.split(/\\(?:Rightarrow|iff)/).forEach(p => p.includes('tiene') || iguales(p, v, at));
+  if (/\\(Rightarrow|iff)/.test(q)) return q.split(/\\(?:Rightarrow|iff)/).forEach(p => p.includes('tiene') || iguales(p.replace(/^(\\ )*\{(.*)\}$/, '$2'), v, at));
   if (/\\[pm]{2}(?![a-z])/.test(q) && 'a_' in v) { // signos de abajo: se cambian todos a la vez; a_ es el valor de a en ese caso
     const {a_, ...w} = v; iguales(q.replace(/\\pm/g, '-').replace(/\\mp/g, '+'), {...w, a: a_}, at); v = w;
   }

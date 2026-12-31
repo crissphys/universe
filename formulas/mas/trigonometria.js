@@ -1,6 +1,6 @@
 // Lo que la web agrega a Trigonometría para cubrir el temario de la UNI. El formato está en assets/app/datos/formu/indice.js y cómo se une, en formulas/mas.js
-const T = t => Math.tan(t * Math.PI / 180);
-export const TRAS = {verticales: 'notables', horizontales: 'radios'};
+const T = t => Math.tan(t * Math.PI / 180), NS = [-.9, -.5, 0, .5, .7, .9];
+export const TRAS = {verticales: 'notables', horizontales: 'radios', 'inecuaciones-t': 'ecuaciones'};
 export const texto = String.raw`
 ## Razones trigonométricas
 # verticales :: Ángulos verticales :: ángulo de elevación depresión observación línea visual horizontal torre edificio altura distancia
@@ -19,6 +19,26 @@ v: \alpha :: ángulo de elevación
 v: \beta :: ángulo de depresión, o la segunda elevación
 v: \theta :: ángulo de observación
 o: El ángulo de depresión se mide desde la horizontal hacia abajo, no desde la pared.
+
+## Ecuaciones
+# inecuaciones-t :: Inecuaciones trigonométricas :: desigualdad mayor menor arco solución intervalo circunferencia seno coseno tangente comparar
+w: $n$ es cualquier entero. Con «mayor o igual» o «menor o igual» se incluyen los extremos donde hay igualdad.
+f: Seno mayor que un número :: \sen x>N\ \Rightarrow\ {2n\pi+\alpha<x<(2n+1)\pi-\alpha} :: $\alpha=\arcsen N$, $-1\le N<1$
+f: Seno menor que un número :: \sen x<N\ \Rightarrow\ {(2n-1)\pi-\alpha<x<2n\pi+\alpha} :: $\alpha=\arcsen N$, $-1<N\le1$
+f: Coseno mayor que un número :: \cos x>N\ \Rightarrow\ {2n\pi-\alpha<x<2n\pi+\alpha} :: $\alpha=\arccos N$, $-1\le N<1$
+f: Coseno menor que un número :: \cos x<N\ \Rightarrow\ {2n\pi+\alpha<x<2(n+1)\pi-\alpha} :: $\alpha=\arccos N$, $-1<N\le1$
+f: Tangente mayor que un número :: \tan x>N\ \Rightarrow\ {n\pi+\alpha<x<n\pi+\frac\pi2} :: $\alpha=\arctan N$
+f: Tangente menor que un número :: \tan x<N\ \Rightarrow\ {n\pi-\frac\pi2<x<n\pi+\alpha} :: $\alpha=\arctan N$
+f: Cotangente mayor que un número :: \cot x>N\ \Rightarrow\ {n\pi<x<n\pi+\alpha} :: $\alpha=\arccot N$, entre $0$ y $\pi$
+f: Valor absoluto del seno :: |\sen x|<N\ \Rightarrow\ {n\pi-\alpha<x<n\pi+\alpha} :: $\alpha=\arcsen N$, $0<N<1$
+f: Seno mayor que coseno :: \sen x>\cos x\ \Rightarrow\ {2n\pi+\frac\pi4<x<2n\pi+\frac{5\pi}4}
+f: Seno y coseno con coeficientes :: a\sen x+b\cos x>c\ \Rightarrow\ {\sen(x+\phi)>\frac c{\sqrt{a^2+b^2}}} :: $\phi$ tiene seno $\frac b{\sqrt{a^2+b^2}}$ y coseno $\frac a{\sqrt{a^2+b^2}}$
+f: Comparar dos ángulos agudos :: \sen\alpha<\sen\beta\qquad\cos\alpha>\cos\beta\qquad\tan\alpha<\tan\beta :: $0<\alpha<\beta<\frac\pi2$
+v: N :: número con que se compara
+v: \alpha :: ángulo que da la función inversa
+v: n :: cualquier entero
+v: \phi :: ángulo auxiliar
+o: Al multiplicar o dividir por un número negativo, la desigualdad se voltea. Si no sabes el signo de $\sen x$ o $\cos x$, no multipliques por él.
 
 ## Resolución de triángulos
 # horizontales :: Ángulos horizontales y rosa náutica :: rumbo dirección norte sur este oeste brújula puntos cardinales barco puerto mapa noreste cuarta
@@ -49,4 +69,5 @@ o: $\text{N}\,30^\circ\,\text{E}$ no es lo mismo que $\text{E}\,30^\circ\,\text{
 export const figs = {
   verticales: {s: ['Elevación α', 10, 55, 37, '°'], f: t => ({p: {O: [0, 0], A: [6, 0], B: [6, 6 * T(t)]}, box: [-.3, -.3, 6.5, 8.6], h: 270, d: 'ground -.3,0 6.5,0; seg O B "" #b; seg A B "h" #a; lab O A "d"; right O A B; ang A O B "α"; dot O B'}), out: t => [['tan α', T(t)], ['h con d = 6', 6 * T(t)]]},
   horizontales: {s: ['Rumbo N θ E', 0, 90, 37, '°'], f: t => { const x = 6 * Math.sin(t * Math.PI / 180), y = 6 * Math.cos(t * Math.PI / 180); return {p: {A: [0, 0], B: [x, y], C: [0, y]}, box: [-2.4, -2.4, 7.4, 7.4], h: 250, d: `seg 0,-1.6 0,6.6 !; seg -1.6,0 6.6,0 !; txt 0,7.1 "N"; txt 7.1,0 "E"; txt 0,-2.1 "S"; txt -2.1,0 "O"; seg C B ~ #c; seg A C #a; seg A B #b; dot A B${t > 6 ? '; ang C A B "θ" 40' : ''}`}; }, out: t => [['norte con d = 10', 10 * Math.cos(t * Math.PI / 180)], ['este con d = 10', 10 * Math.sin(t * Math.PI / 180)]]},
+  'inecuaciones-t': {s: ['Altura N', 0, 5, 3, '', ['−0,9', '−0,5', '0', '0,5', '0,7', '0,9'], 1], f: t => { const N = NS[t], a = Math.asin(N) * 180 / Math.PI, x = Math.sqrt(1 - N * N); return {p: {}, box: [-1.35, -1.2, 1.35, 1.2], h: 250, d: `axes; circ 0,0 1 !; seg -1.25,${N} 1.25,${N} ~ #c; txt 1.27,${N} "N" n #c; sec 0,0 1 ${a} ${180 - a} #t; arc 0,0 1 ${a} ${180 - a} #t; arc 0,0 1.015 ${a} ${180 - a} #t; seg 0,0 ${x},${N} #a; seg 0,0 ${-x},${N} #b; dot ${x},${N} ${-x},${N}`}; }, out: t => [['empieza en', Math.asin(NS[t]) * 180 / Math.PI, '°'], ['termina en', 180 - Math.asin(NS[t]) * 180 / Math.PI, '°']]},
 };

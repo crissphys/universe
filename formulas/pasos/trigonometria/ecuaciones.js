@@ -1,7 +1,8 @@
 // Ecuaciones trigonométricas, paso a paso. El formato está en formulas/pasos.js
 import {pol} from '../../../assets/app/figura.js';
-import {viva, tr} from '../viva.js?v=2';
+import {viva} from '../viva.js?v=2';
 import {R, sen, cos, txt} from './esquina.js?v=2';
+import {fin, CAJA, M, base, pt, giro, alto, ancho, lista, pend} from './circulo.js';
 export const texto = String.raw`
 d: 0 :: Todos los ángulos que tienen el mismo seno salen de uno solo:
 =: V_p=0.6; N=Math.sin(0.6); k=1; n=1; x=pi-0.6
@@ -97,15 +98,6 @@ d: 9 :: Antes de resolver, los tres números ya dicen si hay solución:
 1: Cuando hay solución, se termina con la [solución con seno](solsen). :: x+\ct\phi=n\pi+(-1)^n\arcsen\frac c{\sqrt{a^2+b^2}}
 1: Comprobamos con $a=3$ y $b=4$. La suma de cuadrados es $25$. Con $c=5$ la recta toca en un punto. Con $c=6$ no toca. :: 3^2+4^2=25=5^2\qquad25<6^2
 `;
-const fin = d => ({p: {}, d: d.replace(/; $/, '')}), CAJA = [-1.4, -1.2, 1.4, 1.2], AN = {box: [-.8, -5.98, 13.15, 5.98]}, LN = [[0, '0'], [180, 'π'], [360, '2π'], [540, '3π'], [720, '4π']], M = u => tr(u, .05, .7);
-const lado = (P, s, c = '') => txt([P[0] * 1.04, P[1] * 1.04], s, c, P[0] < -.25 ? 'w' : P[0] > .25 ? 'e' : P[1] < 0 ? 's' : 'n');
-const base = 'axes; circ 0,0 1 !; ', pt = (t, s, c = '#a') => { const P = pol(1, t); return `seg 0,0 ${P.join(',')} ${c}; dot ${P.join(',')}; ${s ? lado(P, s, c) : ''}`; };
-// Giro desde el ángulo a hasta b, en espiral si da más de media vuelta
-const giro = (a, b, c = '#t') => { const n = Math.max(1, Math.ceil(Math.abs(b - a) / 9)); return `line ${Array.from({length: n + 1}, (_, i) => pol(.2 + .05 * Math.abs(b - a) * i / n / 90, a + (b - a) * i / n).map(v => v.toFixed(3)).join(',')).join(' ')} ${c}; `; };
-const alto = (y, s) => `seg -1.25,${y} 1.25,${y} ~ #c; ${s ? txt([1.27, y], s, '#c', 'n') : ''}`, ancho = (x, s) => `seg ${x},-1.1 ${x},1.1 ~ #c; ${s ? txt([x + .03, 1.02], s, '#c', 'e') : ''}`;
-// Las soluciones en una recta de ángulos. l: [desde, cuánto se corre, color, nombre]
-const lista = (l, v) => ({...fin(`seg -.6,0 13.1,0; ${LN.map(([t, s]) => `seg ${t * R},-.35 ${t * R},.35; ${txt([t * R, -.45], s, '', 's')}`).join('')}${l.map(([t, d, c, s], i) => { const w = Math.max(0, Math.min(1, v * l.length - i)); return v * l.length > i ? `${d ? `seg ${t * R},.9 ${(t + d * w) * R},.9 ${c}; seg ${t * R},0 ${t * R},.9 ~; ` : ''}seg ${(t + d * w) * R},0 ${(t + d * w) * R},.9 ${c}; dot ${(t + d * w) * R},0; ${w === 1 && s ? txt([(t + d) * R, i % 2 && l.length > 5 ? 2.1 : 1.1], s, c, 'n') : ''}` : ''; }).join('')}`), ...AN});
-const pend = (t, s = '') => { const P = pol(1.25, t), Q = pol(1.25, t + 180); return `seg ${Q.join(',')} ${P.join(',')} #c; ${s}`; };
 // La recta 3·altura + 4·avance = c, que se aleja del centro
 const recta = (c, nom = '') => { const d = c / 5, t = Math.atan2(3, 4) / R, P = pol(d, t), h = 1.15, q = [P[0] - sen(t) * h, P[1] + cos(t) * h], w = [P[0] + sen(t) * h, P[1] - cos(t) * h], s = d < 1 ? Math.acos(d) / R : 0; return fin(`${base}seg ${q.join(',')} ${w.join(',')} #c; seg 0,0 ${P.join(',')} #t; right 0,0 ${P.join(',')} ${w.join(',')}; ${d < .999 ? `dot ${pol(1, t + s).join(',')} ${pol(1, t - s).join(',')}; ` : d < 1.001 ? `dot ${P.join(',')}; ` : ''}${nom ? txt([-.75, .5], nom, '#c') : ''}`); };
 const F = {
