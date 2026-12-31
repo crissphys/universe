@@ -1,11 +1,12 @@
 // Demostraciones largas de la web: una por fórmula, línea por línea y con un dibujo que cambia en cada paso. Van en formulas/pasos/<curso>/<tema>.js
 // Las cortas de assets/app/datos siguen igual para la app. Prueba: tools/test-pasos.mjs
 // d: fórmula :: enunciado · v: letra :: qué es · =: valores con los que se comprueba cada igualdad · 1: qué hacemos :: igualdad :: igualdad
+// El orden del texto es el de la lista; el número es el de la fórmula en la ficha
 // f: nombre :: fórmula, solo si la demostración no es de una fórmula de la ficha
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -41,12 +42,24 @@ complem :: Ángulos complementarios :: trigonometria/agudos/f7 :: En un triángu
 invierte :: Dividir 1 entre una fracción ::  :: ¿Cuántas veces entra $\frac34$ en $1$? Entra $\frac43$ de vez, porque $\frac34\cdot\frac43=1$. // Por eso la fracción se voltea: $\frac1{\,\frac ab\,}=\frac ba$.
 areatri :: Área del triángulo :: geometria/area-triangulo/f0 :: Es base por altura entre dos, porque el triángulo es la mitad de un rectángulo. // En un triángulo rectángulo, un cateto es la base y el otro es la altura.
 suma2 :: Cuadrado de una suma :: algebra/productos/f0 :: Es multiplicar la suma por ella misma: $(a+b)(a+b)=a^2+ab+ba+b^2$. // Los dos del medio son iguales: $(a+b)^2=a^2+2ab+b^2$.
+pitagoras :: Teorema de Pitágoras :: geometria/rectangulo/f0 :: En un triángulo rectángulo, el cuadrado de la hipotenusa es la suma de los cuadrados de los catetos. // Con catetos $a$ y $b$ e hipotenusa $c$: $a^2+b^2=c^2$.
+alturaiso :: Altura de un triángulo isósceles ::  :: Si dos lados son iguales, el triángulo se puede doblar por la mitad. La línea del doblez es la altura. // Por eso parte en dos mitades iguales la base y el ángulo de donde sale. // El equilátero también cumple, porque sus tres lados son iguales.
+isosceles :: Triángulo isósceles ::  :: Tiene dos lados iguales. // Los ángulos que están frente a esos lados también son iguales. // Y al revés: si dos ángulos son iguales, los lados que tienen al frente miden lo mismo.
+exterior :: Ángulo exterior :: geometria/triangulo/f1 :: Se forma al prolongar un lado del triángulo. // Mide lo mismo que los dos ángulos de adentro que no toca, sumados: $e=\alpha+\beta$.
+raizabajo :: Quitar una raíz de abajo :: algebra/exponentes/f16 :: Multiplicar arriba y abajo por lo mismo no cambia la fracción. // Se usa la misma raíz, porque $\sqrt3\cdot\sqrt3=3$. // Así: $\frac1{\sqrt3}=\frac{\sqrt3}3$.
+conjugado :: Multiplicar por el conjugado :: algebra/exponentes/f16 :: Si abajo hay una suma con raíz, se multiplica arriba y abajo por la misma expresión, pero restando. // La suma por la resta deja los cuadrados y la raíz se va: $(2+\sqrt3)(2-\sqrt3)=4-3$.
+n30 :: Triángulo de 30° y 60° ::  :: Es la mitad de un triángulo equilátero. // Frente a $30^\circ$ el lado mide $1$, frente a $60^\circ$ mide $\sqrt3$ y la hipotenusa mide $2$.
+n45 :: Triángulo de 45° ::  :: Es la mitad de un cuadrado. // Los dos catetos miden $1$ y la hipotenusa mide $\sqrt2$.
+n37 :: Triángulo de 37° y 53° ::  :: Frente a $37^\circ$ el lado mide $3$, frente a $53^\circ$ mide $4$ y la hipotenusa mide $5$. // Los ángulos están redondeados.
+n16 :: Triángulo de 16° y 74° ::  :: Frente a $16^\circ$ el lado mide $7$, frente a $74^\circ$ mide $24$ y la hipotenusa mide $25$. // Los ángulos están redondeados.
+cruz :: Multiplicar en cruz ::  :: Si dos fracciones son iguales, el de arriba de una por el de abajo de la otra da lo mismo. // Si $\frac ab=\frac cd$, entonces $a\cdot d=c\cdot b$. // Es multiplicar los dos lados por $b$ y por $d$.
+cuadratica :: Ecuación de segundo grado :: algebra/cuadratica/f0 :: Si $ax^2+bx+c=0$, entonces: $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$. // El signo $\pm$ da dos soluciones: una con suma y otra con resta.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
-  const l = []; let d;
+  const l = Object.assign([], {orden: []}); let d;
   for (const row of texto.split('\n')) {
     if (!row.trim()) continue; const [, m, s] = row.match(/^([dvf1=]):\s+(.*)$/) || []; if (!m) throw new Error('línea sin marca: ' + row); const c = s.split(' :: ');
-    if (m === 'd') l[+c[0]] = d = {q: c[1], v: [], s: []}; else if (m === 'f') d.f = c; else if (m === 'v') d.v.push(c); else if (m === '=') d.n = Object.fromEntries(s.split('; ').map(x => x.split('='))); else d.s.push(c);
+    if (m === 'd') l.orden.push(+c[0]), l[+c[0]] = d = {q: c[1], v: [], s: []}; else if (m === 'f') d.f = c; else if (m === 'v') d.v.push(c); else if (m === '=') d.n = Object.fromEntries(s.split('; ').map(x => x.split('='))); else d.s.push(c);
   }
   return l;
 }
@@ -55,7 +68,7 @@ export const linea = t => t.split('\\qquad').map(x => `<div class="ecu">${global
 const dice = s => s.split(/(\[[^\]]+\]\(\w+\))/).map(p => { const [, w, k] = p.match(/^\[(.+)\]\((\w+)\)$/) || []; return k ? `<span class="co" role="button" tabindex="0" data-p="${k}">${esc(w)}</span>` : rich(p); }).join('');
 const FLECHA = icon('<path d="m9 6 6 6-6 6"/>'), VUELVE = icon('<path d="m15 6-6 6 6 6"/>'), formula = f => f[1].split('\\qquad').map(t => `<div class="ecu">${tex(t, true)}</div>`).join('');
 // Primero se elige la fórmula; después su demostración ocupa la pantalla
-export const indice = l => `<div class="pp-i"><h2>Elige una fórmula</h2><nav aria-label="Demostraciones">${l.map(([f, n], j) => `<a href="#d${j}"><span><b>${rich(f[0])}</b>${formula(f)}</span><small>${n} pasos</small>${FLECHA}</a>`).join('')}</nav></div>`;
+export const indice = l => `<div class="pp-i"><h2>Elige una fórmula</h2><nav aria-label="Demostraciones">${l.map(([f, n, j]) => `<a href="#d${j}"><span><b>${rich(f[0])}</b><span class="pp-e">${formula(f)}</span></span><small>${n} pasos</small>${FLECHA}</a>`).join('')}</nav></div>`;
 // Un paso a la vez. Todos ocupan el mismo sitio, así los botones no cambian de lugar. El primero dice qué se va a demostrar.
 const cuerpo = ([t, ...e]) => `<p>${dice(t)}</p>${e.map(q => `<div class="pp-e">${linea(q)}</div>`).join('')}`;
-export const paso = (d, f, j, total) => `<section class="pp" id="d${j}"><div class="pp-h"><button type="button" class="btn ghost" data-a="lista">${VUELVE}Todas las fórmulas</button><span>${j + 1} de ${total}</span></div><h2>${rich(f[0])}</h2><div class="pp-c"><div class="fd-f"><div></div></div><div class="pp-t"><p class="pp-n"></p><ol class="pp-s" aria-live="polite"><li><p>${rich(d.q)}</p><div class="pp-e">${formula(f)}</div>${d.v.length ? `<dl class="fv ley" aria-label="Qué es cada letra">${d.v.map(([a, b]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}</dd></div>`).join('')}</dl>` : ''}</li>${d.s.map(p => `<li>${cuerpo(p)}</li>`).join('')}</ol><div class="fd-b"><button class="btn ghost" type="button" data-n="-1">Atrás</button><button class="btn" type="button" data-n="1"></button></div></div></div><details class="pp-d"><summary>Leer todo seguido${FLECHA}</summary><ol>${d.s.map(p => `<li>${cuerpo(p)}</li>`).join('')}</ol></details></section>`;
+export const paso = (d, f, j, n, total) => `<section class="pp" id="d${j}"><div class="pp-h"><button type="button" class="btn ghost" data-a="lista">${VUELVE}Todas las fórmulas</button><span>${n} de ${total}</span></div><h2>${rich(f[0])}</h2><div class="pp-c"><div class="fd-f"><div></div></div><div class="pp-t"><p class="pp-n"></p><ol class="pp-s" aria-live="polite"><li><p>${rich(d.q)}</p><div class="pp-e">${formula(f)}</div>${d.v.length ? `<dl class="fv ley" aria-label="Qué es cada letra">${d.v.map(([a, b]) => `<div><dt>${tex(a)}</dt><dd>${rich(b)}</dd></div>`).join('')}</dl>` : ''}</li>${d.s.map(p => `<li>${cuerpo(p)}</li>`).join('')}</ol><div class="fd-b"><button class="btn ghost" type="button" data-n="-1">Atrás</button><button class="btn" type="button" data-n="1"></button></div></div></div><details class="pp-d"><summary>Leer todo seguido${FLECHA}</summary><ol>${d.s.map(p => `<li>${cuerpo(p)}</li>`).join('')}</ol></details></section>`;

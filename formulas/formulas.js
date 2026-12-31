@@ -7,7 +7,7 @@ import {index} from '../assets/app/buscar.js';
 import {CLASES, buscar} from '../assets/app/formu-buscar.js';
 import {$, esc, plural, calm, read, write, script, json, icon, FAIL} from '../assets/app/util.js';
 import {tex, rich, bloque, pasos, leyenda, medida, dec, salida, url, escena, demo} from './piezas.js?v=4';
-import {HAY, TEMAS, indice, leer as largas, paso} from './pasos.js?v=4';
+import {HAY, TEMAS, indice, leer as largas, paso} from './pasos.js?v=5';
 
 const main = $('#main'), {c: k, t: id} = main.dataset, SABE = 'universe_formulas', SAVED = 'formu_saved', LAST = 'formu_last', K = '/assets/katex/';
 const math = () => script(K + 'katex.min.js', 'katex').then(() => script(K + 'mhchem.min.js'));
@@ -42,7 +42,7 @@ async function tema() {
   const me = `${k}/${id}`, save = $('[data-a="save"]'), saved = () => read(SAVED, []); write(LAST, me); save.setAttribute('aria-pressed', saved().includes(me));
   save.onclick = () => { const l = saved(), on = !l.includes(me); write(SAVED, on ? [me, ...l] : l.filter(y => y !== me)); save.setAttribute('aria-pressed', on); };
   settle(main);
-  const largo = HAY.includes(me) && import(`./pasos/${me}.js?v=4`), c = await curso(k), x = c.l.find(x => x.id === id); if (largo) x.d = [];
+  const largo = HAY.includes(me) && import(`./pasos/${me}.js?v=5`), c = await curso(k), x = c.l.find(x => x.id === id); if (largo) x.d = [];
   const F = c.figs[id], s = F?.s, at = x.d.map(() => 0), ek = x.e.map(() => 0); let v = s?.[3], A;
   const put = (e, t) => { if (e && e.textContent !== t) e.textContent = t; };
   // el valor se lee con una cifra decimal; solo se reescribe lo que cambia
@@ -62,15 +62,15 @@ async function tema() {
   };
   const estep = j => { const e = $('#e' + j), d = x.e[j], n = ek[j]; $('.fd-f', e).innerHTML = '<div></div>'; vivo($('.fd-f div', e), u => c.esc[id][j](n, u), d.t, c.esc[id][j]); ver(e, n); pie(e, n + 1, d.s.length); };
   // Demostración larga: se elige una fórmula y se avanza paso a paso sin que la página se mueva. El dibujo solo vuelve a empezar cuando cambia de escena.
-  let P, J = -1, N = 0; const cual = j => P.l[j].f || x.f[j];
+  let P, J = -1, N = 0; const cual = j => P.l[j].f || x.f[j], lugar = () => P.l.orden.indexOf(J) + 1, sigue = () => P.l.orden[lugar()];
   const linea = n => {
     const e = $('.pp'), l = e.querySelectorAll('.pp-s > li'), t = l.length - 1, q = P.figs[J], f = $('.fd-f div', e), [a, b] = e.querySelectorAll('.fd-b button'), z = k => q.pasos[Math.max(1, k) - 1];
     if (!f.firstChild || z(n) !== z(N)) { f.replaceWith(f.cloneNode()); vivo($('.fd-f div', e), u => q(Math.max(1, n), u), cual(J)[0].replace(/\$/g, ''), q); } N = n;
     l.forEach((li, i) => { li.classList.toggle('on', i === n); li.inert = i !== n; }); e.style.setProperty('--va', n / t);
-    $('.pp-n', e).textContent = n ? `Paso ${n} de ${t}` : 'Qué vamos a demostrar'; a.style.visibility = n ? '' : 'hidden'; b.textContent = !n ? 'Empezar' : n < t ? 'Siguiente' : J + 1 < P.l.length ? 'Siguiente fórmula' : 'Ver todas';
+    $('.pp-n', e).textContent = n ? `Paso ${n} de ${t}` : 'Qué vamos a demostrar'; a.style.visibility = n ? '' : 'hidden'; b.textContent = !n ? 'Empezar' : n < t ? 'Siguiente' : sigue() != null ? 'Siguiente fórmula' : 'Ver todas';
   };
-  const lista = () => { J = -1; $('#dem').innerHTML = indice(P.l.map((d, j) => [cual(j), d.s.length])); settle($('#dem')); }, arriba = () => scrollTo(0, $('#dem').getBoundingClientRect().top + scrollY - 10);
-  const abre = j => { if (j === J || !P?.l[j]) return; J = j; $('#dem').innerHTML = paso(P.l[j], cual(j), j, P.l.length); linea(0); settle($('.pp')); $('.pp-d').ontoggle = e => fit(e.currentTarget); };
+  const lista = () => { J = -1; $('#dem').innerHTML = indice(P.l.orden.map(j => [cual(j), P.l[j].s.length, j])); settle($('#dem')); }, arriba = () => scrollTo(0, $('#dem').getBoundingClientRect().top + scrollY - 10);
+  const abre = j => { if (j === J || !P?.l[j]) return; J = j; $('#dem').innerHTML = paso(P.l[j], cual(j), j, lugar(), P.l.length); linea(0); settle($('.pp')); $('.pp-d').ontoggle = e => fit(e.currentTarget); };
   const va = h => { if (h !== location.hash) history.pushState(null, '', h || location.pathname); h ? abre(+h.slice(2)) : lista(); arriba(); };
   if (largo) addEventListener('popstate', () => { if (P) ir(location.hash); });
   const listo = (largo ? Promise.all([largo, math()]).then(([m]) => { P = {l: largas(m.texto), figs: m.figs}; lista(); }) : x.e.length || x.d.length ? math() : Promise.resolve()).then(async () => {
@@ -89,7 +89,7 @@ async function tema() {
     const r = e.target.closest('.pr > summary')?.parentElement; if (r) { const q = x.q[r.dataset.j]; if (r.children.length === 1) math().then(() => { if (r.children.length > 1) return; r.insertAdjacentHTML('beforeend', `${leyenda([`$${x.f[r.dataset.j][1]}$`, ...q.s], x)}<ol${q.k === '=' ? ' class="sg"' : ''}>${pasos(q.s, `${me}/f${r.dataset.j}`)}</ol>`); requestAnimationFrame(() => settle(r)); }, () => r.insertAdjacentHTML('beforeend', FAIL)); return; }
     const b = e.target.closest('button'), a = b?.dataset.a, q = +b?.closest('[data-e]')?.dataset.e, w = +b?.closest('[data-d]')?.dataset.d; if (!b) return;
     if (a === 'lista') return va('');
-    if (b.dataset.n) { const n = N + +b.dataset.n; return n < $('.pp-s').children.length ? linea(n) : va(J + 1 < P.l.length ? '#d' + (J + 1) : ''); }
+    if (b.dataset.n) { const n = N + +b.dataset.n; return n < $('.pp-s').children.length ? linea(n) : va(sigue() != null ? '#d' + sigue() : ''); }
     if (b.dataset.k != null) { b.parentElement.querySelectorAll('button').forEach(t => t.setAttribute('aria-pressed', t === b)); return A.go(+b.dataset.k); }
     if (a === 'eprev') { ek[q]--; estep(q); } if (a === 'enext') { ek[q] = (ek[q] + 1) % x.e[q].s.length; estep(q); }
     if (a === 'dprev') step(w, at[w] - 1); if (a === 'dnext') step(w, at[w] % x.d[w].s.length + 1);
