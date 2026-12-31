@@ -1,0 +1,219 @@
+es|en|pt|de|fr|it|ja|zh
+Simulacros UNI con tiempo y clave|Timed UNI mock exams with answer key|Simulados UNI com tempo e gabarito|UNI-Probeprüfungen mit Zeit und Lösungen|Examens blancs UNI chronométrés avec corrigé|Simulazioni UNI a tempo con soluzioni|時間制限と解答付き UNI 模試|带计时和答案的 UNI 模拟考试
+Saltar a los simulacros|Skip to mock exams|Pular para os simulados|Zu den Probeprüfungen springen|Aller aux examens blancs|Vai alle simulazioni|模試へ移動|跳到模拟考试
+Buscar simulacro|Search mock exam|Buscar simulado|Probeprüfung suchen|Chercher un examen blanc|Cerca simulazione|模試を検索|搜索模拟考试
+Buscar simulacro por examen, ciclo o curso|Search mock exams by exam, cycle or course|Buscar simulado por prova, ciclo ou matéria|Probeprüfung nach Prüfung, Zyklus oder Fach suchen|Chercher par examen, cycle ou matière|Cerca per esame, ciclo o materia|試験・学期・科目で模試を検索|按考试、学期或科目搜索
+Retar a un amigo|Challenge a friend|Desafiar um amigo|Freunde herausfordern|Défier un ami|Sfida un amico|友だちに挑戦|挑战朋友
+Práctica de hoy|Today’s practice|Prática de hoje|Heutige Übung|Exercice du jour|Esercizio di oggi|今日の練習|今日练习
+Cargando simulacros…|Loading mock exams…|Carregando simulados…|Probeprüfungen werden geladen…|Chargement des examens blancs…|Caricamento simulazioni…|模試を読み込み中…|正在加载模拟考试…
+Mejores de la semana|Best of the week|Melhores da semana|Beste der Woche|Meilleurs de la semaine|Migliori della settimana|今週のトップ|本周最佳
+Examen de admisión|Admission exam|Prova de admissão|Aufnahmeprüfung|Examen d’admission|Esame di ammissione|入学試験|入学考试
+Prueba única|Single test|Prova única|Einzige Prüfung|Épreuve unique|Prova unica|単一試験|单场考试
+#.ª prueba|Test #|#.ª prova|#. Prüfung|Épreuve #|Prova #|第 # 試験|第 # 场
+# de # pruebas entregadas|# of # tests submitted|# de # provas entregues|# von # Prüfungen abgegeben|# épreuves rendues sur #|# prove consegnate su #|{2} 試験中 {1} 提出済み|已交 # / # 场
+Empezar|Start|Começar|Starten|Commencer|Inizia|開始|开始
+Empezar: {}|Start: {}|Começar: {}|Starten: {}|Commencer : {}|Inizia: {}|開始: {}|开始:{}
+Continuar|Continue|Continuar|Fortsetzen|Continuer|Continua|続ける|继续
+Continuar: {}|Continue: {}|Continuar: {}|Fortsetzen: {}|Continuer : {}|Continua: {}|続ける: {}|继续:{}
+Ver resultados|See results|Ver resultados|Ergebnisse ansehen|Voir les résultats|Vedi risultati|結果を見る|查看结果
+Ver resultados: {}|See results: {}|Ver resultados: {}|Ergebnisse ansehen: {}|Voir les résultats : {}|Vedi risultati: {}|結果を見る: {}|查看结果:{}
+Quedan|Time left|Restam|Verbleibend|Il reste|Restano|残り|剩余
+En curso|In progress|Em andamento|Läuft|En cours|In corso|進行中|进行中
+Calificando…|Grading…|Corrigindo…|Wird bewertet…|Correction…|Correzione…|採点中…|正在评分…
+Por corregir|To be graded|A corrigir|Zu bewerten|À corriger|Da correggere|採点待ち|待批改
+Desarrollo|Written answers|Dissertativa|Ausführliche Antworten|Rédaction|Svolgimento|記述式|解答题
+Parcial|Midterm|Parcial|Zwischenprüfung|Partiel|Parziale|中間|期中
+Final|Final|Final|Abschluss|Final|Finale|期末|期末
+Presencial|In person|Presencial|Vor Ort|Présentiel|In presenza|会場実施|线下
+UNI · presencial|UNI · in person|UNI · presencial|UNI · vor Ort|UNI · présentiel|UNI · in presenza|UNI・会場実施|UNI·线下
+Ingreso escolar|School-leaver admission|Ingresso escolar|Schulabgänger-Zulassung|Admission scolaire|Ammissione scolastica|高校生枠入試|中学生入学
+Ingreso Escolar Nacional|National School-leaver Admission|Ingresso Escolar Nacional|Nationale Schulabgänger-Zulassung|Admission scolaire nationale|Ammissione Scolastica Nazionale|全国高校生枠入試|全国中学生入学考试
+Ciclo intensivo|Intensive cycle|Ciclo intensivo|Intensivzyklus|Cycle intensif|Ciclo intensivo|集中コース|强化班
+Intensivo CEPREUNI #-#|CEPREUNI Intensive #-#|Intensivo CEPREUNI #-#|CEPREUNI-Intensiv #-#|Intensif CEPREUNI #-#|Intensivo CEPREUNI #-#|CEPREUNI 集中 #-#|CEPREUNI 强化班 #-#
+Intensivo CEPRE-UNI|CEPRE-UNI Intensive|Intensivo CEPRE-UNI|CEPRE-UNI-Intensiv|Intensif CEPRE-UNI|Intensivo CEPRE-UNI|CEPRE-UNI 集中|CEPRE-UNI 强化班
+Intensivo #-#|Intensive #-#|Intensivo #-#|Intensiv #-#|Intensif #-#|Intensivo #-#|集中 #-#|强化班 #-#
+Examen parcial|Midterm exam|Prova parcial|Zwischenprüfung|Examen partiel|Esame parziale|中間試験|期中考试
+Examen final|Final exam|Prova final|Abschlussprüfung|Examen final|Esame finale|期末試験|期末考试
+Examen Final #-#|Final exam #-#|Prova final #-#|Abschlussprüfung #-#|Examen final #-#|Esame finale #-#|期末試験 #-#|期末考试 #-#
+Exámenes finales UNI|UNI final exams|Provas finais UNI|UNI-Abschlussprüfungen|Examens finaux UNI|Esami finali UNI|UNI 期末試験|UNI 期末考试
+#.er examen parcial|Midterm exam #|#.ª prova parcial|#. Zwischenprüfung|Examen partiel #|Esame parziale #|第 # 回中間試験|第 # 次期中考试
+#.º examen parcial|Midterm exam #|#.ª prova parcial|#. Zwischenprüfung|Examen partiel #|Esame parziale #|第 # 回中間試験|第 # 次期中考试
+#.er parcial|Midterm #|#.ª parcial|#. Zwischenprüfung|Partiel #|Parziale #|第 # 回中間|第 # 次期中
+#.º parcial|Midterm #|#.ª parcial|#. Zwischenprüfung|Partiel #|Parziale #|第 # 回中間|第 # 次期中
+#.º Parcial|Midterm #|#.ª parcial|#. Zwischenprüfung|Partiel #|Parziale #|第 # 回中間|第 # 次期中
+#.ª práctica|Quiz #|#.ª prática|#. Übungsprüfung|Contrôle #|Prova #|第 # 回小テスト|第 # 次测验
+#.ª práctica calificada|Graded quiz #|#.ª prática avaliada|#. benotete Übungsprüfung|Contrôle noté #|Prova valutata #|第 # 回評価テスト|第 # 次计分测验
+#.ª PC|Quiz #|#.ª PC|#. PC|PC #|PC #|第 # 回 PC|第 # 次 PC
+#.ª PC #-#|Quiz # · {2}-{3}|#.ª PC #-#|#. PC #-#|PC # · {2}-{3}|PC # · {2}-{3}|第 # 回 PC #-#|第 # 次 PC #-#
+Simulacro #|Mock exam #|Simulado #|Probeprüfung #|Examen blanc #|Simulazione #|模試 #|模拟考试 #
+#.er simulacro|Mock exam #|#.º simulado|#. Probeprüfung|Examen blanc #|Simulazione #|第 # 回模試|第 # 次模拟
+#.º simulacro|Mock exam #|#.º simulado|#. Probeprüfung|Examen blanc #|Simulazione #|第 # 回模試|第 # 次模拟
+#.er simulacro UNI #-#|UNI mock exam # · {2}-{3}|#.º simulado UNI #-#|#. UNI-Probeprüfung #-#|Examen blanc UNI # · {2}-{3}|Simulazione UNI # · {2}-{3}|第 # 回 UNI 模試 #-#|第 # 次 UNI 模拟 #-#
+#.º simulacro UNI #-#|UNI mock exam # · {2}-{3}|#.º simulado UNI #-#|#. UNI-Probeprüfung #-#|Examen blanc UNI # · {2}-{3}|Simulazione UNI # · {2}-{3}|第 # 回 UNI 模試 #-#|第 # 次 UNI 模拟 #-#
+#.er simulacro presencial de admisión #-#|In-person admission mock # · {2}-{3}|#.º simulado presencial de admissão #-#|#. Zulassungs-Probeprüfung vor Ort #-#|Examen blanc d’admission en présentiel # · {2}-{3}|Simulazione di ammissione in presenza # · {2}-{3}|第 # 回会場実施の入学模試 #-#|第 # 次线下入学模拟 #-#
+#.º simulacro presencial de admisión #-#|In-person admission mock # · {2}-{3}|#.º simulado presencial de admissão #-#|#. Zulassungs-Probeprüfung vor Ort #-#|Examen blanc d’admission en présentiel # · {2}-{3}|Simulazione di ammissione in presenza # · {2}-{3}|第 # 回会場実施の入学模試 #-#|第 # 次线下入学模拟 #-#
+Simulacro UNI|UNI mock exam|Simulado UNI|UNI-Probeprüfung|Examen blanc UNI|Simulazione UNI|UNI 模試|UNI 模拟考试
+Simulacro IEN|IEN mock exam|Simulado IEN|IEN-Probeprüfung|Examen blanc IEN|Simulazione IEN|IEN 模試|IEN 模拟考试
+Simulacro IEN #|IEN mock exam #|Simulado IEN #|IEN-Probeprüfung #|Examen blanc IEN #|Simulazione IEN #|IEN 模試 #|IEN 模拟考试 #
+Simulacro CEPREUNI|CEPREUNI mock exam|Simulado CEPREUNI|CEPREUNI-Probeprüfung|Examen blanc CEPREUNI|Simulazione CEPREUNI|CEPREUNI 模試|CEPREUNI 模拟考试
+Simulacro CEPRE-UNI #-#|CEPRE-UNI mock exam #-#|Simulado CEPRE-UNI #-#|CEPRE-UNI-Probeprüfung #-#|Examen blanc CEPRE-UNI #-#|Simulazione CEPRE-UNI #-#|CEPRE-UNI 模試 #-#|CEPRE-UNI 模拟考试 #-#
+Simulacro Final #-#|Final mock exam #-#|Simulado final #-#|Abschluss-Probeprüfung #-#|Examen blanc final #-#|Simulazione finale #-#|期末模試 #-#|期末模拟考试 #-#
+Simulacro UNIverse|UNIverse mock exam|Simulado UNIverse|UNIverse-Probeprüfung|Examen blanc UNIverse|Simulazione UNIverse|UNIverse 模試|UNIverse 模拟考试
+Examen IEN|IEN exam|Prova IEN|IEN-Prüfung|Examen IEN|Esame IEN|IEN 試験|IEN 考试
+Tipo {}|Type {}|Tipo {}|Typ {}|Type {}|Tipo {}|{} 型|{} 卷
+# preguntas|# questions|# questões|# Fragen|# questions|# domande|# 問|# 题
+# preguntas de desarrollo|# written questions|# questões dissertativas|# ausführliche Aufgaben|# questions rédigées|# domande a svolgimento|記述式 # 問|# 道解答题
+sobre #|out of #|sobre #|von #|sur #|su #|# 点満点|满分 #
+{}, pregunta #|{}, question #|{}, questão #|{}, Frage #|{}, question #|{}, domanda #|{}、第 # 問|{},第 # 题
+Pregunta #|Question #|Questão #|Frage #|Question #|Domanda #|第 # 問|第 # 题
+Pregunta # de #|Question # of #|Questão # de #|Frage # von #|Question # sur #|Domanda # di #|第 # 問(全 # 問)|第 # 题,共 # 题
+Pregunta #: respondida|Question #: answered|Questão #: respondida|Frage #: beantwortet|Question # : répondue|Domanda #: risposta data|第 # 問: 解答済み|第 # 题:已作答
+Pregunta #: {}|Question #: {}|Questão #: {}|Frage #: {}|Question # : {}|Domanda #: {}|第 # 問: {}|第 # 题:{}
+Alternativas de la pregunta #|Options for question #|Alternativas da questão #|Antworten zu Frage #|Choix de la question #|Opzioni della domanda #|第 # 問の選択肢|第 # 题的选项
+Elige una alternativa|Choose an option|Escolha uma alternativa|Wähle eine Antwort|Choisis une réponse|Scegli un’opzione|選択肢を選んでください|请选择一个选项
+Ver resultado|See result|Ver resultado|Ergebnis ansehen|Voir le résultat|Vedi risultato|結果を見る|查看结果
+Preguntas|Questions|Questões|Fragen|Questions|Domande|問題|题目
+Todas las preguntas|All questions|Todas as questões|Alle Fragen|Toutes les questions|Tutte le domande|すべての問題|所有题目
+Moverse entre preguntas|Move between questions|Navegar entre questões|Zwischen Fragen wechseln|Naviguer entre les questions|Spostati tra le domande|問題を移動|切换题目
+Pregunta anterior|Previous question|Questão anterior|Vorherige Frage|Question précédente|Domanda precedente|前の問題|上一题
+Marcar para revisar|Mark for review|Marcar para revisar|Zur Prüfung markieren|Marquer à revoir|Segna da rivedere|見直しに印|标记复查
+Por revisar|To review|Para revisar|Zu prüfen|À revoir|Da rivedere|見直し|待复查
+Respondida|Answered|Respondida|Beantwortet|Répondue|Risposta data|解答済み|已作答
+#/# respondidas|#/# answered|#/# respondidas|#/# beantwortet|#/# répondues|#/# risposte|#/# 解答済み|已答 #/#
+Borrar respuesta|Clear answer|Apagar resposta|Antwort löschen|Effacer la réponse|Cancella risposta|解答を消す|清除答案
+Pizarra|Whiteboard|Quadro|Tafel|Tableau|Lavagna|ホワイトボード|画板
+Pizarra · pregunta #|Whiteboard · question #|Quadro · questão #|Tafel · Frage #|Tableau · question #|Lavagna · domanda #|ホワイトボード・第 # 問|画板·第 # 题
+Entregar|Submit|Entregar|Abgeben|Rendre|Consegna|提出|交卷
+¿Entregar la prueba?|Submit the test?|Entregar a prova?|Prüfung abgeben?|Rendre l’épreuve ?|Consegnare la prova?|提出しますか?|确定交卷吗?
+¿Entregar el examen?|Submit the exam?|Entregar a prova?|Prüfung abgeben?|Rendre l’examen ?|Consegnare l’esame?|試験を提出しますか?|确定交卷吗?
+Seguir|Keep going|Continuar|Weitermachen|Continuer|Continua|続ける|继续作答
+Respondiste|You answered|Você respondeu|Beantwortet:|Tu as répondu à|Hai risposto a|解答数|你已作答
+Tiempo restante|Time left|Tempo restante|Verbleibende Zeit|Temps restant|Tempo rimanente|残り時間|剩余时间
+Tiempo transcurrido|Time elapsed|Tempo decorrido|Verstrichene Zeit|Temps écoulé|Tempo trascorso|経過時間|已用时间
+Se acabó el tiempo.|Time is up.|O tempo acabou.|Die Zeit ist um.|Le temps est écoulé.|Tempo scaduto.|時間切れです。|时间到。
+Salir a la lista (el tiempo sigue)|Back to the list (time keeps running)|Voltar à lista (o tempo continua)|Zur Liste (Zeit läuft weiter)|Retour à la liste (le temps continue)|Torna alla lista (il tempo scorre)|一覧へ戻る(時間は進みます)|返回列表(计时继续)
+Salir a la lista (tus respuestas quedan guardadas)|Back to the list (your answers are saved)|Voltar à lista (suas respostas ficam salvas)|Zur Liste (Antworten bleiben gespeichert)|Retour à la liste (réponses enregistrées)|Torna alla lista (risposte salvate)|一覧へ戻る(解答は保存されます)|返回列表(答案已保存)
+Correctas|Correct|Corretas|Richtig|Correctes|Corrette|正解|正确
+Incorrectas|Incorrect|Incorretas|Falsch|Incorrectes|Sbagliate|不正解|错误
+En blanco|Blank|Em branco|Leer|Sans réponse|In bianco|無解答|未作答
+Correctas #|Correct #|Corretas #|Richtig #|Correctes #|Corrette #|正解 #|正确 #
+Incorrectas #|Incorrect #|Incorretas #|Falsch #|Incorrectes #|Sbagliate #|不正解 #|错误 #
+En blanco #|Blank #|Em branco #|Leer #|Sans réponse #|In bianco #|無解答 #|未作答 #
+correcta|correct|correta|richtig|correcte|corretta|正解|正确
+incorrecta|incorrect|incorreta|falsch|incorrecte|sbagliata|不正解|错误
+en blanco|blank|em branco|leer|sans réponse|in bianco|無解答|未作答
+Correcta|Correct|Correta|Richtig|Correct|Corretta|正解|正确
+Marcaste|You chose|Você marcou|Deine Wahl:|Tu as choisi|Hai scelto|あなたの解答|你选了
+· Correcta:|· Correct:|· Correta:|· Richtig:|· Bonne réponse :|· Corretta:|・正解:|·正确答案:
+Sin responder · Correcta:|Unanswered · Correct:|Sem resposta · Correta:|Nicht beantwortet · Richtig:|Sans réponse · Bonne réponse :|Senza risposta · Corretta:|無解答・正解:|未作答·正确答案:
+/ # correctas|/ # correct|/ # corretas|/ # richtig|/ # correctes|/ # corrette|/ # 正解|/ # 正确
+/ # pts|/ # pts|/ # pts|/ # Pkt.|/ # pts|/ # pt|/ # 点|/ # 分
+pts|pts|pts|Pkt.|pts|pt|点|分
+Por curso|By course|Por matéria|Nach Fach|Par matière|Per materia|科目別|按科目
+Filtrar preguntas|Filter questions|Filtrar questões|Fragen filtern|Filtrer les questions|Filtra domande|問題を絞り込む|筛选题目
+Revisión|Review|Revisão|Durchsicht|Correction|Revisione|見直し|回顾
+Retar con este simulacro|Challenge with this mock|Desafiar com este simulado|Mit dieser Prüfung herausfordern|Défier avec cet examen|Sfida con questa simulazione|この模試で挑戦する|用这套题挑战
+Ver mi pizarra|See my whiteboard|Ver meu quadro|Meine Tafel ansehen|Voir mon tableau|Vedi la mia lavagna|自分のボードを見る|查看我的画板
+Volver a rendir|Retake|Refazer|Nochmal ablegen|Repasser|Rifai|もう一度受ける|重新作答
+¿Volver a rendir?|Retake it?|Refazer?|Nochmal ablegen?|Repasser l’épreuve ?|Vuoi rifarla?|もう一度受けますか?|要重新作答吗?
+Borrar y volver|Delete and retake|Apagar e refazer|Löschen und neu starten|Effacer et refaire|Cancella e rifai|消してやり直す|清除并重做
+Volver a los simulacros|Back to mock exams|Voltar aos simulados|Zurück zu den Probeprüfungen|Retour aux examens blancs|Torna alle simulazioni|模試一覧へ戻る|返回模拟考试
+Se borran tus respuestas y tu resultado de esta prueba.|Your answers and result for this test will be deleted.|Suas respostas e seu resultado desta prova serão apagados.|Deine Antworten und dein Ergebnis dieser Prüfung werden gelöscht.|Tes réponses et ton résultat à cette épreuve seront effacés.|Le tue risposte e il risultato di questa prova verranno cancellati.|この試験の解答と結果は消去されます。|本场考试的答案和成绩将被删除。
+En el examen real: promedio|In the real exam: average|Na prova real: média|In der echten Prüfung: Durchschnitt|À l’examen réel : moyenne|Nell’esame reale: media|実際の試験では平均|真实考试:平均分
+, máximo|, maximum|, máximo|, Maximum|, maximum|, massimo|、最高|,最高分
+de # en el simulacro.|of # in this mock.|de # no simulado.|von # in dieser Prüfung.|sur # à cet examen blanc.|su # in questa simulazione.|/ # 人中。|/ # 人。
+Puesto|Rank|Posição|Rang|Rang|Posizione|順位|名次
+Guardada en tu|Saved in your|Salva no seu|Gespeichert in deinem|Enregistrée dans ton|Salvata nel tuo|保存先:|已保存到你的
+perfil|profile|perfil|Profil|profil|profilo|プロフィール|个人主页
+· pública|· public|· pública|· öffentlich|· publique|· pubblica|・公開|·公开
+· anónima, fuera del ranking|· anonymous, not ranked|· anônima, fora do ranking|· anonym, nicht in der Rangliste|· anonyme, hors classement|· anonima, fuori classifica|・匿名(ランキング対象外)|·匿名,不计入排名
+para entrar al ranking|to enter the ranking|para entrar no ranking|für die Rangliste|pour entrer au classement|per entrare in classifica|でランキングに参加|以进入排名
+otra vez para guardarla en tu perfil|again to save it to your profile|de novo para salvá-la no seu perfil|erneut, um es im Profil zu speichern|à nouveau pour l’enregistrer dans ton profil|di nuovo per salvarla nel profilo|し直すとプロフィールに保存できます|后即可保存到个人主页
+No se pudo guardar en tu perfil; se reintenta al volver a abrir este resultado|Could not save to your profile; it will retry when you reopen this result|Não foi possível salvar no perfil; nova tentativa ao reabrir este resultado|Speichern im Profil fehlgeschlagen; neuer Versuch beim nächsten Öffnen|Échec de l’enregistrement ; nouvel essai à la réouverture de ce résultat|Salvataggio non riuscito; nuovo tentativo alla riapertura del risultato|プロフィールに保存できませんでした。次に結果を開いたとき再試行します|保存失败,再次打开此结果时会重试
+Ranking UNIverse|UNIverse ranking|Ranking UNIverse|UNIverse-Rangliste|Classement UNIverse|Classifica UNIverse|UNIverse ランキング|UNIverse 排名
+persona ya rindió simulacros|person has taken mock exams|pessoa já fez simulados|Person hat Probeprüfungen abgelegt|personne a passé des examens blancs|persona ha fatto simulazioni|人が模試を受けました|人已参加模拟考试
+personas ya rindieron simulacros|people have taken mock exams|pessoas já fizeram simulados|Personen haben Probeprüfungen abgelegt|personnes ont passé des examens blancs|persone hanno fatto simulazioni|人が模試を受けました|人已参加模拟考试
+Entrega las # pruebas para ver si ingresas.|Submit all # tests to see if you get in.|Entregue as # provas para ver se você entra.|Gib alle # Prüfungen ab, um zu sehen, ob du zugelassen wirst.|Rends les # épreuves pour voir si tu es admis.|Consegna le # prove per vedere se entri.|# 試験すべてを提出すると合否がわかります。|交完全部 # 场即可看到是否录取。
+¿Ingresarías?|Would you get in?|Você entraria?|Würdest du zugelassen?|Serais-tu admis ?|Entreresti?|合格できる?|你能被录取吗?
+Elige tu carrera|Choose your major|Escolha seu curso|Wähle deinen Studiengang|Choisis ta filière|Scegli il tuo corso|専攻を選んでください|选择你的专业
+Ingresas|You get in|Você entra|Zugelassen|Admis|Entri|合格|录取
+Ingresas a las justas|You just get in|Você entra por pouco|Knapp zugelassen|Admis de justesse|Entri per un soffio|ぎりぎり合格|刚好录取
+No ingresas, por poco|Just missed it|Não entra, por pouco|Knapp verpasst|Refusé de peu|Non entri, per poco|惜しくも不合格|差一点录取
+No ingresas|You don’t get in|Você não entra|Nicht zugelassen|Refusé|Non entri|不合格|未录取
+No se pudo cargar la prueba. Tus respuestas y tu tiempo siguen guardados.|Could not load the test. Your answers and time are still saved.|Não foi possível carregar a prova. Suas respostas e seu tempo continuam salvos.|Prüfung konnte nicht geladen werden. Antworten und Zeit sind gespeichert.|Impossible de charger l’épreuve. Tes réponses et ton temps sont conservés.|Impossibile caricare la prova. Risposte e tempo restano salvati.|試験を読み込めませんでした。解答と時間は保存されています。|无法加载考试。你的答案和时间仍已保存。
+El tiempo empieza ahora y no se pausa, aunque cierres la página. Al llegar a cero la prueba se entrega sola.|Time starts now and never pauses, even if you close the page. At zero the test is submitted automatically.|O tempo começa agora e não pausa, mesmo se você fechar a página. Ao zerar, a prova é entregue sozinha.|Die Zeit startet jetzt und läuft weiter, auch wenn du die Seite schließt. Bei null wird automatisch abgegeben.|Le temps démarre maintenant et ne s’arrête pas, même si tu fermes la page. À zéro, l’épreuve est rendue automatiquement.|Il tempo parte ora e non si ferma, anche se chiudi la pagina. A zero la prova viene consegnata da sola.|時間は今から始まり、ページを閉じても止まりません。ゼロになると自動で提出されます。|计时现在开始,关闭页面也不会暂停。归零时自动交卷。
+Cómo se guarda tu nota|How your score is saved|Como sua nota é salva|Wie dein Ergebnis gespeichert wird|Comment ta note est enregistrée|Come si salva il voto|成績の保存方法|成绩保存方式
+Pública|Public|Pública|Öffentlich|Publique|Pubblica|公開|公开
+Anónima|Anonymous|Anônima|Anonym|Anonyme|Anonima|匿名|匿名
+Tu nota entra al ranking|Your score enters the ranking|Sua nota entra no ranking|Dein Ergebnis zählt für die Rangliste|Ta note entre au classement|Il voto entra in classifica|成績がランキングに入ります|成绩计入排名
+Solo la ves en tu perfil|Only you see it in your profile|Só você vê no seu perfil|Nur du siehst es im Profil|Visible seulement dans ton profil|Lo vedi solo tu nel profilo|自分のプロフィールでのみ表示|仅自己可见
+# h|# h|# h|# Std.|# h|# h|# 時間|# 小时
+# h # min|# h # min|# h # min|# Std. # Min.|# h # min|# h # min|# 時間 # 分|# 小时 # 分
+# min # s|# min # s|# min # s|# Min. # Sek.|# min # s|# min # s|# 分 # 秒|# 分 # 秒
+Activa JavaScript para rendir los simulacros: el cronómetro, las respuestas y la calificación funcionan en tu navegador.|Turn on JavaScript to take the mock exams: timer, answers and grading run in your browser.|Ative o JavaScript para fazer os simulados: cronômetro, respostas e correção funcionam no navegador.|Aktiviere JavaScript für die Probeprüfungen: Zeit, Antworten und Bewertung laufen im Browser.|Active JavaScript pour passer les examens blancs : chrono, réponses et correction fonctionnent dans ton navigateur.|Attiva JavaScript per le simulazioni: timer, risposte e correzione funzionano nel browser.|模試にはJavaScriptを有効にしてください。タイマー、解答、採点はブラウザで動作します。|请启用 JavaScript 参加模拟考试:计时、作答和评分都在浏览器中运行。
+Verdadero|True|Verdadeiro|Wahr|Vrai|Vero|正|对
+Falso|False|Falso|Falsch|Faux|Falso|誤|错
+Verdadero o falso|True or false|Verdadeiro ou falso|Wahr oder falsch|Vrai ou faux|Vero o falso|正誤|判断对错
+Justificación|Justification|Justificativa|Begründung|Justification|Giustificazione|理由|理由
+Procedimiento|Working|Procedimento|Rechenweg|Démarche|Procedimento|途中式|解题过程
+Grosor|Thickness|Espessura|Stärke|Épaisseur|Spessore|太さ|粗细
+Fino|Thin|Fino|Dünn|Fin|Sottile|細い|细
+Grueso|Thick|Grosso|Dick|Épais|Spesso|太い|粗
+Borrador|Eraser|Borracha|Radierer|Gomme|Gomma|消しゴム|橡皮
+Ejes|Axes|Eixos|Achsen|Axes|Assi|座標軸|坐标轴
+Borrar todo|Clear all|Apagar tudo|Alles löschen|Tout effacer|Cancella tutto|すべて消す|全部清除
+¿Borrar toda la pizarra de esta pregunta?|Clear the whole whiteboard for this question?|Apagar todo o quadro desta questão?|Ganze Tafel dieser Frage löschen?|Effacer tout le tableau de cette question ?|Cancellare tutta la lavagna di questa domanda?|この問題のボードをすべて消しますか?|清除本题的整个画板?
+Retos UNI: reta a tus amigos con preguntas de examen|UNI challenges: challenge friends with exam questions|Desafios UNI: desafie amigos com questões de prova|UNI-Duelle: Fordere Freunde mit Prüfungsfragen heraus|Défis UNI : défie tes amis avec des questions d’examen|Sfide UNI: sfida gli amici con domande d’esame|UNI チャレンジ: 試験問題で友だちに挑戦|UNI 挑战:用考题挑战朋友
+Reta a tus amigos con preguntas de exámenes reales|Challenge your friends with real exam questions|Desafie seus amigos com questões de provas reais|Fordere Freunde mit echten Prüfungsfragen heraus|Défie tes amis avec de vraies questions d’examen|Sfida gli amici con domande d’esame reali|本物の試験問題で友だちに挑戦|用真实考题挑战朋友
+Nuevo reto|New challenge|Novo desafio|Neues Duell|Nouveau défi|Nuova sfida|新しいチャレンジ|新挑战
+Preguntas al azar|Random questions|Questões aleatórias|Zufällige Fragen|Questions au hasard|Domande casuali|ランダムな問題|随机题目
+Simulacro completo|Full mock exam|Simulado completo|Ganze Probeprüfung|Examen blanc complet|Simulazione completa|模試まるごと|整套模拟
+Mi pregunta|My question|Minha questão|Meine Frage|Ma question|La mia domanda|自分の問題|我的题目
+pregunta elegida|question chosen|questão escolhida|Frage gewählt|question choisie|domanda scelta|問を選択|道题已选
+preguntas elegidas|questions chosen|questões escolhidas|Fragen gewählt|questions choisies|domande scelte|問を選択|道题已选
+Abriendo el reto…|Opening the challenge…|Abrindo o desafio…|Duell wird geöffnet…|Ouverture du défi…|Apertura della sfida…|チャレンジを開いています…|正在打开挑战…
+Ir a retos|Go to challenges|Ir para desafios|Zu den Duellen|Aller aux défis|Vai alle sfide|チャレンジへ|前往挑战
+Código del reto|Challenge code|Código do desafio|Duellcode|Code du défi|Codice della sfida|チャレンジコード|挑战代码
+Todavía no responde nadie.|Nobody has answered yet.|Ninguém respondeu ainda.|Noch keine Antworten.|Personne n’a encore répondu.|Nessuno ha ancora risposto.|まだ誰も解答していません。|还没有人作答。
+Reto listo. Envíalo:|Challenge ready. Send it:|Desafio pronto. Envie:|Duell bereit. Verschicke es:|Défi prêt. Envoie-le :|Sfida pronta. Inviala:|チャレンジ完成。送りましょう:|挑战已就绪,发送吧:
+Ver mis respuestas|See my answers|Ver minhas respostas|Meine Antworten ansehen|Voir mes réponses|Vedi le mie risposte|自分の解答を見る|查看我的答案
+Tus respuestas|Your answers|Suas respostas|Deine Antworten|Tes réponses|Le tue risposte|あなたの解答|你的答案
+Enviar mi resultado|Send my result|Enviar meu resultado|Mein Ergebnis senden|Envoyer mon résultat|Invia il mio risultato|結果を送る|发送我的成绩
+Responder yo también|Answer it too|Responder também|Auch antworten|Répondre aussi|Rispondi anche tu|自分も解答する|我也来作答
+Aceptar el reto|Accept the challenge|Aceitar o desafio|Duell annehmen|Accepter le défi|Accetta la sfida|挑戦を受ける|接受挑战
+Enviar otra vez|Send again|Enviar de novo|Erneut senden|Renvoyer|Invia di nuovo|もう一度送る|重新发送
+Tus respuestas están guardadas en este equipo.|Your answers are saved on this device.|Suas respostas estão salvas neste aparelho.|Deine Antworten sind auf diesem Gerät gespeichert.|Tes réponses sont enregistrées sur cet appareil.|Le risposte sono salvate su questo dispositivo.|解答はこの端末に保存されています。|你的答案已保存在本设备。
+Escribe tu nombre para la tabla.|Enter your name for the table.|Escreva seu nome para a tabela.|Gib deinen Namen für die Tabelle ein.|Écris ton nom pour le tableau.|Scrivi il tuo nome per la tabella.|表に載せる名前を入力してください。|请输入显示在榜上的名字。
+No hay ningún reto con ese código.|There is no challenge with that code.|Não há desafio com esse código.|Kein Duell mit diesem Code.|Aucun défi avec ce code.|Nessuna sfida con quel codice.|そのコードのチャレンジはありません。|没有使用该代码的挑战。
+Demasiados intentos seguidos. Espera un minuto.|Too many tries in a row. Wait a minute.|Muitas tentativas seguidas. Espere um minuto.|Zu viele Versuche. Warte eine Minute.|Trop d’essais d’affilée. Attends une minute.|Troppi tentativi di fila. Aspetta un minuto.|試行が多すぎます。1分待ってください。|尝试过于频繁,请等一分钟。
+No se pudo calificar. Vuelve a intentarlo.|Could not grade. Try again.|Não foi possível corrigir. Tente de novo.|Bewertung fehlgeschlagen. Versuche es erneut.|Correction impossible. Réessaie.|Impossibile correggere. Riprova.|採点できませんでした。もう一度お試しください。|评分失败,请重试。
+No se pudieron cargar las preguntas. Vuelve a intentarlo.|Could not load the questions. Try again.|Não foi possível carregar as questões. Tente de novo.|Fragen konnten nicht geladen werden. Versuche es erneut.|Impossible de charger les questions. Réessaie.|Impossibile caricare le domande. Riprova.|問題を読み込めませんでした。もう一度お試しください。|题目加载失败,请重试。
+Práctica diaria: # preguntas de examen UNI y CEPREUNI|Daily practice: # UNI and CEPREUNI exam questions|Prática diária: # questões de prova UNI e CEPREUNI|Tägliche Übung: # Prüfungsfragen von UNI und CEPREUNI|Exercice du jour : # questions d’examen UNI et CEPREUNI|Esercizio quotidiano: # domande d’esame UNI e CEPREUNI|毎日の練習: UNI・CEPREUNI の試験問題 # 問|每日练习:# 道 UNI 和 CEPREUNI 考题
+Diez preguntas de exámenes reales cada día|Ten real exam questions every day|Dez questões de provas reais por dia|Jeden Tag zehn echte Prüfungsfragen|Dix vraies questions d’examen chaque jour|Dieci domande d’esame reali ogni giorno|本物の試験問題を毎日10問|每天十道真实考题
+día seguido|day in a row|dia seguido|Tag in Folge|jour d’affilée|giorno di fila|日連続|天连续
+días seguidos|days in a row|dias seguidos|Tage in Folge|jours d’affilée|giorni di fila|日連続|天连续
+Tu semana|Your week|Sua semana|Deine Woche|Ta semaine|La tua settimana|今週|你的一周
+preguntas para hoy|questions for today|questões para hoje|Fragen für heute|questions pour aujourd’hui|domande per oggi|問(今日の分)|道题(今日)
+practicaste|practiced|praticou|geübt|exercé|esercitato|練習済み|已练习
+sin practicar|not practiced|sem praticar|nicht geübt|pas exercé|non esercitato|未練習|未练习
+Otra ronda de #|Another round of #|Outra rodada de #|Noch eine Runde mit #|Encore une série de #|Un altro giro di #|もう # 問|再来 # 题
+Otra ronda|Another round|Outra rodada|Noch eine Runde|Encore une série|Un altro giro|もう一回|再来一轮
+Empezar la ronda de hoy|Start today’s round|Começar a rodada de hoje|Heutige Runde starten|Commencer la série du jour|Inizia il giro di oggi|今日の分を始める|开始今日练习
+Me preparo para|I’m preparing for|Estou me preparando para|Ich bereite mich vor auf|Je me prépare pour|Mi preparo per|準備中の試験|我正在备考
+Rendir un simulacro completo|Take a full mock exam|Fazer um simulado completo|Ganze Probeprüfung ablegen|Passer un examen blanc complet|Fai una simulazione completa|模試をまるごと受ける|参加整套模拟考试
+Todas bien|All correct|Todas certas|Alles richtig|Tout juste|Tutte giuste|全問正解|全部答对
+Buen avance|Good progress|Bom avanço|Guter Fortschritt|Bon progrès|Buon progresso|いい調子|进步不错
+Hoy aprendiste más|You learned more today|Hoje você aprendeu mais|Heute hast du dazugelernt|Tu as appris plus aujourd’hui|Oggi hai imparato di più|今日も学びました|今天又学到了
+La que fallaste vuelve|The one you missed will come back|A que você errou volta|Die falsche Frage kommt wieder|Celle que tu as ratée reviendra|Quella sbagliata tornerà|間違えた問題はまた出ます|答错的题会再次出现
+Las # que fallaste vuelven|The # you missed will come back|As # que você errou voltam|Die # falschen Fragen kommen wieder|Les # ratées reviendront|Le # sbagliate torneranno|間違えた # 問はまた出ます|答错的 # 题会再次出现
+Retar con estas|Challenge with these|Desafiar com estas|Damit herausfordern|Défier avec celles-ci|Sfida con queste|この問題で挑戦|用这些题挑战
+de #|of #|de #|von #|sur #|di #|/ #|/ #
+Claves|Answer key|Gabarito|Lösungen|Corrigé|Soluzioni|解答|答案
+Solucionario|Solutions|Resoluções|Lösungsbuch|Corrigé détaillé|Svolgimenti|解説集|题解
+Solucionario #|Solutions #|Resoluções #|Lösungsbuch #|Corrigé #|Svolgimenti #|解説集 #|题解 #
+Solucionarios|Solution books|Resoluções|Lösungsbücher|Corrigés|Svolgimenti|解説集|题解
+Examen completo|Full exam|Prova completa|Ganze Prüfung|Examen complet|Esame completo|試験全体|完整试卷
+Examen y claves|Exam and key|Prova e gabarito|Prüfung und Lösungen|Examen et corrigé|Esame e soluzioni|試験と解答|试卷与答案
+Rendir en línea|Take online|Fazer on-line|Online ablegen|Passer en ligne|Fai online|オンラインで受ける|在线作答
+para guardar tu nota en tu perfil y entrar al ranking.|to save your score to your profile and enter the ranking.|para salvar sua nota no perfil e entrar no ranking.|um dein Ergebnis im Profil zu speichern und in die Rangliste zu kommen.|pour enregistrer ta note dans ton profil et entrer au classement.|per salvare il voto nel profilo ed entrare in classifica.|すると、成績をプロフィールに保存してランキングに参加できます。|即可将成绩保存到个人主页并进入排名。
+# de #|# of #|# de #|# von #|# sur #|# di #|#/#|#/#

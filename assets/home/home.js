@@ -11,19 +11,29 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  /* ---------- textos: es (Latinoamérica), en, de, pt ---------- */
-  var LANGS = ['es', 'en', 'de', 'pt'];
+  /* ---------- textos: es (Latinoamérica), en, de, pt; los demás idiomas salen del español con assets/theme/theme.js ---------- */
+  var LANGS = ['es', 'en', 'de', 'pt', 'fr', 'it', 'ja', 'zh', 'zh-TW'];
   var ROT = {
     es: ['INGRESA A', 'DOMINA', 'CONQUISTA', 'VIVE'],
     en: ['GET INTO', 'MASTER', 'CONQUER', 'LIVE'],
     de: ['SCHAFF DIE', 'MEISTERE DIE', 'EROBERE DIE', 'ERLEBE DIE'],
-    pt: ['ENTRE NA', 'DOMINE A', 'CONQUISTE A', 'VIVA A']
+    pt: ['ENTRE NA', 'DOMINE A', 'CONQUISTE A', 'VIVA A'],
+    fr: ['INTÈGRE', 'MAÎTRISE', 'CONQUIERS', 'VIS'],
+    it: ['ENTRA', 'PUNTA', 'ARRIVA', 'PREPARATI'],
+    ja: ['合格しよう', '極めよう', '挑戦しよう', '楽しもう'],
+    zh: ['考入', '征服', '挑战', '体验'],
+    'zh-TW': ['考入', '征服', '挑戰', '體驗']
   };
   var EXAMPLES = {
     es: ['Álgebra Lumbreras', 'tu código CEPREUNI', 'Examen UNI 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
     en: ['Álgebra Lumbreras', 'your CEPREUNI code', 'UNI exam 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
     de: ['Álgebra Lumbreras', 'deinen CEPREUNI-Code', 'UNI-Prüfung 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
-    pt: ['Álgebra Lumbreras', 'seu código CEPREUNI', 'Prova UNI 2026-2', 'Primeros Resúmenes', 'Física Cuzcano']
+    pt: ['Álgebra Lumbreras', 'seu código CEPREUNI', 'Prova UNI 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
+    fr: ['Álgebra Lumbreras', 'ton code CEPREUNI', 'Examen UNI 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
+    it: ['Álgebra Lumbreras', 'il tuo codice CEPREUNI', 'Esame UNI 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
+    ja: ['Álgebra Lumbreras', 'CEPREUNI コード', 'UNI 試験 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
+    zh: ['Álgebra Lumbreras', '你的 CEPREUNI 代码', 'UNI 考试 2026-2', 'Primeros Resúmenes', 'Física Cuzcano'],
+    'zh-TW': ['Álgebra Lumbreras', '你的 CEPREUNI 代碼', 'UNI 考試 2026-2', 'Primeros Resúmenes', 'Física Cuzcano']
   };
   var T = {
     'skip': ['Saltar al contenido', 'Skip to content', 'Zum Inhalt springen', 'Pular para o conteúdo'],
@@ -150,8 +160,8 @@
     'r.none': ['Sin resultados para «{x}».', 'No results for “{x}”.', 'Keine Ergebnisse für „{x}“.', 'Sem resultados para “{x}”.'],
     'r.loading': ['Cargando libros…', 'Loading books…', 'Bücher werden geladen…', 'Carregando livros…']
   };
-  var LOCALE = { es: 'es-PE', en: 'en-US', de: 'de-DE', pt: 'pt-BR' };
-  var NAMES = { es: 'Español (Latinoamérica)', en: 'English', de: 'Deutsch', pt: 'Português' };
+  var LOCALE = { es: 'es-PE', en: 'en-US', de: 'de-DE', pt: 'pt-BR', fr: 'fr-FR', it: 'it-IT', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW' };
+  var NAMES = { es: 'Español (Latinoamérica)', en: 'English', de: 'Deutsch', pt: 'Português', fr: 'Français', it: 'Italiano', ja: '日本語', zh: '简体中文', 'zh-TW': '繁體中文' };
   var lang = LANGS.indexOf(root.dataset.lang) >= 0 ? root.dataset.lang : 'es';
   function t(key, vars) {
     var row = T[key]; var s = row ? row[LANGS.indexOf(lang)] || row[0] : key;
@@ -162,7 +172,7 @@
   /* ---------- banderas como código de colores (sin imágenes) ---------- */
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
   var ES_TZ = { 'America/Lima': 'PE', 'America/Bogota': 'CO', 'America/Guayaquil': 'EC', 'America/Caracas': 'VE', 'America/Santiago': 'CL', 'America/La_Paz': 'BO', 'America/Asuncion': 'PY', 'Europe/Madrid': 'ES', 'America/Mexico_City': 'MX', 'America/Monterrey': 'MX', 'America/Merida': 'MX', 'America/Cancun': 'MX', 'America/Chihuahua': 'MX', 'America/Tijuana': 'MX', 'America/Hermosillo': 'MX', 'America/Mazatlan': 'MX' };
-  var region = { es: ES_TZ[tz] || (/^America\/Argentina/.test(tz) ? 'AR' : 'PE'), en: 'US', de: 'DE', pt: tz === 'Europe/Lisbon' ? 'PT' : 'BR' };
+  var region = { es: ES_TZ[tz] || (/^America\/Argentina/.test(tz) ? 'AR' : 'PE'), en: 'US', de: 'DE', pt: tz === 'Europe/Lisbon' ? 'PT' : 'BR', fr: 'FR', it: 'IT', ja: 'JP', zh: 'CN', 'zh-TW': 'TW' };
   function bands(dir, cols, weights) {
     var total = (weights || cols.map(function () { return 1; })).reduce(function (a, b) { return a + b; }, 0), at = 0, out = '';
     cols.forEach(function (c, i) {
@@ -186,22 +196,26 @@
     US: bands('h', ['#B22234', '#fff', '#B22234', '#fff', '#B22234', '#fff', '#B22234']) + '<rect width="9" height="8" fill="#3C3B6E"/>',
     DE: bands('h', ['#000', '#DD0000', '#FFCE00']),
     BR: '<rect width="20" height="14" fill="#009C3B"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7Z" fill="#FFDF00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/>',
-    PT: bands('v', ['#006600', '#FF0000'], [2, 3]) + '<circle cx="8" cy="7" r="2.2" fill="#FFDF00"/>'
+    PT: bands('v', ['#006600', '#FF0000'], [2, 3]) + '<circle cx="8" cy="7" r="2.2" fill="#FFDF00"/>',
+    FR: bands('v', ['#0055A4', '#fff', '#EF4135']),
+    IT: bands('v', ['#009246', '#fff', '#CE2B37']),
+    JP: '<rect width="20" height="14" fill="#fff"/><circle cx="10" cy="7" r="4.2" fill="#BC002D"/>',
+    CN: '<rect width="20" height="14" fill="#DE2910"/><path d="m5 2 .9 2.8-2.4-1.7h3L4.1 4.8Z" fill="#FFDE00"/>',
+    TW: '<rect width="20" height="14" fill="#FE0000"/><rect width="10" height="7" fill="#000095"/><circle cx="5" cy="3.5" r="1.7" fill="#fff"/>'
   };
   var flag = function (l) { return '<svg viewBox="0 0 20 14" aria-hidden="true">' + FLAG[region[l]] + '</svg>'; };
 
   /* ---------- aplicar idioma ---------- */
   function apply() {
-    root.lang = lang === 'es' ? 'es-419' : lang;
     $$('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'), { x: NAMES[lang] })); });
     $('#hero-title').setAttribute('aria-label', t('hero.aria'));
     $('#rot').innerHTML = ROT[lang].map(function (w, i) { return '<span' + (i === 0 ? ' class="on"' : '') + '>' + w + '</span>'; }).join('');
     rotIndex = 0;
     $('#lang-flag').innerHTML = flag(lang);
-    $('#lang-code').textContent = lang.toUpperCase();
+    $('#lang-code').textContent = { zh: '简', 'zh-TW': '繁' }[lang] || lang.toUpperCase();
     $('#lang-menu').innerHTML = LANGS.map(function (l) {
-      return '<li role="none"><button type="button" role="menuitemradio" lang="' + (l === 'es' ? 'es-419' : l) + '" aria-checked="' + (l === lang) + '" data-lang="' + l + '" tabindex="-1"><span class="flag">' + flag(l) + '</span>' + NAMES[l] + '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></li>';
+      return '<li role="none"><button type="button" role="menuitemradio" lang="' + ({ es: 'es-419', zh: 'zh-Hans', 'zh-TW': 'zh-Hant' }[l] || l) + '" aria-checked="' + (l === lang) + '" data-lang="' + l + '" tabindex="-1"><span class="flag">' + flag(l) + '</span>' + NAMES[l] + '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button></li>';
     }).join('');
     paintAccount(user);
     modules();
@@ -237,8 +251,7 @@
   btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openMenu(true); } });
   menu.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-lang]'); if (!b) return;
-    lang = b.getAttribute('data-lang'); store.set('universe_lang', lang); root.dataset.lang = lang;
-    apply(); typer.restart(); closeMenu(true);
+    store.set('universe_lang', b.getAttribute('data-lang')); location.reload();
   });
   menu.addEventListener('keydown', function (e) {
     var list = items(), i = list.indexOf(document.activeElement);

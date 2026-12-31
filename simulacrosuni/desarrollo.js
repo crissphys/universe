@@ -117,7 +117,7 @@ export async function view(root, exam, h) {
     r.cur = Math.max(0, Math.min(qs.length - 1, i)); save();
     const q = qs[r.cur];
     card.innerHTML = `<header class="sx-qhead"><span class="sx-qnum">${q.n}<small>/${qs.length}</small></span><span class="sx-subject">${q.pts ? `${h.num(q.pts)} puntos` : `${h.num(ptsOf(q))} puntos`}</span></header>
-      ${q.q ? `<div class="sx-stem">${q.q}</div>` : ''}${q.fig ? `<figure class="dx-fig">${q.fig}</figure>` : ''}${q.parts.map(partHTML).join('')}`;
+      ${q.q ? `<div class="sx-stem" lang="es">${q.q}</div>` : ''}${q.fig ? `<figure class="dx-fig">${q.fig}</figure>` : ''}${q.parts.map(partHTML).join('')}`;
     h.typeset(card); h.fitMath(card); thumb();
     root.querySelectorAll('.dx-steps button').forEach((b, k) => { b.classList.toggle('is-current', k === r.cur); b.classList.toggle('is-done', qs[k].parts.some(p => worked(r.answers[p.id])) || !!r.boards[qs[k].n]?.s?.length); });
     root.querySelector('[data-d=prev]').disabled = r.cur === 0;

@@ -123,7 +123,7 @@ export function questionHTML(d, e, t, i, answer, review) {
     if (answer === L) cls.push('is-picked');
     if (review && !q.void && L === key) cls.push('is-key');
     if (review && !q.void && answer === L && L !== key) cls.push('is-miss');
-    const body = layout === 'letters' ? '' : `<span class="sx-otext">${q.o[k]}</span>`;
+    const body = layout === 'letters' ? '' : `<span class="sx-otext" lang="es">${q.o[k]}</span>`;
     return `<button type="button" class="${cls.join(' ')}" role="radio" aria-checked="${answer === L}" data-letter="${L}"${review ? ' disabled' : ''}><span class="sx-letter">${L}</span>${body}</button>`;
   }).join('');
   let verdict = '';
@@ -135,7 +135,7 @@ export function questionHTML(d, e, t, i, answer, review) {
       : `<p class="sx-verdict is-wrong">Marcaste <b>${answer}</b> · Correcta: <b>${key}</b>${pts(v?.w)}</p>`;
   }
   return `<header class="sx-qhead"><span class="sx-qnum">${i + 1}<small>/${n}</small></span><span class="sx-subject">${s[0]}</span></header>
-    <div class="sx-stem">${q.q.replace(/\[\[(?:fig|svg):(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${list2}${q.after ? `<p class="sx-after">${q.after}</p>` : ''}
+    <div class="sx-stem" lang="es">${q.q.replace(/\[\[(?:fig|svg):(\w+)\]\]/g, (_, id) => figure(d, e, id))}</div>${items}${list2}${q.after ? `<p class="sx-after">${q.after}</p>` : ''}
     ${q.ofig ? figure(d, e, q.ofig, 'sx-fig--options') : ''}
     <div class="sx-opts sx-opts--${layout}" role="radiogroup" aria-label="Alternativas de la pregunta ${i + 1}">${opts}</div>${review || q.void ? verdict : ''}`;
 }

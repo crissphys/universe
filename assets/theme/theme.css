@@ -26,3 +26,12 @@ html[data-theme="light"] .ut-theme .moon { opacity: 1; transform: none; }
 html[data-theme="light"] :is(.tab span, .steps abbr small, .need small, .lawnav a span, .exam-tabs button small, .m-kinds button span, .m-courses button span, .x-tabs span, .x-filters span) { opacity: .92; }
 /* logos del pie (assets/channels): son blancos con transparencia, en claro pasan a negro */
 html[data-theme="light"] .loop-tile img { filter: brightness(0); }
+
+/* selector de idioma que theme.js agrega a la cabecera: se ve el código y encima va un <select> nativo transparente */
+.ut-tools { display: inline-flex; flex: none; align-items: center; }
+.ut-lang { position: relative; display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; margin-left: 8px; border-radius: 50%; border: 1px solid var(--line-2); color: var(--fg-2); font-size: 12px; font-weight: 600; line-height: 1; }
+.ut-lang select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+.ut-lang option { color: #111113; background: #fff; }
+.ut-lang:focus-within { outline: 2px solid var(--accent, #ff6b4a); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .ut-lang:hover { color: var(--fg); border-color: rgba(var(--ink),.28); } }
+.ut-lang.float { position: fixed; right: 64px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; margin: 0; background: var(--surface); box-shadow: 0 8px 24px -10px rgba(0,0,0,.4); }
