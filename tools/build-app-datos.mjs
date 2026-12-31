@@ -35,4 +35,5 @@ const key = x => x.url.match(/[-\w]{25,}/)?.[0], own = json('universe-ui/data/pl
 save('libros.json', B.b.filter(b => B.f[b[0]] === 'universe').map(b => { const p = own.find(x => key(x)?.startsWith(b[4])); return { id: b[4], t: b[1], s: b[2], c: b[7], f: key(p) }; }));
 save('resumenes/catalogo.json', json('resumenes/data/catalogo.json').map(({ s, n, f, ...x }) => ({ ...x, f }))); save('resumenes/temas.json', json('resumenes/data/temas.json'));
 const T = globals(...['data', 'texto', 'core'].map(x => `experimentos/tablaperiodica/assets/${x}.js`)).TP; save('tabla.json', { E: T.E, CAT: T.CAT, STATE: T.STATE, BLOCK: T.BLOCK, PROPS: T.PROPS });
+(await import('./orden-materiales.mjs')).ordenaTodo();
 console.log(`app/datos: ${(total / 1e6).toFixed(1)} MB`);
