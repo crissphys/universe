@@ -26,6 +26,8 @@ export const JUEGOS = {
   cometa: {t: 'Cometa', c: '#ff6b4a', f: 'cometa', s: 'Come estrellas y no te muerdas la cola', forma: .56,
     d: 'Cometa es el clásico de la serpiente en el espacio: come estrellas, crece y no te muerdas la cola. Gratis.', como: [[TECLAS, 'Flechas'], [DEDO, 'Desliza para girar']]}};
 export const GRUPOS = [['Contra el bot o un amigo', ['ajedrez', 'cuatro', 'michi']], ['Para una persona', ['nova', 'horda', 'orbita', 'burbujas', 'cristales', 'encaja', 'dosmil', 'cometa']]];
+// Para elegir por ganas: [clave, texto, cuáles]
+export const FILTROS = [['', 'Todos', () => true], ['de', 'Con un amigo', J => J.de], ['n', 'Por niveles', J => J.n], ['r', 'Por récord', J => !J.de && !J.n]];
 export const img = (id, alt = '', lazy = true) => `<img src="/juegos/img/${id}.webp" width="960" height="720" alt="${alt}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 const mil = n => n.toLocaleString('es-PE');
 export const marca = (id, g) => g?.p?.m?.length ? 'Partida abierta' : g?.mejor ? `Récord ${mil(g.mejor)}` : g?.n > 1 ? `Nivel ${Math.min(g.n, JUEGOS[id].n)} de ${JUEGOS[id].n}` : '';

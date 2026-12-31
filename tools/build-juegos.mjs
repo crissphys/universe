@@ -1,14 +1,12 @@
 // Genera /juegos: portada y una página por juego. node tools/build-juegos.mjs   Las escenas de juegos/img salen de capturas del juego real.
 import {pagina, mapa} from './pagina.mjs';
-import {JUEGOS, GRUPOS, img, mandos} from '../juegos/lista.js';
-const css = ['/juegos/juegos.css'], js = ['/juegos/juegos.js'], rutas = ['/juegos/'], orden = GRUPOS.flatMap(g => g[1]);
+import {JUEGOS, GRUPOS, FILTROS, img, mandos} from '../juegos/lista.js';
+const css = ['/juegos/juegos.css?v=2'], js = ['/juegos/juegos.js?v=2'], rutas = ['/juegos/'], orden = GRUPOS.flatMap(g => g[1]);
 const datos = (n, d, u) => `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'VideoGame', name: n, description: d, url: 'https://universetostudy.com' + u, inLanguage: 'es', gamePlatform: 'Web', playMode: JUEGOS[u.split('/')[2]].de ? ['SinglePlayer', 'MultiPlayer'] : 'SinglePlayer', offers: {'@type': 'Offer', price: 0, priceCurrency: 'PEN'}})}</script>`;
 pagina('/juegos/', {titulo: 'Juegos gratis: ajedrez, 2048, cuatro en línea y más', desc: 'Once juegos gratis para el descanso entre estudio y estudio: ajedrez contra el bot, cuatro en línea, michi, 2048, burbujas, plataformas y más. Sin descargar nada.', salto: 'Saltar a los juegos', css, js, main: `<main id="main" class="wrap j-hub">
-    <header class="j-hero"><h1>Juegos<span class="h1-sub">Once para el descanso, en la computadora o el celular</span></h1></header>
-    <div class="j-cart">
-      <div class="j-list">${GRUPOS.map(([t, l]) => `<section><h2>${t}</h2><ul>${l.map(id => { const J = JUEGOS[id]; return `<li><a href="/juegos/${id}/" data-id="${id}" style="--tone:${J.c}">${img(id)}<b>${J.t}</b><span>${J.s}</span><i></i></a></li>`; }).join('')}</ul></section>`).join('')}</div>
-      <div class="j-vista" aria-hidden="true"><div>${orden.map((id, i) => img(id, '', i > 0).replace('<img', `<img data-id="${id}"${i ? '' : ' class="on"'}`)).join('')}</div></div>
-    </div>
+    <header class="j-hero"><h1>Juegos<span class="h1-sub">Once para el descanso, en la computadora o el celular</span></h1>
+      <div class="j-fil" role="group" aria-label="Qué quieres jugar">${FILTROS.map(([k, t], i) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!i}">${t}</button>`).join('')}<button type="button" class="chip j-azar" data-azar>Sorpréndeme</button></div></header>
+    <ul class="j-mos">${orden.map((id, i) => { const J = JUEGOS[id]; return `<li data-id="${id}"${i ? '' : ' class="gran"'}><a href="/juegos/${id}/" style="--tone:${J.c}"><span>${img(id, '', i > 4)}</span><b>${J.t}</b><small>${J.s}</small><i></i></a></li>`; }).join('')}</ul>
   </main>`});
 for (const id of orden) { const J = JUEGOS[id], u = `/juegos/${id}/`, i = orden.indexOf(id), otros = [1, 2, 3, 4].map(k => orden[(i + k) % orden.length]); rutas.push(u);
   pagina(u, {titulo: `${J.t}: juega gratis`, desc: J.d, css, js, salto: 'Saltar al juego', head: datos(J.t, J.d, u), main: `<main id="main" class="wrap j-pag" data-j="${id}" style="--tone:${J.c}${J.forma ? `;--forma:${J.forma}` : ''}">

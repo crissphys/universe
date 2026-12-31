@@ -1,15 +1,17 @@
 // Juegos: la portada y la página de cada uno. En computador el juego vive en la página; en celular ocupa toda la pantalla y «atrás» lo cierra.
 import {$, icon, vibrate} from '../assets/app/util.js';
 import {G, guarda, boton, son} from '../assets/app/juegos/comun.js';
-import {JUEGOS, NIV, marca, mandos} from './lista.js';
+import {JUEGOS, FILTROS, marca, mandos} from './lista.js?v=2';
 const main = $('#main'), id = main.dataset.j, J = JUEGOS[id], mil = n => n.toLocaleString('es-PE');
 if (!J) {
-  const vista = $('.j-vista'), pon = k => { for (const i of vista.querySelectorAll('img')) i.classList.toggle('on', i.dataset.id === k); for (const a of main.querySelectorAll('.j-list a')) a.classList.toggle('on', a.dataset.id === k); };
-  for (const a of main.querySelectorAll('.j-list a')) { $('i', a).textContent = marca(a.dataset.id, G[a.dataset.id]); a.onpointerenter = e => e.pointerType === 'mouse' && pon(a.dataset.id); a.onfocus = () => pon(a.dataset.id); } pon('ajedrez');
+  const lis = [...main.querySelectorAll('.j-mos li')], ult = JUEGOS[G.ult] && G.ult; for (const l of lis) $('i', l).textContent = marca(l.dataset.id, G[l.dataset.id]);
+  if (ult && ult !== lis[0].dataset.id) { const l = lis.find(x => x.dataset.id === ult); lis[0].classList.remove('gran'); l.classList.add('gran'); l.parentNode.prepend(l); } // lo último que se jugó, primero y grande
+  $('.j-fil').onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('azar' in b.dataset) { const v = lis.filter(l => !l.hidden && l.dataset.id !== ult); return location.assign(v[Math.floor(Math.random() * v.length)].firstElementChild.href); }
+    const F = FILTROS.find(f => f[0] === b.dataset.f); for (const x of $('.j-fil').querySelectorAll('[data-f]')) x.setAttribute('aria-pressed', x === b); for (const l of lis) l.hidden = !F[2](JUEGOS[l.dataset.id]); $('.j-mos').classList.toggle('pocos', !!F[0]); };
 } else {
   const caja = $('.j-caja'), barra = $('.j-barra'), esc = $('.j-esc'), lado = $('#mandos'), poster = esc.innerHTML, chico = matchMedia('(max-width: 899px)'), al = [];
   const GRANDE = '<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>', limpia = () => al.splice(0).forEach(f => f()), pinta = n => { lado.innerHTML = mandos(id, G[id], n); };
-  const entra = () => { limpia(); if (chico.matches && !history.state?.juego) history.pushState({juego: 1}, ''); document.documentElement.classList.add('j-on'); caja.classList.add('on'); };
+  const entra = () => { limpia(); if (G.ult !== id) { G.ult = id; guarda('v', {}); } if (chico.matches && !history.state?.juego) history.pushState({juego: 1}, ''); document.documentElement.classList.add('j-on'); caja.classList.add('on'); };
   function cierra() { limpia(); caja.classList.remove('on'); document.documentElement.classList.remove('j-on'); if (document.fullscreenElement) document.exitFullscreen(); barra.hidden = true; esc.className = 'j-esc'; esc.innerHTML = poster; pinta(); if (location.search) history.replaceState(null, '', location.pathname); }
   const salir = () => { if (history.state?.juego) history.back(); else cierra(); };
   if (history.state?.juego) history.replaceState(null, ''); addEventListener('popstate', () => caja.classList.contains('on') && cierra());
