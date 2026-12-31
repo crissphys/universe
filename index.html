@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/home/home.css?v=20261222c">
+<link rel="stylesheet" href="/assets/home/home.css?v=20261230-fv">
 <script>
 /* idioma y sesión antes del primer pintado: evita ver el texto o la cuenta equivocados un instante */
 (function(d){var L=['es','en','de','pt'],s=null;try{s=localStorage.getItem('universe_lang');var th=localStorage.getItem('universe_theme');d.dataset.theme=th==='light'?'light':'dark';if(localStorage.getItem('universe_auth_token'))d.dataset.auth='1'}catch(e){}
@@ -27,7 +27,8 @@ if(L.indexOf(s)<0){s='es';var n=navigator.languages||[navigator.language||'es'];
 d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.classList.add('js')})(document.documentElement);
 </script>
 <script src="/universe-ui/auth.js?v=20261110" defer></script>
-<script src="/assets/home/home.js?v=20261230-mallas" defer></script>
+<script src="/assets/home/home.js?v=20261230-fv" defer></script>
+<script src="/assets/home/formu.js?v=1" defer></script>
 <script src="/assets/home/blackhole.js?v=20261201" defer></script>
   <script src="/planificador/focus.js?v=20261121c" defer></script>
 <link rel="stylesheet" href="/assets/theme/slots.css?v=20261222">
@@ -39,11 +40,12 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
   <div class="wrap top-inner">
     <a class="brand" href="/" aria-label="UNIverse, inicio"><svg class="mark" viewBox="0 0 89.5 99" aria-hidden="true"><path d="M0 0H24.5V60A20.25 18 0 0 0 65 60V28L63.5 26L35 37.5L64 .5H89.5V61A44.75 38 0 0 1 0 61Z"/></svg><span>UNIverse</span></a>
     <nav class="top-nav" aria-label="Principal" data-i18n-aria="nav.label">
+      <a href="/formulas">FormuVerse</a>
       <a href="#cepreuni">CEPREUNI</a>
       <a href="#practica" data-i18n="prac.name">Práctica</a>
       <a href="#biblioteca" data-i18n="lib.name">Biblioteca</a>
       <a href="/resumenes" data-i18n="lib.sum">Resúmenes</a>
-      <a href="#estudio" data-i18n="study.name">Estudio</a>
+      <a class="nav-plan" href="#estudio" data-i18n="study.name">Estudio</a>
       <a class="nav-plan" href="/planificador" data-i18n="study.plan">Planificador</a>
     </nav>
     <div class="top-actions">
@@ -79,6 +81,21 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
   </section>
 
   <div class="wrap">
+    <section class="sec sec-fv" id="formuverse" aria-labelledby="p-fv">
+      <div class="fv">
+        <div>
+          <h2 class="fv-t" id="p-fv"><a href="/formulas">FormuVerse</a></h2>
+          <p class="fv-s" data-i18n="fv.line">Cada fórmula con su dibujo y su demostración</p>
+          <p class="fv-n"><span><b>1978</b><i data-i18n="fv.f" style="font-style:normal">fórmulas</i></span><span><b>154</b><i data-i18n="fv.t" style="font-style:normal">temas</i></span></p>
+          <a class="btn" href="/formulas"><span data-i18n="fv.go">Explorar fórmulas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="fv-d">
+          <svg id="fv-g" viewBox="0 0 580 280" role="slider" tabindex="0" aria-label="Ángulo del círculo trigonométrico" aria-valuemin="0" aria-valuemax="360" data-i18n-aria="fv.g"><path class="e" d="M12 140H562M132 18V262M292 18V262"/><circle class="ap" cx="132" cy="140" r="104"/><path class="ap" id="fv-w" d=""/><path class="s" id="fv-v" d=""/><path class="g" id="fv-l" d=""/><path id="fv-a" d=""/><path id="fv-r" d=""/><path class="c" id="fv-c" d=""/><path class="s" id="fv-s" d=""/><circle class="p" id="fv-p" r="10"/><circle class="q" id="fv-q" r="8"/></svg>
+          <p class="fv-v" aria-hidden="true"><span>θ = <b id="fv-t"></b></span><span class="s">sen θ = <b id="fv-sen"></b></span><span class="c">cos θ = <b id="fv-cos"></b></span></p>
+        </div>
+        <nav class="fv-c" aria-label="Cursos de FormuVerse" data-i18n-aria="lib.courses"><a href="/formulas/algebra">Álgebra</a><a href="/formulas/aritmetica">Aritmética</a><a href="/formulas/geometria">Geometría</a><a href="/formulas/trigonometria">Trigonometría</a><a href="/formulas/fisica">Física</a><a href="/formulas/quimica">Química</a><a href="/formulas/razonamiento">Razonamiento</a><a href="/formulas/economia">Economía</a></nav>
+      </div>
+    </section>
     <section class="sec" id="cepreuni" aria-labelledby="p-cepre">
       <h2 class="sec-t" id="p-cepre">CEPREUNI</h2>
       <p class="sec-l" data-i18n="cepre.line">Tu ciclo, tu puesto y tus fechas.</p>
@@ -165,6 +182,13 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
 
     <aside class="ad" aria-label="Publicidad" data-i18n-aria="ad"><small data-i18n="ad">Publicidad</small><ins data-ad-client="ca-pub-1237378560312131" data-ad-slot="4747839221" data-full-width-responsive="false"></ins></aside>
 
+    <section class="sec" id="juegos" aria-labelledby="p-jg">
+      <h2 class="sec-t" id="p-jg" data-i18n="study.games">Juegos</h2>
+      <p class="sec-l" data-i18n="games.line">Contra el bot, un amigo o un rival por internet.</p>
+      <div class="jg" role="region" aria-labelledby="p-jg" tabindex="0"><a href="/juegos/ajedrez"><img src="/juegos/img/ajedrez.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Ajedrez</b><span>Con un bot de cuatro niveles o un amigo</span></a><a href="/juegos/nova"><img src="/juegos/img/nova.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Nova</b><span>Trepa, impúlsate y cruza cuatro mundos</span></a><a href="/juegos/dosmil"><img src="/juegos/img/dosmil.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>2048</b><span>Suma iguales hasta llegar</span></a><a href="/juegos/horda"><img src="/juegos/img/horda.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>La horda</b><span>Un toque salta. Muerde y crece</span></a><a href="/juegos/orbita"><img src="/juegos/img/orbita.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Órbita</b><span>Rompe la cadena antes del agujero negro</span></a><a href="/juegos/cuatro"><img src="/juegos/img/cuatro.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Cuatro en línea</b><span>Conecta cuatro antes que el bot</span></a><a href="/juegos/burbujas"><img src="/juegos/img/burbujas.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Burbujas</b><span>Junta tres del mismo color</span></a><a href="/juegos/cristales"><img src="/juegos/img/cristales.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Cristales</b><span>Alinea tres, cuatro o cinco</span></a><a href="/juegos/encaja"><img src="/juegos/img/encaja.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Encaja</b><span>Llena filas y columnas</span></a><a href="/juegos/michi"><img src="/juegos/img/michi.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Michi</b><span>Tres en raya, el de siempre</span></a><a href="/juegos/cometa"><img src="/juegos/img/cometa.webp" width="960" height="720" alt="" loading="lazy" decoding="async"><b>Cometa</b><span>Come estrellas y no te muerdas la cola</span></a></div>
+      <div class="acts"><a class="btn" href="/juegos"><span data-i18n="games.all">Todos los juegos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+    </section>
+
     <section class="sec sec-study" id="estudio" aria-labelledby="p-study">
       <div>
         <h2 class="sec-t" id="p-study" data-i18n="study.name">Estudio</h2>
@@ -179,9 +203,7 @@ d.lang=s==='es'?'es-419':s;d.dataset.lang=s;if(s!=='es')d.dataset.pending='1';d.
       <ul class="links">
         <li><a href="/planificador"><span class="lk-t" data-i18n="study.plan">Planificador</span><span class="lk-s" id="plan-s" data-i18n="study.plan.s">CEPREUNI, admisión o tu academia</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
         <li><a href="/temariouni"><span class="lk-t" data-i18n="study.syl">Temario</span><span class="lk-s" data-i18n="study.syl.s">Temas de admisión y CEPREUNI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-        <li><a href="/formulas"><span class="lk-t" data-i18n="study.form">Fórmulas</span><span class="lk-s" data-i18n="study.form.s">Matemática, Física y Química con demostración</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
         <li><a href="/mallas"><span class="lk-t" data-i18n="study.mallas">Mallas UNI</span><span class="lk-s" data-i18n="study.mallas.s">Los cursos de cada carrera, por ciclo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-        <li><a href="/juegos"><span class="lk-t" data-i18n="study.games">Juegos</span><span class="lk-s" data-i18n="study.games.s">Ajedrez con bot, 2048 y nueve más</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
         <li><a href="/admision"><span class="lk-t" data-i18n="cepre.adm">Admisión UNI</span><span class="lk-s" data-i18n="cepre.adm.s">Resultados, ingresantes y puntajes</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
         <li><a href="/docentes-cepreuni"><span class="lk-t" data-i18n="study.room">Guía de aulas</span><span class="lk-s" data-i18n="study.room.s">Docentes, salones y horarios</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
         <li><a href="/cepreuni/informacion"><span class="lk-t" data-i18n="study.info">Información CEPREUNI</span><span class="lk-s" data-i18n="study.info.s">Normas, estrategia y consejos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
