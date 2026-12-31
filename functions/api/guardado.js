@@ -2,13 +2,15 @@
    Pide la sesión firmada de [[path]].js. Lo junta assets/app/nube.js. */
 const TOPE = 15e5, CLAVES = ['plan', 'uni', 'mallas', 'carrera', 'formulas', 'juegos', 'practica', 'retos'];
 export const json = (d, status = 200) => new Response(JSON.stringify(d), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'}});
-const b64 = b => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
-export async function quien(request, env) {
+const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), un64 = s => new TextDecoder().decode(bytes(s));
+// Lo que dice la sesión firmada: {sub, name, provider, exp}
+export async function sesion(request, env) {
   try {
-    const p = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').split('.'); if (p.length !== 2 || !env.SESSION_SECRET) return null; const enc = new TextEncoder(), key = await crypto.subtle.importKey('raw', enc.encode(env.SESSION_SECRET), {name: 'HMAC', hash: 'SHA-256'}, false, ['sign']);
-    if (b64(new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(p[0])))) !== p[1]) return null; const u = JSON.parse(un64(p[0])); return u.exp >= Date.now() / 1000 && u.sub ? String(u.sub).replace(/[^\w-]/g, '').slice(0, 120) || null : null;
+    const p = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '').split('.'); if (p.length !== 2 || !env.SESSION_SECRET) return null; const enc = new TextEncoder(), key = await crypto.subtle.importKey('raw', enc.encode(env.SESSION_SECRET), {name: 'HMAC', hash: 'SHA-256'}, false, ['verify']);
+    if (!await crypto.subtle.verify('HMAC', key, bytes(p[1]), enc.encode(p[0]))) return null; const u = JSON.parse(un64(p[0])); return u.exp >= Date.now() / 1000 && u.sub ? u : null;
   } catch { return null; }
 }
+export const quien = async (request, env) => String((await sesion(request, env))?.sub || '').replace(/[^\w-]/g, '').slice(0, 120) || null;
 export async function onRequest({request, env}) {
   const R2 = env.RESUMENES_BUCKET; if (!['GET', 'PUT'].includes(request.method)) return json({error: 'method'}, 405); if (!R2 || !env.SESSION_SECRET) return json({error: 'sin_servidor'}, 503); const id = await quien(request, env); if (!id) return json({error: 'sesion'}, 401);
   try {

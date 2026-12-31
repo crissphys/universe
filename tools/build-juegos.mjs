@@ -2,7 +2,7 @@
 import {pagina, mapa} from './pagina.mjs';
 import {JUEGOS, GRUPOS, FILTROS, img, mandos} from '../juegos/lista.js';
 const vivo = (oculto = '') => `<section class="j-vivo"${oculto}><h2>En vivo</h2><button type="button" class="chip">Actualizar</button><ul></ul></section>`;
-const css = ['/juegos/juegos.css?v=3'], js = ['/juegos/juegos.js?v=3'], rutas = ['/juegos/'], orden = GRUPOS.flatMap(g => g[1]);
+const css = ['/juegos/juegos.css?v=4'], js = ['/juegos/juegos.js?v=4'], rutas = ['/juegos/'], orden = GRUPOS.flatMap(g => g[1]);
 const datos = (n, d, u) => `<script type="application/ld+json">${JSON.stringify({'@context': 'https://schema.org', '@type': 'VideoGame', name: n, description: d, url: 'https://universetostudy.com' + u, inLanguage: 'es', gamePlatform: 'Web', playMode: JUEGOS[u.split('/')[2]].de ? ['SinglePlayer', 'MultiPlayer'] : 'SinglePlayer', offers: {'@type': 'Offer', price: 0, priceCurrency: 'PEN'}})}</script>`;
 pagina('/juegos/', {titulo: 'Juegos gratis: ajedrez, 2048, cuatro en línea y más', desc: 'Once juegos gratis para el descanso entre estudio y estudio: ajedrez contra el bot, cuatro en línea, michi, 2048, burbujas, plataformas y más. Sin descargar nada.', salto: 'Saltar a los juegos', css, js, main: `<main id="main" class="wrap j-hub">
     <header class="j-hero"><h1>Juegos<span class="h1-sub">Once para el descanso, en la computadora o el celular</span></h1>

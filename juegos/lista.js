@@ -6,7 +6,7 @@ const MOUSE = 'Mouse', DEDO = 'Celular', TECLAS = 'Teclado';
 // f: archivo en assets/app/juegos; n: niveles; forma: ancho/alto del campo; de: contra quién; como: controles
 export const JUEGOS = {
   ajedrez: {t: 'Ajedrez', c: '#b9a0ff', f: 'ajedrez', s: 'Once bots por Elo, o un amigo', de: BOTS.map(b => b.k), lados: ['Blancas', 'Negras'], elige: 1,
-    d: 'Juega ajedrez gratis contra once bots de 400 a 3190 de Elo, con un amigo en la misma pantalla o por internet, y mira partidas en vivo. Cada jugada recibe una nota al instante.', como: [['Mover', 'Toca la pieza y la casilla, o arrástrala'], ['Notas', 'De libro a error grave, jugada por jugada']]},
+    d: 'Juega ajedrez gratis contra once bots de 400 a 3190 de Elo, con un amigo en la misma pantalla o por internet, y mira partidas en vivo. Cada jugada recibe una nota al instante.', como: [['Mover', 'Toca la pieza y la casilla, o arrástrala'], ['Reloj', 'Minutos por jugador y segundos que ganas en cada jugada. En la clásica sumas 30 minutos en la jugada 40'], ['Notas', 'De libro a error grave, jugada por jugada']]},
   cuatro: {t: 'Cuatro en línea', c: '#d4f34a', f: 'mesa', s: 'Conecta cuatro antes que el bot', de: Object.keys(NIV), lados: ['Amarillas', 'Azules'],
     d: 'Juega Cuatro en línea gratis contra el bot, con un amigo en la misma pantalla o por internet.', como: [['Jugar', 'Toca la columna donde cae tu ficha'], ['Ganar', 'Cuatro seguidas en fila, columna o diagonal']]},
   michi: {t: 'Michi', c: '#4fd8ea', f: 'mesa', s: 'Tres en raya, el de siempre', de: ['facil', 'medio', 'dificil'], lados: ['Equis', 'Círculos'],
@@ -38,11 +38,13 @@ export const cara = (id, k, r = {}) => { const v = rival(id, k), g = r[v.k]?.[0]
 const mil = n => n.toLocaleString('es-PE');
 export const marca = (id, g) => g?.p?.m?.length ? 'Partida abierta' : g?.mejor ? `Récord ${mil(g.mejor)}` : g?.n > 1 ? `Nivel ${Math.min(g.n, JUEGOS[id].n)} de ${JUEGOS[id].n}` : '';
 // Lo que cambia con el avance: botón de jugar, niveles o rivales
+// Ritmos de la FIDE: minutos por jugador y segundos que se suman por jugada
+export const RITMOS = {b: ['3 + 2', 'Blitz', 180, 2], r: ['15 + 10', 'Rápida', 900, 10], c: ['90 + 30', 'Clásica', 5400, 30], '': ['Libre', 'Sin reloj']};
 export function mandos(id, g = {}, hoy = 0) {
   const J = JUEGOS[id];
   if (J.de) { const v = rival(id, g.niv), lado = g.lado || 0, abierta = g.p?.m?.length, op = [[0, J.lados[0], pieza('k', 'w')], [2, 'Al azar', ''], [1, J.lados[1], pieza('k', 'b')]];
     return `<div class="rv" style="--c:${v.c};--g:${v.g / (J.de.length - 1)}"><div class="rv-v" aria-hidden="true">${cara(id, v.k, g.r)}</div><input type="range" name="niv" min="0" max="${J.de.length - 1}" value="${v.g}" aria-label="Rival" aria-valuetext="${v.n}, ${J.elige ? `Elo ${v.alto}` : v.bajo}"></div>
-    ${J.elige ? `<fieldset class="j-set tres"><legend class="sr">Tus piezas</legend>${op.map(([k, t, f]) => `<label><input type="radio" name="lado" value="${k}"${k === lado ? ' checked' : ''}><span>${f}${t}</span></label>`).join('')}</fieldset>` : ''}
+    ${J.elige ? `<fieldset class="j-set tres"><legend class="sr">Tus piezas</legend>${op.map(([k, t, f]) => `<label><input type="radio" name="lado" value="${k}"${k === lado ? ' checked' : ''}><span>${f}${t}</span></label>`).join('')}</fieldset><fieldset class="j-set cua"><legend class="sr">Tiempo por jugador</legend>${['b', 'r', 'c', ''].map(k => `<label><input type="radio" name="rit" value="${k}"${k === (g.rit ?? 'r') ? ' checked' : ''}><span><b>${RITMOS[k][0]}</b><small>${RITMOS[k][1]}</small></span></label>`).join('')}</fieldset>` : ''}
     <div class="j-va">${abierta ? '<button type="button" class="btn j-ya" data-j="sigue">Seguir la partida</button>' : ''}<button type="button" class="btn${abierta ? ' ghost' : ' j-ya'}" data-j="solo">${abierta ? 'Nueva' : 'Jugar'}</button></div>
     <h2>Con otra persona</h2><div class="j-dos"><button type="button" class="btn ghost" data-j="red">Invitar por enlace</button><button type="button" class="btn ghost" data-j="azar">Rival al azar</button><button type="button" class="btn ghost" data-j="local">Misma pantalla</button><form class="j-cod"><input name="cod" maxlength="5" placeholder="Código" aria-label="Código de la partida" autocomplete="off" autocapitalize="characters" spellcheck="false"><button aria-label="Entrar con el código"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div><p class="j-nota" role="status"></p>`; }
   const u = Math.min(g.n || 1, J.n || 1);

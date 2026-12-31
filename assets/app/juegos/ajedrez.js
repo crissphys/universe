@@ -18,6 +18,8 @@ export default {id: 'ajedrez', nombre: 'Ajedrez', tonos: ['#f6f6f7', '#b9a0ff'],
   ficha: p => pieza('k', 'wb'[p]), nombra: (m, st) => st.g.history().map(x => x.replace(/[NBRQK]/g, c => ES[c])),
   // Lo que p lleva capturado y por cuánto va adelante
   lleva(st, p) { const c = [0, 0], l = []; for (const x of st.g.history({verbose: true})) if (x.captured) { const q = x.color === 'w' ? 0 : 1; c[q] += VALE[x.captured]; if (q === p) l.push(x.captured); } const d = c[p] - c[1 - p]; return l.length ? l.sort((a, b) => VALE[b] - VALE[a]).map(t => pieza(t, 'bw'[p])).join('') + (d > 0 ? `<b>+${d}</b>` : '') : ''; },
+  // Se le acabó el tiempo a p: pierde, salvo que el otro no tenga con qué dar mate de ninguna forma (Leyes de la FIDE, 6.9)
+  tiempo(st, p) { const l = st.g.board().flat().filter(x => x && x.type !== 'k'), de = l.filter(x => (x.color === 'w' ? 0 : 1) !== p), su = l.filter(x => !de.includes(x)), tono = x => (x.square.charCodeAt(0) + +x.square[1]) % 2, da = de.length && !(de.length === 1 && de[0].type === 'n' && su.every(x => x.type === 'q')) && !(de.every(x => x.type === 'b') && !su.some(x => 'pn'.includes(x.type)) && new Set([...de, ...su].filter(x => x.type === 'b').map(tono)).size < 2); return da ? {g: 1 - p, por: 'Por tiempo'} : {g: null, por: 'Tiempo, sin piezas para mate'}; },
   valido: (m, u) => { try { return /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(u) && !!estado([...m, u]); } catch { return false; } },
   async ia(m, st, nivel, vive) {
     return juega(nivel, m, vive);
