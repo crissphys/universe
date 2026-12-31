@@ -4,7 +4,7 @@ import {fitFigures, ensureKatex} from '/simulacrosuni/pregunta.js?v=20261230-sx6
 // formulas(): si aquí se pueden escribir fórmulas; en los retos no.
 export function tablero(formulas = () => true) {
   const mate = t => window.katex ? katex.renderToString(t, {throwOnError: false, displayMode: true, errorColor: '#e0342f', maxSize: 20, maxExpand: 200}) : '';
-  let caja, pad, pz, k, card, quien; const css = () => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/simulacrosuni/tablero.css?v=20261230-sx65'; l.onload = l.onerror = ok; document.head.append(l); });
+  let caja, pad, pz, k, card, quien; const css = () => new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = '/simulacrosuni/tablero.css?v=20261230-sx66'; l.onload = l.onerror = ok; document.head.append(l); });
   const abierta = () => !!pad && !pad.hidden, figs = () => [...card?.querySelectorAll('.sx-fig--svg') || []].map(f => capture(f.innerHTML, fitFigures));
   const cierra = () => { if (!abierta()) return; pad.hidden = true; document.body.classList.remove('con-pz'); quien?.isConnected && quien.focus({preventScroll: true}); };
   const muestra = todo => { pad.classList.toggle('sin-fx', !formulas()); return pz.open(k, figs, todo); };

@@ -4,7 +4,7 @@
 // se guarda en la cuenta (pública: entra al ranking; anónima: solo en el perfil).
 import {EXAMS, worth, round2, grade, nota, searchText, deskText, norm} from '/simulacrosuni/exams.js?v=20261224-sx62';
 import {VERSION, LETTERS, num, esc, cache, loadTest, addScript, ensureKatex, ensureChem, typeset, fitMath, fitOptions, fitFigures, questionHTML} from '/simulacrosuni/pregunta.js?v=20261230-sx65';
-import {tablero} from '/simulacrosuni/tablero.js?v=20261230-sx65';
+import {tablero} from '/simulacrosuni/tablero.js?v=20261230-sx66';
 import * as Desk from '/simulacrosuni/desarrollo.js?v=20261218-sx53';
 
 const STORE = 'universe-admission-exams-v1'; // misma llave que /examenes: los intentos guardados siguen aquí

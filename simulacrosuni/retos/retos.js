@@ -5,7 +5,7 @@ import {mix} from '/assets/app/hoy.js';
 import {clean, data, CURSOS} from '/assets/app/pregunta.js';
 import {grade} from '/simulacrosuni/exams.js?v=20261224-sx62';
 import {loadTest} from '/simulacrosuni/pregunta.js?v=20261230-sx65';
-import {EXAMS, parte, nombre, prepara, juega, repasa, tira} from '/simulacrosuni/jugar.js?v=1';
+import {EXAMS, parte, nombre, prepara, juega, repasa, tira} from '/simulacrosuni/jugar.js?v=2';
 const app = $('#app'), KEY = 'universe_retos', CUR = {ari: 'Aritmética', alg: 'Álgebra', geo: 'Geometría', tri: 'Trigonometría', fis: 'Física', qui: 'Química'}, LET = 'ABCDE', MAL = {rate: 'Demasiados intentos seguidos. Espera un minuto.', lleno: 'Este reto ya tiene 100 respuestas.', no_existe: 'No hay ningún reto con ese código.', grande: 'La imagen pesa demasiado.', datos: 'Falta completar algo del reto.'};
 const S = {m: [], r: {}, pend: {}, ...read(KEY)}; if (!/^[a-z0-9]{10}$/.test(S.k || '')) S.k = Array.from(crypto.getRandomValues(new Uint8Array(10)), x => 'abcdefghijklmnopqrstuvwxyz0123456789'[x % 36]).join(''); S.de ||= (read('universe_google_user').name || '').split(' ')[0].slice(0, 24);
 const guarda = () => { S.m = S.m.slice(0, 40); write(KEY, S); }, dur = ms => { const s = Math.round(ms / 1000); return s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')} s` : `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`; }, nota = n => String(Math.round(n * 100) / 100).replace('.', ',');
