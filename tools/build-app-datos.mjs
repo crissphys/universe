@@ -1,7 +1,7 @@
 // Prepara los datos de la app en app/datos/. La app solo lee esa carpeta: no abre ningún archivo de la página.
 //   node tools/build-app-datos.mjs        repetir cuando lleguen notas, materiales, simulacros o cortes nuevos
 // Las imágenes (portadas y vistas de resúmenes) las hace tools/build-app-imagenes.py. app/datos/textos.json se edita a mano.
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import vm from 'node:vm';
 
@@ -14,7 +14,7 @@ const mod = (f, o) => put(f, '// Lo genera tools/build-app-datos.mjs\n' + Object
 const R = globals('universe-ui/data/cepre-2027-1-ranking.js').UNIVERSE_CEPRE_2027_1, N = globals('ranking/data/intensivo-2027-1.js').UNIVERSE_INTENSIVO_2027_1;
 mod('ranking.js', { PRE: R.pre, BASICO: R.basic, INTENSIVO: N.rows });
 const W = globals('cepreuni/data/semanas.js').UNIVERSE_CEPREUNI_WEEKS; mod('ciclos.js', { CICLOS: globals('cepreuni-2027-data.js').UNIVERSE_CEPREUNI_2027.cycles, SEMANAS: W.cycles, SILABO: W.silabo });
-for (const d of ['materialespre', 'materialesien', 'materialesintensivo']) for (const f of readdirSync(join(ROOT, 'cepreuni', d)).filter(x => /^materiales-.*\.json$/.test(x))) { const m = json(`cepreuni/${d}/${f}`), c = `${d.slice(10)}-${f.slice(11, -5)}`; if (c === 'pre-2022-2') m.items.push(...json('cepreuni/materialespre/videos-2022-2.json').items.map(x => ({ ...x, k: 'video' }))); save(`materiales/${c}.json`, { courses: m.courses, items: m.items }); }
+for (const d of ['materialespre', 'materialesien', 'materialesintensivo']) for (const f of readdirSync(join(ROOT, 'cepreuni', d)).filter(x => /^materiales-.*\.json$/.test(x))) { const m = json(`cepreuni/${d}/${f}`), c = `${d.slice(10)}-${f.slice(11, -5)}`; if (existsSync(join(ROOT, `cepreuni/${d}/videos-${f.slice(11)}`))) m.items.push(...json(`cepreuni/${d}/videos-${f.slice(11)}`).items.map(x => ({ ...x, k: 'video' }))); save(`materiales/${c}.json`, { courses: m.courses, items: m.items }); }
 save('fijas/p2.json', json('cepreuni/fijas/segundo-parcial.json')); save('fijas/archivo.json', json('cepreuni/fijas/archivo.json')); save('cortes.json', json('cepreuni/calculadorapre/cortes.json')); save('vocacional.json', globals('ranking/data/vocacional.js').UNIVERSE_VOCACIONAL.exams.map(x => x.rows));
 
 /* Admisión */

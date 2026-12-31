@@ -79,7 +79,7 @@ function hub1(S, paint) {
 }
 
 /* ---------- elegir ---------- */
-const GRUPOS = [['UNI', e => e.id.startsWith('uni-')], ['CEPREUNI', e => /cepre|intensivo|^pc5/i.test(e.id)], ['IEN', e => e.id.startsWith('ien')], ...(EXAMS.some(e => e.id.startsWith('domingo-')) ? [['Domingos', e => e.id.startsWith('domingo-')]] : [])];
+const GRUPOS = [['UNI', e => e.id.startsWith('uni-')], ['CEPREUNI', e => /cepre|intensivo|^pc[56]/i.test(e.id)], ['IEN', e => e.id.startsWith('ien')], ...(EXAMS.some(e => e.id.startsWith('domingo-')) ? [['Domingos', e => e.id.startsWith('domingo-')]] : [])];
 // Todos los exámenes con sus pruebas: pestañas arriba y una ficha por prueba
 function catalogo(g, on) {
   return `<div class="tabs" role="group" aria-label="Tipo de examen">${tabs(GRUPOS.map(x => [x[0], x[0]]), g)}</div>${EXAMS.filter(GRUPOS.find(x => x[0] === g)[1]).map(e => `<section class="ct"><h3>${esc(e.title)}</h3><div class="ct-l${e.byYear ? ' yr' : ''}">${e.tests.map(t => `<button type="button" data-x="${esc(`${e.id}/${t.id}`)}"${`${e.id}/${t.id}` === on ? ' aria-current="true"' : ''}><b>${esc(e.byYear ? t.order : e.tests.length < 2 ? 'Prueba única' : t.name.replace(/ · /g, ', '))}</b><small>${t.count} preguntas</small></button>`).join('')}</div></section>`).join('')}`;

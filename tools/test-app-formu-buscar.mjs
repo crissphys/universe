@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {CURSOS, curso} from '../app/datos/formu/indice.js';
+import {CURSOS} from '../app/datos/formu/indice.js';
+import {curso} from '../app/datos/formu/mas.js';
 import {plano, indice, buscar} from '../app/formu-buscar.js';
 assert.equal(plano('\\frac12mv^2'), '1/2mv2'); assert.equal(plano('½mv²'), '1/2mv2'); assert.equal(plano('\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}'), '-b±√b2-4ac/2a'); assert.equal(plano('\\sen^2x'), plano('sin²x'));
 const ix = indice(await Promise.all(CURSOS.map(c => curso(c[0])))), t0 = performance.now(), ver = process.argv.includes('-v');
