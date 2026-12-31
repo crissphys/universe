@@ -1,7 +1,7 @@
 // Los cursos con lo que la web agrega a los datos de la app (assets/app/datos/formu es copia exacta y no se toca).
 // En formulas/mas/<curso>.js, un «# id» que ya existe suma fórmulas y tablas a ese tema; uno nuevo entra después del tema que dice TRAS.
 import {curso as deApp, leer} from '../assets/app/datos/formu/indice.js';
-const MAS = {trigonometria: () => import('./mas/trigonometria.js?v=7')}, cache = {};
+const MAS = {trigonometria: () => import('./mas/trigonometria.js?v=8')}, cache = {};
 export const curso = k => cache[k] ||= Promise.all([deApp(k), MAS[k]?.()]).then(([c, m]) => {
   if (!m) return c;
   c = {...c, l: c.l.map(x => ({...x, f: [...x.f], tb: [...x.tb]})), figs: {...c.figs, ...m.figs}};

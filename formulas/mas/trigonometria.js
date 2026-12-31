@@ -1,6 +1,7 @@
 // Lo que la web agrega a Trigonometría para cubrir el temario de la UNI. El formato está en assets/app/datos/formu/indice.js y cómo se une, en formulas/mas.js
 const T = t => Math.tan(t * Math.PI / 180), NS = [-.9, -.5, 0, .5, .7, .9];
-export const TRAS = {verticales: 'notables', horizontales: 'radios', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones', 'auxiliares-t': 'funciones'};
+import {cuatro} from '../pasos/trigonometria/cuatro.js';
+export const TRAS = {verticales: 'notables', horizontales: 'radios', 'cuadrilateros-t': 'horizontales', 'inecuaciones-t': 'ecuaciones', 'sistemas-t': 'ecuaciones', 'auxiliares-t': 'funciones'};
 export const texto = String.raw`
 ## Razones trigonométricas
 # verticales :: Ángulos verticales :: ángulo de elevación depresión observación línea visual horizontal torre edificio altura distancia
@@ -128,6 +129,32 @@ t: Rumbos del norte al este :: Rumbo :: Se lee :: Desde el norte
 -: E :: este :: $90^\circ$
 o: $\text{N}\,30^\circ\,\text{E}$ no es lo mismo que $\text{E}\,30^\circ\,\text{N}$. El ángulo se mide desde la primera letra.
 
+# cuadrilateros-t :: Resolución de cuadriláteros :: cuadrilátero inscriptible circunscriptible bicéntrico Bretschneider Brahmagupta Ptolomeo Viette Pitot Herón área diagonales cuatro lados paralelogramo circunradio
+w: Lados seguidos $a=AB$, $b=BC$, $c=CD$ y $d=DA$, con diagonales $d_1=AC$ y $d_2=BD$. El cuadrilátero es convexo y $p=\frac{a+b+c+d}2$.
+f: Área con dos ángulos opuestos :: S=\frac{ad\sen A}2+\frac{bc\sen C}2
+f: Área con las diagonales :: S=\frac{d_1d_2\sen\theta}2 :: $\theta$ es el ángulo entre las diagonales
+f: Área con los lados y el ángulo de las diagonales :: S=\frac{|a^2+c^2-b^2-d^2|}4\tan\theta :: $\theta$ agudo
+f: Fórmula de Bretschneider :: S^2=(p-a)(p-b)(p-c)(p-d)-abcd\cos^2\frac{A+C}2
+f: Inscriptible: ángulos y área :: A+C=180^\circ\qquad S=\frac{(ad+bc)\sen A}2 :: Sus cuatro vértices están en una circunferencia
+f: Inscriptible: fórmula de Brahmagupta :: S=\sqrt{(p-a)(p-b)(p-c)(p-d)}
+f: Inscriptible: un ángulo con los lados :: \cos A=\frac{a^2+d^2-b^2-c^2}{2(ad+bc)}
+f: Inscriptible: medios ángulos :: \sen\frac A2=\sqrt{\frac{(p-a)(p-d)}{ad+bc}}\qquad\cos\frac A2=\sqrt{\frac{(p-b)(p-c)}{ad+bc}}
+f: Inscriptible: tangente de medio ángulo :: \tan\frac A2=\sqrt{\frac{(p-a)(p-d)}{(p-b)(p-c)}}
+f: Inscriptible: diagonales :: d_1^2=\frac{(ac+bd)(ad+bc)}{ab+cd}\qquad d_2^2=\frac{(ac+bd)(ab+cd)}{ad+bc}
+f: Inscriptible: Ptolomeo y Viette :: d_1d_2=ac+bd\qquad\frac{d_1}{d_2}=\frac{ad+bc}{ab+cd}
+f: Inscriptible: radio de la circunferencia :: R=\frac{\sqrt{(ab+cd)(ac+bd)(ad+bc)}}{4S}
+f: Circunscriptible: Pitot y área :: a+c=b+d\qquad S=p\,r :: Sus cuatro lados tocan a una circunferencia de radio $r$
+f: Circunscriptible: medios ángulos :: \sqrt{ad}\sen\frac A2=\sqrt{bc}\sen\frac C2
+f: Circunscriptible: área con los lados :: S=\sqrt{abcd}\sen\frac{A+C}2
+f: Bicéntrico :: S=\sqrt{abcd}\qquad\tan\frac A2=\sqrt{\frac{bc}{ad}} :: Es inscriptible y circunscriptible a la vez
+f: Paralelogramo :: S=\frac{|a^2-b^2|}2\tan\alpha :: $\alpha$ es el ángulo agudo de las diagonales y $a\ne b$
+v: S :: área
+v: p :: semiperímetro, la mitad del perímetro
+v: d_1, d_2 :: diagonales $AC$ y $BD$
+v: R :: radio de la circunferencia que pasa por los vértices
+v: r :: radio de la circunferencia que toca a los lados
+o: Para usar Brahmagupta, comprueba antes que los ángulos opuestos suman $180^\circ$. Con los mismos lados puede haber muchos cuadriláteros y solo el inscriptible tiene esa área.
+
 ## Geometría analítica
 # recta
 f: Recta por dos puntos :: \frac{y-y_1}{x-x_1}=\frac{y_2-y_1}{x_2-x_1} :: $x_1\ne x_2$. La recta también pasa por $(x_1,y_1)$
@@ -144,6 +171,7 @@ f: Cónicas con la directriz horizontal :: r=\frac{e\,d}{1+e\sen\theta}\qquad r=
 export const figs = {
   verticales: {s: ['Elevación α', 10, 55, 37, '°'], f: t => ({p: {O: [0, 0], A: [6, 0], B: [6, 6 * T(t)]}, box: [-.3, -.3, 6.5, 8.6], h: 270, d: 'ground -.3,0 6.5,0; seg O B "" #b; seg A B "h" #a; lab O A "d"; right O A B; ang A O B "α"; dot O B'}), out: t => [['tan α', T(t)], ['h con d = 6', 6 * T(t)]]},
   horizontales: {s: ['Rumbo N θ E', 0, 90, 37, '°'], f: t => { const x = 6 * Math.sin(t * Math.PI / 180), y = 6 * Math.cos(t * Math.PI / 180); return {p: {A: [0, 0], B: [x, y], C: [0, y]}, box: [-2.4, -2.4, 7.4, 7.4], h: 250, d: `seg 0,-1.6 0,6.6 !; seg -1.6,0 6.6,0 !; txt 0,7.1 "N"; txt 7.1,0 "E"; txt 0,-2.1 "S"; txt -2.1,0 "O"; seg C B ~ #c; seg A C #a; seg A B #b; dot A B${t > 6 ? '; ang C A B "θ" 40' : ''}`}; }, out: t => [['norte con d = 10', 10 * Math.cos(t * Math.PI / 180)], ['este con d = 10', 10 * Math.sin(t * Math.PI / 180)]]},
+  'cuadrilateros-t': {s: ['Ángulo A', 30, 70, 60, '°'], f: t => ({p: cuatro(8, 3, 5, 5, t), h: 230, box: [-.3, -.3, 8.6, 4.9], d: `fill A B C D #t; seg A B "a = 8"; seg B C "b = 3"; seg C D "c = 5"; seg D A "d = 5"; ang D A B "" #a; ang B C D "" #b; dot A B C D; pts A B C D`}), out: t => { const {A, B, C, D} = cuatro(8, 3, 5, 5, t), e = Math.hypot(B[0] - D[0], B[1] - D[1]); return [['A + C', t + Math.acos((34 - e * e) / 30) * 180 / Math.PI, '°'], ['S', (B[0] * C[1] + C[0] * D[1] - D[0] * C[1]) / 2]]; }},
   'inecuaciones-t': {s: ['Altura N', 0, 5, 3, '', ['−0,9', '−0,5', '0', '0,5', '0,7', '0,9'], 1], f: t => { const N = NS[t], a = Math.asin(N) * 180 / Math.PI, x = Math.sqrt(1 - N * N); return {p: {}, box: [-1.35, -1.2, 1.35, 1.2], h: 250, d: `axes; circ 0,0 1 !; seg -1.25,${N} 1.25,${N} ~ #c; txt 1.27,${N} "N" n #c; sec 0,0 1 ${a} ${180 - a} #t; arc 0,0 1 ${a} ${180 - a} #t; arc 0,0 1.015 ${a} ${180 - a} #t; seg 0,0 ${x},${N} #a; seg 0,0 ${-x},${N} #b; dot ${x},${N} ${-x},${N}`}; }, out: t => [['empieza en', Math.asin(NS[t]) * 180 / Math.PI, '°'], ['termina en', 180 - Math.asin(NS[t]) * 180 / Math.PI, '°']]},
   'sistemas-t': {s: ['Mitad de la resta', 5, 60, 30, '°'], f: t => { const P = g => [Math.cos(g * Math.PI / 180), Math.sin(g * Math.PI / 180)]; return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${P(60 + t)} #a; seg 0,0 ${P(60 - t)} #b; seg 0,0 ${P(60)} ~ #t; arc 0,0 .5 60 ${60 + t} #a; arc 0,0 .44 ${60 - t} 60 #b; dot ${P(60 + t)} ${P(60 - t)}; txt ${P(60 + t).map(v => v * 1.14)} "x" #a; txt ${P(60 - t).map(v => v * 1.14)} "y" #b`}; }, out: t => [['x + y', 120, '°'], ['x − y', 2 * t, '°'], ['x', 60 + t, '°'], ['y', 60 - t, '°']]},
   'auxiliares-t': {s: ['Ángulo x', 0, 360, 50, '°'], f: t => { const c = Math.cos(t * Math.PI / 180), s = Math.sin(t * Math.PI / 180); return {p: {}, box: [-1.3, -1.2, 1.3, 1.25], h: 250, d: `axes; circ 0,0 1 !; seg 0,0 ${c},${s}; seg ${c},${s} ${c},0 ~; seg ${c},${s} 0,${s} ~; seg ${c},0 1,0 #a; seg 0,${s} 0,1 #b; dot ${c},${s}; txt ${(1 + c) / 2},-.03 "vers x" s #a; txt -.04,${(1 + s) / 2} "cov x" w #b`}; }, out: t => { const c = Math.cos(t * Math.PI / 180); return [['vers x', 1 - c], ['cov x', 1 - Math.sin(t * Math.PI / 180)], ['exsec x', Math.abs(c) < 1e-9 ? 'no existe' : 1 / c - 1]]; }},
