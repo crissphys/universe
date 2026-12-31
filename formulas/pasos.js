@@ -5,7 +5,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -30,6 +30,17 @@ difcuad :: Diferencia de cuadrados :: algebra/productos/f1 :: Multiplicamos una 
 reparte :: Repartir un producto ::  :: Lo de afuera multiplica a cada parte de adentro. // Por ejemplo: $\theta(R+r)=\theta R+\theta r$.
 resta2 :: Cuadrado de una resta :: algebra/productos/f0 :: Es multiplicar la resta por ella misma: $(n-1)(n-1)=n^2-n-n+1$. // Juntamos los dos del medio: $(n-1)^2=n^2-2n+1$.
 potencia :: Cuadrado de un producto ::  :: Elevar al cuadrado es multiplicar por sí mismo: $(2r)^2=2r\cdot2r$. // Juntamos los números y las letras: $2\cdot2\cdot r\cdot r=4r^2$.
+catetos :: Cateto opuesto y cateto adyacente ::  :: Se miran desde un ángulo agudo. El opuesto está al frente y no lo toca. // El adyacente es el cateto que forma el ángulo junto con la hipotenusa. // Si cambias de ángulo, los dos cambian de nombre.
+semejanza :: Triángulos semejantes :: geometria/tales/f4 :: Si dos triángulos tienen los mismos ángulos, uno es una ampliación del otro. // Todos los lados crecen la misma cantidad de veces: $\frac a{a_1}=\frac b{b_1}=\frac c{c_1}$.
+suma180 :: Suma de los ángulos de un triángulo :: geometria/triangulo/f0 :: Los tres ángulos de cualquier triángulo suman $180^\circ$, como media vuelta. // Si dos triángulos tienen dos ángulos iguales, el tercero también es igual.
+seno :: Seno :: trigonometria/agudos/f0 :: Es el cateto opuesto entre la hipotenusa: $\sen\theta=\frac ac$.
+coseno :: Coseno :: trigonometria/agudos/f1 :: Es el cateto adyacente entre la hipotenusa: $\cos\theta=\frac bc$.
+tangente :: Tangente :: trigonometria/agudos/f2 :: Es el cateto opuesto entre el adyacente: $\tan\theta=\frac ab$.
+catetosc :: Catetos con la hipotenusa :: trigonometria/agudos/f8 :: El cateto frente al ángulo es la hipotenusa por el seno: $a=c\sen\theta$. // El que forma el ángulo es la hipotenusa por el coseno: $b=c\cos\theta$.
+complem :: Ángulos complementarios :: trigonometria/agudos/f7 :: En un triángulo rectángulo, el ángulo recto ocupa $90^\circ$ de los $180^\circ$. // Los otros dos se reparten lo que queda: suman $90^\circ$.
+invierte :: Dividir 1 entre una fracción ::  :: ¿Cuántas veces entra $\frac34$ en $1$? Entra $\frac43$ de vez, porque $\frac34\cdot\frac43=1$. // Por eso la fracción se voltea: $\frac1{\,\frac ab\,}=\frac ba$.
+areatri :: Área del triángulo :: geometria/area-triangulo/f0 :: Es base por altura entre dos, porque el triángulo es la mitad de un rectángulo. // En un triángulo rectángulo, un cateto es la base y el otro es la altura.
+suma2 :: Cuadrado de una suma :: algebra/productos/f0 :: Es multiplicar la suma por ella misma: $(a+b)(a+b)=a^2+ab+ba+b^2$. // Los dos del medio son iguales: $(a+b)^2=a^2+2ab+b^2$.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = []; let d;
