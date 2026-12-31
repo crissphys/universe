@@ -6,7 +6,7 @@
 // [palabra](clave) sale subrayada y abre esa explicación. \ca, \cb, \cc y \ct: el color que sigue a cada letra. \cancel: lo que se va.
 import {esc, icon} from '../assets/app/util.js';
 import {MACROS, rich, tex} from './piezas.js?v=4';
-export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion'];
+export const HAY = ['trigonometria/medidas', 'trigonometria/arco', 'trigonometria/agudos', 'trigonometria/notables', 'trigonometria/cualquiera', 'trigonometria/reduccion', 'trigonometria/circunferencia-t'];
 // clave :: título :: curso/tema/fórmula, o vacío :: por qué // paso
 export const TEMAS = Object.fromEntries(String.raw`
 razon :: Fracción de un total :: aritmetica/razones/f0 :: Para saber qué parte de un total es algo, se divide: lo que tengo arriba y el total abajo. // Si tengo $3$ de $12$ partes: $\frac3{12}=\frac14$. Tengo la cuarta parte.
@@ -69,6 +69,15 @@ congru :: Triángulos rectángulos iguales ::  :: Si dos triángulos rectángulo
 reflejo :: Reflejo ::  :: Es como mirarse en un espejo. El punto pasa al otro lado del eje y queda a la misma distancia. // Al reflejar en el eje $y$ cambia el signo de $x$. Al reflejar en el eje $x$ cambia el signo de $y$.
 conserva :: Con 180° o 360° :: trigonometria/reduccion/f0 :: La altura sigue siendo altura y el avance sigue siendo avance. // Por eso la razón conserva su nombre. Solo se pone el signo del cuadrante.
 cofuncion :: Con 90° o 270° :: trigonometria/reduccion/f1 :: La altura y el avance se intercambian. // Por eso cada razón cambia a su pareja: seno con coseno, tangente con cotangente y secante con cosecante.
+ecuacirc :: Ecuación de la circunferencia :: trigonometria/circunferencia-t/f0 :: Los puntos de la circunferencia de radio $1$ están a distancia $1$ del origen. // Por eso sus coordenadas cumplen: $x^2+y^2=1$.
+extremo :: Extremo del arco :: trigonometria/circunferencia-t/f1 :: En la circunferencia de radio $1$, el avance del punto es el coseno y su altura es el seno. // Se escribe: $P=(\cos\theta,\ \sen\theta)$.
+acota :: Valores del seno y del coseno :: trigonometria/circunferencia-t/f2 :: Son las coordenadas de un punto de la circunferencia de radio $1$. // Ninguna coordenada puede pasar de $1$ ni bajar de $-1$.
+arcosp :: Arcos pequeños :: trigonometria/circunferencia-t/f5 :: Entre $0$ y $\frac\pi2$ se comparan tres figuras, una dentro de otra: un triángulo, un sector y otro triángulo. // Sus áreas dan: $\sen\theta<\theta<\tan\theta$.
+limseno :: Límite del seno :: trigonometria/circunferencia-t/f6 :: Cuando el arco se acerca a $0$, el seno y el arco son casi iguales. // Por eso su división se acerca a $1$.
+cuerda :: Cuerda de un arco :: trigonometria/circunferencia-t/f8 :: Es la línea recta que une los extremos del arco. // En la circunferencia de radio $1$ mide $2\sen\frac\theta2$.
+suplem :: Suplementarios :: trigonometria/reduccion/f2 :: Dos ángulos que suman $180^\circ$ tienen el mismo seno, porque sus puntos están a la misma altura. // Se escribe: $\sen(180^\circ-\alpha)=\sen\alpha$.
+absoluto :: Valor absoluto ::  :: Es la distancia de un número al $0$. Nunca es negativo. // Así: $|3|=3$ y $|-3|=3$.
+paralelas :: Ángulos entre paralelas ::  :: Si una línea corta a dos paralelas, forma con ellas los mismos ángulos. // Los que quedan adentro, uno a cada lado de esa línea, son iguales.
 `.trim().split('\n').map(l => { const [k, t, a, s] = l.split(/\s*::\s*/); return [k, {t, a, s: s.split(' // ')}]; }));
 export function leer(texto) {
   const l = Object.assign([], {orden: []}); let d;

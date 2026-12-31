@@ -5,11 +5,11 @@ globalThis.katex = createRequire(import.meta.url)('../assets/katex/katex.min.js'
 const {HAY, TEMAS, leer, paso} = await import('../formulas/pasos.js'), {curso} = await import('../assets/app/datos/formu/indice.js'), {draw} = await import('../assets/app/figura.js');
 let bad = 0, n = [0, 0, 0, 0]; const err = (...a) => { bad++; console.log('ERROR', ...a); };
 // Una expresión en TeX a su valor. Las unidades valen su medida en radianes, así 54° = 60^g también se comprueba.
-const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x)};
+const G = Math.PI / 180, C = Math.PI / 200, NOM = {pi: Math.PI}, FUN = {sen: Math.sin, cos: Math.cos, tan: Math.tan, cot: x => 1 / Math.tan(x), sec: x => 1 / Math.cos(x), csc: x => 1 / Math.sin(x), abs: Math.abs};
 export function valor(t, v = {}) {
   // 37^\circ=... en «=:» da el valor exacto de un ángulo que se redondea
   t = t.replace(/\d+\^\\circ/g, a => a in v ? `(${v[a]})` : a).replace(/(\d+\^\\circ)(\d+')/g, '($1+$2)');
-  t = t.replace(/\\(sen|cos) n\\pi/g, '\\$1(n\\pi)').replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\?[a-zA-Z]+)_(\d)/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\left|\\right|\\[ ,;]/g, ' ');
+  t = t.replace(/\|([^|]*)\|/g, '\\abs($1)').replace(/(?<![A-Za-z\\])[A-Z]{2}(?![A-Za-z])/g, a => a in v ? `«${a}»` : a).replace(/\\(sen|cos) n\\pi/g, '\\$1(n\\pi)').replace(/\\(ca|cb|cc|ct|cancel)(?![a-zA-Z])/g, '').replace(/(\d)\\,(?=\d{3})/g, '$1').replace(/(\d)\{,\}(\d)/g, '$1.$2').replace(/\^\\circ/g, '@d').replace(/\^\{g\}/g, '@g').replace(/\^\{m\}/g, '@m').replace(/\^\{s\}/g, '@s').replace(/''/g, '@q').replace(/'/g, '@p').replace(/\\text\{rad\}/g, '').replace(/\\text\{([^}]*)\}/g, (_, a) => `«${a}»`).replace(/(\\?[a-zA-Z]+)_(\d)/g, '«$1_$2»').replace(/\\pm/g, '+').replace(/\\left|\\right|\\[ ,;]/g, ' ');
   const T = t.match(/«[^»]*»|\\[a-zA-Z]+|@\w|\d+(?:\.\d+)?|\S/g) || []; let i = 0;
   const U = {'@d': G, '@g': C, '@p': G / 60, '@q': G / 3600, '@m': C / 100, '@s': C / 1e4}, val = x => { if (!(x in v)) throw new Error('letra sin valor: ' + x); return v[x]; };
   const arg = () => { if (T[i] === '{') { i++; const r = suma(); i++; return r; } const x = T[i]; if (/^\d/.test(x)) { if (x.length > 1) T[i] = x.slice(1); else i++; return +x[0]; } return atomo(); };
@@ -27,9 +27,14 @@ export function valor(t, v = {}) {
 const PAR = [['sen', 'cos'], ['cos', 'sen'], ['tan', 'cot'], ['cot', 'tan'], ['sec', 'csc'], ['csc', 'sec']];
 const iguales = (t, v, at) => t.split(/\\q?quad/).forEach(q => {
   if (q.includes('{RT}')) return PAR.forEach(([a, b]) => ['+', '-'].forEach(s => { const [x, y] = q.replace(/\\text\{co-RT\}/g, '\\' + b).replace(/\\text\{RT\}/g, '\\' + a).replace(/=\\pm/, '=').replace(/\\pm/g, s).split('=').map(p => valor(p, v)); n[1]++; if (Math.abs(q.includes('=\\pm') ? Math.abs(x) - Math.abs(y) : x - y) > 1e-9) err(at, 'no es igual', a, s, q); }));
-   const z = q.split(/,\\[ ,]/)[0]; if (z !== q) { if (z.includes('=(')) return; q = z; } const l = q.split('='); if (l.length < 2) return; let x; try { x = l.map(p => valor(p, v)); } catch (e) { return err(at, e.message, q); } n[1] += x.length - 1; if (x.some(y => !(Math.abs(y - x[0]) <= 1e-9 * Math.max(1, Math.abs(x[0]))))) err(at, 'no es igual', q, x); });
+   const z = q.split(/,\\[ ,]/)[0]; if (z !== q) { if (z.includes('=(')) return; q = z; } 
+  // Límite en 0: se prueba con un valor muy chico. Las desigualdades se prueban una por una
+  let tol = 1e-9, w = v; q = q.replace(/\\lim_\{(?:\\ct)?(\\?\w+)\\to0\}/, (_, a) => { w = {...v, [a]: 1e-3}; tol = 1e-6; return ''; });
+  if (/[<>]|\\[lg]e(?![a-z])/.test(q)) { if (/\\text|\\in/.test(q)) return; const p = q.split(/(=|<|>|\\[lg]e(?![a-z]))/); try { for (let i = 1; i < p.length; i += 2) { const a = valor(p[i - 1], w), b = valor(p[i + 1], w), e = 1e-12; n[1]++; if (!{'=': Math.abs(a - b) < 1e-9, '<': a < b - e, '>': a > b + e, '\\le': a <= b + e, '\\ge': a >= b - e}[p[i]]) err(at, 'no cumple', q, a, b); } } catch (e) { err(at, e.message, q); } return; }
+  const l = q.split('='); if (l.length < 2 || /\\in/.test(q)) return; let x; try { x = l.map(p => valor(p, w)); } catch (e) { return err(at, e.message, q); } n[1] += x.length - 1; if (x.some(y => !(Math.abs(y - x[0]) <= tol * Math.max(1, Math.abs(x[0]))))) err(at, 'no es igual', q, x); });
 // la prueba se prueba: si acepta algo falso, no sirve
 for (const [t, ok] of [['\\frac{54}9=6', 1], ['\\frac{54}9=7', 0], ['54^\\circ=60^{g}', 1], ["1^\\circ=50'", 0], ['2\\sen(30^\\circ)=1', 1]]) { const [a, b] = t.split('=').map(x => valor(x)); if (Math.abs(a - b) < 1e-9 !== !!ok) err('comprobador', t); }
+for (const q of ['\\sen\\theta>\\theta', '1<\\cos\\theta', '2\\le1', '\\lim_{\\theta\\to0}\\frac{\\sen\\theta}\\theta=2']) { const b = bad, c = console.log; console.log = () => {}; iguales(q, {'\\theta': .5}, ''); console.log = c; if (bad === b) err('comprobador', q); else bad = b; }
 const usa = new Set, cursos = {};
 for (const me of HAY) {
   const [k, id] = me.split('/'), {texto, figs} = await import(`../formulas/pasos/${me}.js`), l = leer(texto), c = cursos[k] ||= await curso(k), x = c.l.find(x => x.id === id);
