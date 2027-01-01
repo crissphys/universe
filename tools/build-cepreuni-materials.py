@@ -330,7 +330,10 @@ def build(tree, cyc):
             items.append({**base, 'c': course, 'k': 'evaluacion', 't': clean(raw, course), 'w': week_of(raw), 'p': part_of(raw)})
         elif intensivo and 'material' in top:  # one study book per course (+ the complete one)
             course = course_of(raw)
-            items.append({**base, 'c': course, 'k': 'libro', 't': 'Material de estudio' if course != 'General' else 'Material completo'})
+            title = ('Material de estudio' if course != 'General' else
+                     'Material completo · Todos los cursos' if 'todos los cursos' in low else
+                     'Material completo · Matemática y Ciencias' if 'matematica y ciencias' in low else 'Material completo')
+            items.append({**base, 'c': course, 'k': 'libro', 't': title})
         elif 'material' in top or 'laboratorio' in top:
             adicional = bool(sub) and 'laboratorio' not in top
             course = course_of(sub[0] if adicional else raw)
